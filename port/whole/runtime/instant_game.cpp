@@ -359,6 +359,12 @@ extern "C" void re4_instant_game_pause(int on)
 // keep and its own screens show (pG->play_time and the running part since InitGameTime / SetGameTime, main_sub.cpp
 // GetGameTime); while the app's menu holds the game the time folded at the pause. -1 outside a game (logos, title).
 // Read from the app's thread: two words of pG, nothing of the game changed.
+// Fork mod (runtime/speedrun.cpp): whether the app's menu folded the game's clock (it stands)
+extern "C" int re4_instant_clock_paused(void)
+{
+    return gClockPaused ? 1 : 0;
+}
+
 extern "C" int re4_instant_play_seconds(void)
 {
     if (!live(pG) || StaFlagChk(pG, STA_TITLE))

@@ -73,11 +73,14 @@ bool gCheatDone;
 // SELECT held in the app: the debug menu (patch 0061, re4_debug_menu_request)
 volatile int gDebugMenuWanted;
 
+extern "C" void re4_speedrun_hold(int on);  // runtime/speedrun.cpp (fork mod)
+
 void pausePoint()
 {
     pthread_mutex_lock(&gPauseLock);
     if (gPauseWanted) {
         re4_instant_game_pause(1);
+        re4_speedrun_hold(1);  // (fork mod) RTA stands while the app holds the game
         gPaused = true;
         pthread_cond_broadcast(&gPauseCond);
         re4_log("core: paused (the app's menu)");
@@ -104,6 +107,7 @@ void pausePoint()
             } else pthread_cond_wait(&gPauseCond, &gPauseLock);
         }
         re4_instant_game_pause(0);
+        re4_speedrun_hold(0);
         gPaused = false;
         re4_log("core: running again");
     }
@@ -722,6 +726,7 @@ extern "C" int re4_bench_command(int what);  // runtime/benchmark.cpp
 extern "C" void re4_achv_cheat_used(int what);  // runtime/achievements.cpp (1.3.0)
 extern "C" int re4_instant_play_seconds(void);  // runtime/instant_game.cpp
 extern "C" int re4_da_counter_status(void);     // runtime/da_counter.cpp (fork mod: the difficulty counter)
+extern "C" int re4_speedrun_command(int what);  // runtime/speedrun.cpp (fork mod)
 extern "C" int re4_stack_kind_set(int kind, int value);  // runtime/cheats.cpp (fork mod, patch 0281)
 
 int re4_core_cheat_action(int what)
@@ -734,6 +739,8 @@ int re4_core_cheat_action(int what)
     if (what == 26) return re4_da_counter_status();
     // 0x10000 + kind << 10 + value: "Stack items" per kind of item (fork mod, patch 0281; runtime/cheats.cpp), any thread
     if (what >= 0x10000 && what < 0x10000 + (16 << 10)) return re4_stack_kind_set((what >> 10) & 15, what & 1023);
+    // 27..29 and 0x20000..: the speedrun mode's clocks and splits (fork mod, runtime/speedrun.cpp), any thread
+    if ((what >= 27 && what <= 29) || (what >= 0x20000 && what < 0x20100)) return re4_speedrun_command(what);
     // (10: "Refill ammo", 1.1.0; 0x100 + an item: "Into the case", 1.2.3, runtime/cheats.cpp)
     if ((what < 1 || what > 10) && (what < 0x100 || what > 0x1FF)) return 0;
     pthread_mutex_lock(&gPauseLock);

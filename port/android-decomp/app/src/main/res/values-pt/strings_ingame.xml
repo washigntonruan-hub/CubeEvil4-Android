@@ -584,6 +584,8 @@
     <string name="ingame_cheat_neck_break_help">Quebrar pescoço (HUNK): Leon finaliza um Ganado atordoado quebrando o pescoço dele como o HUNK em The Mercenaries; sempre mata. Se o parasita estiver para fora, ele chuta; um Ganado ajoelhado ou pego por trás leva o chute ou o suplex de sempre.</string>
     <string name="ingame_da_counter">Contador de dificuldade</string>
     <string name="ingame_da_counter_help">Contador de dificuldade: o canto superior esquerdo (ou o HUD de informações, como sua primeira linha) mostra a dificuldade adaptativa (RANK de 1 a 10, os pontos exatos entre parênteses: rank = pontos / 1000) e os inimigos mortos neste capítulo (KILLS, volta a 0 no fim de cada capítulo); não em cenas e menus.</string>
+    <string name="ingame_speedrun">Modo speedrun</string>
+    <string name="ingame_speedrun_help">Modo speedrun: o canto superior esquerdo mostra o IGT (o relógio do próprio jogo, como os saves e as telas de resultado contam) e o RTA (tempo real desde o novo jogo, loadings incluídos) com décimos, e um split no fim de cada capítulo (IGT | RTA). O RTA para enquanto o app está em segundo plano ou com o menu aberto. Cada save guarda o RTA e os splits, então um save carregado continua de onde parou; um save de antes do modo marca o RTA com ~.</string>
     <string name="ingame_dof_light">Leve</string>
     <string name="ingame_dof_strong">Forte</string>
     <string name="ingame_player_view">Visão do jogador</string>

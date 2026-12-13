@@ -29,6 +29,16 @@ public class InfoHudTest {
     TestLooper.stopAnimations("left running before " + getClass().getSimpleName());
   }
 
+  @Test public void speedrunClockAndSplitNames() {  // fork mod: runtime/speedrun.cpp's tenths and chapter codes
+    assertEquals("0:00:00.0", InfoHud.clock(0));
+    assertEquals("0:00:09.5", InfoHud.clock(95));
+    assertEquals("1:02:03.4", InfoHud.clock(((3600 + 2 * 60 + 3) * 10) + 4));
+    assertEquals("12:00:00.0", InfoHud.clock(12 * 36000));
+    assertEquals("1-3", InfoHud.splitName(1 << 8 | 3));
+    assertEquals("5-4", InfoHud.splitName(5 << 8 | 4));
+    assertEquals("END", InfoHud.splitName(255 << 8));
+  }
+
   @Test public void difficultyCounterUnpacksTheCoreAnswer() {  // fork mod: runtime/da_counter.cpp's packing
     assertEquals("RANK 5 (5500) · KILLS 12", InfoHud.daCounter(5500 | 5 << 14 | 12 << 18));
     assertEquals("RANK 10 (10999) · KILLS 8191", InfoHud.daCounter(10999 | 10 << 14 | 8191 << 18));

@@ -22284,3 +22284,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Schrot-, Gewehr-, TMP-, Magnum-, andere Munition, Granaten, Kräuter, Sprays, Eier/Fische), je 0 (Standard) bis 999;
   `runtime/cheats.cpp` `re4_stack_limit` nimmt den größeren Wert aus Art-Wert und altem Einheitswert (Patch 0254),
   hebt nur an. Die App sendet die Werte über den Cheat-Befehl `0x10000 + Art << 10 + Wert`. Nicht auf dem Gerät geprüft.
+- **Speedrun-Modus** (13.12.2026, Branch `mod/speedrun`, `runtime/speedrun.cpp`, kein neuer Patch): IGT (die Uhr des
+  Spiels mit Zehnteln aus derselben `OSGetTime`-Lesung), RTA (monotone Uhr ab dem neuen Spiel, steht in
+  `core_api.cpp` `pausePoint`), Splits über die Ereignisse 1/2 von Patch 0279, Spielstände über `pG->play_time`
+  (bei jeder Faltung durch `SetGameTime` eine Zeile in `<data>/speedrun.txt`, beim Laden über Ereignis 11 gesucht).
+  App: Cheat-Befehle 27–29 und `0x20000 + Split << 2 + Feld`, Text oben links. Nicht auf dem Gerät geprüft.

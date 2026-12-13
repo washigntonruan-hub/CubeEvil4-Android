@@ -318,6 +318,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String NECK_BREAK = "neckBreak";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
   static final String DA_COUNTER = "daCounter";
+  /** (fork mod) "Speedrun mode" (GAME_PREFS; updateDaCounter, runtime/speedrun.cpp): off by default. */
+  static final String SPEEDRUN = "speedrun";
   /** The cheat "Bloody mode" (1.1.3, GAME_PREFS; CoreBridge.setBloody, patch 0258): off by default. */
   static final String BLOODY = "bloodyMode";
   /** "More enemies" (1.1.0, GAME_PREFS; CoreBridge.setMoreEnemies): its seed, 0 off. */
@@ -436,6 +438,19 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private TextView daView;
   /** (fork mod) "RANK 5 (5500) · KILLS 12" as last read, "" while off or outside a game. */
   private String daText = "";
+  /** (fork mod) the speedrun mode as last read (updateDaCounter): IGT and RTA in tenths (-1: no run), the flags, when
+   *  they were read (uptime ms), the splits' lines (newest last) and how many the core had. */
+  private long runIgt = -1, runRta = -1, runReadAt;
+  private int runFlags, runSplitCount = -1;
+  private final java.util.ArrayList<String> runSplits = new java.util.ArrayList<>();
+  /** (fork mod) the top left line's top margin from the screen's insets (daView), before a HUD at the top left. */
+  private int daInsetTop;
+  /** (fork mod) the clocks' tenths between two reads: the text again every 100 ms while a run shows. */
+  private final Runnable speedrunTick = new Runnable() {
+    @Override public void run() {
+      if (renderTopLeft()) main.postDelayed(this, 100);
+    }
+  };
   private String hudFps = "";  // the last second's FPS part (InfoHud), "-- FPS (Game)" until counted
   // (1.2.2) the HUD's temperature and battery (HudSensors), read on a thread of their own while the HUD shows them;
   // Android's heat (ThermalWatch's listener) colours the temperature
@@ -668,11 +683,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       final int[] at = CornerInset.place(insets, getResources().getDisplayMetrics().density, CarDisplay.is(this), true,
           false);
       final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) daView.getLayoutParams();
-      if (lp.leftMargin != at[0] || lp.topMargin != at[1]) {
+      daInsetTop = at[1];
+      if (lp.leftMargin != at[0]) {
         lp.leftMargin = at[0];
-        lp.topMargin = at[1];
         daView.setLayoutParams(lp);
       }
+      renderTopLeft();
       return insets;
     });
     showFps(fpsPlace(getSharedPreferences(GRAPHICS_PREFS, MODE_PRIVATE)));
@@ -1106,14 +1122,82 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final String now = shown ? InfoHud.daCounter(CoreBridge.cheatAction(InfoHud.DA_COUNTER_COMMAND)) : "";
     final boolean changed = !now.equals(daText);
     daText = now;
+    if (changed && fpsPlace != 0) showHud();  // the HUD's line with (or without) it now
+    readSpeedrun(shownBase());
+    main.removeCallbacks(speedrunTick);
+    if (renderTopLeft() && runIgt >= 0) main.postDelayed(speedrunTick, 100);
+  }
+
+  /** (fork mod) whether the top left texts may show now (the counter's and the speedrun mode's conditions). */
+  private boolean shownBase() {
+    return menuSupported && resumed && menu == null && !touchEditing && !recording;
+  }
+
+  /** (fork mod) The speedrun mode's clocks, flags and new splits from the core (runtime/speedrun.cpp), when it is on. */
+  private void readSpeedrun(boolean shown) {
+    final boolean on = shown && getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(SPEEDRUN, false);
+    if (!on) {
+      runIgt = -1;
+      return;
+    }
+    final int igt = CoreBridge.cheatAction(InfoHud.SPEEDRUN_IGT);
+    final int rta = CoreBridge.cheatAction(InfoHud.SPEEDRUN_RTA);
+    final int flags = CoreBridge.cheatAction(InfoHud.SPEEDRUN_FLAGS);
+    runReadAt = SystemClock.uptimeMillis();
+    if (igt < 0 || rta < 0 || flags < 0) {  // no run (the title) or a core without the mode
+      runIgt = -1;
+      runSplitCount = -1;
+      runSplits.clear();
+      return;
+    }
+    runIgt = igt;
+    runRta = rta;
+    runFlags = flags;
+    final int count = (flags >> 8) & 0xFF;
+    if (count != runSplitCount) {  // a new split, or a load with others: all of them again
+      runSplits.clear();
+      for (int i = 0; i < count; i++) {
+        final int base = InfoHud.SPEEDRUN_SPLIT + (i << 2);
+        runSplits.add(String.format(Locale.ROOT, "%-3s %s | %s", InfoHud.splitName(CoreBridge.cheatAction(base)),
+            InfoHud.clock(CoreBridge.cheatAction(base + 1)), InfoHud.clock(CoreBridge.cheatAction(base + 2))));
+      }
+      runSplitCount = count;
+    }
+  }
+
+  /**
+   * (fork mod) The top left line (daView): the difficulty counter while the Information HUD does not show it, then the
+   * speedrun mode's IGT and RTA (running on between the core's reads) and its last three splits; below a HUD at the
+   * top left. True while a run's clocks show (speedrunTick goes on).
+   */
+  private boolean renderTopLeft() {
+    if (daView == null) return false;
+    final StringBuilder b = new StringBuilder();
     final boolean inHud = fpsPlace != 0 && fpsView.getVisibility() == View.VISIBLE;
-    if (inHud || daText.isEmpty()) {
+    if (!inHud && !daText.isEmpty()) b.append(daText);
+    final boolean run = runIgt >= 0 && shownBase();
+    if (run) {
+      final long since = (SystemClock.uptimeMillis() - runReadAt) / 100;
+      final long igt = runIgt + ((runFlags & 8) != 0 ? since : 0), rta = runRta + ((runFlags & 1) != 0 ? since : 0);
+      if (b.length() > 0) b.append('\n');
+      b.append("IGT ").append(InfoHud.clock(igt)).append('\n');
+      b.append("RTA ").append(InfoHud.clock(rta)).append((runFlags & 4) != 0 ? " ~" : "");
+      for (int i = Math.max(0, runSplits.size() - 3); i < runSplits.size(); i++) b.append('\n').append(runSplits.get(i));
+    }
+    final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) daView.getLayoutParams();
+    // under a HUD at the top left (place 3), else at the screen's top
+    final int top = inHud && fpsPlace == 3 ? Math.max(daInsetTop, fpsView.getBottom()) : daInsetTop;
+    if (lp.topMargin != top) {
+      lp.topMargin = top;
+      daView.setLayoutParams(lp);
+    }
+    if (b.length() == 0) {
       daView.setVisibility(View.GONE);
     } else {
-      daView.setText(daText);
+      daView.setText(b);
       daView.setVisibility(View.VISIBLE);
     }
-    if (changed && fpsPlace != 0) showHud();  // the HUD's line with (or without) it now
+    return run;
   }
 
   /**
@@ -1881,6 +1965,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(NECK_BREAK, on).apply();
       Log.i(TAG, "cheats: neck break (HUNK) " + (on ? "on" : "off"));
       CoreBridge.setNeckBreak(on);
+    }
+
+    @Override public void speedrunChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(SPEEDRUN, on).apply();
+      Log.i(TAG, "speedrun mode " + (on ? "on" : "off"));
+      updateDaCounter();
     }
 
     @Override public void daCounterChanged(boolean on) {

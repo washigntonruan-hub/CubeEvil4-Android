@@ -198,6 +198,8 @@ final class CoreMenu extends Dialog {
     default void stackKindsChanged(int[] values) {}
     /** The difficulty counter (fork mod, ENEMIES AND WORLD under "Bloody mode"; CoreActivity.DA_COUNTER holds it). */
     default void daCounterChanged(boolean on) {}
+    /** (fork mod) "Speedrun mode" beside the difficulty counter (CoreActivity.SPEEDRUN holds it). */
+    default void speedrunChanged(boolean on) {}
     /** "More enemies" (1.1.0, ENEMIES AND WORLD): a new seed each time it goes on, 0 off (CoreActivity.MORE_ENEMIES). */
     void moreEnemiesChanged(int seed);
     /** "Photo mode" switched on and photo mode not on yet: the header's button starts it (1.1.0, the way on touch). */
@@ -2870,6 +2872,9 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons counter = cheatRow(advanced);
     toggle(counter, R.string.ingame_da_counter, game.getBoolean(CoreActivity.DA_COUNTER, false),
         on -> host.daCounterChanged(on));
+    // (fork mod) the speedrun mode beside it: IGT, RTA and the splits at the top left
+    toggle(counter, R.string.ingame_speedrun, game.getBoolean(CoreActivity.SPEEDRUN, false),
+        on -> host.speedrunChanged(on));
     help(R.string.ingame_cheat_random_items_help);
     help(R.string.ingame_cheat_random_enemies_help);
     help(R.string.ingame_health_bars_help);
@@ -2877,6 +2882,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_bloody_help);
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_da_counter_help);
+    help(R.string.ingame_speedrun_help);
     help(R.string.ingame_cheats_help);
     playerCharacter();
     mods();

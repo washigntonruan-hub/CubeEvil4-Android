@@ -325,11 +325,15 @@ void markSave(int why, const char* what)
 }  // namespace
 
 // Patch 0279: the game's events (the game thread; C++ linkage: the game's files declare it in the line of the call)
+extern "C" void re4_speedrun_event(int kind, int value);  // runtime/speedrun.cpp (fork mod)
+extern "C" void re4_speedrun_frame(void);
+
 void re4_achv_event(int kind, int value, const void* p)
 {
     if (!pG) {
         return;
     }
+    re4_speedrun_event(kind, value);  // (fork mod) the speedrun mode's run, splits and saves
     std::lock_guard<std::mutex> l(gLock);
     loadOnce();
     if (kind == 11) {
@@ -417,6 +421,7 @@ void re4_achv_frame()
     if (!pG) {
         return;
     }
+    re4_speedrun_frame();  // (fork mod) the speedrun mode notes the game's saves
     if (blockingCheats()) {
         gTaint = true;
     }

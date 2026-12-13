@@ -51,6 +51,25 @@ final class InfoHud {
   /** (1.2.2) the parts off until ticked: the temperature and the battery. */
   static boolean offFirst(String part) { return TEMPERATURE.equals(part) || BATTERY.equals(part); }
 
+  /** (fork mod) The speedrun mode's commands (runtime/speedrun.cpp): IGT and RTA in tenths (-1 outside a run), the
+   *  flags (bit 0 RTA runs, 1 the story ended, 2 RTA estimated, 3 IGT runs, bits 8..15 the splits), a split's fields
+   *  (SPEEDRUN_SPLIT + split << 2 + 0 its chapter as chapter << 8 | section, 255 << 8 the end, + 1 IGT, + 2 RTA). */
+  static final int SPEEDRUN_IGT = 27, SPEEDRUN_RTA = 28, SPEEDRUN_FLAGS = 29, SPEEDRUN_SPLIT = 0x20000;
+
+  /** (fork mod) "1:02:03.4" from tenths of a second (hours, minutes and seconds two digits, then the tenth). */
+  static String clock(long tenths) {
+    if (tenths < 0) tenths = 0;
+    final long s = tenths / 10;
+    return String.format(Locale.ROOT, "%d:%02d:%02d.%d", s / 3600, s / 60 % 60, s % 60, tenths % 10);
+  }
+
+  /** (fork mod) a split's name: "1-3" (chapter, section), "END" at the story's end. */
+  static String splitName(int code) {
+    if (code < 0) return "?";
+    if ((code >> 8) == 255) return "END";
+    return (code >> 8) + "-" + (code & 0xFF);
+  }
+
   /** (fork mod) "RANK 5 (5500) · KILLS 12" from the command 26's answer; "" outside a game or from a core without it
    *  (below 0). */
   static String daCounter(int status) {
