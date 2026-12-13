@@ -306,7 +306,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   }
   /** The cheat "Neck break (HUNK)" (1.2.2, GAME_PREFS; CoreBridge.setNeckBreak, patch 0271): off by default. */
   static final String NECK_BREAK = "neckBreak";
-  /** The difficulty counter (fork mod, GAME_PREFS; CoreBridge.setDaCounter): off by default. */
+  /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
   static final String DA_COUNTER = "daCounter";
   /** The cheat "Bloody mode" (1.1.3, GAME_PREFS; CoreBridge.setBloody, patch 0258): off by default. */
   static final String BLOODY = "bloodyMode";
