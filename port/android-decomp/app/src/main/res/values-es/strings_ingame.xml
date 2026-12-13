@@ -588,6 +588,20 @@
     <string name="ingame_da_counter_help">Contador de dificultad: la esquina superior izquierda muestra la dificultad adaptativa (RANK de 1 a 10, entre paréntesis sus puntos exactos: rango = puntos / 1000) y los enemigos eliminados en este capítulo (KILLS, vuelve a 0 al final de cada capítulo); no en escenas ni menús.</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: la esquina superior izquierda muestra el IGT (el reloj del propio juego, como lo cuentan las partidas guardadas y las pantallas de resultados) y el RTA (tiempo real desde la partida nueva, cargas incluidas) con décimas, y un split al final de cada capítulo (IGT | RTA). El RTA se detiene mientras la app está en segundo plano o su menú abierto. Cada partida guardada conserva el RTA y los splits, así que una partida cargada sigue desde ahí; una partida de antes del modo marca el RTA con ~.</string>
+    <string name="ingame_pb_title">Récords personales</string>
+    <string name="ingame_pb_help">Récords personales del modo speedrun, por dificultad: el mejor RTA hasta cada split (el total de la partida ahí) y el mejor de ese capítulo solo. Un split muestra su diferencia con el mejor total ahí: verde por delante, rojo por detrás, dorado para un nuevo mejor capítulo. Una partida con RTA estimado (~) compara, pero no guarda récords.</string>
+    <string name="ingame_pb_clear_all">Borrar todos</string>
+    <string name="ingame_pb_all">todas las dificultades</string>
+    <string name="ingame_pb_easy">Fácil</string>
+    <string name="ingame_pb_normal">Normal</string>
+    <string name="ingame_pb_pro">Profesional</string>
+    <string name="ingame_pb_berserker">Berserker</string>
+    <string name="ingame_pb_none">Aún no hay récords.</string>
+    <string name="ingame_pb_columns">Split · mejor total · mejor capítulo</string>
+    <string name="ingame_pb_clear">Borrar %1$s</string>
+    <string name="ingame_pb_clear_title">¿Borrar récords personales?</string>
+    <string name="ingame_pb_clear_text">Los récords personales de %1$s se borrarán para siempre.</string>
+    <string name="ingame_pb_clear_yes">Borrar</string>
     <string name="ingame_dof_light">Suave</string>
     <string name="ingame_dof_strong">Fuerte</string>
     <string name="ingame_player_view">Vista del jugador</string>

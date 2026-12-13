@@ -581,6 +581,20 @@
     <string name="ingame_da_counter_help">Penghitung kesulitan: sudut kiri atas menampilkan kesulitan adaptif (RANK 1 sampai 10, poin tepatnya dalam kurung: peringkat = poin / 1000) dan musuh yang dibunuh di bab ini (KILLS, kembali ke 0 di akhir setiap bab); tidak di adegan dan menu.</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
+    <string name="ingame_pb_title">Rekor pribadi</string>
+    <string name="ingame_pb_help">Rekor pribadi mode speedrun, per tingkat kesulitan: RTA terbaik hingga setiap split (total run di sana) dan waktu terbaik bab itu sendiri. Split menampilkan selisihnya dengan total terbaik di sana: hijau lebih cepat, merah lebih lambat, emas untuk bab terbaik baru. Run dengan RTA perkiraan (~) membandingkan tetapi tidak mencatat rekor.</string>
+    <string name="ingame_pb_clear_all">Hapus semua</string>
+    <string name="ingame_pb_all">semua tingkat kesulitan</string>
+    <string name="ingame_pb_easy">Mudah</string>
+    <string name="ingame_pb_normal">Normal</string>
+    <string name="ingame_pb_pro">Profesional</string>
+    <string name="ingame_pb_berserker">Berserker</string>
+    <string name="ingame_pb_none">Belum ada rekor.</string>
+    <string name="ingame_pb_columns">Split · total terbaik · bab terbaik</string>
+    <string name="ingame_pb_clear">Hapus %1$s</string>
+    <string name="ingame_pb_clear_title">Hapus rekor pribadi?</string>
+    <string name="ingame_pb_clear_text">Rekor pribadi %1$s akan dihapus selamanya.</string>
+    <string name="ingame_pb_clear_yes">Hapus</string>
     <string name="ingame_dof_light">Ringan</string>
     <string name="ingame_dof_strong">Kuat</string>
     <string name="ingame_player_view">Pandangan Pemain</string>

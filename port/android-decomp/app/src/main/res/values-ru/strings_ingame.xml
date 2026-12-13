@@ -591,6 +591,20 @@
     <string name="ingame_da_counter_help">Счётчик сложности: в левом верхнем углу — адаптивная сложность (RANK от 1 до 10, в скобках точные очки: ранг = очки / 1000) и враги, убитые в этой главе (KILLS, в конце каждой главы снова 0); не в сценах и меню.</string>
     <string name="ingame_speedrun">Режим спидрана</string>
     <string name="ingame_speedrun_help">Режим спидрана: в левом верхнем углу — IGT (часы самой игры, как их считают сохранения и экраны итогов) и RTA (реальное время с начала новой игры, с загрузками) с десятыми, и сплит в конце каждой главы (IGT | RTA). RTA стоит, пока приложение в фоне или открыто его меню. Каждое сохранение хранит RTA и сплиты, поэтому загруженное сохранение продолжает с того же места; у сохранения, сделанного до режима, RTA помечен знаком ~.</string>
+    <string name="ingame_pb_title">Личные рекорды</string>
+    <string name="ingame_pb_help">Личные рекорды режима спидрана для каждой сложности: лучший RTA до каждого сплита (общее время забега там) и лучшее время одной этой главы. Сплит показывает разницу с лучшим общим временем там: зелёный — впереди, красный — позади, золотой — новая лучшая глава. Забег с оценённым RTA (~) сравнивает, но рекордов не ставит.</string>
+    <string name="ingame_pb_clear_all">Сбросить все</string>
+    <string name="ingame_pb_all">все сложности</string>
+    <string name="ingame_pb_easy">Лёгкая</string>
+    <string name="ingame_pb_normal">Нормальная</string>
+    <string name="ingame_pb_pro">Профессионал</string>
+    <string name="ingame_pb_berserker">Берсерк</string>
+    <string name="ingame_pb_none">Рекордов пока нет.</string>
+    <string name="ingame_pb_columns">Сплит · лучшее общее · лучшая глава</string>
+    <string name="ingame_pb_clear">Сбросить: %1$s</string>
+    <string name="ingame_pb_clear_title">Сбросить личные рекорды?</string>
+    <string name="ingame_pb_clear_text">Личные рекорды для «%1$s» будут удалены навсегда.</string>
+    <string name="ingame_pb_clear_yes">Сбросить</string>
     <string name="ingame_dof_light">Слабая</string>
     <string name="ingame_dof_strong">Сильная</string>
     <string name="ingame_player_view">Вид игрока</string>

@@ -442,7 +442,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
    *  they were read (uptime ms), the splits' lines (newest last) and how many the core had. */
   private long runIgt = -1, runRta = -1, runReadAt;
   private int runFlags, runSplitCount = -1;
-  private final java.util.ArrayList<String> runSplits = new java.util.ArrayList<>();
+  private final java.util.ArrayList<CharSequence> runSplits = new java.util.ArrayList<>();
   /** (fork mod) the top left line's top margin from the screen's insets (daView), before a HUD at the top left. */
   private int daInsetTop;
   /** (fork mod) the clocks' tenths between two reads: the text again every 100 ms while a run shows. */
@@ -1159,8 +1159,20 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       runSplits.clear();
       for (int i = 0; i < count; i++) {
         final int base = InfoHud.SPEEDRUN_SPLIT + (i << 2);
-        runSplits.add(String.format(Locale.ROOT, "%-3s %s | %s", InfoHud.splitName(CoreBridge.cheatAction(base)),
+        final android.text.SpannableStringBuilder line = new android.text.SpannableStringBuilder(String.format(
+            Locale.ROOT, "%-3s %s | %s", InfoHud.splitName(CoreBridge.cheatAction(base)),
             InfoHud.clock(CoreBridge.cheatAction(base + 1)), InfoHud.clock(CoreBridge.cheatAction(base + 2))));
+        // (fork mod, personal bests) the difference to the best total at this split: ahead green, behind red, a new
+        // best segment gold
+        final int pb = CoreBridge.cheatAction(base + 3), pbFlags = pb & 7, delta = pb >> 3;
+        if ((pbFlags & 1) != 0) {
+          final int from = line.length() + 1;
+          line.append(' ').append(InfoHud.delta(delta));
+          final int colour = (pbFlags & 2) != 0 ? InfoHud.GOLD_SEGMENT : delta < 0 ? InfoHud.AHEAD : InfoHud.BEHIND;
+          line.setSpan(new android.text.style.ForegroundColorSpan(colour), from, line.length(),
+              android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+        }
+        runSplits.add(line);
       }
       runSplitCount = count;
     }
@@ -1173,7 +1185,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
    */
   private boolean renderTopLeft() {
     if (daView == null) return false;
-    final StringBuilder b = new StringBuilder();
+    final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
     final boolean inHud = fpsPlace != 0 && fpsView.getVisibility() == View.VISIBLE;
     if (!inHud && !daText.isEmpty()) b.append(daText);
     final boolean run = runIgt >= 0 && shownBase();

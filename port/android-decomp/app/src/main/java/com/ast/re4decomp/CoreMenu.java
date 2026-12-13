@@ -238,7 +238,7 @@ final class CoreMenu extends Dialog {
   private interface Changed<T> { void accept(T value); }
   // the pages, the main menu's buttons in this order (wish of the project owner, 30.10.2026)
   private static final int HOME = 0, DISPLAY = 1, AUDIO = 2, CONTROLS = 3, PERFORMANCE = 4, CHEATS = 5,
-      MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8;
+      MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8, PERSONAL_BESTS = 9;
   private static final long CHEAT_FLASH_MS = 1500;
   /** The story's player character in the cheat switches: its player type << 5 (runtime/cheats.cpp). */
   static final int CHARACTER_SHIFT = 5, CHARACTER_BITS = 7 << CHARACTER_SHIFT;
@@ -272,8 +272,8 @@ final class CoreMenu extends Dialog {
   // the Benchmark button: the green of "Up to date", quieter (wish of the project owner, 06.11.2026)
   private static final int BENCH_GREEN = 0xff223a27, BENCH_GREEN_EDGE = 0xff3b6343, BENCH_TEXT = 0xffc3d6c5;
   private final Handler main = new Handler(Looper.getMainLooper());
-  private final int[] scrollY = new int[9];
-  private final Button[] navigation = new Button[9];
+  private final int[] scrollY = new int[10];
+  private final Button[] navigation = new Button[10];
   // the button mapping: the button of each action, the device shown, the action whose keys are being
   // pressed (-1: none) with a combination's first key (0 before it), what the last change did
   private Button[] bindingButtons;
@@ -960,7 +960,8 @@ final class CoreMenu extends Dialog {
     back.setVisibility(page == HOME ? View.GONE : View.VISIBLE);
     int[] titles = {R.string.ingame_title, R.string.ingame_display, R.string.ingame_audio,
         R.string.ingame_controls_page, R.string.ingame_performance, R.string.ingame_cheats,
-        R.string.ingame_management, R.string.ingame_controller_config, R.string.ingame_achievements};
+        R.string.ingame_management, R.string.ingame_controller_config, R.string.ingame_achievements,
+        R.string.ingame_pb_title};
     // only the page's name; the installed version is left of the update button since 0.99.18 (versionLabel); the main
     // page with the app's icon before "CubeEvil4 Options" (1.1.0, the project owner, 21.11.2026: "App Icon und 'CubeEvil4
     // Optionen' nur auf der Hauptseite, bei den Subseiten bleiben die bestehenden Titel")
@@ -979,6 +980,7 @@ final class CoreMenu extends Dialog {
     else if (page == CONTROLS) controls(); else if (page == PERFORMANCE) performance();
     else if (page == CHEATS) cheats(); else if (page == CONTROLLER) controller();
     else if (page == ACHIEVEMENTS) achievements();
+    else if (page == PERSONAL_BESTS) personalBests();
     else management();
     separator(body);
     TextView footer = text(s(R.string.ingame_navigation), 14, false);
@@ -991,7 +993,11 @@ final class CoreMenu extends Dialog {
   private void goBack() {
     if (working) return;
     if (page == HOME) close();
-    else if (page == CONTROLLER) {
+    else if (page == PERSONAL_BESTS) {
+      // (fork mod) back to the cheats, on the button that opened it
+      showPage(CHEATS, false);
+      main.post(() -> { if (navigation[PERSONAL_BESTS] != null) navigation[PERSONAL_BESTS].requestFocus(); });
+    } else if (page == CONTROLLER) {
       // back to the controls, on the button that opened it
       showPage(CONTROLS, false);
       main.post(() -> { if (controllerButton != null) controllerButton.requestFocus(); });
@@ -1168,6 +1174,65 @@ final class CoreMenu extends Dialog {
       }
       for (Achievements.Def d : Achievements.ALL) if (d.group == group) achievementRow(d, st, locale, grid);
     }
+  }
+
+  /** (fork mod) the personal bests' difficulties in the core's order (runtime/speedrun.cpp difficulty()). */
+  static final int[] PB_DIFFICULTY_NAMES = {R.string.ingame_pb_easy, R.string.ingame_pb_normal, R.string.ingame_pb_pro,
+      R.string.ingame_pb_berserker};
+
+  /**
+   * (fork mod, wish of the fork's owner, 13.12.2026: personal bests "like LiveSplit") The page of the speedrun mode's
+   * personal bests: for each difficulty the best total (RTA up to the split) and the best chapter alone of every split
+   * the core has (runtime/speedrun.cpp), a "Clear" for it (it asks first), and "Clear all" at the top.
+   */
+  private void personalBests() {
+    help(R.string.ingame_pb_help);
+    MenuLayout.Buttons top = new MenuLayout.Buttons(getContext(), 1);
+    body.addView(top, new LinearLayout.LayoutParams(-1, -2));
+    quietRed(cellAction(top, s(R.string.ingame_pb_clear_all),
+        v -> askClearBests(InfoHud.PB_DIFFICULTIES, s(R.string.ingame_pb_all))));
+    for (int d = 0; d < InfoHud.PB_DIFFICULTIES; d++) {
+      heading(PB_DIFFICULTY_NAMES[d]);
+      final StringBuilder lines = new StringBuilder();
+      for (int i = 0; i < InfoHud.PB_SPLITS; i++) {
+        final int total = CoreBridge.cheatAction(InfoHud.PB_BASE + (d << 6) + (i << 1));
+        final int segment = CoreBridge.cheatAction(InfoHud.PB_BASE + (d << 6) + (i << 1) + 1);
+        if (total < 0 && segment < 0) continue;
+        if (lines.length() > 0) lines.append('\n');
+        lines.append(String.format(Locale.ROOT, "%-6s %s   %s", InfoHud.pbSplitName(i),
+            total < 0 ? "–" : InfoHud.clock(total), segment < 0 ? "–" : InfoHud.clock(segment)));
+      }
+      if (lines.length() == 0) {
+        body.addView(paddedText(s(R.string.ingame_pb_none)));
+        continue;
+      }
+      body.addView(paddedText(s(R.string.ingame_pb_columns)));
+      TextView table = paddedText(lines.toString());
+      table.setTypeface(Typeface.MONOSPACE);
+      body.addView(table);
+      MenuLayout.Buttons row = new MenuLayout.Buttons(getContext(), 1);
+      body.addView(row, new LinearLayout.LayoutParams(-1, -2));
+      final String name = s(PB_DIFFICULTY_NAMES[d]);
+      final int which = d;
+      quietRed(cellAction(row, getContext().getString(R.string.ingame_pb_clear, name), v -> askClearBests(which, name)));
+    }
+  }
+
+  private TextView paddedText(String words) {
+    TextView t = text(words, 15, false);
+    t.setPadding(dp(MenuLayout.GAP), dp(4), dp(MenuLayout.GAP), dp(4));
+    t.setFocusable(true);  // the controller scrolls through them
+    return t;
+  }
+
+  /** (fork mod) "Clear the personal bests of …?" in red; then the core clears them and the page shows the rest. */
+  private void askClearBests(int difficulty, String name) {
+    redQuestion(s(R.string.ingame_pb_clear_title), getContext().getString(R.string.ingame_pb_clear_text, name),
+        s(R.string.ingame_pb_clear_yes), () -> {
+          int r = CoreBridge.cheatAction(InfoHud.PB_CLEAR + difficulty);
+          android.util.Log.i("RE4", "speedrun: personal bests cleared in the menu (" + difficulty + ", " + r + ")");
+          if (isShowing() && page == PERSONAL_BESTS) showPage(PERSONAL_BESTS, true);
+        });
   }
 
   /** One of the list: focusable (the controller scrolls through them), not pressable; into `grid` when given. */
@@ -2902,6 +2967,10 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_da_counter_help);
     help(R.string.ingame_speedrun_help);
+    // (fork mod) the personal bests' page
+    MenuLayout.Buttons bests = new MenuLayout.Buttons(getContext(), 1);
+    body.addView(bests, new LinearLayout.LayoutParams(-1, -2));
+    navigation[PERSONAL_BESTS] = cellAction(bests, s(R.string.ingame_pb_title) + "   ›", v -> showPage(PERSONAL_BESTS, true));
     help(R.string.ingame_cheats_help);
     playerCharacter();
     mods();

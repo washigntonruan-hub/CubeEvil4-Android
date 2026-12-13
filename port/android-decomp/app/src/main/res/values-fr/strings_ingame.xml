@@ -590,6 +590,20 @@
     <string name="ingame_da_counter_help">Compteur de difficulté : le coin supérieur gauche affiche la difficulté adaptative (RANK de 1 à 10, ses points exacts entre parenthèses : rang = points / 1000) et les ennemis tués dans ce chapitre (KILLS, remis à 0 à la fin de chaque chapitre) ; pas dans les cinématiques ni les menus.</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun : le coin supérieur gauche affiche l\'IGT (l\'horloge du jeu, comme la comptent les sauvegardes et les écrans de résultats) et le RTA (temps réel depuis la nouvelle partie, chargements compris) au dixième, et un split à la fin de chaque chapitre (IGT | RTA). Le RTA s\'arrête tant que l\'appli est en arrière-plan ou son menu ouvert. Chaque sauvegarde garde le RTA et les splits, une sauvegarde chargée reprend donc de là ; une sauvegarde d\'avant le mode marque le RTA d\'un ~.</string>
+    <string name="ingame_pb_title">Records personnels</string>
+    <string name="ingame_pb_help">Records personnels du mode speedrun, par difficulté : le meilleur RTA à chaque split (le total de la partie à cet endroit) et le meilleur temps de ce chapitre seul. Un split affiche l\'écart avec le meilleur total à cet endroit : vert en avance, rouge en retard, doré pour un nouveau meilleur chapitre. Une partie au RTA estimé (~) compare mais n\'enregistre aucun record.</string>
+    <string name="ingame_pb_clear_all">Tout effacer</string>
+    <string name="ingame_pb_all">toutes les difficultés</string>
+    <string name="ingame_pb_easy">Facile</string>
+    <string name="ingame_pb_normal">Normal</string>
+    <string name="ingame_pb_pro">Professionnel</string>
+    <string name="ingame_pb_berserker">Berserker</string>
+    <string name="ingame_pb_none">Aucun record pour l\'instant.</string>
+    <string name="ingame_pb_columns">Split · meilleur total · meilleur chapitre</string>
+    <string name="ingame_pb_clear">Effacer %1$s</string>
+    <string name="ingame_pb_clear_title">Effacer les records personnels ?</string>
+    <string name="ingame_pb_clear_text">Les records personnels de %1$s seront définitivement effacés.</string>
+    <string name="ingame_pb_clear_yes">Effacer</string>
     <string name="ingame_dof_light">Léger</string>
     <string name="ingame_dof_strong">Fort</string>
     <string name="ingame_player_view">Vue du joueur</string>

@@ -22347,3 +22347,9 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `core_api.cpp` `pausePoint`), Splits über die Ereignisse 1/2 von Patch 0279, Spielstände über `pG->play_time`
   (bei jeder Faltung durch `SetGameTime` eine Zeile in `<data>/speedrun.txt`, beim Laden über Ereignis 11 gesucht).
   App: Cheat-Befehle 27–29 und `0x20000 + Split << 2 + Feld`, Text oben links. Nicht auf dem Gerät geprüft.
+- **Persönliche Bestzeiten** (13.12.2026, Branch `mod/speedrun-pb`, `runtime/speedrun.cpp`): je Schwierigkeit (Leicht,
+  Normal, Profi, Berserker) und Split (1-1 … 5-4, Final, Ende) die beste RTA bis zum Split und das beste Kapitel allein in
+  `<data>/speedrun_pb.txt`; jeder Split zeigt den Abstand (grün/rot, gold für ein neues bestes Kapitel), die Zeile in
+  `speedrun.txt` hat dafür die Form `V2`. App: Seite „Persönliche Bestzeiten“ unter Cheats (Anzeigen, Löschen je
+  Schwierigkeit oder alle), Befehle `0x30000 + Schwierigkeit << 6 + Split << 1 + Feld` und `0x30200 + Schwierigkeit`.
+  Nicht auf dem Gerät geprüft.

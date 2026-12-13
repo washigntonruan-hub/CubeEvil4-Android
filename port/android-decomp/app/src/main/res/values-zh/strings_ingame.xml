@@ -583,6 +583,20 @@
     <string name="ingame_da_counter_help">难度计数器：左上角显示自适应难度（RANK 1 到 10，括号内为精确点数：等级 = 点数 / 1000）和本章击杀的敌人数（KILLS，每章结束时归零）；过场动画和菜单中不显示。</string>
     <string name="ingame_speedrun">速通模式</string>
     <string name="ingame_speedrun_help">速通模式：左上角显示 IGT（游戏自身的时钟，与存档和结算画面一致）和 RTA（从新游戏开始的真实时间，包括读取时间），精确到十分之一秒，并在每章结束时记录一个分段（IGT | RTA）。应用在后台或菜单打开时 RTA 暂停。每个存档都会保存 RTA 和分段，读取存档后从那里继续；在此模式之前的存档会用 ~ 标记 RTA。</string>
+    <string name="ingame_pb_title">个人最佳</string>
+    <string name="ingame_pb_help">速通模式的个人最佳，按难度分别记录：每个分段的最佳 RTA（到该处的总时间）和该章单独的最佳时间。分段会显示与该处最佳总时间的差值：绿色领先，红色落后，金色表示新的最佳章节。RTA 为估算（~）的速通只比较，不记录。</string>
+    <string name="ingame_pb_clear_all">全部清除</string>
+    <string name="ingame_pb_all">所有难度</string>
+    <string name="ingame_pb_easy">简单</string>
+    <string name="ingame_pb_normal">普通</string>
+    <string name="ingame_pb_pro">专家</string>
+    <string name="ingame_pb_berserker">狂战士</string>
+    <string name="ingame_pb_none">还没有记录。</string>
+    <string name="ingame_pb_columns">分段 · 最佳总时间 · 最佳章节</string>
+    <string name="ingame_pb_clear">清除%1$s</string>
+    <string name="ingame_pb_clear_title">清除个人最佳？</string>
+    <string name="ingame_pb_clear_text">%1$s的个人最佳将被永久删除。</string>
+    <string name="ingame_pb_clear_yes">清除</string>
     <string name="ingame_dof_light">轻度</string>
     <string name="ingame_dof_strong">强烈</string>
     <string name="ingame_player_view">玩家视角</string>

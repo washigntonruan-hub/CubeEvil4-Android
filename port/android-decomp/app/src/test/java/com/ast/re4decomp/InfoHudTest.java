@@ -29,6 +29,24 @@ public class InfoHudTest {
     TestLooper.stopAnimations("left running before " + getClass().getSimpleName());
   }
 
+  @Test public void personalBestDeltasAndSplitNames() {  // fork mod: runtime/speedrun.cpp's personal bests
+    assertEquals("-00:08.5", InfoHud.delta(-85));
+    assertEquals("+00:04.2", InfoHud.delta(42));
+    assertEquals("+00:00.0", InfoHud.delta(0));
+    assertEquals("-01:05.0", InfoHud.delta(-650));
+    assertEquals("+1:00:00.3", InfoHud.delta(36003));
+    assertEquals("1-1", InfoHud.pbSplitName(0));
+    assertEquals("1-3", InfoHud.pbSplitName(2));
+    assertEquals("2-1", InfoHud.pbSplitName(3));
+    assertEquals("3-4", InfoHud.pbSplitName(9));
+    assertEquals("5-4", InfoHud.pbSplitName(17));
+    assertEquals("FINAL", InfoHud.pbSplitName(18));
+    assertEquals("END", InfoHud.pbSplitName(19));
+    final int packed = (-85 * 8) | 1 | 2;  // the core's field 3: delta << 3 | flags
+    assertEquals(3, packed & 7);
+    assertEquals(-85, packed >> 3);
+  }
+
   @Test public void speedrunClockAndSplitNames() {  // fork mod: runtime/speedrun.cpp's tenths and chapter codes
     assertEquals("0:00:00.0", InfoHud.clock(0));
     assertEquals("0:00:09.5", InfoHud.clock(95));

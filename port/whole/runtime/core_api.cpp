@@ -740,7 +740,9 @@ int re4_core_cheat_action(int what)
     // 0x10000 + kind << 10 + value: "Stack items" per kind of item (fork mod, patch 0281; runtime/cheats.cpp), any thread
     if (what >= 0x10000 && what < 0x10000 + (16 << 10)) return re4_stack_kind_set((what >> 10) & 15, what & 1023);
     // 27..29 and 0x20000..: the speedrun mode's clocks and splits (fork mod, runtime/speedrun.cpp), any thread
-    if ((what >= 27 && what <= 29) || (what >= 0x20000 && what < 0x20100)) return re4_speedrun_command(what);
+    if ((what >= 27 && what <= 29) || (what >= 0x20000 && what < 0x20100) || (what >= 0x30000 && what <= 0x30204)) {
+        return re4_speedrun_command(what);  // and the personal bests (0x30000..)
+    }
     // (10: "Refill ammo", 1.1.0; 0x100 + an item: "Into the case", 1.2.3, runtime/cheats.cpp)
     if ((what < 1 || what > 10) && (what < 0x100 || what > 0x1FF)) return 0;
     pthread_mutex_lock(&gPauseLock);

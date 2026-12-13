@@ -602,6 +602,20 @@
     <string name="ingame_da_counter_help">&#x200F;عداد الصعوبة: تعرض الزاوية العلوية اليسرى الصعوبة التكيفية (RANK من 1 إلى 10، وبين القوسين نقاطها الدقيقة: الرتبة = النقاط / 1000) والأعداء الذين قُتلوا في هذا الفصل (KILLS، تعود إلى 0 في نهاية كل فصل)؛ لا تظهر في المشاهد السينمائية والقوائم.</string>
     <string name="ingame_speedrun">&#x200F;وضع السبيدرن</string>
     <string name="ingame_speedrun_help">&#x200F;وضع السبيدرن: تعرض الزاوية العلوية اليسرى IGT (ساعة اللعبة نفسها، كما تحسبها الحفظات وشاشات النتائج) وRTA (الوقت الحقيقي منذ اللعبة الجديدة، مع أوقات التحميل) بأعشار الثانية، وسبليت عند نهاية كل فصل (IGT | RTA). يتوقف RTA ما دام التطبيق في الخلفية أو قائمته مفتوحة. يحفظ كل حفظ RTA والسبليتات، فيكمل الحفظ المحمَّل من هناك؛ والحفظ السابق لهذا الوضع يعلّم RTA بالعلامة ~.</string>
+    <string name="ingame_pb_title">&#x200F;الأرقام الشخصية</string>
+    <string name="ingame_pb_help">&#x200F;الأرقام الشخصية لوضع السبيدرن، لكل صعوبة: أفضل RTA حتى كل سبليت (المجموع حتى هناك) وأفضل زمن لذلك الفصل وحده. يعرض السبليت الفرق عن أفضل مجموع هناك: الأخضر متقدم، والأحمر متأخر، والذهبي لأفضل فصل جديد. الجولة ذات RTA المقدَّر (~) تقارن لكنها لا تسجل أرقامًا.</string>
+    <string name="ingame_pb_clear_all">&#x200F;مسح الكل</string>
+    <string name="ingame_pb_all">&#x200F;كل الصعوبات</string>
+    <string name="ingame_pb_easy">&#x200F;سهل</string>
+    <string name="ingame_pb_normal">&#x200F;عادي</string>
+    <string name="ingame_pb_pro">&#x200F;محترف</string>
+    <string name="ingame_pb_berserker">&#x200F;بيرسيركر</string>
+    <string name="ingame_pb_none">&#x200F;لا توجد أرقام بعد.</string>
+    <string name="ingame_pb_columns">&#x200F;السبليت · أفضل مجموع · أفضل فصل</string>
+    <string name="ingame_pb_clear">&#x200F;مسح %1$s</string>
+    <string name="ingame_pb_clear_title">&#x200F;مسح الأرقام الشخصية؟</string>
+    <string name="ingame_pb_clear_text">&#x200F;ستُحذف الأرقام الشخصية لـ %1$s نهائيًا.</string>
+    <string name="ingame_pb_clear_yes">&#x200F;مسح</string>
     <string name="ingame_dof_light">خفيف</string>
     <string name="ingame_dof_strong">قوي</string>
     <string name="ingame_player_view">رؤية اللاعب</string>

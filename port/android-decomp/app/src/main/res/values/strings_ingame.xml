@@ -603,6 +603,20 @@
     <string name="ingame_da_counter_help">Difficulty counter: the top left corner (or the Information HUD, as its first line) shows the adaptive difficulty (RANK 1 to 10, its exact points in brackets: rank = points / 1000) and the enemies killed in this chapter (KILLS, back to 0 at each chapter end); not in scenes and menus.</string>
     <string name="ingame_speedrun">Speedrun mode</string>
     <string name="ingame_speedrun_help">Speedrun mode: the top left corner shows IGT (the game\'s own clock, as its saves and result screens count it) and RTA (real time from the new game, loadings included) with tenths, and a split at each chapter\'s end (IGT | RTA). RTA stops while the app is in the background or its menu is open. Each save keeps RTA and the splits, so a loaded save goes on from there; a save from before the mode marks RTA with ~.</string>
+    <string name="ingame_pb_title">Personal bests</string>
+    <string name="ingame_pb_help">Personal bests of the speedrun mode, for each difficulty: the best RTA up to each split (the run\'s total there) and the best of that chapter alone. A split shows its difference to the best total there: green ahead, red behind, gold for a new best chapter. A run whose RTA is estimated (~) compares but sets no records.</string>
+    <string name="ingame_pb_clear_all">Clear all</string>
+    <string name="ingame_pb_all">all difficulties</string>
+    <string name="ingame_pb_easy">Easy</string>
+    <string name="ingame_pb_normal">Normal</string>
+    <string name="ingame_pb_pro">Professional</string>
+    <string name="ingame_pb_berserker">Berserker</string>
+    <string name="ingame_pb_none">No records yet.</string>
+    <string name="ingame_pb_columns">Split · best total · best chapter</string>
+    <string name="ingame_pb_clear">Clear %1$s</string>
+    <string name="ingame_pb_clear_title">Clear personal bests?</string>
+    <string name="ingame_pb_clear_text">The personal bests of %1$s are deleted for good.</string>
+    <string name="ingame_pb_clear_yes">Clear</string>
     <string name="ingame_dof_light">Light</string>
     <string name="ingame_dof_strong">Strong</string>
     <string name="ingame_player_view">Player View</string>

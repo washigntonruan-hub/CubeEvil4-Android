@@ -585,6 +585,20 @@
     <string name="ingame_da_counter_help">Schwierigkeitsanzeige: Oben links stehen die dynamische Schwierigkeit (RANK 1 bis 10, in Klammern die genauen Punkte: Rang = Punkte / 1000) und die in diesem Kapitel besiegten Gegner (KILLS, am Ende jedes Kapitels wieder 0); nicht in Zwischensequenzen und Menüs.</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
+    <string name="ingame_pb_title">Persönliche Bestzeiten</string>
+    <string name="ingame_pb_help">Persönliche Bestzeiten des Speedrun-Modus, je Schwierigkeit: die beste RTA bis zu jedem Split (die Gesamtzeit dort) und die beste Zeit dieses Kapitels allein. Ein Split zeigt den Abstand zur besten Gesamtzeit dort: grün voraus, rot zurück, gold für ein neues bestes Kapitel. Ein Lauf mit geschätzter RTA (~) vergleicht, setzt aber keine Bestzeiten.</string>
+    <string name="ingame_pb_clear_all">Alle löschen</string>
+    <string name="ingame_pb_all">alle Schwierigkeiten</string>
+    <string name="ingame_pb_easy">Leicht</string>
+    <string name="ingame_pb_normal">Normal</string>
+    <string name="ingame_pb_pro">Profi</string>
+    <string name="ingame_pb_berserker">Berserker</string>
+    <string name="ingame_pb_none">Noch keine Bestzeiten.</string>
+    <string name="ingame_pb_columns">Split · beste Gesamtzeit · bestes Kapitel</string>
+    <string name="ingame_pb_clear">%1$s löschen</string>
+    <string name="ingame_pb_clear_title">Bestzeiten löschen?</string>
+    <string name="ingame_pb_clear_text">Die Bestzeiten von %1$s werden endgültig gelöscht.</string>
+    <string name="ingame_pb_clear_yes">Löschen</string>
     <string name="ingame_dof_light">Leicht</string>
     <string name="ingame_dof_strong">Stark</string>
     <string name="ingame_player_view">Spielersicht</string>

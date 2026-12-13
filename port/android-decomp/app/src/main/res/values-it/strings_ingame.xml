@@ -588,6 +588,20 @@
     <string name="ingame_da_counter_help">Contatore di difficoltà: l\'angolo in alto a sinistra mostra la difficoltà adattiva (RANK da 1 a 10, tra parentesi i punti esatti: grado = punti / 1000) e i nemici uccisi in questo capitolo (KILLS, torna a 0 alla fine di ogni capitolo); non nelle scene e nei menu.</string>
     <string name="ingame_speedrun">Modalità speedrun</string>
     <string name="ingame_speedrun_help">Modalità speedrun: l\'angolo in alto a sinistra mostra l\'IGT (l\'orologio del gioco, come lo contano i salvataggi e le schermate dei risultati) e l\'RTA (tempo reale dalla nuova partita, caricamenti inclusi) con i decimi, e uno split alla fine di ogni capitolo (IGT | RTA). L\'RTA si ferma mentre l\'app è in background o il suo menu è aperto. Ogni salvataggio conserva RTA e split, quindi un salvataggio caricato riprende da lì; un salvataggio di prima della modalità segna l\'RTA con ~.</string>
+    <string name="ingame_pb_title">Record personali</string>
+    <string name="ingame_pb_help">Record personali della modalità speedrun, per difficoltà: il miglior RTA a ogni split (il totale della partita lì) e il migliore di quel capitolo da solo. Uno split mostra la differenza dal miglior totale lì: verde in vantaggio, rosso in ritardo, oro per un nuovo miglior capitolo. Una partita con RTA stimato (~) confronta ma non salva record.</string>
+    <string name="ingame_pb_clear_all">Cancella tutti</string>
+    <string name="ingame_pb_all">tutte le difficoltà</string>
+    <string name="ingame_pb_easy">Facile</string>
+    <string name="ingame_pb_normal">Normale</string>
+    <string name="ingame_pb_pro">Professionista</string>
+    <string name="ingame_pb_berserker">Berserker</string>
+    <string name="ingame_pb_none">Ancora nessun record.</string>
+    <string name="ingame_pb_columns">Split · miglior totale · miglior capitolo</string>
+    <string name="ingame_pb_clear">Cancella %1$s</string>
+    <string name="ingame_pb_clear_title">Cancellare i record personali?</string>
+    <string name="ingame_pb_clear_text">I record personali di %1$s verranno cancellati per sempre.</string>
+    <string name="ingame_pb_clear_yes">Cancella</string>
     <string name="ingame_dof_light">Leggera</string>
     <string name="ingame_dof_strong">Forte</string>
     <string name="ingame_player_view">Visuale del giocatore</string>

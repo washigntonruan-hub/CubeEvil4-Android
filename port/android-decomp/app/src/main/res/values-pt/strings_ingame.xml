@@ -589,6 +589,20 @@
     <string name="ingame_da_counter_help">Contador de dificuldade: o canto superior esquerdo (ou o HUD de informações, como sua primeira linha) mostra a dificuldade adaptativa (RANK de 1 a 10, os pontos exatos entre parênteses: rank = pontos / 1000) e os inimigos mortos neste capítulo (KILLS, volta a 0 no fim de cada capítulo); não em cenas e menus.</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: o canto superior esquerdo mostra o IGT (o relógio do próprio jogo, como os saves e as telas de resultado contam) e o RTA (tempo real desde o novo jogo, loadings incluídos) com décimos, e um split no fim de cada capítulo (IGT | RTA). O RTA para enquanto o app está em segundo plano ou com o menu aberto. Cada save guarda o RTA e os splits, então um save carregado continua de onde parou; um save de antes do modo marca o RTA com ~.</string>
+    <string name="ingame_pb_title">Recordes pessoais</string>
+    <string name="ingame_pb_help">Recordes pessoais do modo speedrun, por dificuldade: o melhor RTA até cada split (o total da run ali) e o melhor daquele capítulo sozinho. Um split mostra a diferença para o melhor total ali: verde à frente, vermelho atrás, dourado para um novo melhor capítulo. Uma run com RTA estimado (~) compara, mas não grava recordes.</string>
+    <string name="ingame_pb_clear_all">Zerar todos</string>
+    <string name="ingame_pb_all">todas as dificuldades</string>
+    <string name="ingame_pb_easy">Fácil</string>
+    <string name="ingame_pb_normal">Normal</string>
+    <string name="ingame_pb_pro">Profissional</string>
+    <string name="ingame_pb_berserker">Berserker</string>
+    <string name="ingame_pb_none">Nenhum recorde ainda.</string>
+    <string name="ingame_pb_columns">Split · melhor total · melhor capítulo</string>
+    <string name="ingame_pb_clear">Zerar %1$s</string>
+    <string name="ingame_pb_clear_title">Zerar recordes pessoais?</string>
+    <string name="ingame_pb_clear_text">Os recordes pessoais de %1$s serão apagados de vez.</string>
+    <string name="ingame_pb_clear_yes">Zerar</string>
     <string name="ingame_dof_light">Leve</string>
     <string name="ingame_dof_strong">Forte</string>
     <string name="ingame_player_view">Visão do jogador</string>

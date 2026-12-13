@@ -63,6 +63,31 @@ final class InfoHud {
     return String.format(Locale.ROOT, "%d:%02d:%02d.%d", s / 3600, s / 60 % 60, s % 60, tenths % 10);
   }
 
+  /** (fork mod) the personal bests' commands (runtime/speedrun.cpp): PB_BASE + difficulty << 6 + split << 1 + 0 the
+   *  best total, + 1 the best segment (tenths, -1 none); PB_CLEAR + difficulty clears it (PB_DIFFICULTIES: all). A
+   *  split's field 3: its delta << 3 | flags (bit 0 a best to compare with, 1 a new best segment, 2 a new best total). */
+  static final int PB_BASE = 0x30000, PB_CLEAR = 0x30200, PB_DIFFICULTIES = 4, PB_SPLITS = 20;
+  /** (fork mod) the deltas' colours: ahead green, behind red, a new best segment gold (LiveSplit's). */
+  static final int AHEAD = 0xff5ad75a, BEHIND = 0xffff5a5a, GOLD_SEGMENT = 0xffffc94a;
+
+  /** (fork mod) "-00:08.5" / "+00:04.2" (minutes, seconds, the tenth; hours in front when there are any). */
+  static String delta(long tenths) {
+    final char sign = tenths < 0 ? '-' : '+';
+    final long t = Math.abs(tenths), s = t / 10;
+    return s >= 3600 ? String.format(Locale.ROOT, "%c%d:%02d:%02d.%d", sign, s / 3600, s / 60 % 60, s % 60, t % 10)
+        : String.format(Locale.ROOT, "%c%02d:%02d.%d", sign, s / 60, s % 60, t % 10);
+  }
+
+  /** (fork mod) the personal bests' split names in their order: 1-1 .. 5-4, Final, then END. */
+  static String pbSplitName(int split) {
+    if (split == PB_SPLITS - 1) return "END";
+    if (split == PB_SPLITS - 2) return "FINAL";
+    final int[] sections = {3, 3, 4, 4, 4};
+    int chapter = 1, k = split;
+    while (chapter <= sections.length && k >= sections[chapter - 1]) k -= sections[chapter++ - 1];
+    return chapter + "-" + (k + 1);
+  }
+
   /** (fork mod) a split's name: "1-3" (chapter, section), "END" at the story's end. */
   static String splitName(int code) {
     if (code < 0) return "?";
