@@ -9,7 +9,7 @@ name: Build APK
 on:
   workflow_dispatch:        # the "Run workflow" button in the Actions tab
   push:
-    branches: [master]
+    branches: [master, 'mod/**']   # also every mod branch, so a push builds it without merging first
     paths-ignore:
       - '**.md'
       - 'port/docs/**'
