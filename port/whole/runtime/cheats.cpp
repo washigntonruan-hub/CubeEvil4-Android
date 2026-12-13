@@ -1661,9 +1661,70 @@ int re4_merchant_all(void)
     return gMerchantAll.load(std::memory_order_relaxed);
 }
 
+// Fork mod (patch 0281): "Stack items" per kind of item, from the app's list (re4_stack_kind_set, the cheat command
+// 0x10000 + kind << 10 + value); 0 Standard. The kinds, as the app's list shows them (CoreMenu STACK_KINDS):
+//   0 handgun ammo (0x04, the game 50)   1 shotgun shells (0x18, 15)   2 rifle ammo (0x07, 10)   3 TMP ammo (0x20, 100)
+//   4 magnum ammo (0x00, 10)   5 the other ammo (type 2: mine darts, arrows ...)   6 the grenades (0x01, 0x02, 0x0E)
+//   7 the herbs and their mixes   8 first aid sprays (0x05)   9 eggs, fish and the other recovery items (type 6)
+static constexpr int kStackKinds = 10;
+int re4_stack_kind(int id, int type);  // below (patch 0254)
+static std::atomic<int> gStackKind[kStackKinds];
+
+static int stackKindOf(int id, int type)
+{
+    switch (id) {
+    case 0x04: return 0;
+    case 0x18: return 1;
+    case 0x07: return 2;
+    case 0x20: return 3;
+    case 0x00: return 4;
+    case 0x01: case 0x02: case 0x0E: return 6;
+    case 0x06: case 0x19: case 0x1C: case 0x12: case 0x13: case 0x14: case 0x15: case 0x16: case 0xA8: return 7;
+    case 0x05: return 8;
+    default: break;
+    }
+    if (type == 2) return 5;
+    if (type == 6) return 9;
+    return -1;  // weapons, treasures, keys, the rocket launchers ...: as the game
+}
+
+// The app's value for one kind (any thread; the next itemInfo uses it); 1 done, 0 an unknown kind
+int re4_stack_kind_set(int kind, int value)
+{
+    if (kind < 0 || kind >= kStackKinds) return 0;
+    value = value < 0 ? 0 : value > 999 ? 999 : value;
+    if (gStackKind[kind].exchange(value) != value) {
+        static const char* const kNames[kStackKinds] = {"handgun ammo", "shotgun shells", "rifle ammo", "TMP ammo",
+            "magnum ammo", "other ammo", "grenades", "herbs", "first aid sprays", "eggs and fish"};
+        if (value) {
+            re4_log("cheat: stack items: %s up to %d a slot", kNames[kind], value);
+        } else {
+            re4_log("cheat: stack items: %s Standard", kNames[kind]);
+        }
+    }
+    return 1;
+}
+
+// Patch 0281 (itemInfo): the most a slot of `id` the cheat wants, 0 for none (the game's own limit stays)
+int re4_stack_limit(int id, int type)
+{
+    if (gStackPlain || !re4_stack_kind(id, type)) return 0;
+    const int kind = stackKindOf(id, type);
+    const int own = kind >= 0 ? gStackKind[kind].load(std::memory_order_relaxed) : 0;
+    const int all = gStackItems.load(std::memory_order_relaxed);
+    return own > all ? own : all;
+}
+
+// Whether the cheat is on at all (the achievements, the refill's note): the largest value of all, 0 for Standard
 int re4_stack_items(void)
 {
-    return gStackPlain ? 0 : gStackItems.load(std::memory_order_relaxed);
+    if (gStackPlain) return 0;
+    int most = gStackItems.load(std::memory_order_relaxed);
+    for (int i = 0; i < kStackKinds; i++) {
+        const int v = gStackKind[i].load(std::memory_order_relaxed);
+        most = v > most ? v : most;
+    }
+    return most;
 }
 
 // Patch 0254 (itemInfo): the items the cheat stacks: the ammo (type 2), the recovery items (type 6: herbs and their mixes,

@@ -194,6 +194,8 @@ final class CoreMenu extends Dialog {
     void bloodyChanged(boolean on);
     /** The cheat "Neck break (HUNK)" (1.2.2, ENEMIES AND WORLD beside "Bloody mode"; CoreActivity.NECK_BREAK holds it). */
     void neckBreakChanged(boolean on);
+    /** (fork mod, patch 0281) "Stack items" per kind of item: the ten values (CoreActivity.STACK_KIND), 0 Standard. */
+    default void stackKindsChanged(int[] values) {}
     /** The difficulty counter (fork mod, ENEMIES AND WORLD under "Bloody mode"; CoreActivity.DA_COUNTER holds it). */
     default void daCounterChanged(boolean on) {}
     /** "More enemies" (1.1.0, ENEMIES AND WORLD): a new seed each time it goes on, 0 off (CoreActivity.MORE_ENEMIES). */
@@ -2702,6 +2704,49 @@ final class CoreMenu extends Dialog {
   }
   /** A row of two in a side label's group (1.1.0, the project owner's fourth menu round: "nie mehr 3 Buttons in einer
    *  Reihe, immer 2 Spalten"). */
+  /** (fork mod, patch 0281) the "Stack items" kinds in the order of runtime/cheats.cpp and CoreActivity.STACK_KIND. */
+  static final int[] STACK_KIND_NAMES = {R.string.ingame_stack_kind_handgun, R.string.ingame_stack_kind_shotgun,
+      R.string.ingame_stack_kind_rifle, R.string.ingame_stack_kind_tmp, R.string.ingame_stack_kind_magnum,
+      R.string.ingame_stack_kind_other, R.string.ingame_stack_kind_grenades, R.string.ingame_stack_kind_herbs,
+      R.string.ingame_stack_kind_sprays, R.string.ingame_stack_kind_eggs};
+
+  /**
+   * (fork mod, patch 0281; wish of the fork's owner, 13.12.2026: a free number per kind, e.g. handgun ammo 100 and
+   * shotgun shells 30) "Per item" under "Stacking": "All items", then a slider for each kind, 0 (Standard) .. 999, two
+   * a row. A finger drags the bar, ‹ and › (and a controller's left and right, held for many) step by one; "All items"
+   * moves every kind to its value.
+   */
+  private void stackPerKind(SharedPreferences game) {
+    final int n = CoreActivity.STACK_KINDS, most = CoreActivity.STACK_KIND_MAX;
+    final int[] values = new int[n];
+    boolean same = true;
+    for (int k = 0; k < n; k++) {
+      values[k] = CoreActivity.stackKind(game, k);
+      same &= values[k] == values[0];
+    }
+    final java.util.function.IntFunction<String> shown =
+        v -> v == 0 ? s(R.string.ingame_stack_standard) : String.valueOf(v);
+    final SliderCell[] cells = new SliderCell[n];
+    LinearLayout group = labelledOptions(R.string.ingame_side_stack_per_item);
+    MenuLayout.Buttons row = cheatRow(group);
+    sliderCell(row, R.string.ingame_stack_all, most, same ? values[0] : 0, shown, v -> {
+      for (int k = 0; k < n; k++) {
+        values[k] = v;
+        cells[k].bar.setProgress(v);  // not the player's move: only its text follows
+      }
+      host.stackKindsChanged(values.clone());
+    });
+    for (int k = 0; k < n; k++) {
+      if (k % 2 == 1) row = cheatRow(group);
+      final int kind = k;
+      cells[k] = sliderCell(row, STACK_KIND_NAMES[k], most, values[k], shown, v -> {
+        values[kind] = v;
+        host.stackKindsChanged(values.clone());
+      });
+    }
+    help(R.string.ingame_stack_per_item_help);
+  }
+
   private MenuLayout.Buttons cheatRow(LinearLayout group) {
     MenuLayout.Buttons row = new MenuLayout.Buttons(getContext(), 2);
     group.addView(row, new LinearLayout.LayoutParams(-1, -2));
@@ -2779,6 +2824,7 @@ final class CoreMenu extends Dialog {
     cheatButton(ammo, 10, R.string.ingame_cheat_refill);
     help(R.string.ingame_cheat_stack_help);
     help(R.string.ingame_cheat_refill_help);
+    stackPerKind(game);
     // "Merchant" (1.1.3, the project owner: "Ja bitte die beiden Cheat Buttons einbauen"): all weapons | all tune-ups
     MenuLayout.Buttons merchant = cheatRow(labelledOptions(R.string.ingame_side_merchant));
     toggle(merchant, R.string.ingame_cheat_merchant_weapons, game.getBoolean(CoreActivity.MERCHANT_WEAPONS, false),

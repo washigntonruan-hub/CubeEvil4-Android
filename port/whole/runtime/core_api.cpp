@@ -722,6 +722,7 @@ extern "C" int re4_bench_command(int what);  // runtime/benchmark.cpp
 extern "C" void re4_achv_cheat_used(int what);  // runtime/achievements.cpp (1.3.0)
 extern "C" int re4_instant_play_seconds(void);  // runtime/instant_game.cpp
 extern "C" int re4_da_counter_status(void);     // runtime/da_counter.cpp (fork mod: the difficulty counter)
+extern "C" int re4_stack_kind_set(int kind, int value);  // runtime/cheats.cpp (fork mod, patch 0281)
 
 int re4_core_cheat_action(int what)
 {
@@ -731,6 +732,8 @@ int re4_core_cheat_action(int what)
     if (what == 25) return re4_instant_play_seconds();
     // 26: the difficulty counter's rank, points and chapter kills for the app's text (fork mod), any thread
     if (what == 26) return re4_da_counter_status();
+    // 0x10000 + kind << 10 + value: "Stack items" per kind of item (fork mod, patch 0281; runtime/cheats.cpp), any thread
+    if (what >= 0x10000 && what < 0x10000 + (16 << 10)) return re4_stack_kind_set((what >> 10) & 15, what & 1023);
     // (10: "Refill ammo", 1.1.0; 0x100 + an item: "Into the case", 1.2.3, runtime/cheats.cpp)
     if ((what < 1 || what > 10) && (what < 0x100 || what > 0x1FF)) return 0;
     pthread_mutex_lock(&gPauseLock);

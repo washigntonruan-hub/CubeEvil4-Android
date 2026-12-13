@@ -293,6 +293,16 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
    *  (true: 999), since STACK_MAX a slot's most (0 Standard, the game's own limits; 250, 500, 999). */
   static final String STACK_ITEMS = "stackItems", STACK_MAX = "stackMax";
   static final int[] STACK_STEPS = {0, 250, 500, 999};
+  /** (fork mod, patch 0281) "Stack items" per kind of item: GAME_PREFS "stackKind0" .. "stackKind9", 0 Standard, else
+   *  1..999; the kinds as runtime/cheats.cpp counts them (handgun ammo, shotgun shells, rifle ammo, TMP ammo, magnum
+   *  ammo, other ammo, grenades, herbs, first aid sprays, eggs and fish). Sent with the cheat command
+   *  STACK_KIND_COMMAND + kind << 10 + value. */
+  static final String STACK_KIND = "stackKind";
+  static final int STACK_KINDS = 10, STACK_KIND_MAX = 999, STACK_KIND_COMMAND = 0x10000;
+  static int stackKind(android.content.SharedPreferences g, int kind) {
+    int v = g.getInt(STACK_KIND + kind, 0);
+    return v < 0 ? 0 : Math.min(v, STACK_KIND_MAX);
+  }
   /** The chosen "Stack items" value (0 Standard). */
   static int stackMax(android.content.SharedPreferences g) {
     if (g.contains(STACK_MAX)) return STACK_STEPS[CoreMenu.stepOf(STACK_STEPS, g.getInt(STACK_MAX, 0))];
@@ -419,6 +429,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   // screen's rate ("30 FPS (Game) · 60 Hz": the game makes 30 pictures a second, as on the GameCube; a phone's
   // own counter shows the screen's rate, which is not the game's), the resolution, the game's play time
   private TextView fpsView;
+  /** (fork mod) the per-kind "Stack items" values to the core, after the menu's sliders stood still (stackKindsChanged). */
+  private final Runnable stackKindsSend = this::sendStackKinds;
   /** (fork mod) the difficulty counter's own line at the top left, while the Information HUD is off (updateDaCounter);
    *  with the HUD on it is the HUD's first line instead, just above its other one. */
   private TextView daView;
@@ -807,6 +819,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       int stack = stackMax(getSharedPreferences(GAME_PREFS, MODE_PRIVATE));
       if (stack != 0) Log.i(TAG, "cheats: stack items up to " + stack);
       CoreBridge.setStackItems(stack);
+      sendStackKinds();  // (fork mod) and each kind's own value
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
       if (bloody) Log.i(TAG, "cheats: bloody mode on");
       CoreBridge.setBloody(bloody);
@@ -1066,6 +1079,18 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     fpsView.setText(InfoHud.styled(text, heat, InfoHud.heat(heatStatus, heatHeadroom), charge, b));
     fpsView.setVisibility(fpsPlace != 0 && menuSupported && !text.isEmpty() && !recording ? View.VISIBLE : View.GONE);
     sendHudBox();
+  }
+
+  /** (fork mod, patch 0281) Each kind's "Stack items" value to the core (a core without it answers 0 and ignores it). */
+  private void sendStackKinds() {
+    SharedPreferences g = getSharedPreferences(GAME_PREFS, MODE_PRIVATE);
+    StringBuilder log = new StringBuilder();
+    for (int k = 0; k < STACK_KINDS; k++) {
+      int v = stackKind(g, k);
+      CoreBridge.cheatAction(STACK_KIND_COMMAND | k << 10 | v);
+      if (v != 0) log.append(log.length() > 0 ? ", " : "").append(k).append(": ").append(v);
+    }
+    if (log.length() > 0) Log.i(TAG, "cheats: stack items per kind " + log);
   }
 
   /**
@@ -1828,6 +1853,15 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(STACK_MAX, max).remove(STACK_ITEMS).apply();
       Log.i(TAG, "cheats: stack items " + (max == 0 ? "Standard" : "up to " + max));
       CoreBridge.setStackItems(max);
+    }
+
+    @Override public void stackKindsChanged(int[] values) {
+      SharedPreferences.Editor e = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit();
+      for (int k = 0; k < STACK_KINDS && k < values.length; k++) e.putInt(STACK_KIND + k, values[k]);
+      e.apply();
+      // a slider moves in many small steps: the core gets the values once it stands still a moment
+      main.removeCallbacks(stackKindsSend);
+      main.postDelayed(stackKindsSend, 300);
     }
 
     @Override public void merchantChanged(boolean weapons, boolean on) {

@@ -1,0 +1,32 @@
+# Port patch, fork mod (13.12.2026, wish of the fork's owner: "Stack items" per kind of item, e.g. the handgun ammo 100
+# and the shotgun shells 30 a slot instead of one value for everything): itemInfo asks runtime/cheats.cpp
+# re4_stack_limit(id, type) for the most a slot of this item, which gives the larger of the app's value for its kind
+# (handgun ammo, shotgun shells, rifle ammo, TMP ammo, magnum ammo, other ammo, grenades, herbs and their mixes, first
+# aid sprays, eggs and fish; CoreBridge.cheatAction 0x10000 + kind << 10 + value) and the old single value of patch 0254
+# (the aim bits), 0 for an item the cheat does not stack or with both at Standard. As before, it only raises a slot's
+# limit: a value below the game's own keeps the game's.
+--- a/src/game/item.cpp
++++ b/src/game/item.cpp
+@@ -1325,6 +1325,7 @@
+ }
+ 
+ extern "C" int re4_stack_items(void); extern "C" int re4_stack_kind(int id, int type); extern "C" int re4_stack_combined(cItem* a, cItem* item); extern "C" int re4_stack_merge(cItem* a, cItem* b); /* port (patch 0254): runtime/cheats.cpp, the cheat "Stack items" */
++extern "C" int re4_stack_limit(int id, int type); /* port (patch 0281, fork mod): runtime/cheats.cpp, "Stack items" per kind of item */
+ 
+ // Static item table: type (1 weapon, 2 ammo, 3 knife-like, 5/12 treasure, 6 grenade, 7 map, 8 money,
+ // 9 weapon part, 10 file, 11 key, 13 gem, 14 ...), default pick-up count and max per slot for every id.
+@@ -1669,8 +1670,12 @@
+         }
+     }
+     /* port (patch 0254): "Stack items": the ammo, grenades and recovery items up to its value a slot (re4_stack_kind) */
+-    if (re4_stack_items() > info->maxNum && re4_stack_kind(id, info->type)) {
+-        info->maxNum = (u16) re4_stack_items();
++    /* port (patch 0281, fork mod): each kind of item its own value (re4_stack_limit: the app's per-item list) */
++    {
++        const int re4_most = re4_stack_limit(id, info->type);
++        if (re4_most > info->maxNum) {
++            info->maxNum = (u16) re4_most;
++        }
+     }
+ }
+ 

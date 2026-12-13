@@ -22273,3 +22273,14 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `__rlwimi` in den ersten Operanden, die C-Fassung gibt das Ergebnis nur
   zurück. Ein Aufruf als eigene Anweisung (Ergebnis nicht zugewiesen) wirkt im
   Port nicht. In `src/` gab es genau eine solche Stelle (Patch 0042).
+
+## Fork-Mods (washigntonruan-hub/CubeEvil4-Android)
+
+- **Schwierigkeitsanzeige** (13.12.2026, Branch `mod/difficulty-counter`): `RANK x (Punkte) · KILLS y` als Android-Text
+  (Information HUD oder oben links); der Kern liefert `pG->Game_level`, `pG->point`, `pG->c_kill_cnt` über den
+  Cheat-Befehl 26 (`runtime/da_counter.cpp`). Auf dem Gerät des Fork-Inhabers geprüft (Anzeige, Werte, KILLS am
+  Kapitelende wieder 0).
+- **Patch 0281** (`item.cpp` `itemInfo`, Branch `mod/stack-per-item`): „Gegenstände stapeln“ pro Art (Pistolen-,
+  Schrot-, Gewehr-, TMP-, Magnum-, andere Munition, Granaten, Kräuter, Sprays, Eier/Fische), je 0 (Standard) bis 999;
+  `runtime/cheats.cpp` `re4_stack_limit` nimmt den größeren Wert aus Art-Wert und altem Einheitswert (Patch 0254),
+  hebt nur an. Die App sendet die Werte über den Cheat-Befehl `0x10000 + Art << 10 + Wert`. Nicht auf dem Gerät geprüft.
