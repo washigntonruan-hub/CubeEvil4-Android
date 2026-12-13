@@ -29,6 +29,13 @@ public class InfoHudTest {
     TestLooper.stopAnimations("left running before " + getClass().getSimpleName());
   }
 
+  @Test public void roomSplitNames() {  // fork mod: runtime/speedrun.cpp's room_id << 8 | visit
+    assertEquals("r101", InfoHud.roomName(0x0101 << 8 | 1));
+    assertEquals("r101#2", InfoHud.roomName(0x0101 << 8 | 2));
+    assertEquals("r30f", InfoHud.roomName(0x030f << 8 | 1));
+    assertEquals("r20a#3", InfoHud.roomName(0x020a << 8 | 3));
+  }
+
   @Test public void personalBestDeltasAndSplitNames() {  // fork mod: runtime/speedrun.cpp's personal bests
     assertEquals("-00:08.5", InfoHud.delta(-85));
     assertEquals("+00:04.2", InfoHud.delta(42));

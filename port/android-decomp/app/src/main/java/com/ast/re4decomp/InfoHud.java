@@ -55,6 +55,18 @@ final class InfoHud {
    *  flags (bit 0 RTA runs, 1 the story ended, 2 RTA estimated, 3 IGT runs, bits 8..15 the splits), a split's fields
    *  (SPEEDRUN_SPLIT + split << 2 + 0 its chapter as chapter << 8 | section, 255 << 8 the end, + 1 IGT, + 2 RTA). */
   static final int SPEEDRUN_IGT = 27, SPEEDRUN_RTA = 28, SPEEDRUN_FLAGS = 29, SPEEDRUN_SPLIT = 0x20000;
+  /** (fork mod) the room splits (runtime/speedrun.cpp): how many so far; the newest eight, SPEEDRUN_ROOM_SPLIT + i << 2
+   *  (0 the newest) + 0 room_id << 8 | visit, + 1 IGT, + 2 RTA, + 3 delta << 3 | flags; the room bests: how many
+   *  (PB_ROOM_COUNT + difficulty), PB_ROOM + difficulty << 16 + index << 2 + 0 room_id << 8 | visit, + 1 the best
+   *  total, + 2 the best time in the room. */
+  static final int SPEEDRUN_ROOM_COUNT = 30, SPEEDRUN_ROOM_SPLIT = 0x20800, PB_ROOM_COUNT = 0x30300, PB_ROOM = 0x100000;
+
+  /** (fork mod) "r101" (stage, room as the game's files name them), "r101#2" for the second visit of the run. */
+  static String roomName(int code) {
+    if (code < 0) return "?";
+    final int stage = (code >> 16) & 0xFF, room = (code >> 8) & 0xFF, visit = code & 0xFF;
+    return String.format(Locale.ROOT, "r%x%02x", stage, room) + (visit > 1 ? "#" + visit : "");
+  }
 
   /** (fork mod) "1:02:03.4" from tenths of a second (hours, minutes and seconds two digits, then the tenth). */
   static String clock(long tenths) {

@@ -21,6 +21,13 @@
 //   split), marks a new best segment (gold) and replaces the bests it beats. A run with an estimated RTA (~) compares
 //   but sets none. The app shows and clears them (commands 0x30000.., 0x30200..).
 //
+// - Room splits (fork mod, 13.12.2026, "like LiveSplit's autosplitter"): a split each time the game's room changes
+//   (pG->room_id, stage << 8 | room: a door, a lift, an event that moves Leon), named by the room left ("r101", "#2"
+//   for the second time this run left it). Personal bests for each difficulty, room and visit (the best RTA when leaving
+//   it and the best time spent in it), in <data dir>/speedrun_pb_rooms.txt. Kept with the saves like the chapters' (the
+//   "R" part of a V3 line: the room splits so far, when the room was entered, the visits). The chapter splits go on
+//   beside them; the app shows the one the menu chose ("Split division").
+//
 // Nothing of the game changes; the events and the frame come through runtime/achievements.cpp (patch 0279), the pause
 // through core_api.cpp. The app reads it with the cheat commands 27..29 and 0x20000 + split << 2 + field (core_api.cpp).
 #include "types.h"
@@ -61,13 +68,74 @@ constexpr int kDiffs = 4, kPbSplits = 20;  // 0 Easy (and Very easy), 1 Normal, 
 long long gBestTotal[kDiffs][kPbSplits], gBestSegment[kDiffs][kPbSplits];
 bool gPbRead;
 
+// The room splits' state of a run: how many, when the room now was entered, how often each room was left
+constexpr int kMaxRooms = 256;
+struct Rooms {
+    int count;            // room splits so far
+    long long entry;      // RTA tenths when the room now was entered
+    unsigned current;     // its room_id (0: not known yet)
+    int rooms;            // the rooms left so far
+    unsigned short room[kMaxRooms];
+    unsigned char visits[kMaxRooms];
+};
+
 struct Record {
     unsigned playTime;  // pG->play_time when the game folded its clock (the save's)
     long long rtaMs;
     bool estimated;
     int splits;
     Split split[kMaxSplits];
+    bool hasRooms;
+    Rooms rooms;
 };
+
+// The newest room splits for the app (newest first), not kept with the saves
+struct RoomSplit {
+    unsigned room, visit;
+    long long igt, rta, delta;
+    int flags;
+};
+constexpr int kRoomRing = 8;
+RoomSplit gRoomRing[kRoomRing];
+int gRoomRingCount;
+Rooms gRooms;
+// the room bests, sorted by key d << 24 | room << 8 | visit: the best total and the best time in the room (tenths, -1
+// none); a plain sorted table (the game's flags build this file, no node containers)
+struct RoomBest {
+    unsigned key;
+    long long total, inRoom;
+};
+constexpr int kMaxRoomBests = 4096;
+RoomBest gRoomBest[kMaxRoomBests];
+int gRoomBests;
+bool gRoomPbRead;
+
+// the first entry with a key not below `key`
+int roomBestLower(unsigned key)
+{
+    int lo = 0, hi = gRoomBests;
+    while (lo < hi) {
+        const int mid = (lo + hi) / 2;
+        if (gRoomBest[mid].key < key) lo = mid + 1; else hi = mid;
+    }
+    return lo;
+}
+
+void roomBestSet(unsigned key, long long total, long long inRoom)
+{
+    const int at = roomBestLower(key);
+    if (at < gRoomBests && gRoomBest[at].key == key) {
+        gRoomBest[at].total = total;
+        gRoomBest[at].inRoom = inRoom;
+        return;
+    }
+    if (gRoomBests == kMaxRoomBests) return;  // full: no new rooms (4096 is far above one difficulty's run)
+    memmove(&gRoomBest[at + 1], &gRoomBest[at], sizeof(RoomBest) * (gRoomBests - at));
+    gRoomBest[at].key = key;
+    gRoomBest[at].total = total;
+    gRoomBest[at].inRoom = inRoom;
+    gRoomBests++;
+}
 
 std::mutex gLock;
 bool gRun;              // a story game is on (from event 11 until the title)
@@ -127,7 +195,8 @@ void readRecords()
         Record& r = gRecord[gRecords];
         int est = 0, used = 0;
         // "V2 ..." (the personal bests' delta and flags with each split), else the first form
-        const bool v2 = line[0] == 'V' && line[1] == '2' && line[2] == ' ';
+        const bool v3 = line[0] == 'V' && line[1] == '3' && line[2] == ' ';
+        const bool v2 = v3 || (line[0] == 'V' && line[1] == '2' && line[2] == ' ');
         const char* from = v2 ? line + 3 : line;
         if (sscanf(from, "%u %lld %d %d%n", &r.playTime, &r.rtaMs, &est, &r.splits, &used) != 4) continue;
         if (r.splits < 0 || r.splits > kMaxSplits) continue;
@@ -145,6 +214,23 @@ void readRecords()
                 ok = sscanf(p, " %d %lld %lld%n", &sp.chapter, &sp.igt, &sp.rta, &n) == 3;
             }
             p += n;
+        }
+        r.hasRooms = false;
+        if (ok && v3) {  // " R <count> <entry> <current> <rooms> [<room> <visits>]..."
+            int n = 0;
+            Rooms& rm = r.rooms;
+            if (sscanf(p, " R %d %lld %u %d%n", &rm.count, &rm.entry, &rm.current, &rm.rooms, &n) == 4 && rm.rooms >= 0
+                && rm.rooms <= kMaxRooms) {
+                p += n;
+                r.hasRooms = true;
+                for (int i = 0; i < rm.rooms && r.hasRooms; i++) {
+                    unsigned room = 0, visits = 0;
+                    r.hasRooms = sscanf(p, " %u %u%n", &room, &visits, &n) == 2;
+                    rm.room[i] = (unsigned short) room;
+                    rm.visits[i] = (unsigned char) (visits > 255 ? 255 : visits);
+                    p += n;
+                }
+            }
         }
         if (ok) gRecords++;
     }
@@ -164,10 +250,15 @@ void writeRecords()
     }
     for (int i = 0; i < gRecords; i++) {
         const Record& r = gRecord[i];
-        fprintf(f, "V2 %u %lld %d %d", r.playTime, r.rtaMs, r.estimated ? 1 : 0, r.splits);
+        fprintf(f, "%s %u %lld %d %d", r.hasRooms ? "V3" : "V2", r.playTime, r.rtaMs, r.estimated ? 1 : 0, r.splits);
         for (int k = 0; k < r.splits; k++) {
             const Split& sp = r.split[k];
             fprintf(f, " %d %lld %lld %lld %d", sp.chapter, sp.igt, sp.rta, sp.delta, sp.flags);
+        }
+        if (r.hasRooms) {
+            const Rooms& rm = r.rooms;
+            fprintf(f, " R %d %lld %u %d", rm.count, rm.entry, rm.current, rm.rooms);
+            for (int k = 0; k < rm.rooms; k++) fprintf(f, " %u %u", (unsigned) rm.room[k], (unsigned) rm.visits[k]);
         }
         fputc('\n', f);
     }
@@ -196,6 +287,8 @@ void keep(unsigned playTime)
     r.estimated = gEstimated;
     r.splits = gSplits;
     memcpy(r.split, gSplit, sizeof(Split) * gSplits);
+    r.hasRooms = true;
+    r.rooms = gRooms;
     writeRecords();
 }
 
@@ -315,6 +408,105 @@ void comparePb(Split& s)
     }
 }
 
+void roomPbPath(char* out, size_t size, const char* suffix)
+{
+    snprintf(out, size, "%s/speedrun_pb_rooms.txt%s", re4_data_dir(), suffix);
+}
+
+// speedrun_pb_rooms.txt: "<difficulty> <room_id> <visit> <best total> <best time in the room>" a line (tenths, -1 none)
+void readRoomPb()
+{
+    if (gRoomPbRead) return;
+    gRoomPbRead = true;
+    char file[512];
+    roomPbPath(file, sizeof(file), "");
+    FILE* f = fopen(file, "r");
+    if (!f) return;
+    int d;
+    unsigned room, visit;
+    long long total, inRoom;
+    while (fscanf(f, "%d %u %u %lld %lld", &d, &room, &visit, &total, &inRoom) == 5) {
+        if (d >= 0 && d < kDiffs && room < 0x10000 && visit > 0 && visit < 256) {
+            roomBestSet((unsigned) d << 24 | room << 8 | visit, total, inRoom);
+        }
+    }
+    fclose(f);
+    re4_log("speedrun: %d room bests read", gRoomBests);
+}
+
+void writeRoomPb()
+{
+    char file[512], tmp[520];
+    roomPbPath(file, sizeof(file), "");
+    roomPbPath(tmp, sizeof(tmp), ".tmp");
+    FILE* f = fopen(tmp, "w");
+    if (!f) {
+        re4_log("speedrun: %s not written", tmp);
+        return;
+    }
+    for (int i = 0; i < gRoomBests; i++) {
+        const RoomBest& e = gRoomBest[i];
+        fprintf(f, "%u %u %u %lld %lld\n", e.key >> 24, (e.key >> 8) & 0xFFFF, e.key & 0xFF, e.total, e.inRoom);
+    }
+    fclose(f);
+    rename(tmp, file);
+}
+
+// A new room: the run's room state starts there (a new game, a load without its room state)
+void roomsStart(long long entryTenths)
+{
+    memset(&gRooms, 0, sizeof(gRooms));
+    gRooms.entry = entryTenths;
+    gRooms.current = pG->room_id;
+    gRoomRingCount = 0;
+}
+
+// The room left (`from`) for `to`: its split, compared with and setting its bests (difficulty, room, visit)
+void roomSplit(unsigned from)
+{
+    int at = -1;
+    for (int i = 0; i < gRooms.rooms; i++) {
+        if (gRooms.room[i] == from) at = i;
+    }
+    if (at < 0 && gRooms.rooms < kMaxRooms) {
+        at = gRooms.rooms++;
+        gRooms.room[at] = (unsigned short) from;
+        gRooms.visits[at] = 0;
+    }
+    if (at >= 0 && gRooms.visits[at] < 255) gRooms.visits[at]++;
+    RoomSplit s;
+    s.room = from;
+    s.visit = at >= 0 ? gRooms.visits[at] : 1;
+    s.igt = igtTenths();
+    s.rta = rtaMsNow() / 100;
+    s.delta = 0;
+    s.flags = 0;
+    const long long inRoom = s.rta - gRooms.entry;
+    readRoomPb();
+    const unsigned key = (unsigned) difficulty() << 24 | from << 8 | s.visit;
+    const int at2 = roomBestLower(key);
+    const bool known = at2 < gRoomBests && gRoomBest[at2].key == key;
+    const long long bestTotal = known ? gRoomBest[at2].total : -1;
+    const long long bestIn = known ? gRoomBest[at2].inRoom : -1;
+    if (bestTotal >= 0) {
+        s.delta = s.rta - bestTotal;
+        s.flags |= 1;
+    }
+    if (inRoom >= 0 && (bestIn < 0 || inRoom < bestIn)) s.flags |= 2;
+    if (bestTotal < 0 || s.delta < 0) s.flags |= 4;
+    if (gEstimated) {
+        s.flags &= ~6;
+    } else if (s.flags & 6) {
+        roomBestSet(key, (s.flags & 4) ? s.rta : bestTotal, (s.flags & 2) ? inRoom : bestIn);
+        writeRoomPb();
+    }
+    memmove(&gRoomRing[1], &gRoomRing[0], sizeof(RoomSplit) * (kRoomRing - 1));
+    gRoomRing[0] = s;
+    if (gRoomRingCount < kRoomRing) gRoomRingCount++;
+    gRooms.count++;
+    gRooms.entry = s.rta;
+}
+
 }  // namespace
 
 extern "C" {
@@ -337,17 +529,26 @@ void re4_speedrun_event(int kind, int value)
             gRtaMs = 0;
             gSplits = 0;
             gEstimated = false;
+            roomsStart(0);
             re4_log("speedrun: a new run");
         } else if (found) {
             gRtaMs = found->rtaMs;
             gSplits = found->splits;
             memcpy(gSplit, found->split, sizeof(Split) * gSplits);
             gEstimated = found->estimated;
+            if (found->hasRooms) {
+                gRooms = found->rooms;
+                gRooms.current = pG->room_id;
+                gRoomRingCount = 0;
+            } else {
+                roomsStart(gRtaMs / 100);
+            }
             re4_log("speedrun: a save of play time %u: RTA %lld ms, %d splits", pG->play_time, gRtaMs, gSplits);
         } else {
             gRtaMs = (long long) pG->play_time * 1000;
             gSplits = 0;
             gEstimated = true;
+            roomsStart(gRtaMs / 100);
             re4_log("speedrun: a save of play time %u without a line: RTA from its IGT", pG->play_time);
         }
         startClock();
@@ -378,6 +579,12 @@ void re4_speedrun_frame(void)
         gRun = false;
         gSince = -1;
         return;
+    }
+    // a room change (a door, a lift, an event): the room left gets its split (not after the story's end)
+    const unsigned room = pG->room_id;
+    if (room != gRooms.current && room != 0) {
+        if (gRooms.current != 0 && !gFinished) roomSplit(gRooms.current);
+        gRooms.current = room;
     }
     if (pG->play_time != gLastPlayTime) {  // the game folded its clock (a save, the app's menu ...)
         gLastPlayTime = pG->play_time;
@@ -414,14 +621,35 @@ int re4_speedrun_command(int what)
         if (i >= kPbSplits) return -1;
         return (int) ((what & 1) ? gBestSegment[d][i] : gBestTotal[d][i]);
     }
+    // the room bests: 0x30300 + difficulty: how many; 0x100000 + difficulty << 16 + index << 2 + 0 room_id << 8 |
+    // visit, + 1 the best total, + 2 the best time in the room (in the order of room and visit)
+    if (what >= 0x30300 && what < 0x30300 + kDiffs) {
+        readRoomPb();
+        const unsigned d = what - 0x30300;
+        return roomBestLower((d + 1) << 24) - roomBestLower(d << 24);
+    }
+    if (what >= 0x100000 && what < 0x100000 + (kDiffs << 16)) {
+        readRoomPb();
+        const unsigned d = (what >> 16) & 3;
+        const int index = (what & 0xFFFF) >> 2, field = what & 3;
+        const int at = roomBestLower(d << 24) + index;
+        if (at >= roomBestLower((d + 1) << 24)) return -1;
+        const RoomBest& e = gRoomBest[at];
+        return field == 0 ? (int) (e.key & 0xFFFFFF) : (int) (field == 1 ? e.total : e.inRoom);
+    }
     if (what >= 0x30200 && what <= 0x30200 + kDiffs) {
         readPb();
+        readRoomPb();
         const int d = what - 0x30200;
         for (int k = 0; k < kDiffs; k++) {
             if (d != kDiffs && k != d) continue;
             for (int i = 0; i < kPbSplits; i++) gBestTotal[k][i] = gBestSegment[k][i] = -1;
+            const int from = roomBestLower((unsigned) k << 24), to = roomBestLower((unsigned) (k + 1) << 24);
+            memmove(&gRoomBest[from], &gRoomBest[to], sizeof(RoomBest) * (gRoomBests - to));
+            gRoomBests -= to - from;
         }
         writePb();
+        writeRoomPb();
         re4_log("speedrun: personal bests cleared (%s)", d == kDiffs ? "all" : "one difficulty");
         return 1;
     }
@@ -433,6 +661,8 @@ int re4_speedrun_command(int what)
     }
     case 28:
         return (int) (rtaMsNow() / 100);
+    case 30:  // the room splits so far
+        return gRooms.count;
     case 29: {
         int flags = gSplits << 8;
         if (gSince >= 0) flags |= 1;
@@ -443,6 +673,19 @@ int re4_speedrun_command(int what)
     }
     default:
         break;
+    }
+    // the newest room splits: 0x20800 + i << 2 (0 the newest) + 0 room_id << 8 | visit, 1 IGT, 2 RTA, 3 delta << 3 | flags
+    if (what >= 0x20800 && what < 0x20800 + (kRoomRing << 2)) {
+        const int i = (what - 0x20800) >> 2, field = what & 3;
+        if (i >= gRoomRingCount) return -1;
+        const RoomSplit& r = gRoomRing[i];
+        if (field == 0) return (int) (r.room << 8 | r.visit);
+        if (field == 3) {
+            long long dl = r.delta;
+            dl = dl > 0x0FFFFFFF ? 0x0FFFFFFF : dl < -0x0FFFFFFF ? -0x0FFFFFFF : dl;
+            return (int) (dl * 8) | (r.flags & 7);
+        }
+        return (int) (field == 1 ? r.igt : r.rta);
     }
     if (what >= 0x20000 && what < 0x20000 + (kMaxSplits << 2)) {
         const int i = (what - 0x20000) >> 2, field = what & 3;

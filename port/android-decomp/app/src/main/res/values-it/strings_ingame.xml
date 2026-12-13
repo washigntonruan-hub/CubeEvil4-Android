@@ -588,6 +588,12 @@
     <string name="ingame_da_counter_help">Contatore di difficoltà: l\'angolo in alto a sinistra mostra la difficoltà adattiva (RANK da 1 a 10, tra parentesi i punti esatti: grado = punti / 1000) e i nemici uccisi in questo capitolo (KILLS, torna a 0 alla fine di ogni capitolo); non nelle scene e nei menu.</string>
     <string name="ingame_speedrun">Modalità speedrun</string>
     <string name="ingame_speedrun_help">Modalità speedrun: l\'angolo in alto a sinistra mostra l\'IGT (l\'orologio del gioco, come lo contano i salvataggi e le schermate dei risultati) e l\'RTA (tempo reale dalla nuova partita, caricamenti inclusi) con i decimi, e uno split alla fine di ogni capitolo (IGT | RTA). L\'RTA si ferma mentre l\'app è in background o il suo menu è aperto. Ogni salvataggio conserva RTA e split, quindi un salvataggio caricato riprende da lì; un salvataggio di prima della modalità segna l\'RTA con ~.</string>
+    <string name="ingame_speedrun_splits">Divisione degli split</string>
+    <string name="ingame_speedrun_splits_chapter">Per capitolo</string>
+    <string name="ingame_speedrun_splits_room">Per stanza</string>
+    <string name="ingame_speedrun_splits_help">Divisione degli split: per capitolo (da 1-1 a END) o per stanza (uno split a ogni cambio di stanza: una porta, un ascensore, un evento; col nome della stanza lasciata, r101#2 la seconda volta). Entrambi sono tenuti e hanno i loro record; questo sceglie solo quali si vedono.</string>
+    <string name="ingame_pb_rooms">Stanze (%1$d)</string>
+    <string name="ingame_pb_room_columns">Stanza · miglior totale · miglior tempo nella stanza</string>
     <string name="ingame_pb_title">Record personali</string>
     <string name="ingame_pb_help">Record personali della modalità speedrun, per difficoltà: il miglior RTA a ogni split (il totale della partita lì) e il migliore di quel capitolo da solo. Uno split mostra la differenza dal miglior totale lì: verde in vantaggio, rosso in ritardo, oro per un nuovo miglior capitolo. Una partita con RTA stimato (~) confronta ma non salva record.</string>
     <string name="ingame_pb_clear_all">Cancella tutti</string>

@@ -603,6 +603,12 @@
     <string name="ingame_da_counter_help">Difficulty counter: the top left corner (or the Information HUD, as its first line) shows the adaptive difficulty (RANK 1 to 10, its exact points in brackets: rank = points / 1000) and the enemies killed in this chapter (KILLS, back to 0 at each chapter end); not in scenes and menus.</string>
     <string name="ingame_speedrun">Speedrun mode</string>
     <string name="ingame_speedrun_help">Speedrun mode: the top left corner shows IGT (the game\'s own clock, as its saves and result screens count it) and RTA (real time from the new game, loadings included) with tenths, and a split at each chapter\'s end (IGT | RTA). RTA stops while the app is in the background or its menu is open. Each save keeps RTA and the splits, so a loaded save goes on from there; a save from before the mode marks RTA with ~.</string>
+    <string name="ingame_speedrun_splits">Split division</string>
+    <string name="ingame_speedrun_splits_chapter">By chapter</string>
+    <string name="ingame_speedrun_splits_room">By room</string>
+    <string name="ingame_speedrun_splits_help">Split division: by chapter (1-1 to END) or by room (a split each time the room changes: a door, a lift, an event; named by the room left, r101#2 for its second time). Both are kept and both have personal bests; this only chooses which ones show.</string>
+    <string name="ingame_pb_rooms">Rooms (%1$d)</string>
+    <string name="ingame_pb_room_columns">Room · best total · best time in the room</string>
     <string name="ingame_pb_title">Personal bests</string>
     <string name="ingame_pb_help">Personal bests of the speedrun mode, for each difficulty: the best RTA up to each split (the run\'s total there) and the best of that chapter alone. A split shows its difference to the best total there: green ahead, red behind, gold for a new best chapter. A run whose RTA is estimated (~) compares but sets no records.</string>
     <string name="ingame_pb_clear_all">Clear all</string>

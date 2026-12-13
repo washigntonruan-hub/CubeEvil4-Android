@@ -200,6 +200,8 @@ final class CoreMenu extends Dialog {
     default void daCounterChanged(boolean on) {}
     /** (fork mod) "Speedrun mode" beside the difficulty counter (CoreActivity.SPEEDRUN holds it). */
     default void speedrunChanged(boolean on) {}
+    /** (fork mod) the speedrun mode's "Split division": 0 by chapter, 1 by room (CoreActivity.SPEEDRUN_SPLITS). */
+    default void speedrunSplitsChanged(int division) {}
     /** "More enemies" (1.1.0, ENEMIES AND WORLD): a new seed each time it goes on, 0 off (CoreActivity.MORE_ENEMIES). */
     void moreEnemiesChanged(int seed);
     /** "Photo mode" switched on and photo mode not on yet: the header's button starts it (1.1.0, the way on touch). */
@@ -1202,14 +1204,34 @@ final class CoreMenu extends Dialog {
         lines.append(String.format(Locale.ROOT, "%-6s %s   %s", InfoHud.pbSplitName(i),
             total < 0 ? "–" : InfoHud.clock(total), segment < 0 ? "–" : InfoHud.clock(segment)));
       }
-      if (lines.length() == 0) {
+      // (fork mod, room splits) the rooms' bests, in the order of room and visit
+      final int rooms = Math.max(0, CoreBridge.cheatAction(InfoHud.PB_ROOM_COUNT + d));
+      if (lines.length() == 0 && rooms == 0) {
         body.addView(paddedText(s(R.string.ingame_pb_none)));
         continue;
       }
-      body.addView(paddedText(s(R.string.ingame_pb_columns)));
-      TextView table = paddedText(lines.toString());
-      table.setTypeface(Typeface.MONOSPACE);
-      body.addView(table);
+      if (lines.length() > 0) {
+        body.addView(paddedText(s(R.string.ingame_pb_columns)));
+        TextView table = paddedText(lines.toString());
+        table.setTypeface(Typeface.MONOSPACE);
+        body.addView(table);
+      }
+      if (rooms > 0) {
+        final StringBuilder roomLines = new StringBuilder();
+        for (int i = 0; i < rooms; i++) {
+          final int base = InfoHud.PB_ROOM + (d << 16) + (i << 2), code = CoreBridge.cheatAction(base);
+          if (code < 0) break;
+          final int total = CoreBridge.cheatAction(base + 1), inRoom = CoreBridge.cheatAction(base + 2);
+          if (roomLines.length() > 0) roomLines.append('\n');
+          roomLines.append(String.format(Locale.ROOT, "%-7s %s   %s", InfoHud.roomName(code),
+              total < 0 ? "–" : InfoHud.clock(total), inRoom < 0 ? "–" : InfoHud.clock(inRoom)));
+        }
+        body.addView(paddedText(getContext().getString(R.string.ingame_pb_rooms, rooms)));
+        body.addView(paddedText(s(R.string.ingame_pb_room_columns)));
+        TextView roomTable = paddedText(roomLines.toString());
+        roomTable.setTypeface(Typeface.MONOSPACE);
+        body.addView(roomTable);
+      }
       MenuLayout.Buttons row = new MenuLayout.Buttons(getContext(), 1);
       body.addView(row, new LinearLayout.LayoutParams(-1, -2));
       final String name = s(PB_DIFFICULTY_NAMES[d]);
@@ -2959,6 +2981,11 @@ final class CoreMenu extends Dialog {
     // (fork mod) the speedrun mode beside it: IGT, RTA and the splits at the top left
     toggle(counter, R.string.ingame_speedrun, game.getBoolean(CoreActivity.SPEEDRUN, false),
         on -> host.speedrunChanged(on));
+    // (fork mod) the splits by chapter (1-1 .. END) or by room (each door): a row of its own just below
+    MenuLayout.Buttons division = cheatRow(advanced);
+    selector(division, R.string.ingame_speedrun_splits, new String[] {s(R.string.ingame_speedrun_splits_chapter),
+        s(R.string.ingame_speedrun_splits_room)}, game.getInt(CoreActivity.SPEEDRUN_SPLITS, 0) == 1 ? 1 : 0, 0,
+        i -> host.speedrunSplitsChanged(i));
     help(R.string.ingame_cheat_random_items_help);
     help(R.string.ingame_cheat_random_enemies_help);
     help(R.string.ingame_health_bars_help);
@@ -2967,6 +2994,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_da_counter_help);
     help(R.string.ingame_speedrun_help);
+    help(R.string.ingame_speedrun_splits_help);
     // (fork mod) the personal bests' page
     MenuLayout.Buttons bests = new MenuLayout.Buttons(getContext(), 1);
     body.addView(bests, new LinearLayout.LayoutParams(-1, -2));

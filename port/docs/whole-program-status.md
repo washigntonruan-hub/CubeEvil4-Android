@@ -22353,3 +22353,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `speedrun.txt` hat dafür die Form `V2`. App: Seite „Persönliche Bestzeiten“ unter Cheats (Anzeigen, Löschen je
   Schwierigkeit oder alle), Befehle `0x30000 + Schwierigkeit << 6 + Split << 1 + Feld` und `0x30200 + Schwierigkeit`.
   Nicht auf dem Gerät geprüft.
+- **Splits nach Raum** (13.12.2026, Branch `mod/speedrun-rooms`, `runtime/speedrun.cpp`): bei jedem Wechsel von
+  `pG->room_id` ein Split des verlassenen Raums (mit Besuchsnummer), Bestzeiten je Schwierigkeit, Raum und Besuch in
+  `<data>/speedrun_pb_rooms.txt` (sortierte Tabelle, kein `std::map` in den Spiel-Flags); Raumstand in den Zeilen von
+  `speedrun.txt` (Form `V3`, Teil `R`). App: Auswahl „Split-Aufteilung“ (Kapitel/Raum) unter dem Speedrun-Schalter,
+  Befehle 30, `0x20800..`, `0x30300 + Schwierigkeit`, `0x100000..`. Nicht auf dem Gerät geprüft.

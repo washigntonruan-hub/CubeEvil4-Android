@@ -585,6 +585,12 @@
     <string name="ingame_da_counter_help">Schwierigkeitsanzeige: Oben links stehen die dynamische Schwierigkeit (RANK 1 bis 10, in Klammern die genauen Punkte: Rang = Punkte / 1000) und die in diesem Kapitel besiegten Gegner (KILLS, am Ende jedes Kapitels wieder 0); nicht in Zwischensequenzen und Menüs.</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
+    <string name="ingame_speedrun_splits">Split-Aufteilung</string>
+    <string name="ingame_speedrun_splits_chapter">Nach Kapitel</string>
+    <string name="ingame_speedrun_splits_room">Nach Raum</string>
+    <string name="ingame_speedrun_splits_help">Split-Aufteilung: nach Kapitel (1-1 bis END) oder nach Raum (ein Split bei jedem Raumwechsel: eine Tür, ein Aufzug, ein Ereignis; benannt nach dem verlassenen Raum, r101#2 beim zweiten Mal). Beide werden geführt und haben Bestzeiten; dies wählt nur, welche zu sehen sind.</string>
+    <string name="ingame_pb_rooms">Räume (%1$d)</string>
+    <string name="ingame_pb_room_columns">Raum · beste Gesamtzeit · beste Zeit im Raum</string>
     <string name="ingame_pb_title">Persönliche Bestzeiten</string>
     <string name="ingame_pb_help">Persönliche Bestzeiten des Speedrun-Modus, je Schwierigkeit: die beste RTA bis zu jedem Split (die Gesamtzeit dort) und die beste Zeit dieses Kapitels allein. Ein Split zeigt den Abstand zur besten Gesamtzeit dort: grün voraus, rot zurück, gold für ein neues bestes Kapitel. Ein Lauf mit geschätzter RTA (~) vergleicht, setzt aber keine Bestzeiten.</string>
     <string name="ingame_pb_clear_all">Alle löschen</string>

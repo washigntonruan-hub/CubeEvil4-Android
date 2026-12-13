@@ -320,6 +320,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String DA_COUNTER = "daCounter";
   /** (fork mod) "Speedrun mode" (GAME_PREFS; updateDaCounter, runtime/speedrun.cpp): off by default. */
   static final String SPEEDRUN = "speedrun";
+  /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
+  static final String SPEEDRUN_SPLITS = "speedrunSplits";
   /** The cheat "Bloody mode" (1.1.3, GAME_PREFS; CoreBridge.setBloody, patch 0258): off by default. */
   static final String BLOODY = "bloodyMode";
   /** "More enemies" (1.1.0, GAME_PREFS; CoreBridge.setMoreEnemies): its seed, 0 off. */
@@ -441,7 +443,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   /** (fork mod) the speedrun mode as last read (updateDaCounter): IGT and RTA in tenths (-1: no run), the flags, when
    *  they were read (uptime ms), the splits' lines (newest last) and how many the core had. */
   private long runIgt = -1, runRta = -1, runReadAt;
-  private int runFlags, runSplitCount = -1;
+  private int runFlags, runSplitCount = -1, runRoomCount = -1;
   private final java.util.ArrayList<CharSequence> runSplits = new java.util.ArrayList<>();
   /** (fork mod) the top left line's top margin from the screen's insets (daView), before a HUD at the top left. */
   private int daInsetTop;
@@ -1154,28 +1156,48 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     runIgt = igt;
     runRta = rta;
     runFlags = flags;
+    final boolean byRoom = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_SPLITS, 0) == 1;
+    if (byRoom) {
+      // (fork mod, room splits) the newest three of the core's room splits, the oldest of them first
+      final int count = CoreBridge.cheatAction(InfoHud.SPEEDRUN_ROOM_COUNT);
+      if (count != runRoomCount || runSplitCount != -2) {
+        runSplits.clear();
+        for (int i = Math.min(3, Math.max(count, 0)) - 1; i >= 0; i--) {
+          final int base = InfoHud.SPEEDRUN_ROOM_SPLIT + (i << 2), code = CoreBridge.cheatAction(base);
+          if (code >= 0) runSplits.add(splitLine(InfoHud.roomName(code), base));
+        }
+        runRoomCount = count;
+        runSplitCount = -2;  // the list holds rooms
+      }
+      return;
+    }
     final int count = (flags >> 8) & 0xFF;
     if (count != runSplitCount) {  // a new split, or a load with others: all of them again
       runSplits.clear();
       for (int i = 0; i < count; i++) {
         final int base = InfoHud.SPEEDRUN_SPLIT + (i << 2);
-        final android.text.SpannableStringBuilder line = new android.text.SpannableStringBuilder(String.format(
-            Locale.ROOT, "%-3s %s | %s", InfoHud.splitName(CoreBridge.cheatAction(base)),
-            InfoHud.clock(CoreBridge.cheatAction(base + 1)), InfoHud.clock(CoreBridge.cheatAction(base + 2))));
-        // (fork mod, personal bests) the difference to the best total at this split: ahead green, behind red, a new
-        // best segment gold
-        final int pb = CoreBridge.cheatAction(base + 3), pbFlags = pb & 7, delta = pb >> 3;
-        if ((pbFlags & 1) != 0) {
-          final int from = line.length() + 1;
-          line.append(' ').append(InfoHud.delta(delta));
-          final int colour = (pbFlags & 2) != 0 ? InfoHud.GOLD_SEGMENT : delta < 0 ? InfoHud.AHEAD : InfoHud.BEHIND;
-          line.setSpan(new android.text.style.ForegroundColorSpan(colour), from, line.length(),
-              android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        }
-        runSplits.add(line);
+        runSplits.add(splitLine(InfoHud.splitName(CoreBridge.cheatAction(base)), base));
       }
       runSplitCount = count;
+      runRoomCount = -1;
     }
+  }
+
+  /** (fork mod) A split's line: its name, IGT | RTA, and the difference to the best total there (personal bests):
+   *  ahead green, behind red, a new best segment gold. `base` is its first field's command. */
+  private CharSequence splitLine(String name, int base) {
+    final android.text.SpannableStringBuilder line = new android.text.SpannableStringBuilder(String.format(
+        Locale.ROOT, "%-3s %s | %s", name, InfoHud.clock(CoreBridge.cheatAction(base + 1)),
+        InfoHud.clock(CoreBridge.cheatAction(base + 2))));
+    final int pb = CoreBridge.cheatAction(base + 3), pbFlags = pb & 7, delta = pb >> 3;
+    if ((pbFlags & 1) != 0) {
+      final int from = line.length() + 1;
+      line.append(' ').append(InfoHud.delta(delta));
+      final int colour = (pbFlags & 2) != 0 ? InfoHud.GOLD_SEGMENT : delta < 0 ? InfoHud.AHEAD : InfoHud.BEHIND;
+      line.setSpan(new android.text.style.ForegroundColorSpan(colour), from, line.length(),
+          android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
+    return line;
   }
 
   /**
@@ -1978,6 +2000,15 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(NECK_BREAK, on).apply();
       Log.i(TAG, "cheats: neck break (HUNK) " + (on ? "on" : "off"));
       CoreBridge.setNeckBreak(on);
+    }
+
+    @Override public void speedrunSplitsChanged(int division) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(SPEEDRUN_SPLITS, division).apply();
+      Log.i(TAG, "speedrun splits by " + (division == 1 ? "room" : "chapter"));
+      runSplitCount = -1;
+      runRoomCount = -1;
+      runSplits.clear();
+      updateDaCounter();
     }
 
     @Override public void speedrunChanged(boolean on) {
