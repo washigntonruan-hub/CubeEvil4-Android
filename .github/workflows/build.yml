@@ -1,0 +1,86 @@
+# Builds the CubeEvil4 APK (variant "core", debug-signed) on GitHub's Ubuntu runner:
+#   1. the game core for armeabi-v7a and arm64-v8a with NDK r28c (port/tools/whole_build_android.sh),
+#      copied into port/android-decomp/app/src/core/jniLibs
+#   2. the app with Gradle (assembleCoreDebug)
+# The APK is attached to the run as the artifact "CubeEvil4-core-debug" (Actions tab -> the run -> Artifacts).
+# No disc data is needed to build; the game files stay on the device as before.
+name: Build APK
+
+on:
+  workflow_dispatch:        # the "Run workflow" button in the Actions tab
+  push:
+    branches: [master]
+    paths-ignore:
+      - '**.md'
+      - 'port/docs/**'
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    env:
+      NDK_VERSION: 28.2.13676358     # the app's ndkVersion (app/build.gradle) and the core's NDK (r28c)
+      CMAKE_VERSION: 3.22.1          # the app's externalNativeBuild cmake version
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /opt/hostedtoolcache/CodeQL || true
+          df -h /
+
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q python3 cmake ninja-build clang lld unzip
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: gradle
+          cache-dependency-path: |
+            port/android-decomp/**/*.gradle*
+            port/android-decomp/gradle/wrapper/gradle-wrapper.properties
+
+      - name: Install Android NDK and CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            "ndk;${NDK_VERSION}" "cmake;${CMAKE_VERSION}" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/${NDK_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Build the game core (ARM32 + ARM64)
+        run: |
+          chmod +x port/tools/*.sh
+          port/tools/whole_build_android.sh --abi all
+
+      - name: Upload the core build logs (on failure)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: core-build-logs
+          path: port/build/*.log
+          if-no-files-found: ignore
+
+      - name: Build the app (core debug)
+        working-directory: port/android-decomp
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:assembleCoreDebug
+
+      - name: Upload the APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: CubeEvil4-core-debug
+          path: port/android-decomp/app/build/outputs/apk/core/debug/*.apk
+          if-no-files-found: error

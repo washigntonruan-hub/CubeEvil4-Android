@@ -306,6 +306,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   }
   /** The cheat "Neck break (HUNK)" (1.2.2, GAME_PREFS; CoreBridge.setNeckBreak, patch 0271): off by default. */
   static final String NECK_BREAK = "neckBreak";
+  /** The difficulty counter (fork mod, GAME_PREFS; CoreBridge.setDaCounter): off by default. */
+  static final String DA_COUNTER = "daCounter";
   /** The cheat "Bloody mode" (1.1.3, GAME_PREFS; CoreBridge.setBloody, patch 0258): off by default. */
   static final String BLOODY = "bloodyMode";
   /** "More enemies" (1.1.0, GAME_PREFS; CoreBridge.setMoreEnemies): its seed, 0 off. */
@@ -792,6 +794,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         boolean neck = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(NECK_BREAK, false);
         if (neck) Log.i(TAG, "cheats: neck break (HUNK) on");
         CoreBridge.setNeckBreak(neck);
+      }
+      // the difficulty counter (fork mod; a test script's RE4_DA_COUNTER wins)
+      if (!settings.contains("RE4_DA_COUNTER=")) {
+        boolean counter = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DA_COUNTER, false);
+        if (counter) Log.i(TAG, "difficulty counter on");
+        CoreBridge.setDaCounter(counter);
       }
       // "Recording mode" (1.2.9): off at every start, in the core and the app's minimap too (a test script's
       // RE4_RECORDING_MODE wins)
@@ -1796,6 +1804,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(NECK_BREAK, on).apply();
       Log.i(TAG, "cheats: neck break (HUNK) " + (on ? "on" : "off"));
       CoreBridge.setNeckBreak(on);
+    }
+
+    @Override public void daCounterChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DA_COUNTER, on).apply();
+      Log.i(TAG, "difficulty counter " + (on ? "on" : "off"));
+      CoreBridge.setDaCounter(on);
     }
 
     @Override public void healthBarsChanged(boolean on) {

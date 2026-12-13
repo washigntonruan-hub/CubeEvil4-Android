@@ -568,6 +568,8 @@
     <string name="ingame_cheat_bloody_help">Modo sangriento: los charcos de sangre de los impactos y de los enemigos caídos se quedan en el suelo hasta que sales de la sala, en lugar de desvanecerse a los pocos segundos. Hasta 160 charcos a la vez (menos con los efectos reducidos del modo Potato); los más antiguos desaparecen primero, para que a los demás efectos nunca les falte sitio.</string>
     <string name="ingame_cheat_neck_break">Romper cuello (HUNK)</string>
     <string name="ingame_cheat_neck_break_help">Romper cuello (HUNK): Leon remata a un Ganado aturdido rompiéndole el cuello como HUNK en The Mercenaries; siempre mata. Si el parásito está fuera, da una patada; a un Ganado arrodillado o por detrás, su patada o su suplex de siempre.</string>
+    <string name="ingame_da_counter">Contador de dificultad</string>
+    <string name="ingame_da_counter_help">Contador de dificultad: la esquina superior izquierda muestra la dificultad adaptativa (RANK de 1 a 10, entre paréntesis sus puntos exactos: rango = puntos / 1000) y los enemigos eliminados en este capítulo (KILLS, vuelve a 0 al final de cada capítulo); no en escenas ni menús.</string>
     <string name="ingame_dof_light">Suave</string>
     <string name="ingame_dof_strong">Fuerte</string>
     <string name="ingame_player_view">Vista del jugador</string>

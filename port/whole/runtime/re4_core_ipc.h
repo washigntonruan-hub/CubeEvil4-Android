@@ -91,6 +91,7 @@ enum MsgType : uint32_t {
     kBodyTurn = 47,        // a = Leon's turn in radians as float bits (no reply; re4_core_body_turn, 1.0)
     kLeonJacket = 48,      // a = on: the cheat "Leon's jacket" (no reply; re4_core_set_leon_jacket, 1.0)
     kNeckBreak = 57,       // a = on: the cheat "HUNK's neck break" (no reply; re4_core_set_neck_break, 1.2.2)
+    kDaCounter = 60,       // a = on: the difficulty counter (no reply; re4_core_set_da_counter, fork mod)
     kRecordingMode = 58,   // a = on: "Recording mode" (no reply; re4_core_set_recording_mode, 1.2.9)
     kAchievements = 59,    // a = op, b = arg, c = the text's size -> a = the result, text: the state (op 2)
                            // (re4_core_achievements, 1.3.0)

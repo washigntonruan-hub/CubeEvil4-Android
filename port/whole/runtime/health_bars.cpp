@@ -950,6 +950,7 @@ bool re4_hb_enemy(const cEm* e)
 }
 
 extern "C" void re4_aim_sight_frame(void);  // runtime/laser_colour.cpp (1.2.3)
+extern "C" void re4_da_counter(void);       // runtime/da_counter.cpp (fork mod: the difficulty counter)
 
 // Patch 0238 declares it at block scope in game.cpp (C++ linkage there); also the aim sight's crosshair (1.2.3), drawn
 // in the same table after the frame's laser sight was set up
@@ -957,4 +958,5 @@ void re4_health_bars_call()
 {
     re4_aim_sight_frame();
     re4_health_bars();
+    re4_da_counter();
 }

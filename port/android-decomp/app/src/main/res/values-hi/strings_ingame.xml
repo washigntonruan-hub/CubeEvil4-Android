@@ -565,6 +565,8 @@
     <string name="ingame_cheat_bloody_help">खूनी मोड: वार और गिरे हुए दुश्मनों के खून के धब्बे कुछ सेकंड बाद मिटने के बजाय कमरा छोड़ने तक फ़र्श पर बने रहते हैं। एक साथ 160 धब्बे तक (पोटैटो मोड के कम इफ़ेक्ट के साथ कम); सबसे पुराने पहले हटते हैं, ताकि दूसरे इफ़ेक्ट कभी कम न पड़ें।</string>
     <string name="ingame_cheat_neck_break">गर्दन तोड़ (HUNK)</string>
     <string name="ingame_cheat_neck_break_help">गर्दन तोड़ (HUNK): लियोन लड़खड़ाते गनाडो को The Mercenaries के HUNK की तरह गर्दन तोड़कर खत्म करता है; यह हमेशा जानलेवा है। परजीवी बाहर हो तो वह लात मारता है; घुटनों पर बैठे गनाडो पर या पीछे से पहले जैसी लात या सुपलेक्स।</string>
+    <string name="ingame_da_counter">कठिनाई काउंटर</string>
+    <string name="ingame_da_counter_help">कठिनाई काउंटर: ऊपर बाएँ कोने में अनुकूली कठिनाई (RANK 1 से 10, कोष्ठक में सटीक अंक: रैंक = अंक / 1000) और इस अध्याय में मारे गए दुश्मन (KILLS, हर अध्याय के अंत में फिर 0) दिखते हैं; कटसीन और मेनू में नहीं।</string>
     <string name="ingame_dof_light">हल्का</string>
     <string name="ingame_dof_strong">तेज़</string>
     <string name="ingame_player_view">खिलाड़ी का दृश्य</string>

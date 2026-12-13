@@ -1106,6 +1106,12 @@ void re4ipc_set_neck_break(int on)
     post(kNeckBreak, on ? 1 : 0, 0, 0);
 }
 
+// The difficulty counter (fork mod): to the core process, no reply
+void re4ipc_set_da_counter(int on)
+{
+    post(kDaCounter, on ? 1 : 0, 0, 0);
+}
+
 // "Recording mode" (1.2.9): to the core process, no reply
 void re4ipc_set_recording_mode(int on)
 {

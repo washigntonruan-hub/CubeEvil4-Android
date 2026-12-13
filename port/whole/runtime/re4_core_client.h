@@ -81,6 +81,7 @@ void re4ipc_body_turn(float yaw);
 void re4ipc_move_aim(float x, float y);  // 1.1.5
 void re4ipc_set_leon_jacket(int on);
 void re4ipc_set_neck_break(int on);  // 1.2.2
+void re4ipc_set_da_counter(int on);  // fork mod: the difficulty counter
 void re4ipc_set_recording_mode(int on);  // 1.2.9
 int re4ipc_achievements(int op, int arg, char* text, int size);  // 1.3.0
 void re4ipc_zoom(int notches);

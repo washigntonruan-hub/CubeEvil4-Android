@@ -561,6 +561,8 @@
     <string name="ingame_cheat_bloody_help">Mode berdarah: genangan darah dari tembakan dan musuh yang tumbang tetap di lantai sampai kamu meninggalkan ruangan, bukan memudar setelah beberapa detik. Hingga 160 genangan sekaligus (lebih sedikit dengan efek yang dikurangi dari mode kentang); yang tertua hilang lebih dulu, agar efek lain tidak pernah kekurangan tempat.</string>
     <string name="ingame_cheat_neck_break">Patah leher (HUNK)</string>
     <string name="ingame_cheat_neck_break_help">Patah leher (HUNK): Leon menghabisi Ganado yang terhuyung dengan mematahkan lehernya seperti HUNK di The Mercenaries; selalu mematikan. Jika parasitnya keluar, ia menendang; Ganado yang berlutut atau dari belakang tetap kena tendangan atau suplex seperti biasa.</string>
+    <string name="ingame_da_counter">Penghitung kesulitan</string>
+    <string name="ingame_da_counter_help">Penghitung kesulitan: sudut kiri atas menampilkan kesulitan adaptif (RANK 1 sampai 10, poin tepatnya dalam kurung: peringkat = poin / 1000) dan musuh yang dibunuh di bab ini (KILLS, kembali ke 0 di akhir setiap bab); tidak di adegan dan menu.</string>
     <string name="ingame_dof_light">Ringan</string>
     <string name="ingame_dof_strong">Kuat</string>
     <string name="ingame_player_view">Pandangan Pemain</string>
