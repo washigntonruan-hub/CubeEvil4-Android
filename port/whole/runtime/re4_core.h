@@ -414,9 +414,6 @@ void re4_core_set_leon_jacket(int on);
 /* (1.2.2, GitHub issue 401) the cheat "HUNK's neck break": Leon finishes a staggered Ganado with HUNK's neck break
    (runtime/cheats.cpp, patch 0271); any thread */
 void re4_core_set_neck_break(int on);
-/* Fork mod: the difficulty counter (runtime/da_counter.cpp): the rank and its points and the chapter's kills in the
- * picture's top left corner, 0 off. Any thread. */
-void re4_core_set_da_counter(int on);
 /* (1.2.9, runtime/photo_mode.cpp, patch 0277) "Recording mode": 1 leaves out the life gauge with the ammo, the plain
    action prompts and the enemies' health bars (the quick-time prompts and the subtitles stay); any thread */
 void re4_core_set_recording_mode(int on);

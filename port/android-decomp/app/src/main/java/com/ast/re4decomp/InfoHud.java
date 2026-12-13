@@ -40,6 +40,9 @@ final class InfoHud {
   static final int PLAY_TIME_COMMAND = 25;
   /** Between the parts. */
   static final String GAP = " · ";
+  /** (fork mod) the core's command for the difficulty counter (runtime/da_counter.cpp): -1 outside a game, else the
+   *  points in bits 0..13, the rank in bits 14..17 and the chapter's kills in bits 18..30. */
+  static final int DA_COUNTER_COMMAND = 26;
 
   private InfoHud() {}
 
@@ -47,6 +50,14 @@ final class InfoHud {
 
   /** (1.2.2) the parts off until ticked: the temperature and the battery. */
   static boolean offFirst(String part) { return TEMPERATURE.equals(part) || BATTERY.equals(part); }
+
+  /** (fork mod) "RANK 5 (5500) · KILLS 12" from the command 26's answer; "" outside a game or from a core without it
+   *  (below 0). */
+  static String daCounter(int status) {
+    if (status < 0) return "";
+    final int point = status & 0x3FFF, rank = (status >> 14) & 0xF, kills = (status >> 18) & 0x1FFF;
+    return String.format(Locale.ROOT, "RANK %d (%d)%sKILLS %d", rank, point, GAP, kills);
+  }
 
   /** "07:18:43": hours, minutes and seconds, two digits each (more hours from 100 on); "--:--:--" outside a game. */
   static String time(long seconds) {

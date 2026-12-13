@@ -458,9 +458,6 @@ public final class CoreBridge {
    *  Ganado with HUNK's neck break from The Mercenaries (always fatal); with a parasite out, kneeling or from behind his
    *  own kick and suplex. */
   public static native void setNeckBreak(boolean on);
-  /** The difficulty counter (fork mod, Cheats & Mods; runtime/da_counter.cpp): the adaptive difficulty's rank with its
-   *  exact points and the enemies killed in this chapter, in the picture's top left corner. */
-  public static native void setDaCounter(boolean on);
   /** "Recording mode" (1.2.9; runtime/photo_mode.cpp, patch 0277): the core leaves out the life gauge with the ammo,
    *  the plain action prompts and the enemies' health bars; the quick-time prompts and the subtitles stay. */
   public static native void setRecordingMode(boolean on);

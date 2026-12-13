@@ -131,7 +131,6 @@ struct CoreApi {
   void (*setGentleQte)(int){};    // optional (cores since 14.11.2026, 0.99.15): "Gentler QTEs"
   void (*setLeonJacket)(int){};   // optional (cores since 17.11.2026, 1.0): the cheat "Leon's jacket"
   void (*setNeckBreak)(int){};    // optional (cores since 1.2.2): the cheat "HUNK's neck break"
-  void (*setDaCounter)(int){};    // optional (fork mod): the difficulty counter (runtime/da_counter.cpp)
   void (*setRecordingMode)(int){};  // optional (cores since 1.2.9): "Recording mode"
   void (*mouseMenu)(float, float, int){};  // optional (cores since 1.1.0): the mouse in the game's menus
   void (*quickReload)(void){};    // optional (cores since 1.1.0): one reload without the aim
@@ -500,7 +499,6 @@ void loadCore(JNIEnv *env) {
   api.setGentleQte = reinterpret_cast<void (*)(int)>(dlsym(api.main, "re4_core_set_gentle_qte"));
   api.setLeonJacket = reinterpret_cast<void (*)(int)>(dlsym(api.main, "re4_core_set_leon_jacket"));
   api.setNeckBreak = reinterpret_cast<void (*)(int)>(dlsym(api.main, "re4_core_set_neck_break"));
-  api.setDaCounter = reinterpret_cast<void (*)(int)>(dlsym(api.main, "re4_core_set_da_counter"));
   api.setRecordingMode = reinterpret_cast<void (*)(int)>(dlsym(api.main, "re4_core_set_recording_mode"));
   api.mouseMenu = reinterpret_cast<void (*)(float, float, int)>(dlsym(api.main, "re4_core_mouse_menu"));
   api.quickReload = reinterpret_cast<void (*)(void)>(dlsym(api.main, "re4_core_quick_reload"));
@@ -3852,7 +3850,6 @@ void useCoreProcess(const std::string &why) {
   api.setGentleQte = re4ipc_set_gentle_qte;
   api.setLeonJacket = re4ipc_set_leon_jacket;
   api.setNeckBreak = re4ipc_set_neck_break;
-  api.setDaCounter = re4ipc_set_da_counter;
   api.setRecordingMode = re4ipc_set_recording_mode;
   api.mouseMenu = re4ipc_mouse_menu;
   api.quickReload = re4ipc_quick_reload;
@@ -4929,12 +4926,6 @@ extern "C" JNIEXPORT void JNICALL Java_com_ast_re4decomp_CoreBridge_setLeonJacke
 // The cheat "HUNK's neck break" (1.2.2, GitHub issue 401; runtime/cheats.cpp, patch 0271): older cores leave it out
 extern "C" JNIEXPORT void JNICALL Java_com_ast_re4decomp_CoreBridge_setNeckBreak(JNIEnv *, jclass, jboolean on) {
   if (api.setNeckBreak) api.setNeckBreak(on ? 1 : 0);
-}
-
-// The difficulty counter (fork mod; runtime/da_counter.cpp): the rank with its points and the chapter's kills in the
-// picture's top left corner (a core without it ignores the switch)
-extern "C" JNIEXPORT void JNICALL Java_com_ast_re4decomp_CoreBridge_setDaCounter(JNIEnv *, jclass, jboolean on) {
-  if (api.setDaCounter) api.setDaCounter(on ? 1 : 0);
 }
 
 // "Recording mode" (1.2.9; runtime/photo_mode.cpp, patch 0277): the core leaves out its HUD parts (older cores keep

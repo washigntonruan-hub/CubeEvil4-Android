@@ -29,6 +29,14 @@ public class InfoHudTest {
     TestLooper.stopAnimations("left running before " + getClass().getSimpleName());
   }
 
+  @Test public void difficultyCounterUnpacksTheCoreAnswer() {  // fork mod: runtime/da_counter.cpp's packing
+    assertEquals("RANK 5 (5500) · KILLS 12", InfoHud.daCounter(5500 | 5 << 14 | 12 << 18));
+    assertEquals("RANK 10 (10999) · KILLS 8191", InfoHud.daCounter(10999 | 10 << 14 | 8191 << 18));
+    assertEquals("RANK 0 (0) · KILLS 0", InfoHud.daCounter(0));
+    assertEquals("outside a game", "", InfoHud.daCounter(-1));
+    assertEquals("a core without the command", "", InfoHud.daCounter(-2));
+  }
+
   @Test public void playTimeHasTwoDigitsEach() {
     assertEquals("00:00:00", InfoHud.time(0));
     assertEquals("00:00:09", InfoHud.time(9));

@@ -419,6 +419,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   // screen's rate ("30 FPS (Game) · 60 Hz": the game makes 30 pictures a second, as on the GameCube; a phone's
   // own counter shows the screen's rate, which is not the game's), the resolution, the game's play time
   private TextView fpsView;
+  /** (fork mod) the difficulty counter's own line at the top left, while the Information HUD is off (updateDaCounter);
+   *  with the HUD on it is the HUD's first line instead, just above its other one. */
+  private TextView daView;
+  /** (fork mod) "RANK 5 (5500) · KILLS 12" as last read, "" while off or outside a game. */
+  private String daText = "";
   private String hudFps = "";  // the last second's FPS part (InfoHud), "-- FPS (Game)" until counted
   // (1.2.2) the HUD's temperature and battery (HudSensors), read on a thread of their own while the HUD shows them;
   // Android's heat (ThermalWatch's listener) colours the temperature
@@ -642,6 +647,22 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     });
     // (1.3.0) its box to the core: a minimap at the top keeps below it (CoreBridge.setMinimapAvoid)
     fpsView.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> sendHudBox());
+    // (fork mod) the difficulty counter's line at the top left, clear of a rounded corner and a cutout as the HUD
+    daView = InfoHud.view(this);
+    daView.setVisibility(View.GONE);
+    root.addView(daView, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+        FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
+    daView.setOnApplyWindowInsetsListener((v, insets) -> {
+      final int[] at = CornerInset.place(insets, getResources().getDisplayMetrics().density, CarDisplay.is(this), true,
+          false);
+      final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) daView.getLayoutParams();
+      if (lp.leftMargin != at[0] || lp.topMargin != at[1]) {
+        lp.leftMargin = at[0];
+        lp.topMargin = at[1];
+        daView.setLayoutParams(lp);
+      }
+      return insets;
+    });
     showFps(fpsPlace(getSharedPreferences(GRAPHICS_PREFS, MODE_PRIVATE)));
     // the touch controls above everything
     touchControls = new TouchControls(this, input, touchMode(inputPrefs), touchHost);
@@ -795,12 +816,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         if (neck) Log.i(TAG, "cheats: neck break (HUNK) on");
         CoreBridge.setNeckBreak(neck);
       }
-      // the difficulty counter (fork mod; a test script's RE4_DA_COUNTER wins)
-      if (!settings.contains("RE4_DA_COUNTER=")) {
-        boolean counter = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DA_COUNTER, false);
-        if (counter) Log.i(TAG, "difficulty counter on");
-        CoreBridge.setDaCounter(counter);
-      }
+      // the difficulty counter (fork mod): the app shows it itself (updateDaCounter), the core only answers
+      if (getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DA_COUNTER, false)) Log.i(TAG, "difficulty counter on");
       // "Recording mode" (1.2.9): off at every start, in the core and the app's minimap too (a test script's
       // RE4_RECORDING_MODE wins)
       if (!settings.contains("RE4_RECORDING_MODE=")) CoreBridge.setRecordingMode(false);
@@ -977,6 +994,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     if (destroyed) return;
     touchControls.update();
     updateFps();
+    updateDaCounter();
     readHudSensors();
     if (thermal != null) thermal.tick(SystemClock.elapsedRealtime());
     checkHang();
@@ -1043,9 +1061,34 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         InfoHud.shows(g, InfoHud.RESOLUTION), resolution(),
         time, time ? InfoHud.time(CoreBridge.cheatAction(InfoHud.PLAY_TIME_COMMAND)) : "", temperature, heat,
         battery, charge);
+    // (fork mod) the difficulty counter as the HUD's first line, just above the rest (updateDaCounter)
+    if (!text.isEmpty() && !daText.isEmpty()) text = daText + "\n" + text;
     fpsView.setText(InfoHud.styled(text, heat, InfoHud.heat(heatStatus, heatHeadroom), charge, b));
     fpsView.setVisibility(fpsPlace != 0 && menuSupported && !text.isEmpty() && !recording ? View.VISIBLE : View.GONE);
     sendHudBox();
+  }
+
+  /**
+   * (fork mod) The difficulty counter, twice a second (tick) and when its switch changes: the rank with its points and
+   * the chapter's kills from the core (InfoHud.DA_COUNTER_COMMAND, runtime/da_counter.cpp). With the Information HUD
+   * shown it is the HUD's first line (showHud), else its own line at the top left (daView). Hidden while off, outside
+   * a game, in the app menu, the touch editor and the recording mode.
+   */
+  private void updateDaCounter() {
+    if (daView == null) return;
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DA_COUNTER, false);
+    final boolean shown = on && menuSupported && resumed && menu == null && !touchEditing && !recording;
+    final String now = shown ? InfoHud.daCounter(CoreBridge.cheatAction(InfoHud.DA_COUNTER_COMMAND)) : "";
+    final boolean changed = !now.equals(daText);
+    daText = now;
+    final boolean inHud = fpsPlace != 0 && fpsView.getVisibility() == View.VISIBLE;
+    if (inHud || daText.isEmpty()) {
+      daView.setVisibility(View.GONE);
+    } else {
+      daView.setText(daText);
+      daView.setVisibility(View.VISIBLE);
+    }
+    if (changed && fpsPlace != 0) showHud();  // the HUD's line with (or without) it now
   }
 
   /**
@@ -1809,7 +1852,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void daCounterChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DA_COUNTER, on).apply();
       Log.i(TAG, "difficulty counter " + (on ? "on" : "off"));
-      CoreBridge.setDaCounter(on);
+      updateDaCounter();
     }
 
     @Override public void healthBarsChanged(boolean on) {
@@ -3736,6 +3779,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       if (screenNote != null) screenNote.view.setVisibility(View.GONE);
     }
     if (fpsView != null) showHud();
+    updateDaCounter();  // (fork mod) not in the recording mode
   }
 
   /** The touch controls' alpha: 0 in the recording mode (invisible; a view of alpha 0 still gets its touches), but

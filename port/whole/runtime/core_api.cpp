@@ -721,6 +721,7 @@ void re4_core_set_cheats(int bits)
 extern "C" int re4_bench_command(int what);  // runtime/benchmark.cpp
 extern "C" void re4_achv_cheat_used(int what);  // runtime/achievements.cpp (1.3.0)
 extern "C" int re4_instant_play_seconds(void);  // runtime/instant_game.cpp
+extern "C" int re4_da_counter_status(void);     // runtime/da_counter.cpp (fork mod: the difficulty counter)
 
 int re4_core_cheat_action(int what)
 {
@@ -728,6 +729,8 @@ int re4_core_cheat_action(int what)
     if (what >= 20 && what <= 24) return re4_bench_command(what);  // 24: the title's menu waits (0.99.10)
     // 25: the game's play time in seconds for the app's Information HUD, -1 outside a game (0.99.11), any thread
     if (what == 25) return re4_instant_play_seconds();
+    // 26: the difficulty counter's rank, points and chapter kills for the app's text (fork mod), any thread
+    if (what == 26) return re4_da_counter_status();
     // (10: "Refill ammo", 1.1.0; 0x100 + an item: "Into the case", 1.2.3, runtime/cheats.cpp)
     if ((what < 1 || what > 10) && (what < 0x100 || what > 0x1FF)) return 0;
     pthread_mutex_lock(&gPauseLock);

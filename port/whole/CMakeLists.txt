@@ -296,8 +296,8 @@ string(APPEND RE4_LINK_OBJECTS "runtime=$<TARGET_OBJECTS:re4_formats_obj>\n")
 # Ashley's catch-up by holding her key (runtime/ashley_catchup.cpp, 1.1.0) and the enemy health bars
 # (runtime/health_bars.cpp, patch 0238, 1.1.0) and the mouse in the title and options menus (runtime/mouse_menu.cpp,
 # patch 0239, 1.1.0) and "Move and aim" (runtime/move_aim.cpp, its legs runtime/move_aim_legs.cpp) and the quiet
-# silencer (runtime/quiet_shot.cpp, patch 0273, 1.2.4) and the difficulty counter (runtime/da_counter.cpp, fork mod,
-# drawn from runtime/health_bars.cpp's re4_health_bars_call).
+# silencer (runtime/quiet_shot.cpp, patch 0273, 1.2.4) and the difficulty counter's values (runtime/da_counter.cpp,
+# fork mod; core_api.cpp's cheat command 26, the app draws the text).
 add_library(re4_gamehooks_obj OBJECT runtime/state_trace.cpp runtime/core_bridge.cpp runtime/movie_status.cpp
     runtime/dof.cpp runtime/gyro.cpp runtime/menu_touch.cpp runtime/picture.cpp runtime/knife_swipe.cpp
     runtime/qte_touch.cpp runtime/instant_game.cpp runtime/game_language.cpp runtime/cheats.cpp
