@@ -584,6 +584,16 @@
     <string name="ingame_rank_graph_empty">Belum ada: grafik terisi saat kamu memainkan sebuah bab.</string>
     <string name="ingame_enemy_counter">Penghitung musuh</string>
     <string name="ingame_enemy_counter_help">Penghitung musuh: ENEMIES 4/7 setelah penghitung kesulitan (atau sendiri): musuh yang masih hidup di ruangan sekarang dan berapa banyak yang ada di ruangan itu sejauh ini (dihitung ulang di tiap ruangan). Tokoh kawan, hewan, dan jebakan tidak dihitung.</string>
+    <string name="ingame_death_counter">Penghitung kematian</string>
+    <string name="ingame_death_counter_help">Penghitung kematian: DEATHS 7 (CH 2) di baris penghitung: continue setelah mati, di seluruh game dan di bab ini (hitungan layar hasil, tersimpan di save).</string>
+    <string name="ingame_input_display">Tombol di layar</string>
+    <string name="ingame_input_display_size">Ukuran tombol</string>
+    <string name="ingame_input_display_help">Tombol di layar: kontroler GameCube seperti yang diterima game (kontroler, keyboard, dan sentuh bersama): stik, D-pad, A, B, X, Y, Z, START, L, dan R menyala selama ditekan. Untuk memindahkannya, buka editor kontrol sentuh dan seret; posisinya diingat.</string>
+    <string name="ingame_practice_shortcut">Pintasan: SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">Pintasan: tahan SELECT lalu tekan L1 untuk menyimpan titik latihan, R1 untuk ke sana (titik yang terakhir dipakai di halaman ini); SELECT lalu tidak membuka menu.</string>
+    <string name="ingame_practice_shortcut_saved">Titik latihan %1$d disimpan</string>
+    <string name="ingame_practice_shortcut_loaded">Titik latihan %1$d</string>
+    <string name="ingame_practice_shortcut_failed">Titik latihan %1$d: tidak bisa di sini sekarang</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
     <string name="ingame_player_speed">Kecepatan karakter</string>

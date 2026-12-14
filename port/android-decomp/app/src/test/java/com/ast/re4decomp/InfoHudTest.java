@@ -29,6 +29,14 @@ public class InfoHudTest {
     TestLooper.stopAnimations("left running before " + getClass().getSimpleName());
   }
 
+  @Test public void deathsAndSumOfBest() {  // fork mod: runtime/speedrun.cpp's commands 44 and 0x30E00 / 0x30F00
+    assertEquals("DEATHS 7 (CH 2)", InfoHud.deaths(7 | 2 << 16));
+    assertEquals("", InfoHud.deaths(-1));
+    assertEquals("SOB 0:12:30.0 (3/19)", InfoHud.sob(7500, 3));
+    assertEquals("SOB 1:42:10.3", InfoHud.sob(61303, 19));
+    assertEquals("", InfoHud.sob(-1, 0));
+  }
+
   @Test public void enemyCounterText() {  // fork mod: runtime/health_bars.cpp's alive | total << 16
     assertEquals("ENEMIES 4/7", InfoHud.enemyCounter(4 | 7 << 16));
     assertEquals("ENEMIES 0/0", InfoHud.enemyCounter(0));

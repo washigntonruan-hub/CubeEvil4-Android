@@ -594,6 +594,16 @@
     <string name="ingame_rank_graph_empty">Пока пусто: график заполняется, пока вы играете главу.</string>
     <string name="ingame_enemy_counter">Счётчик врагов</string>
     <string name="ingame_enemy_counter_help">Счётчик врагов: ENEMIES 4/7 после счётчика сложности (или отдельно): живые враги в комнате сейчас и сколько их было в комнате всего (в каждой комнате считается заново). Дружественные персонажи, животные и ловушки не считаются.</string>
+    <string name="ingame_death_counter">Счётчик смертей</string>
+    <string name="ingame_death_counter_help">Счётчик смертей: DEATHS 7 (CH 2) в строке счётчика: продолжения после смерти, за всю игру и в этой главе (число с экрана итогов, хранится в сохранении).</string>
+    <string name="ingame_input_display">Кнопки на экране</string>
+    <string name="ingame_input_display_size">Размер кнопок</string>
+    <string name="ingame_input_display_help">Кнопки на экране: контроллер GameCube так, как его получает игра (контроллер, клавиатура и сенсор вместе): стики, крестовина, A, B, X, Y, Z, START, L и R светятся, пока нажаты. Чтобы переместить, откройте редактор сенсорного управления и перетащите; место запоминается.</string>
+    <string name="ingame_practice_shortcut">Быстро: SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">Быстро: удерживайте SELECT и нажмите L1, чтобы сохранить точку тренировки, R1 — чтобы вернуться к ней (последняя использованная на этой странице точка); SELECT тогда не открывает меню.</string>
+    <string name="ingame_practice_shortcut_saved">Точка тренировки %1$d сохранена</string>
+    <string name="ingame_practice_shortcut_loaded">Точка тренировки %1$d</string>
+    <string name="ingame_practice_shortcut_failed">Точка тренировки %1$d: сейчас здесь нельзя</string>
     <string name="ingame_speedrun">Режим спидрана</string>
     <string name="ingame_speedrun_help">Режим спидрана: в левом верхнем углу — IGT (часы самой игры, как их считают сохранения и экраны итогов) и RTA (реальное время с начала новой игры, с загрузками) с десятыми, и сплит в конце каждой главы (IGT | RTA). RTA стоит, пока приложение в фоне или открыто его меню. Каждое сохранение хранит RTA и сплиты, поэтому загруженное сохранение продолжает с того же места; у сохранения, сделанного до режима, RTA помечен знаком ~.</string>
     <string name="ingame_player_speed">Скорость персонажа</string>

@@ -117,6 +117,22 @@ final class InfoHud {
     return (code >> 8) + "-" + (code & 0xFF);
   }
 
+  /** (fork mod) the deaths (the game's continues: of the game | of the chapter << 16), the difficulty now, the sum of
+   *  best (SOB + timing << 4 + difficulty: tenths; SOB_COUNT + ...: the segments known). */
+  static final int DEATHS_COMMAND = 44, DIFFICULTY_COMMAND = 43, SOB = 0x30E00, SOB_COUNT = 0x30F00;
+
+  /** (fork mod) "DEATHS 7 (CH 2)": the game's and the chapter's; "" outside a game or from a core without it. */
+  static String deaths(int status) {
+    if (status < 0) return "";
+    return String.format(Locale.ROOT, "DEATHS %d (CH %d)", status & 0x7FFF, (status >> 16) & 0x7FFF);
+  }
+
+  /** (fork mod) "SOB 1:42:10.3", " (12/19)" while segments are missing; "" without any. */
+  static String sob(int tenths, int known) {
+    if (tenths < 0 || known <= 0) return "";
+    return "SOB " + clock(tenths) + (known < 19 ? String.format(Locale.ROOT, " (%d/19)", Math.min(known, 19)) : "");
+  }
+
   /** (fork mod) the enemy counter's command (runtime/health_bars.cpp): alive | total << 16, -1 outside a game. */
   static final int ENEMY_COUNTER_COMMAND = 35;
 

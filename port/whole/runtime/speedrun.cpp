@@ -42,6 +42,11 @@
 //   100 % the panel shows SPD, and a run that used it ("modified") sets no records either. Both are kept with the saves
 //   (" P 1", " M 1" in the V4 lines), so a save made then stays marked.
 //
+// - Sum of best and deaths (fork mod, 14.12.2026): the sum of the best segments of a difficulty and timing (the best
+//   possible run from the bests so far, LiveSplit's "sum of best"; commands 0x30E00 / 0x30F00, 43 the difficulty now)
+//   and the game's own continue counters (GameContinue: pG->g_continue_cnt of the game, c_continue_cnt of the chapter,
+//   shown on the result screen, kept in the save; command 44).
+//
 // Nothing of the game changes; the events and the frame come through runtime/achievements.cpp (patch 0279), the pause
 // through core_api.cpp. The app reads it with the cheat commands 27..29 and 0x20000 + split << 2 + field (core_api.cpp).
 #include "types.h"
@@ -795,7 +800,30 @@ int re4_speedrun_command(int what)
         return 1;
     }
     if (what == 39) return gSpeedPercent.load();
+    // the deaths: the game's continues, of the game | of the chapter << 16 (-1 outside a game)
+    if (what == 44) {
+        if (!pG || !pPL || StaFlagChk(pG, STA_TITLE)) return -1;
+        return (int) (pG->g_continue_cnt & 0x7FFF) | (int) (pG->c_continue_cnt & 0x7FFF) << 16;
+    }
     std::lock_guard<std::mutex> l(gLock);
+    // the difficulty now (0 Easy, 1 Normal, 2 Professional, 3 Berserker), -1 outside a game
+    if (what == 43) return pG && pPL && !StaFlagChk(pG, STA_TITLE) ? difficulty() : -1;
+    // the sum of best: 0x30E00 + timing << 4 + difficulty its tenths (-1 none), 0x30F00 + ... how many segments are
+    // known; complete with 1-1 .. 5-4 and the end (Final's own split may be missing: the end's segment holds it then)
+    if ((what >= 0x30E00 && what < 0x30E20) || (what >= 0x30F00 && what < 0x30F20)) {
+        readPb();
+        const int t = (what >> 4) & 1, d = what & 3;
+        long long sum = 0;
+        int known = 0;
+        for (int i = 0; i < kPbSplits; i++) {
+            if (gBestSegment[t][d][i] >= 0) {
+                sum += gBestSegment[t][d][i];
+                known++;
+            }
+        }
+        if (what >= 0x30F00) return known;
+        return known ? (int) sum : -1;
+    }
     // the personal bests, also without a run: 0x30000 + difficulty << 6 + split << 1 + 0 the best total, + 1 the best
     // segment (tenths, -1 none); 0x30200 + difficulty clears that difficulty's (4: all of them), 1 done
     // (+ 0x800: the LRT's bests, here and for the rooms' count; 0x140000.. the LRT's room bests)

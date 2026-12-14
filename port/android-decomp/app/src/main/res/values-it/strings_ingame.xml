@@ -591,6 +591,16 @@
     <string name="ingame_rank_graph_empty">Ancora niente: si riempie mentre giochi un capitolo.</string>
     <string name="ingame_enemy_counter">Contatore di nemici</string>
     <string name="ingame_enemy_counter_help">Contatore di nemici: ENEMIES 4/7 dopo il contatore di difficoltà (o da solo): i nemici vivi nella stanza ora e quanti la stanza ne ha avuti finora (ricontati in ogni stanza). Personaggi amici, animali e trappole non contano.</string>
+    <string name="ingame_death_counter">Contatore di morti</string>
+    <string name="ingame_death_counter_help">Contatore di morti: DEATHS 7 (CH 2) nella riga del contatore: i continue dopo una morte, di tutta la partita e di questo capitolo (il conteggio della schermata dei risultati, tenuto nel salvataggio).</string>
+    <string name="ingame_input_display">Tasti sullo schermo</string>
+    <string name="ingame_input_display_size">Dimensione dei tasti</string>
+    <string name="ingame_input_display_help">Tasti sullo schermo: il controller GameCube come lo riceve il gioco (controller, tastiera e touch insieme): gli stick, la croce, A, B, X, Y, Z, START, L e R si accendono finché premuti. Per spostarlo, apri l\'editor dei comandi touch e trascinalo; mantiene la posizione.</string>
+    <string name="ingame_practice_shortcut">Scorciatoia: SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">Scorciatoia: tieni SELECT e premi L1 per salvare il punto di allenamento, R1 per andarci (l\'ultimo punto usato in questa pagina); SELECT allora non apre il menu.</string>
+    <string name="ingame_practice_shortcut_saved">Punto di allenamento %1$d salvato</string>
+    <string name="ingame_practice_shortcut_loaded">Punto di allenamento %1$d</string>
+    <string name="ingame_practice_shortcut_failed">Punto di allenamento %1$d: non possibile qui ora</string>
     <string name="ingame_speedrun">Modalità speedrun</string>
     <string name="ingame_speedrun_help">Modalità speedrun: l\'angolo in alto a sinistra mostra l\'IGT (l\'orologio del gioco, come lo contano i salvataggi e le schermate dei risultati) e l\'RTA (tempo reale dalla nuova partita, caricamenti inclusi) con i decimi, e uno split alla fine di ogni capitolo (IGT | RTA). L\'RTA si ferma mentre l\'app è in background o il suo menu è aperto. Ogni salvataggio conserva RTA e split, quindi un salvataggio caricato riprende da lì; un salvataggio di prima della modalità segna l\'RTA con ~.</string>
     <string name="ingame_player_speed">Velocità del personaggio</string>

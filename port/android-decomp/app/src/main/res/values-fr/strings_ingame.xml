@@ -593,6 +593,16 @@
     <string name="ingame_rank_graph_empty">Rien pour l\'instant : il se remplit pendant que vous jouez un chapitre.</string>
     <string name="ingame_enemy_counter">Compteur d\'ennemis</string>
     <string name="ingame_enemy_counter_help">Compteur d\'ennemis : ENEMIES 4/7 après le compteur de difficulté (ou seul) : les ennemis vivants dans la salle et combien la salle en a eu jusqu\'ici (recompté dans chaque salle). Les personnages amis, les animaux et les pièges ne comptent pas.</string>
+    <string name="ingame_death_counter">Compteur de morts</string>
+    <string name="ingame_death_counter_help">Compteur de morts : DEATHS 7 (CH 2) dans la ligne du compteur : les reprises après une mort, de toute la partie et de ce chapitre (le compte de l\'écran de résultats, gardé dans la sauvegarde).</string>
+    <string name="ingame_input_display">Boutons à l\'écran</string>
+    <string name="ingame_input_display_size">Taille des boutons</string>
+    <string name="ingame_input_display_help">Boutons à l\'écran : la manette GameCube telle que le jeu la reçoit (manette, clavier et tactile ensemble) : les sticks, la croix, A, B, X, Y, Z, START, L et R s\'allument tant qu\'ils sont pressés. Pour la déplacer, ouvrez l\'éditeur des commandes tactiles et faites-la glisser ; elle garde sa place.</string>
+    <string name="ingame_practice_shortcut">Raccourci : SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">Raccourci : maintenez SELECT et appuyez sur L1 pour sauver le point d\'entraînement, R1 pour y aller (le dernier point utilisé sur cette page) ; SELECT n\'ouvre alors pas le menu.</string>
+    <string name="ingame_practice_shortcut_saved">Point d\'entraînement %1$d sauvé</string>
+    <string name="ingame_practice_shortcut_loaded">Point d\'entraînement %1$d</string>
+    <string name="ingame_practice_shortcut_failed">Point d\'entraînement %1$d : impossible ici pour le moment</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun : le coin supérieur gauche affiche l\'IGT (l\'horloge du jeu, comme la comptent les sauvegardes et les écrans de résultats) et le RTA (temps réel depuis la nouvelle partie, chargements compris) au dixième, et un split à la fin de chaque chapitre (IGT | RTA). Le RTA s\'arrête tant que l\'appli est en arrière-plan ou son menu ouvert. Chaque sauvegarde garde le RTA et les splits, une sauvegarde chargée reprend donc de là ; une sauvegarde d\'avant le mode marque le RTA d\'un ~.</string>
     <string name="ingame_player_speed">Vitesse du personnage</string>

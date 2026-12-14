@@ -176,8 +176,8 @@ final class SpeedrunPanel extends TextView {
    * The panel's text: `chapter` its name ("1-2", "END", "" not known) and `chapterTime` its time (tenths, -1 not
    * known); `splits` the newest lines (oldest first, from line()); IGT and RTA (tenths); `estimated` marks RTA with ~.
    */
-  static CharSequence text(String mark, String chapter, long chapterTime, List<CharSequence> splits, long igt, long rta,
-      long lrt, boolean byLrt, boolean estimated) {
+  static CharSequence text(String mark, String chapter, long chapterTime, List<CharSequence> splits, String sob, long igt,
+      long rta, long lrt, boolean byLrt, boolean estimated) {
     final SpannableStringBuilder b = new SpannableStringBuilder();
     // practice, a changed speed: in red on top, never hidden (no records then)
     if (!mark.isEmpty()) {
@@ -200,6 +200,15 @@ final class SpeedrunPanel extends TextView {
       b.setSpan(new ForegroundColorSpan(DIM), from, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
     rule(b);
+    // (the sum of best, dim, to the right above the clocks)
+    if (!sob.isEmpty()) {
+      b.append('\n');
+      final int at = b.length();
+      b.append(sob);
+      b.setSpan(new ForegroundColorSpan(DIM), at, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), at, b.length(),
+          Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
     // IGT and RTA to the right, RTA larger
     b.append('\n');
     from = b.length();

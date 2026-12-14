@@ -22386,3 +22386,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 ### Fork-Ideen (noch nicht gebaut)
 
 - Spielgeschwindigkeit (ganzes Spiel), offen markiert wie das Figurtempo; Hinweis „Rang fest“ im Profi-Modus.
+- **Live-Paket** (14.12.2026, Branch `mod/live-pack`): Kurzbefehl SELECT + L1/R1 für den zuletzt benutzten
+  Übungspunkt (Spiel kurz anhalten, `instant`, weiter), Summe der besten Segmente (Befehle `0x30E00`/`0x30F00`, 43) im
+  Panel und auf der Bestzeiten-Seite, Todeszähler aus `g_continue_cnt`/`c_continue_cnt` (Befehl 44), Tastenanzeige
+  (`InputDisplayView`, aus `CoreInput.pad()`, im Touch-Editor verschiebbar). Host-Test der Logik grün; nicht auf dem
+  Gerät geprüft. Sicherung vorher: Branch `backup/master-2026-12-14`.

@@ -588,6 +588,16 @@
     <string name="ingame_rank_graph_empty">Noch nichts: er füllt sich, während du ein Kapitel spielst.</string>
     <string name="ingame_enemy_counter">Gegnerzähler</string>
     <string name="ingame_enemy_counter_help">Gegnerzähler: ENEMIES 4/7 nach der Schwierigkeitsanzeige (oder allein): die lebenden Gegner im Raum und wie viele der Raum bisher hatte (in jedem Raum neu gezählt). Freundliche Figuren, Tiere und Fallen zählen nicht.</string>
+    <string name="ingame_death_counter">Todeszähler</string>
+    <string name="ingame_death_counter_help">Todeszähler: DEATHS 7 (CH 2) in der Zählerzeile: die Fortsetzungen nach einem Tod, im ganzen Spiel und in diesem Kapitel (die Zahl des Ergebnisbildschirms, im Spielstand gesichert).</string>
+    <string name="ingame_input_display">Tasten auf dem Bildschirm</string>
+    <string name="ingame_input_display_size">Größe der Tasten</string>
+    <string name="ingame_input_display_help">Tasten auf dem Bildschirm: der GameCube-Controller, wie das Spiel ihn bekommt (Controller, Tastatur und Touch zusammen): Sticks, Steuerkreuz, A, B, X, Y, Z, START, L und R leuchten, solange sie gedrückt sind. Zum Verschieben den Editor der Touch-Steuerung öffnen und ziehen; der Platz bleibt.</string>
+    <string name="ingame_practice_shortcut">Kurzbefehl: SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">Kurzbefehl: SELECT halten und L1 drücken speichert den Übungspunkt, R1 geht zu ihm (der zuletzt auf dieser Seite benutzte Punkt); SELECT öffnet dann kein Menü.</string>
+    <string name="ingame_practice_shortcut_saved">Übungspunkt %1$d gespeichert</string>
+    <string name="ingame_practice_shortcut_loaded">Übungspunkt %1$d</string>
+    <string name="ingame_practice_shortcut_failed">Übungspunkt %1$d: hier gerade nicht möglich</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
     <string name="ingame_player_speed">Figurtempo</string>

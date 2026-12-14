@@ -592,6 +592,16 @@
     <string name="ingame_rank_graph_empty">Nada ainda: o gráfico se preenche enquanto você joga um capítulo.</string>
     <string name="ingame_enemy_counter">Contador de inimigos</string>
     <string name="ingame_enemy_counter_help">Contador de inimigos: ENEMIES 4/7 depois do contador de dificuldade (ou sozinho): os inimigos vivos na sala agora e quantos a sala teve até aqui (a contagem recomeça em cada sala). Personagens amigos, animais e armadilhas não contam.</string>
+    <string name="ingame_death_counter">Contador de mortes</string>
+    <string name="ingame_death_counter_help">Contador de mortes: DEATHS 7 (CH 2) na linha do contador: os continues depois de uma morte, do jogo inteiro e deste capítulo (a contagem da tela de resultado, guardada no save).</string>
+    <string name="ingame_input_display">Botões na tela</string>
+    <string name="ingame_input_display_size">Tamanho dos botões</string>
+    <string name="ingame_input_display_help">Botões na tela: o controle de GameCube como o jogo recebe (controle, teclado e toque juntos): os analógicos, o direcional, A, B, X, Y, Z, START, L e R acendem enquanto apertados. Para mudar de lugar, abra o editor dos controles de toque e arraste; ele guarda a posição.</string>
+    <string name="ingame_practice_shortcut">Atalho: SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">Atalho: segure SELECT e aperte L1 para salvar o ponto de treino, R1 para ir até ele (o ponto usado por último nesta página); o SELECT então não abre o menu.</string>
+    <string name="ingame_practice_shortcut_saved">Ponto de treino %1$d salvo</string>
+    <string name="ingame_practice_shortcut_loaded">Ponto de treino %1$d</string>
+    <string name="ingame_practice_shortcut_failed">Ponto de treino %1$d: não é possível aqui agora</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: o canto superior esquerdo mostra o IGT (o relógio do próprio jogo, como os saves e as telas de resultado contam) e o RTA (tempo real desde o novo jogo, loadings incluídos) com décimos, e um split no fim de cada capítulo (IGT | RTA). O RTA para enquanto o app está em segundo plano ou com o menu aberto. Cada save guarda o RTA e os splits, então um save carregado continua de onde parou; um save de antes do modo marca o RTA com ~.</string>
     <string name="ingame_player_speed">Velocidade do personagem</string>

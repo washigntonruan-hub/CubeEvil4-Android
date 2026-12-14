@@ -586,6 +586,16 @@
     <string name="ingame_rank_graph_empty">还没有数据：游玩章节时会逐渐填满。</string>
     <string name="ingame_enemy_counter">敌人计数器</string>
     <string name="ingame_enemy_counter_help">敌人计数器：在难度计数器之后（或单独）显示 ENEMIES 4/7：房间里当前存活的敌人数和该房间到目前为止出现过的敌人数（每个房间重新计数）。友方角色、动物和陷阱不计入。</string>
+    <string name="ingame_death_counter">死亡计数器</string>
+    <string name="ingame_death_counter_help">死亡计数器：在计数行显示 DEATHS 7 (CH 2)：死亡后继续游戏的次数，整个游戏和本章（与结算画面的计数相同，保存在存档中）。</string>
+    <string name="ingame_input_display">屏幕按键</string>
+    <string name="ingame_input_display_size">按键大小</string>
+    <string name="ingame_input_display_help">屏幕按键：游戏收到的 GameCube 手柄（手柄、键盘和触控合并）：摇杆、十字键、A、B、X、Y、Z、START、L 和 R 按下时亮起。要移动它，请打开触控按键编辑器并拖动；它会记住位置。</string>
+    <string name="ingame_practice_shortcut">快捷键：SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">快捷键：按住 SELECT 再按 L1 保存练习点，按 R1 前往（此页最后使用的练习点）；此时 SELECT 不会打开菜单。</string>
+    <string name="ingame_practice_shortcut_saved">练习点 %1$d 已保存</string>
+    <string name="ingame_practice_shortcut_loaded">练习点 %1$d</string>
+    <string name="ingame_practice_shortcut_failed">练习点 %1$d：现在此处无法进行</string>
     <string name="ingame_speedrun">速通模式</string>
     <string name="ingame_speedrun_help">速通模式：左上角显示 IGT（游戏自身的时钟，与存档和结算画面一致）和 RTA（从新游戏开始的真实时间，包括读取时间），精确到十分之一秒，并在每章结束时记录一个分段（IGT | RTA）。应用在后台或菜单打开时 RTA 暂停。每个存档都会保存 RTA 和分段，读取存档后从那里继续；在此模式之前的存档会用 ~ 标记 RTA。</string>
     <string name="ingame_player_speed">角色速度</string>

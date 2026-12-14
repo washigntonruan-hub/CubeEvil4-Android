@@ -606,6 +606,16 @@
     <string name="ingame_rank_graph_empty">Nothing yet: it fills while you play a chapter.</string>
     <string name="ingame_enemy_counter">Enemy counter</string>
     <string name="ingame_enemy_counter_help">Enemy counter: ENEMIES 4/7 after the difficulty counter (or alone): the enemies alive in the room now and how many the room had so far (counted again in each room). Friendly figures, animals and traps do not count.</string>
+    <string name="ingame_death_counter">Death counter</string>
+    <string name="ingame_death_counter_help">Death counter: DEATHS 7 (CH 2) in the counter line: the game\'s continues after a death, of the whole game and of this chapter (the result screen\'s count, kept in the save).</string>
+    <string name="ingame_input_display">Buttons on screen</string>
+    <string name="ingame_input_display_size">Size of the buttons</string>
+    <string name="ingame_input_display_help">Buttons on screen: the GameCube controller as the game gets it (controller, keyboard and touch together): the sticks, the D-pad, A, B, X, Y, Z, START, L and R light up while held. To move it, open the touch controls\' editor and drag it; it keeps its place.</string>
+    <string name="ingame_practice_shortcut">Shortcut: SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">Shortcut: hold SELECT and press L1 to save the practice point, R1 to go to it (the point used last on this page); SELECT then opens no menu.</string>
+    <string name="ingame_practice_shortcut_saved">Practice point %1$d saved</string>
+    <string name="ingame_practice_shortcut_loaded">Practice point %1$d</string>
+    <string name="ingame_practice_shortcut_failed">Practice point %1$d: not possible here now</string>
     <string name="ingame_speedrun">Speedrun mode</string>
     <string name="ingame_speedrun_help">Speedrun mode: the top left corner shows IGT (the game\'s own clock, as its saves and result screens count it) and RTA (real time from the new game, loadings included) with tenths, and a split at each chapter\'s end (IGT | RTA). RTA stops while the app is in the background or its menu is open. Each save keeps RTA and the splits, so a loaded save goes on from there; a save from before the mode marks RTA with ~.</string>
     <string name="ingame_player_speed">Character speed</string>

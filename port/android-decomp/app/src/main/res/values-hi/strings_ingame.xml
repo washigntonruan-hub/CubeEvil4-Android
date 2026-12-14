@@ -588,6 +588,16 @@
     <string name="ingame_rank_graph_empty">अभी कुछ नहीं: अध्याय खेलते समय यह भरता है।</string>
     <string name="ingame_enemy_counter">दुश्मन काउंटर</string>
     <string name="ingame_enemy_counter_help">दुश्मन काउंटर: कठिनाई काउंटर के बाद (या अकेले) ENEMIES 4/7: कमरे में अभी ज़िंदा दुश्मन और अब तक कमरे में कितने थे (हर कमरे में फिर से गिना जाता है)। दोस्ताना किरदार, जानवर और जाल नहीं गिने जाते।</string>
+    <string name="ingame_death_counter">मौत काउंटर</string>
+    <string name="ingame_death_counter_help">मौत काउंटर: काउंटर की लाइन में DEATHS 7 (CH 2): मौत के बाद कंटिन्यू, पूरे खेल के और इस अध्याय के (परिणाम स्क्रीन की गिनती, सेव में रखी जाती है)।</string>
+    <string name="ingame_input_display">स्क्रीन पर बटन</string>
+    <string name="ingame_input_display_size">बटनों का आकार</string>
+    <string name="ingame_input_display_help">स्क्रीन पर बटन: GameCube कंट्रोलर जैसा खेल को मिलता है (कंट्रोलर, कीबोर्ड और टच साथ में): स्टिक, डी-पैड, A, B, X, Y, Z, START, L और R दबाने तक चमकते हैं। हटाने के लिए टच नियंत्रणों का एडिटर खोलें और खींचें; यह अपनी जगह याद रखता है।</string>
+    <string name="ingame_practice_shortcut">शॉर्टकट: SELECT + L1 / R1</string>
+    <string name="ingame_practice_shortcut_help">शॉर्टकट: SELECT दबाए रखें और अभ्यास बिंदु सेव करने के लिए L1, उस पर जाने के लिए R1 दबाएँ (इस पेज पर आख़िरी बार इस्तेमाल हुआ बिंदु); तब SELECT मेनू नहीं खोलता।</string>
+    <string name="ingame_practice_shortcut_saved">अभ्यास बिंदु %1$d सेव हुआ</string>
+    <string name="ingame_practice_shortcut_loaded">अभ्यास बिंदु %1$d</string>
+    <string name="ingame_practice_shortcut_failed">अभ्यास बिंदु %1$d: अभी यहाँ संभव नहीं</string>
     <string name="ingame_speedrun">स्पीडरन मोड</string>
     <string name="ingame_speedrun_help">स्पीडरन मोड: ऊपर बाएँ कोने में IGT (खेल की अपनी घड़ी, जैसे सेव और परिणाम स्क्रीन गिनती हैं) और RTA (नए खेल से असली समय, लोडिंग सहित) दशमांश के साथ दिखते हैं, और हर अध्याय के अंत में एक स्प्लिट (IGT | RTA)। ऐप बैकग्राउंड में हो या उसका मेनू खुला हो तो RTA रुकता है। हर सेव RTA और स्प्लिट रखता है, इसलिए लोड किया गया सेव वहीं से आगे चलता है; इस मोड से पहले के सेव में RTA पर ~ लगता है।</string>
     <string name="ingame_player_speed">किरदार की गति</string>

@@ -200,6 +200,10 @@ final class CoreMenu extends Dialog {
     default void daCounterChanged(boolean on) {}
     /** (fork mod) the enemy counter beside the difficulty counter (CoreActivity.ENEMY_COUNTER holds it). */
     default void enemyCounterChanged(boolean on) {}
+    /** (fork mod) the death counter (CoreActivity.DEATH_COUNTER). */
+    default void deathCounterChanged(boolean on) {}
+    /** (fork mod) the input display and its size, 70..150 % (CoreActivity.INPUT_DISPLAY / _SIZE). */
+    default void inputDisplayChanged(boolean on, int size) {}
     /** (fork mod) "Speedrun mode" beside the difficulty counter (CoreActivity.SPEEDRUN holds it). */
     default void speedrunChanged(boolean on) {}
     /** (fork mod) the speedrun mode's "Split division": 0 by chapter, 1 by room (CoreActivity.SPEEDRUN_SPLITS). */
@@ -1203,6 +1207,13 @@ final class CoreMenu extends Dialog {
    */
   private void practice() {
     help(R.string.ingame_practice_help);
+    // (fork mod) the controller's shortcut: SELECT + L1 saves, SELECT + R1 goes to the point used last here
+    final SharedPreferences prefs = getContext().getSharedPreferences(CoreActivity.GAME_PREFS, Context.MODE_PRIVATE);
+    MenuLayout.Buttons shortcut = new MenuLayout.Buttons(getContext(), 1);
+    body.addView(shortcut, new LinearLayout.LayoutParams(-1, -2));
+    toggle(shortcut, R.string.ingame_practice_shortcut, prefs.getBoolean(CoreActivity.PRACTICE_SHORTCUT, true),
+        on -> prefs.edit().putBoolean(CoreActivity.PRACTICE_SHORTCUT, on).apply());
+    help(R.string.ingame_practice_shortcut_help);
     final TextView status = paddedText("");
     status.setVisibility(View.GONE);
     body.addView(status);
@@ -1225,6 +1236,10 @@ final class CoreMenu extends Dialog {
   /** One practice point's status (0), save (1) or load (2) on a worker (the core answers once the game stands). */
   private void practicePoint(int slot, int operation, TextView line, TextView status) {
     final int serial = requestSerial;
+    if (operation != 0) {  // (the shortcut uses the point used last)
+      getContext().getSharedPreferences(CoreActivity.GAME_PREFS, Context.MODE_PRIVATE).edit()
+          .putInt(CoreActivity.PRACTICE_SLOT, slot).apply();
+    }
     final Button save = (Button) line.getTag(), load = save == null ? null : (Button) save.getTag();
     new Thread(() -> {
       long[] r;
@@ -1313,6 +1328,10 @@ final class CoreMenu extends Dialog {
         lines.append(String.format(Locale.ROOT, "%-6s %s   %s", InfoHud.pbSplitName(i),
             total < 0 ? "–" : InfoHud.clock(total), segment < 0 ? "–" : InfoHud.clock(segment)));
       }
+      // (fork mod) the sum of best of this difficulty
+      final String sob = InfoHud.sob(CoreBridge.cheatAction(InfoHud.SOB + (byLrt ? 16 : 0) + d),
+          CoreBridge.cheatAction(InfoHud.SOB_COUNT + (byLrt ? 16 : 0) + d));
+      if (!sob.isEmpty()) body.addView(paddedText(sob));
       // (fork mod, room splits) the rooms' bests, in the order of room and visit
       final int rooms = Math.max(0, CoreBridge.cheatAction(roomCount + d));
       if (lines.length() == 0 && rooms == 0) {
@@ -3095,6 +3114,22 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons foes = cheatRow(advanced);
     toggle(foes, R.string.ingame_enemy_counter, game.getBoolean(CoreActivity.ENEMY_COUNTER, false),
         on -> host.enemyCounterChanged(on));
+    // (fork mod) the death counter beside it
+    toggle(foes, R.string.ingame_death_counter, game.getBoolean(CoreActivity.DEATH_COUNTER, false),
+        on -> host.deathCounterChanged(on));
+    // (fork mod) the input display and its size
+    final boolean[] inputOn = {game.getBoolean(CoreActivity.INPUT_DISPLAY, false)};
+    final int[] inputSize = {game.getInt(CoreActivity.INPUT_DISPLAY_SIZE, 100)};
+    MenuLayout.Buttons inputRow = cheatRow(advanced);
+    toggle(inputRow, R.string.ingame_input_display, inputOn[0], on -> {
+      inputOn[0] = on;
+      host.inputDisplayChanged(on, inputSize[0]);
+    });
+    sliderCell(inputRow, R.string.ingame_input_display_size, 80, Math.max(0, Math.min(80, inputSize[0] - 70)),
+        v -> (v + 70) + "%", v -> {
+          inputSize[0] = v + 70;
+          host.inputDisplayChanged(inputOn[0], inputSize[0]);
+        });
     MenuLayout.Buttons division = cheatRow(advanced);
     selector(division, R.string.ingame_speedrun_splits, new String[] {s(R.string.ingame_speedrun_splits_chapter),
         s(R.string.ingame_speedrun_splits_room)}, game.getInt(CoreActivity.SPEEDRUN_SPLITS, 0) == 1 ? 1 : 0, 0,
@@ -3133,6 +3168,8 @@ final class CoreMenu extends Dialog {
     body.addView(graph, new LinearLayout.LayoutParams(-1, -2));
     navigation[RANK_GRAPH] = cellAction(graph, s(R.string.ingame_rank_graph) + "   ›", v -> showPage(RANK_GRAPH, true));
     help(R.string.ingame_enemy_counter_help);
+    help(R.string.ingame_death_counter_help);
+    help(R.string.ingame_input_display_help);
     help(R.string.ingame_speedrun_help);
     help(R.string.ingame_speedrun_panel_help);
     help(R.string.ingame_speedrun_splits_help);

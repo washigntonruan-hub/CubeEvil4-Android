@@ -320,6 +320,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String DA_COUNTER = "daCounter";
   /** (fork mod) the enemy counter (GAME_PREFS; updateDaCounter, runtime/health_bars.cpp): off by default. */
   static final String ENEMY_COUNTER = "enemyCounter";
+  /** (fork mod) the death counter, the input display (with its size and place) and the practice shortcut
+   *  (SELECT + L1 saves, SELECT + R1 goes to the practice point PRACTICE_SLOT) in GAME_PREFS. */
+  static final String DEATH_COUNTER = "deathCounter", INPUT_DISPLAY = "inputDisplay",
+      INPUT_DISPLAY_SIZE = "inputDisplaySize", INPUT_DISPLAY_X = "inputDisplayX", INPUT_DISPLAY_Y = "inputDisplayY",
+      PRACTICE_SHORTCUT = "practiceShortcut", PRACTICE_SLOT = "practiceSlot";
   /** (fork mod) "Speedrun mode" (GAME_PREFS; updateDaCounter, runtime/speedrun.cpp): off by default. */
   static final String SPEEDRUN = "speedrun";
   /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
@@ -471,6 +476,10 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private int runChapter = -1, runChapterStart = -1;
   /** (fork mod) tenths since the practice point was loaded, -1 not a practice run. */
   private int runPractice = -1;
+  /** (fork mod) "SOB 1:42:10.3" of the difficulty now, "" none. */
+  private String runSob = "";
+  /** (fork mod) the input display (InputDisplayView), above the touch controls like the speedrun panel. */
+  private InputDisplayView inputDisplay;
   /** (fork mod) the splits and the chapter's time by LRT ("Records by"), else by RTA. */
   private boolean runLrtTiming;
   /** (fork mod) the speedrun mode's LiveSplit-like panel (SpeedrunPanel), above the touch controls; it moves in the
@@ -776,6 +785,16 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     root.addView(speedrunPanel, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
         FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
     placeSpeedrunPanel();
+    // (fork mod) the input display, also above the touch controls and only touched in the touch editor
+    inputDisplay = new InputDisplayView(this, (fx, fy) -> {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putFloat(INPUT_DISPLAY_X, fx)
+          .putFloat(INPUT_DISPLAY_Y, fy).apply();
+      Log.i(TAG, "input display moved to " + fx + ", " + fy);
+    });
+    inputDisplay.setVisibility(View.GONE);
+    root.addView(inputDisplay, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+        FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
+    placeInputDisplay();
     // photo mode's overlay above them (hidden until photo mode is on)
     photo = new PhotoMode(this, main, photoHost);
     root.addView(photo.view(), new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
@@ -1173,6 +1192,10 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     // (fork mod) the enemy counter after it on the same line: "ENEMIES 4/7"
     final String foes = enemies && base ? InfoHud.enemyCounter(CoreBridge.cheatAction(InfoHud.ENEMY_COUNTER_COMMAND)) : "";
     String now = da.isEmpty() ? foes : foes.isEmpty() ? da : da + InfoHud.GAP + foes;
+    // (fork mod) the deaths after them: "DEATHS 7 (CH 2)"
+    final String deaths = g.getBoolean(DEATH_COUNTER, false) && base
+        ? InfoHud.deaths(CoreBridge.cheatAction(InfoHud.DEATHS_COMMAND)) : "";
+    if (!deaths.isEmpty()) now = now.isEmpty() ? deaths : now + InfoHud.GAP + deaths;
     // (fork mod) the character's speed is never hidden: "SPD 104%" while it is not 100 %, whatever else is on
     final int speed = g.getInt(PLAYER_SPEED, 100);
     if (speed != 100 && menuSupported && resumed && menu == null && !recording) {
@@ -1182,6 +1205,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     daText = now;
     if (changed && fpsPlace != 0) showHud();  // the HUD's line with (or without) it now
     readSpeedrun(panelShownBase());
+    showInputDisplay();
     main.removeCallbacks(speedrunTick);
     if (renderTopLeft() && runIgt >= 0) main.postDelayed(speedrunTick, 100);
   }
@@ -1215,6 +1239,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     runFlags = flags;
     runChapter = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER);
     runPractice = CoreBridge.cheatAction(InfoHud.SPEEDRUN_PRACTICE);
+    // (fork mod) the sum of best of the difficulty now, by the chosen timing
+    final int difficulty = CoreBridge.cheatAction(InfoHud.DIFFICULTY_COMMAND);
+    runSob = difficulty < 0 ? "" : InfoHud.sob(
+        CoreBridge.cheatAction(InfoHud.SOB + (runLrtTiming ? 16 : 0) + difficulty),
+        CoreBridge.cheatAction(InfoHud.SOB_COUNT + (runLrtTiming ? 16 : 0) + difficulty));
     runChapterStart = CoreBridge.cheatAction(runLrtTiming ? InfoHud.SPEEDRUN_CHAPTER_START_LRT
         : InfoHud.SPEEDRUN_CHAPTER_START);
     final boolean byRoom = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_SPLITS, 0) == 1;
@@ -1264,6 +1293,25 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
    *  (there it is dragged to its place). */
   private boolean panelShownBase() {
     return menuSupported && resumed && menu == null && !recording;
+  }
+
+  /** (fork mod) the input display at its saved place, else at the bottom middle; its size; shown or not. */
+  private void placeInputDisplay() {
+    if (inputDisplay == null) return;
+    final SharedPreferences g = getSharedPreferences(GAME_PREFS, MODE_PRIVATE);
+    inputDisplay.setSize(g.getInt(INPUT_DISPLAY_SIZE, 100));
+    final android.util.DisplayMetrics m = getResources().getDisplayMetrics();
+    inputDisplay.setPlace(g.getFloat(INPUT_DISPLAY_X, -1f), g.getFloat(INPUT_DISPLAY_Y, -1f),
+        Math.round(m.widthPixels / 2f - 85 * m.density), Math.round(m.heightPixels - 110 * m.density));
+    showInputDisplay();
+  }
+
+  /** (fork mod) the input display while it is on (and the game shows), in the touch editor to be placed. */
+  private void showInputDisplay() {
+    if (inputDisplay == null) return;
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(INPUT_DISPLAY, false);
+    inputDisplay.setEditing(touchEditing);
+    inputDisplay.setVisibility(on && menuSupported && resumed && menu == null && !recording ? View.VISIBLE : View.GONE);
   }
 
   /** (fork mod) the speedrun panel's size and transparencies from the menu's sliders. */
@@ -1338,8 +1386,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       final int speed = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(PLAYER_SPEED, 100);
       if (speed != 100) mark.append(mark.length() > 0 ? " · " : "").append("SPD ").append(speed).append('%');
       else if ((runFlags & 64) != 0 && (runFlags & 32) == 0) mark.append("NO RECORDS");
-      speedrunPanel.setText(SpeedrunPanel.text(mark.toString(), chapter, chapterTime, last, igt, rta, lrt, runLrtTiming,
-          (runFlags & 4) != 0));
+      speedrunPanel.setText(SpeedrunPanel.text(mark.toString(), chapter, chapterTime, last, runSob, igt, rta, lrt,
+          runLrtTiming, (runFlags & 4) != 0));
       speedrunPanel.setVisibility(View.VISIBLE);
     } else if (on && touchEditing && menuSupported && resumed) {
       // the editor without a run: a sample, so the panel can be placed
@@ -1347,7 +1395,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sample.add(SpeedrunPanel.line("r100", 1205, 1 | 4, -21));
       sample.add(SpeedrunPanel.line("r101", 2508, 1, 14));
       sample.add(SpeedrunPanel.line("r102", 3044, 1 | 2 | 4, -6));
-      speedrunPanel.setText(SpeedrunPanel.text("", "1-1", 1346, sample, 3044, 3061, 2987,
+      speedrunPanel.setText(SpeedrunPanel.text("", "1-1", 1346, sample, "SOB 1:42:10.3", 3044, 3061, 2987,
           getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_TIMING, 0) == 1, false));
       speedrunPanel.setVisibility(View.VISIBLE);
     } else {
@@ -1662,6 +1710,33 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       main.removeCallbacks(selectHold);
       if (!selectHeld) openMenu();
     }
+  }
+
+  /** (fork mod) A practice point by the shortcut: the game stands a moment, the point is saved or loaded, it goes on. */
+  private boolean practiceBusy;
+  private void practiceShortcut(boolean save) {
+    if (practiceBusy || !menuSupported || !resumed) return;
+    practiceBusy = true;
+    final int slot = Math.max(1, Math.min(3, getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(PRACTICE_SLOT, 1)));
+    new Thread(() -> {
+      long[] r = null;
+      try {
+        if (CoreBridge.pause(true, 2000)) r = CoreBridge.instant((save ? 1 : 2) | slot << 8);
+      } catch (RuntimeException | UnsatisfiedLinkError e) {
+        r = null;
+      } finally {
+        CoreBridge.pause(false, 0);
+      }
+      final boolean ok = r != null && r.length > 0 && r[0] == 0;
+      Log.i(TAG, "practice shortcut: " + (save ? "save" : "load") + " point " + slot + " -> "
+          + (r != null && r.length > 0 ? r[0] : -99));
+      main.post(() -> {
+        practiceBusy = false;
+        note(getString(!ok ? R.string.ingame_practice_shortcut_failed
+            : save ? R.string.ingame_practice_shortcut_saved : R.string.ingame_practice_shortcut_loaded, slot));
+        updateDaCounter();
+      });
+    }, "PracticeShortcut").start();
   }
 
   /** "Prepare shaders at start": every 100 ms while its screen is up. */
@@ -2141,6 +2216,17 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       main.postDelayed(playerSpeedSend, 300);
     }
 
+    @Override public void deathCounterChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DEATH_COUNTER, on).apply();
+      updateDaCounter();
+    }
+
+    @Override public void inputDisplayChanged(boolean on, int size) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(INPUT_DISPLAY, on)
+          .putInt(INPUT_DISPLAY_SIZE, size).apply();
+      placeInputDisplay();
+    }
+
     @Override public void speedrunSplitsChanged(int division) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(SPEEDRUN_SPLITS, division).apply();
       Log.i(TAG, "speedrun splits by " + (division == 1 ? "room" : "chapter"));
@@ -2336,6 +2422,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private void touchEditing(boolean on) {
     touchEditing = on;
     updateDaCounter();  // (fork mod) the speedrun panel can be dragged while the editor is open
+    showInputDisplay();  // (fork mod) and the input display
     if (touchControls != null) touchControls.view().setAlpha(touchAlpha(recording && !on));  // (1.2.9) the recording mode
     input.clear();
     send();
@@ -3214,6 +3301,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     if (photo != null && photo.active()) return;
     int[] p = input.pad();
     CoreBridge.pad(p[0], p[1], p[2], p[3], p[4], p[5], p[6]);
+    if (inputDisplay != null) inputDisplay.set(p[0], p[1], p[2], p[3], p[4], p[5], p[6]);  // (fork mod)
     String stick = stickWatch.sample(SystemClock.uptimeMillis(), p[1], p[2]);
     if (stick != null) Log.i(TAG, stick);
     // swipe aiming (Touch Aiming: Touch Area): the finger's way since the last event as angles, with the
@@ -3443,6 +3531,18 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       } else if (e.getRepeatCount() == 0 && (controller(e) || KeyEvent.isGamepadButton(code))) {
         input.key(e.getDeviceId(), code, down);
         photo.padKey();
+      }
+      return true;
+    }
+    // (fork mod) the practice points by the controller: SELECT held + L1 saves, + R1 goes to the point (the one last used
+    // in the menu's practice page); SELECT then opens no menu when let go
+    if (!keyboard && selectDown && menu == null && (code == KeyEvent.KEYCODE_BUTTON_L1
+        || code == KeyEvent.KEYCODE_BUTTON_R1)
+        && getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(PRACTICE_SHORTCUT, true)) {
+      if (first) {
+        selectHeld = true;
+        main.removeCallbacks(selectHold);
+        practiceShortcut(code == KeyEvent.KEYCODE_BUTTON_L1);
       }
       return true;
     }
