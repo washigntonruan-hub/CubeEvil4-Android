@@ -593,6 +593,10 @@
     <string name="ingame_speedrun_splits_chapter">अध्याय से</string>
     <string name="ingame_speedrun_splits_room">कमरे से</string>
     <string name="ingame_speedrun_splits_help">स्प्लिट विभाजन: अध्याय से (1-1 से END) या कमरे से (हर बार कमरा बदलने पर एक स्प्लिट: दरवाज़ा, लिफ़्ट, कोई घटना; छोड़े गए कमरे के नाम से, दूसरी बार r101#2)। दोनों रखे जाते हैं और दोनों के व्यक्तिगत सर्वश्रेष्ठ हैं; यह सिर्फ़ चुनता है कि कौन दिखे।</string>
+    <string name="ingame_speedrun_timing">रिकॉर्ड किससे</string>
+    <string name="ingame_speedrun_timing_lrt">LRT (लोडिंग के बिना)</string>
+    <string name="ingame_pb_by_rta">RTA (असली समय)</string>
+    <string name="ingame_speedrun_timing_help">रिकॉर्ड किससे: RTA यानी असली समय, या LRT यानी लोडिंग हटाकर असली समय (खेल के शुरुआती चरण, कोई ब्लॉक जिसका वह इंतज़ार करता है, किसी रीड से बहुत देर रुका फ़्रेम), ताकि धीमा फ़ोन अपने स्टोरेज की वजह से कुछ न खोए। पैनल दोनों दिखाता है; चुना हुआ बड़ा होता है, और स्प्लिट के अंतर व व्यक्तिगत सर्वश्रेष्ठ उसी से चलते हैं। हर स्प्लिट में दोनों रखे जाते हैं।</string>
     <string name="ingame_pb_rooms">कमरे (%1$d)</string>
     <string name="ingame_pb_room_columns">कमरा · सबसे अच्छा कुल · कमरे में सबसे अच्छा समय</string>
     <string name="ingame_pb_title">व्यक्तिगत सर्वश्रेष्ठ</string>

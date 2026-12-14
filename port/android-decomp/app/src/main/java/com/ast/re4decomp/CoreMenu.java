@@ -202,6 +202,8 @@ final class CoreMenu extends Dialog {
     default void speedrunChanged(boolean on) {}
     /** (fork mod) the speedrun mode's "Split division": 0 by chapter, 1 by room (CoreActivity.SPEEDRUN_SPLITS). */
     default void speedrunSplitsChanged(int division) {}
+    /** (fork mod) the speedrun mode's "Records by": 0 RTA, 1 LRT (CoreActivity.SPEEDRUN_TIMING). */
+    default void speedrunTimingChanged(int timing) {}
     /** (fork mod) the speedrun panel's size (70..150 %), the background's and the text's transparency (percent). */
     default void speedrunPanelLookChanged(int size, int box, int text) {}
     /** "More enemies" (1.1.0, ENEMIES AND WORLD): a new seed each time it goes on, 0 off (CoreActivity.MORE_ENEMIES). */
@@ -1191,6 +1193,13 @@ final class CoreMenu extends Dialog {
    */
   private void personalBests() {
     help(R.string.ingame_pb_help);
+    // (fork mod, LRT) the tables of the timing the menu's "Records by" chose
+    final boolean byLrt = getContext().getSharedPreferences(CoreActivity.GAME_PREFS, Context.MODE_PRIVATE)
+        .getInt(CoreActivity.SPEEDRUN_TIMING, 0) == 1;
+    final int pbBase = InfoHud.PB_BASE + (byLrt ? InfoHud.PB_LRT : 0);
+    final int roomCount = InfoHud.PB_ROOM_COUNT + (byLrt ? InfoHud.PB_LRT : 0);
+    final int roomBase = InfoHud.PB_ROOM + (byLrt ? InfoHud.PB_ROOM_LRT : 0);
+    heading(byLrt ? R.string.ingame_speedrun_timing_lrt : R.string.ingame_pb_by_rta);
     MenuLayout.Buttons top = new MenuLayout.Buttons(getContext(), 1);
     body.addView(top, new LinearLayout.LayoutParams(-1, -2));
     quietRed(cellAction(top, s(R.string.ingame_pb_clear_all),
@@ -1199,15 +1208,15 @@ final class CoreMenu extends Dialog {
       heading(PB_DIFFICULTY_NAMES[d]);
       final StringBuilder lines = new StringBuilder();
       for (int i = 0; i < InfoHud.PB_SPLITS; i++) {
-        final int total = CoreBridge.cheatAction(InfoHud.PB_BASE + (d << 6) + (i << 1));
-        final int segment = CoreBridge.cheatAction(InfoHud.PB_BASE + (d << 6) + (i << 1) + 1);
+        final int total = CoreBridge.cheatAction(pbBase + (d << 6) + (i << 1));
+        final int segment = CoreBridge.cheatAction(pbBase + (d << 6) + (i << 1) + 1);
         if (total < 0 && segment < 0) continue;
         if (lines.length() > 0) lines.append('\n');
         lines.append(String.format(Locale.ROOT, "%-6s %s   %s", InfoHud.pbSplitName(i),
             total < 0 ? "–" : InfoHud.clock(total), segment < 0 ? "–" : InfoHud.clock(segment)));
       }
       // (fork mod, room splits) the rooms' bests, in the order of room and visit
-      final int rooms = Math.max(0, CoreBridge.cheatAction(InfoHud.PB_ROOM_COUNT + d));
+      final int rooms = Math.max(0, CoreBridge.cheatAction(roomCount + d));
       if (lines.length() == 0 && rooms == 0) {
         body.addView(paddedText(s(R.string.ingame_pb_none)));
         continue;
@@ -1221,7 +1230,7 @@ final class CoreMenu extends Dialog {
       if (rooms > 0) {
         final StringBuilder roomLines = new StringBuilder();
         for (int i = 0; i < rooms; i++) {
-          final int base = InfoHud.PB_ROOM + (d << 16) + (i << 2), code = CoreBridge.cheatAction(base);
+          final int base = roomBase + (d << 16) + (i << 2), code = CoreBridge.cheatAction(base);
           if (code < 0) break;
           final int total = CoreBridge.cheatAction(base + 1), inRoom = CoreBridge.cheatAction(base + 2);
           if (roomLines.length() > 0) roomLines.append('\n');
@@ -2988,6 +2997,9 @@ final class CoreMenu extends Dialog {
     selector(division, R.string.ingame_speedrun_splits, new String[] {s(R.string.ingame_speedrun_splits_chapter),
         s(R.string.ingame_speedrun_splits_room)}, game.getInt(CoreActivity.SPEEDRUN_SPLITS, 0) == 1 ? 1 : 0, 0,
         i -> host.speedrunSplitsChanged(i));
+    // (fork mod) the records (and the splits' differences) by RTA or by LRT, beside it
+    selector(division, R.string.ingame_speedrun_timing, new String[] {"RTA", s(R.string.ingame_speedrun_timing_lrt)},
+        game.getInt(CoreActivity.SPEEDRUN_TIMING, 0) == 1 ? 1 : 0, 0, i -> host.speedrunTimingChanged(i));
     // (fork mod) the panel's size and its transparencies, under the split division
     final int[] look = {game.getInt(CoreActivity.SPEEDRUN_PANEL_SIZE, 100), game.getInt(CoreActivity.SPEEDRUN_PANEL_BOX, 40),
         game.getInt(CoreActivity.SPEEDRUN_PANEL_TEXT, 0)};
@@ -3017,6 +3029,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_speedrun_help);
     help(R.string.ingame_speedrun_panel_help);
     help(R.string.ingame_speedrun_splits_help);
+    help(R.string.ingame_speedrun_timing_help);
     // (fork mod) the personal bests' page
     MenuLayout.Buttons bests = new MenuLayout.Buttons(getContext(), 1);
     body.addView(bests, new LinearLayout.LayoutParams(-1, -2));

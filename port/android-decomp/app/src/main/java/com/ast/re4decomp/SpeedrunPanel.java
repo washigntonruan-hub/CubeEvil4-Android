@@ -176,8 +176,8 @@ final class SpeedrunPanel extends TextView {
    * The panel's text: `chapter` its name ("1-2", "END", "" not known) and `chapterTime` its time (tenths, -1 not
    * known); `splits` the newest lines (oldest first, from line()); IGT and RTA (tenths); `estimated` marks RTA with ~.
    */
-  static CharSequence text(String chapter, long chapterTime, List<CharSequence> splits, long igt, long rta,
-      boolean estimated) {
+  static CharSequence text(String chapter, long chapterTime, List<CharSequence> splits, long igt, long rta, long lrt,
+      boolean byLrt, boolean estimated) {
     final SpannableStringBuilder b = new SpannableStringBuilder();
     // the chapter now, its time to the right of the same line (the columns are monospaced)
     final String name = "CAP " + (chapter.isEmpty() ? "?" : chapter);
@@ -200,9 +200,16 @@ final class SpeedrunPanel extends TextView {
     b.setSpan(new ForegroundColorSpan(DIM), from, from + 3, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), from, b.length(),
         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    // the timing the records go by last and larger, the other one small above it
     b.append('\n');
     from = b.length();
-    b.append("RTA ").append(InfoHud.clock(rta)).append(estimated ? "~" : "");
+    b.append(byLrt ? "RTA " : "LRT ").append(InfoHud.clock(byLrt ? rta : lrt)).append(byLrt && estimated ? "~" : "");
+    b.setSpan(new ForegroundColorSpan(DIM), from, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), from, b.length(),
+        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    b.append('\n');
+    from = b.length();
+    b.append(byLrt ? "LRT " : "RTA ").append(InfoHud.clock(byLrt ? lrt : rta)).append(!byLrt && estimated ? "~" : "");
     b.setSpan(new ForegroundColorSpan(DIM), from, from + 3, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     b.setSpan(new StyleSpan(Typeface.BOLD), from + 4, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     b.setSpan(new RelativeSizeSpan(1.3f), from, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);

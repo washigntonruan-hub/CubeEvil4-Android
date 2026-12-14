@@ -611,6 +611,10 @@
     <string name="ingame_speedrun_splits_chapter">By chapter</string>
     <string name="ingame_speedrun_splits_room">By room</string>
     <string name="ingame_speedrun_splits_help">Split division: by chapter (1-1 to END) or by room (a split each time the room changes: a door, a lift, an event; named by the room left, r101#2 for its second time). Both are kept and both have personal bests; this only chooses which ones show.</string>
+    <string name="ingame_speedrun_timing">Records by</string>
+    <string name="ingame_speedrun_timing_lrt">LRT (no loadings)</string>
+    <string name="ingame_pb_by_rta">RTA (real time)</string>
+    <string name="ingame_speedrun_timing_help">Records by: RTA, the real time, or LRT, the real time without the loadings (the game\'s init steps, a block it waits for, a frame held far too long by a read), so a slower phone loses nothing to its storage. The panel shows both; the chosen one is larger, the splits\' differences and the personal bests go by it. Both are kept for every split.</string>
     <string name="ingame_pb_rooms">Rooms (%1$d)</string>
     <string name="ingame_pb_room_columns">Room · best total · best time in the room</string>
     <string name="ingame_pb_title">Personal bests</string>

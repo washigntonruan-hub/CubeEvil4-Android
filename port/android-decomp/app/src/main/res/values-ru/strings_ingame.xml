@@ -599,6 +599,10 @@
     <string name="ingame_speedrun_splits_chapter">По главам</string>
     <string name="ingame_speedrun_splits_room">По комнатам</string>
     <string name="ingame_speedrun_splits_help">Разбивка сплитов: по главам (от 1-1 до END) или по комнатам (сплит при каждой смене комнаты: дверь, лифт, событие; по имени покинутой комнаты, r101#2 во второй раз). Ведутся оба вида, у обоих есть рекорды; здесь выбирается только, какие показывать.</string>
+    <string name="ingame_speedrun_timing">Рекорды по</string>
+    <string name="ingame_speedrun_timing_lrt">LRT (без загрузок)</string>
+    <string name="ingame_pb_by_rta">RTA (реальное время)</string>
+    <string name="ingame_speedrun_timing_help">Рекорды по: RTA — реальное время, или LRT — реальное время без загрузок (шаги инициализации игры, блок, которого она ждёт, кадр, слишком долго задержанный чтением), чтобы медленный телефон ничего не терял из-за своей памяти. Панель показывает оба; выбранный крупнее, по нему считаются разницы сплитов и личные рекорды. Оба хранятся для каждого сплита.</string>
     <string name="ingame_pb_rooms">Комнаты (%1$d)</string>
     <string name="ingame_pb_room_columns">Комната · лучшее общее · лучшее время в комнате</string>
     <string name="ingame_pb_title">Личные рекорды</string>

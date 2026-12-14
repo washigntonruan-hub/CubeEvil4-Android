@@ -610,6 +610,10 @@
     <string name="ingame_speedrun_splits_chapter">&#x200F;حسب الفصل</string>
     <string name="ingame_speedrun_splits_room">&#x200F;حسب الغرفة</string>
     <string name="ingame_speedrun_splits_help">&#x200F;تقسيم السبليتات: حسب الفصل (من 1-1 إلى END) أو حسب الغرفة (سبليت عند كل تغيير للغرفة: باب أو مصعد أو حدث؛ باسم الغرفة المغادَرة، وr101#2 في المرة الثانية). يُحفظ الاثنان ولكل منهما أرقام شخصية؛ هذا يختار فقط ما يظهر.</string>
+    <string name="ingame_speedrun_timing">&#x200F;الأرقام حسب</string>
+    <string name="ingame_speedrun_timing_lrt">&#x200F;LRT (بدون تحميل)</string>
+    <string name="ingame_pb_by_rta">&#x200F;RTA (الوقت الحقيقي)</string>
+    <string name="ingame_speedrun_timing_help">&#x200F;الأرقام حسب: RTA أي الوقت الحقيقي، أو LRT أي الوقت الحقيقي بدون أوقات التحميل (خطوات تهيئة اللعبة، وكتلة تنتظرها، وإطار أخّرته قراءة طويلًا)، كي لا يخسر الهاتف الأبطأ شيئًا بسبب تخزينه. تعرض اللوحة الاثنين؛ والمختار أكبر، وتتبعه فروق السبليتات والأرقام الشخصية. يُحفظ الاثنان في كل سبليت.</string>
     <string name="ingame_pb_rooms">&#x200F;الغرف (%1$d)</string>
     <string name="ingame_pb_room_columns">&#x200F;الغرفة · أفضل مجموع · أفضل زمن في الغرفة</string>
     <string name="ingame_pb_title">&#x200F;الأرقام الشخصية</string>

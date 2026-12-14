@@ -596,6 +596,10 @@
     <string name="ingame_speedrun_splits_chapter">Per capitolo</string>
     <string name="ingame_speedrun_splits_room">Per stanza</string>
     <string name="ingame_speedrun_splits_help">Divisione degli split: per capitolo (da 1-1 a END) o per stanza (uno split a ogni cambio di stanza: una porta, un ascensore, un evento; col nome della stanza lasciata, r101#2 la seconda volta). Entrambi sono tenuti e hanno i loro record; questo sceglie solo quali si vedono.</string>
+    <string name="ingame_speedrun_timing">Record per</string>
+    <string name="ingame_speedrun_timing_lrt">LRT (senza caricamenti)</string>
+    <string name="ingame_pb_by_rta">RTA (tempo reale)</string>
+    <string name="ingame_speedrun_timing_help">Record per: RTA, il tempo reale, o LRT, il tempo reale senza i caricamenti (i passi di inizializzazione del gioco, un blocco che attende, un fotogramma trattenuto troppo a lungo da una lettura), così un telefono più lento non perde nulla per la sua memoria. Il pannello li mostra entrambi; quello scelto è più grande, e le differenze degli split e i record seguono quello. Entrambi vengono tenuti a ogni split.</string>
     <string name="ingame_pb_rooms">Stanze (%1$d)</string>
     <string name="ingame_pb_room_columns">Stanza · miglior totale · miglior tempo nella stanza</string>
     <string name="ingame_pb_title">Record personali</string>

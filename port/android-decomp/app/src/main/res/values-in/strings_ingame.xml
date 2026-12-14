@@ -589,6 +589,10 @@
     <string name="ingame_speedrun_splits_chapter">Per bab</string>
     <string name="ingame_speedrun_splits_room">Per ruangan</string>
     <string name="ingame_speedrun_splits_help">Pembagian split: per bab (1-1 sampai END) atau per ruangan (split setiap kali ruangan berganti: pintu, lift, peristiwa; dinamai menurut ruangan yang ditinggalkan, r101#2 untuk kedua kalinya). Keduanya dicatat dan punya rekor pribadi; ini hanya memilih mana yang tampil.</string>
+    <string name="ingame_speedrun_timing">Rekor menurut</string>
+    <string name="ingame_speedrun_timing_lrt">LRT (tanpa loading)</string>
+    <string name="ingame_pb_by_rta">RTA (waktu nyata)</string>
+    <string name="ingame_speedrun_timing_help">Rekor menurut: RTA, waktu nyata, atau LRT, waktu nyata tanpa loading (langkah inisialisasi game, blok yang ditunggu, frame yang tertahan terlalu lama oleh pembacaan), agar ponsel yang lebih lambat tidak rugi karena penyimpanannya. Panel menampilkan keduanya; yang dipilih lebih besar, dan selisih split serta rekor pribadi mengikutinya. Keduanya disimpan di setiap split.</string>
     <string name="ingame_pb_rooms">Ruangan (%1$d)</string>
     <string name="ingame_pb_room_columns">Ruangan · total terbaik · waktu terbaik di ruangan</string>
     <string name="ingame_pb_title">Rekor pribadi</string>

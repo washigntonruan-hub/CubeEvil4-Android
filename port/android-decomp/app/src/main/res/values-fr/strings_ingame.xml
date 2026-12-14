@@ -598,6 +598,10 @@
     <string name="ingame_speedrun_splits_chapter">Par chapitre</string>
     <string name="ingame_speedrun_splits_room">Par salle</string>
     <string name="ingame_speedrun_splits_help">Découpage des splits : par chapitre (1-1 à END) ou par salle (un split à chaque changement de salle : une porte, un ascenseur, un événement ; nommé d\'après la salle quittée, r101#2 la deuxième fois). Les deux sont tenus et ont leurs records ; ceci choisit seulement lesquels s\'affichent.</string>
+    <string name="ingame_speedrun_timing">Records par</string>
+    <string name="ingame_speedrun_timing_lrt">LRT (sans chargements)</string>
+    <string name="ingame_pb_by_rta">RTA (temps réel)</string>
+    <string name="ingame_speedrun_timing_help">Records par : RTA, le temps réel, ou LRT, le temps réel sans les chargements (les étapes d\'initialisation du jeu, un bloc qu\'il attend, une image retenue bien trop longtemps par une lecture), pour qu\'un téléphone plus lent ne perde rien à cause de son stockage. Le panneau affiche les deux ; celui choisi est plus grand, les écarts des splits et les records le suivent. Les deux sont gardés à chaque split.</string>
     <string name="ingame_pb_rooms">Salles (%1$d)</string>
     <string name="ingame_pb_room_columns">Salle · meilleur total · meilleur temps dans la salle</string>
     <string name="ingame_pb_title">Records personnels</string>

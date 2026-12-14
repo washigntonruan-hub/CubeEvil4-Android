@@ -593,6 +593,10 @@
     <string name="ingame_speedrun_splits_chapter">Nach Kapitel</string>
     <string name="ingame_speedrun_splits_room">Nach Raum</string>
     <string name="ingame_speedrun_splits_help">Split-Aufteilung: nach Kapitel (1-1 bis END) oder nach Raum (ein Split bei jedem Raumwechsel: eine Tür, ein Aufzug, ein Ereignis; benannt nach dem verlassenen Raum, r101#2 beim zweiten Mal). Beide werden geführt und haben Bestzeiten; dies wählt nur, welche zu sehen sind.</string>
+    <string name="ingame_speedrun_timing">Bestzeiten nach</string>
+    <string name="ingame_speedrun_timing_lrt">LRT (ohne Ladezeiten)</string>
+    <string name="ingame_pb_by_rta">RTA (Echtzeit)</string>
+    <string name="ingame_speedrun_timing_help">Bestzeiten nach: RTA, der Echtzeit, oder LRT, der Echtzeit ohne Ladezeiten (die Init-Schritte des Spiels, ein Block, auf den es wartet, ein Bild, das ein Lesevorgang viel zu lange aufhält), damit ein langsameres Handy nichts durch seinen Speicher verliert. Das Panel zeigt beide; die gewählte ist größer, Abstände der Splits und Bestzeiten richten sich nach ihr. Beide werden bei jedem Split geführt.</string>
     <string name="ingame_pb_rooms">Räume (%1$d)</string>
     <string name="ingame_pb_room_columns">Raum · beste Gesamtzeit · beste Zeit im Raum</string>
     <string name="ingame_pb_title">Persönliche Bestzeiten</string>

@@ -22362,3 +22362,9 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   halb durchsichtig, runde Ecken): oben das Kapitel mit seiner Zeit (Befehle 31/32), die drei neuesten Splits mit
   farbigem Abstand, unten IGT und RTA rechtsbündig. Im Touch-Editor verschiebbar, Platz in `GAME_PREFS`
   `speedrunPanelX/Y`; sonst nimmt es keine Berührung an. Nicht auf dem Gerät geprüft.
+- **LRT** (13.12.2026, Branch `mod/speedrun-lrt`, `runtime/speedrun.cpp`): RTA ohne Ladezeiten; geladen wird in
+  `Rno0` 0–2, bei `Block.stopFlagSet` und in Bildern weit über einem Bild (über 150 ms, alles über 34 ms), gemessen in
+  `core_api.cpp` `frameHook` (`re4_speedrun_tick`). Splits und Bestzeiten je RTA und LRT (`L` in den Bestzeit-Dateien,
+  `V4`-Zeilen mit `L <ms>` in `speedrun.txt`, ältere Zeilen werden gelesen). App: „Bestzeiten nach“ RTA/LRT, Befehle
+  33/34, `0x20400..`, `0x20C00..`, `+0x800`, `+1 << 18`. In der Cloud mit einem Host-Test der Logik geprüft (Ladezeit,
+  Halten, Speichern/Laden, alte Zeilen, Bestzeiten); nicht auf dem Gerät geprüft.

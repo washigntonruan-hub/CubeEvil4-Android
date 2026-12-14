@@ -28,12 +28,20 @@
 //   "R" part of a V3 line: the room splits so far, when the room was entered, the visits). The chapter splits go on
 //   beside them; the app shows the one the menu chose ("Split division").
 //
+// - LRT (fork mod, 13.12.2026, "load removed time"): RTA without the loadings, so a slower phone loses nothing to its
+//   storage. A loading: the game's init steps (game.cpp GameTask: Rno0 0 gameInit, 1 gameStageInit, 2 gameRoomInit),
+//   a block the game waits for (block.cpp Block.stopFlagSet), and any frame that took far longer than a frame (a read
+//   that blocked the game's thread). core_api.cpp frameHook measures it once a game frame (re4_speedrun_tick); the time
+//   the app holds the game counts for neither. Every split keeps its LRT too, and every best is kept twice: by RTA and
+//   by LRT (the app's "Records by" chooses which it shows). Kept with the saves (V4 lines: "L <loading ms>").
+//
 // Nothing of the game changes; the events and the frame come through runtime/achievements.cpp (patch 0279), the pause
 // through core_api.cpp. The app reads it with the cheat commands 27..29 and 0x20000 + split << 2 + field (core_api.cpp).
 #include "types.h"
 #include "global.h"
 #include "sce.h"
 #include "dolphin/os.h"
+#include "block.h"
 
 #include <mutex>
 #include <stdio.h>
@@ -61,11 +69,15 @@ struct Split {
     long long rta;   // tenths
     long long delta; // tenths: RTA minus the best total at this split before it (flags bit 0)
     int flags;       // bit 0 a best to compare with, bit 1 a new best segment (gold), bit 2 a new best total here
+    long long lrt;   // tenths: LRT, and its delta and flags as RTA's
+    long long deltaL;
+    int flagsL;
 };
 
-// The personal bests: [difficulty][split] (split = CHAPTER_NO 0..18, 19 the story's end), tenths, -1 none
+// The personal bests: [timing][difficulty][split] (timing 0 RTA, 1 LRT; split = CHAPTER_NO 0..18, 19 the story's
+// end), tenths, -1 none
 constexpr int kDiffs = 4, kPbSplits = 20;  // 0 Easy (and Very easy), 1 Normal, 2 Professional, 3 Berserker
-long long gBestTotal[kDiffs][kPbSplits], gBestSegment[kDiffs][kPbSplits];
+long long gBestTotal[2][kDiffs][kPbSplits], gBestSegment[2][kDiffs][kPbSplits];
 bool gPbRead;
 
 // The room splits' state of a run: how many, when the room now was entered, how often each room was left
@@ -73,6 +85,7 @@ constexpr int kMaxRooms = 256;
 struct Rooms {
     int count;            // room splits so far
     long long entry;      // RTA tenths when the room now was entered
+    long long entryL;     // LRT tenths then
     unsigned current;     // its room_id (0: not known yet)
     int rooms;            // the rooms left so far
     unsigned short room[kMaxRooms];
@@ -87,6 +100,7 @@ struct Record {
     Split split[kMaxSplits];
     bool hasRooms;
     Rooms rooms;
+    long long loadMs;   // the loadings so far (LRT = RTA - them)
 };
 
 // The newest room splits for the app (newest first), not kept with the saves
@@ -94,12 +108,14 @@ struct RoomSplit {
     unsigned room, visit;
     long long igt, rta, delta;
     int flags;
+    long long lrt, deltaL;
+    int flagsL;
 };
 constexpr int kRoomRing = 8;
 RoomSplit gRoomRing[kRoomRing];
 int gRoomRingCount;
 Rooms gRooms;
-// the room bests, sorted by key d << 24 | room << 8 | visit: the best total and the best time in the room (tenths, -1
+// the room bests, sorted by key timing << 26 | d << 24 | room << 8 | visit: the best total and the best time in the room (tenths, -1
 // none); a plain sorted table (the game's flags build this file, no node containers)
 struct RoomBest {
     unsigned key;
@@ -148,6 +164,9 @@ unsigned gLastPlayTime;
 int gSplits;
 Split gSplit[kMaxSplits];
 long long gFinalIgt;    // tenths, at the story's end
+long long gLoadMs;      // the run's loadings so far (LRT = RTA - them)
+long long gLastTick;    // monotonic ms of the last game frame (re4_speedrun_tick), 0 none
+bool gWasLoading;       // the last game frame was a loading
 
 Record gRecord[kMaxRecords];
 int gRecords = -1;      // -1: not read yet
@@ -162,6 +181,12 @@ long long nowMs()
 long long rtaMsNow()
 {
     return gRtaMs + (gSince >= 0 ? nowMs() - gSince : 0);
+}
+
+long long lrtTenths()
+{
+    const long long lrt = rtaMsNow() - gLoadMs;
+    return (lrt < 0 ? 0 : lrt) / 100;
 }
 
 // The game's clock in tenths (GetGameTime's sum, its tenths from the same reading), -1 outside a story game
@@ -195,7 +220,8 @@ void readRecords()
         Record& r = gRecord[gRecords];
         int est = 0, used = 0;
         // "V2 ..." (the personal bests' delta and flags with each split), else the first form
-        const bool v3 = line[0] == 'V' && line[1] == '3' && line[2] == ' ';
+        const bool v4 = line[0] == 'V' && line[1] == '4' && line[2] == ' ';
+        const bool v3 = v4 || (line[0] == 'V' && line[1] == '3' && line[2] == ' ');
         const bool v2 = v3 || (line[0] == 'V' && line[1] == '2' && line[2] == ' ');
         const char* from = v2 ? line + 3 : line;
         if (sscanf(from, "%u %lld %d %d%n", &r.playTime, &r.rtaMs, &est, &r.splits, &used) != 4) continue;
@@ -208,19 +234,29 @@ void readRecords()
             Split& sp = r.split[i];
             sp.delta = 0;
             sp.flags = 0;
-            if (v2) {
+            sp.deltaL = 0;
+            sp.flagsL = 0;
+            if (v4) {
+                ok = sscanf(p, " %d %lld %lld %lld %d %lld %lld %d%n", &sp.chapter, &sp.igt, &sp.rta, &sp.delta,
+                            &sp.flags, &sp.lrt, &sp.deltaL, &sp.flagsL, &n) == 8;
+            } else if (v2) {
                 ok = sscanf(p, " %d %lld %lld %lld %d%n", &sp.chapter, &sp.igt, &sp.rta, &sp.delta, &sp.flags, &n) == 5;
             } else {
                 ok = sscanf(p, " %d %lld %lld%n", &sp.chapter, &sp.igt, &sp.rta, &n) == 3;
             }
+            if (!v4) sp.lrt = sp.rta;  // before the LRT: no loadings known
             p += n;
         }
         r.hasRooms = false;
         if (ok && v3) {  // " R <count> <entry> <current> <rooms> [<room> <visits>]..."
             int n = 0;
             Rooms& rm = r.rooms;
-            if (sscanf(p, " R %d %lld %u %d%n", &rm.count, &rm.entry, &rm.current, &rm.rooms, &n) == 4 && rm.rooms >= 0
-                && rm.rooms <= kMaxRooms) {
+            rm.entryL = -1;
+            const bool got = v4 ? sscanf(p, " R %d %lld %lld %u %d%n", &rm.count, &rm.entry, &rm.entryL, &rm.current,
+                                         &rm.rooms, &n) == 5
+                                : sscanf(p, " R %d %lld %u %d%n", &rm.count, &rm.entry, &rm.current, &rm.rooms, &n) == 4;
+            if (rm.entryL < 0) rm.entryL = rm.entry;
+            if (got && rm.rooms >= 0 && rm.rooms <= kMaxRooms) {
                 p += n;
                 r.hasRooms = true;
                 for (int i = 0; i < rm.rooms && r.hasRooms; i++) {
@@ -231,6 +267,11 @@ void readRecords()
                     p += n;
                 }
             }
+        }
+        r.loadMs = 0;
+        if (ok && v4) {
+            const char* l = strstr(p, " L ");
+            if (l) sscanf(l, " L %lld", &r.loadMs);
         }
         if (ok) gRecords++;
     }
@@ -250,16 +291,19 @@ void writeRecords()
     }
     for (int i = 0; i < gRecords; i++) {
         const Record& r = gRecord[i];
-        fprintf(f, "%s %u %lld %d %d", r.hasRooms ? "V3" : "V2", r.playTime, r.rtaMs, r.estimated ? 1 : 0, r.splits);
+        fprintf(f, "V4 %u %lld %d %d", r.playTime, r.rtaMs, r.estimated ? 1 : 0, r.splits);
         for (int k = 0; k < r.splits; k++) {
             const Split& sp = r.split[k];
-            fprintf(f, " %d %lld %lld %lld %d", sp.chapter, sp.igt, sp.rta, sp.delta, sp.flags);
+            fprintf(f, " %d %lld %lld %lld %d %lld %lld %d", sp.chapter, sp.igt, sp.rta, sp.delta, sp.flags, sp.lrt,
+                    sp.deltaL, sp.flagsL);
         }
-        if (r.hasRooms) {
-            const Rooms& rm = r.rooms;
-            fprintf(f, " R %d %lld %u %d", rm.count, rm.entry, rm.current, rm.rooms);
-            for (int k = 0; k < rm.rooms; k++) fprintf(f, " %u %u", (unsigned) rm.room[k], (unsigned) rm.visits[k]);
+        const Rooms& rm = r.rooms;  // (always written in V4; an old line read without them has them from its start)
+        fprintf(f, " R %d %lld %lld %u %d", r.hasRooms ? rm.count : 0, rm.entry, rm.entryL, rm.current,
+                r.hasRooms ? rm.rooms : 0);
+        for (int k = 0; r.hasRooms && k < rm.rooms; k++) {
+            fprintf(f, " %u %u", (unsigned) rm.room[k], (unsigned) rm.visits[k]);
         }
+        fprintf(f, " L %lld", r.loadMs);
         fputc('\n', f);
     }
     fclose(f);
@@ -289,6 +333,7 @@ void keep(unsigned playTime)
     memcpy(r.split, gSplit, sizeof(Split) * gSplits);
     r.hasRooms = true;
     r.rooms = gRooms;
+    r.loadMs = gLoadMs;
     writeRecords();
 }
 
@@ -317,13 +362,16 @@ void pbPath(char* out, size_t size, const char* suffix)
     snprintf(out, size, "%s/speedrun_pb.txt%s", re4_data_dir(), suffix);
 }
 
-// speedrun_pb.txt: one best a line, "<difficulty> <split> <best total> <best segment>" (tenths, -1 none)
+// speedrun_pb.txt: one best a line, "<difficulty> <split> <best total> <best segment>" (tenths, -1 none) for RTA,
+// "L <difficulty> ..." for LRT
 void readPb()
 {
     if (gPbRead) return;
     gPbRead = true;
-    for (int d = 0; d < kDiffs; d++) {
-        for (int i = 0; i < kPbSplits; i++) gBestTotal[d][i] = gBestSegment[d][i] = -1;
+    for (int t = 0; t < 2; t++) {
+        for (int d = 0; d < kDiffs; d++) {
+            for (int i = 0; i < kPbSplits; i++) gBestTotal[t][d][i] = gBestSegment[t][d][i] = -1;
+        }
     }
     char file[512];
     pbPath(file, sizeof(file), "");
@@ -331,10 +379,13 @@ void readPb()
     if (!f) return;
     int d, i, n = 0;
     long long total, segment;
-    while (fscanf(f, "%d %d %lld %lld", &d, &i, &total, &segment) == 4) {
+    char line[256];
+    while (fgets(line, sizeof(line), f)) {
+        const int t = line[0] == 'L' ? 1 : 0;
+        if (sscanf(line + t, "%d %d %lld %lld", &d, &i, &total, &segment) != 4) continue;
         if (d >= 0 && d < kDiffs && i >= 0 && i < kPbSplits) {
-            gBestTotal[d][i] = total;
-            gBestSegment[d][i] = segment;
+            gBestTotal[t][d][i] = total;
+            gBestSegment[t][d][i] = segment;
             n++;
         }
     }
@@ -352,10 +403,12 @@ void writePb()
         re4_log("speedrun: %s not written", tmp);
         return;
     }
-    for (int d = 0; d < kDiffs; d++) {
-        for (int i = 0; i < kPbSplits; i++) {
-            if (gBestTotal[d][i] >= 0 || gBestSegment[d][i] >= 0) {
-                fprintf(f, "%d %d %lld %lld\n", d, i, gBestTotal[d][i], gBestSegment[d][i]);
+    for (int t = 0; t < 2; t++) {
+        for (int d = 0; d < kDiffs; d++) {
+            for (int i = 0; i < kPbSplits; i++) {
+                if (gBestTotal[t][d][i] >= 0 || gBestSegment[t][d][i] >= 0) {
+                    fprintf(f, "%s%d %d %lld %lld\n", t ? "L" : "", d, i, gBestTotal[t][d][i], gBestSegment[t][d][i]);
+                }
             }
         }
     }
@@ -363,48 +416,59 @@ void writePb()
     rename(tmp, file);
 }
 
-// A new split `s` (the last of gSplit): its difference to the best total there, and the bests it beats
+// One timing's comparison of a split: `value` the run's time at it, `segment` its part alone (-1 not known); the
+// delta to the best total and the flags (bit 0 compared, 1 a new best segment, 2 a new best total), the bests set
+bool compareOne(long long& bestTotal, long long& bestSegment, long long value, long long segment, long long& delta,
+                int& flags)
+{
+    delta = 0;
+    flags = 0;
+    if (bestTotal >= 0) {
+        delta = value - bestTotal;
+        flags |= 1;
+    }
+    if (segment >= 0 && (bestSegment < 0 || segment < bestSegment)) flags |= 2;
+    if (!(flags & 1) || delta < 0) flags |= 4;
+    if (gEstimated) {  // an estimated RTA compares, sets nothing
+        flags &= ~6;
+        return false;
+    }
+    if (flags & 2) bestSegment = segment;
+    if (flags & 4) bestTotal = value;
+    return (flags & 6) != 0;
+}
+
+// A new split `s` (the last of gSplit): its difference to the best total there, and the bests it beats, by RTA and LRT
 void comparePb(Split& s)
 {
     readPb();
-    s.delta = 0;
-    s.flags = 0;
+    s.delta = s.deltaL = 0;
+    s.flags = s.flagsL = 0;
     const int i = pbIndex(s.chapter);
     if (i < 0) return;
     const int d = difficulty();
-    if (gBestTotal[d][i] >= 0) {
-        s.delta = s.rta - gBestTotal[d][i];
-        s.flags |= 1;
-    }
     // the segment: from the split before it of this run, when that is the chapter just before (else none)
-    long long segment = -1;
+    long long segment = -1, segmentL = -1;
     if (gSplits == 1) {
-        if (i == 0) segment = s.rta;  // 1-1 from the new game's start
+        if (i == 0) {  // 1-1 from the new game's start
+            segment = s.rta;
+            segmentL = s.lrt;
+        }
     } else {
         const Split& before = gSplit[gSplits - 2];
         const int b = pbIndex(before.chapter);
         // the chapter just before; the end after Final (or 5-4)
-        if (b >= 0 && (b == i - 1 || (i == kPbSplits - 1 && b >= kPbSplits - 3))) segment = s.rta - before.rta;
+        if (b >= 0 && (b == i - 1 || (i == kPbSplits - 1 && b >= kPbSplits - 3))) {
+            segment = s.rta - before.rta;
+            segmentL = s.lrt - before.lrt;
+        }
     }
-    if (segment >= 0 && (gBestSegment[d][i] < 0 || segment < gBestSegment[d][i])) s.flags |= 2;
-    if (!(s.flags & 1) || s.delta < 0) s.flags |= 4;
-    if (gEstimated) {  // an estimated RTA compares, sets nothing
-        s.flags &= ~6;
-        return;
-    }
-    bool changed = false;
-    if (s.flags & 2) {
-        gBestSegment[d][i] = segment;
-        changed = true;
-    }
-    if (s.flags & 4) {
-        gBestTotal[d][i] = s.rta;
-        changed = true;
-    }
+    bool changed = compareOne(gBestTotal[0][d][i], gBestSegment[0][d][i], s.rta, segment, s.delta, s.flags);
+    changed |= compareOne(gBestTotal[1][d][i], gBestSegment[1][d][i], s.lrt, segmentL, s.deltaL, s.flagsL);
     if (changed) {
         writePb();
-        re4_log("speedrun: personal best, difficulty %d split %d: total %lld, segment %lld tenths", d, i,
-                gBestTotal[d][i], gBestSegment[d][i]);
+        re4_log("speedrun: personal best, difficulty %d split %d: RTA %lld/%lld, LRT %lld/%lld tenths", d, i,
+                gBestTotal[0][d][i], gBestSegment[0][d][i], gBestTotal[1][d][i], gBestSegment[1][d][i]);
     }
 }
 
@@ -414,6 +478,7 @@ void roomPbPath(char* out, size_t size, const char* suffix)
 }
 
 // speedrun_pb_rooms.txt: "<difficulty> <room_id> <visit> <best total> <best time in the room>" a line (tenths, -1 none)
+// for RTA, "L <difficulty> ..." for LRT
 void readRoomPb()
 {
     if (gRoomPbRead) return;
@@ -425,9 +490,12 @@ void readRoomPb()
     int d;
     unsigned room, visit;
     long long total, inRoom;
-    while (fscanf(f, "%d %u %u %lld %lld", &d, &room, &visit, &total, &inRoom) == 5) {
+    char line[256];
+    while (fgets(line, sizeof(line), f)) {
+        const unsigned t = line[0] == 'L' ? 1 : 0;
+        if (sscanf(line + t, "%d %u %u %lld %lld", &d, &room, &visit, &total, &inRoom) != 5) continue;
         if (d >= 0 && d < kDiffs && room < 0x10000 && visit > 0 && visit < 256) {
-            roomBestSet((unsigned) d << 24 | room << 8 | visit, total, inRoom);
+            roomBestSet(t << 26 | (unsigned) d << 24 | room << 8 | visit, total, inRoom);
         }
     }
     fclose(f);
@@ -446,7 +514,8 @@ void writeRoomPb()
     }
     for (int i = 0; i < gRoomBests; i++) {
         const RoomBest& e = gRoomBest[i];
-        fprintf(f, "%u %u %u %lld %lld\n", e.key >> 24, (e.key >> 8) & 0xFFFF, e.key & 0xFF, e.total, e.inRoom);
+        fprintf(f, "%s%u %u %u %lld %lld\n", (e.key >> 26) ? "L" : "", (e.key >> 24) & 3, (e.key >> 8) & 0xFFFF,
+                e.key & 0xFF, e.total, e.inRoom);
     }
     fclose(f);
     rename(tmp, file);
@@ -457,6 +526,7 @@ void roomsStart(long long entryTenths)
 {
     memset(&gRooms, 0, sizeof(gRooms));
     gRooms.entry = entryTenths;
+    gRooms.entryL = lrtTenths();
     gRooms.current = pG->room_id;
     gRoomRingCount = 0;
 }
@@ -479,32 +549,28 @@ void roomSplit(unsigned from)
     s.visit = at >= 0 ? gRooms.visits[at] : 1;
     s.igt = igtTenths();
     s.rta = rtaMsNow() / 100;
-    s.delta = 0;
-    s.flags = 0;
-    const long long inRoom = s.rta - gRooms.entry;
+    s.lrt = lrtTenths();
     readRoomPb();
-    const unsigned key = (unsigned) difficulty() << 24 | from << 8 | s.visit;
-    const int at2 = roomBestLower(key);
-    const bool known = at2 < gRoomBests && gRoomBest[at2].key == key;
-    const long long bestTotal = known ? gRoomBest[at2].total : -1;
-    const long long bestIn = known ? gRoomBest[at2].inRoom : -1;
-    if (bestTotal >= 0) {
-        s.delta = s.rta - bestTotal;
-        s.flags |= 1;
+    bool changed = false;
+    for (unsigned t = 0; t < 2; t++) {
+        const unsigned key = t << 26 | (unsigned) difficulty() << 24 | from << 8 | s.visit;
+        const int at2 = roomBestLower(key);
+        const bool known = at2 < gRoomBests && gRoomBest[at2].key == key;
+        long long bestTotal = known ? gRoomBest[at2].total : -1, bestIn = known ? gRoomBest[at2].inRoom : -1;
+        const long long value = t ? s.lrt : s.rta, inRoom = value - (t ? gRooms.entryL : gRooms.entry);
+        if (compareOne(bestTotal, bestIn, value, inRoom >= 0 ? inRoom : -1, t ? s.deltaL : s.delta,
+                       t ? s.flagsL : s.flags)) {
+            roomBestSet(key, bestTotal, bestIn);
+            changed = true;
+        }
     }
-    if (inRoom >= 0 && (bestIn < 0 || inRoom < bestIn)) s.flags |= 2;
-    if (bestTotal < 0 || s.delta < 0) s.flags |= 4;
-    if (gEstimated) {
-        s.flags &= ~6;
-    } else if (s.flags & 6) {
-        roomBestSet(key, (s.flags & 4) ? s.rta : bestTotal, (s.flags & 2) ? inRoom : bestIn);
-        writeRoomPb();
-    }
+    if (changed) writeRoomPb();
     memmove(&gRoomRing[1], &gRoomRing[0], sizeof(RoomSplit) * (kRoomRing - 1));
     gRoomRing[0] = s;
     if (gRoomRingCount < kRoomRing) gRoomRingCount++;
     gRooms.count++;
     gRooms.entry = s.rta;
+    gRooms.entryL = s.lrt;
 }
 
 }  // namespace
@@ -527,12 +593,14 @@ void re4_speedrun_event(int kind, int value)
         }
         if (pG->play_time == 0) {
             gRtaMs = 0;
+            gLoadMs = 0;
             gSplits = 0;
             gEstimated = false;
             roomsStart(0);
             re4_log("speedrun: a new run");
         } else if (found) {
             gRtaMs = found->rtaMs;
+            gLoadMs = found->loadMs;
             gSplits = found->splits;
             memcpy(gSplit, found->split, sizeof(Split) * gSplits);
             gEstimated = found->estimated;
@@ -546,17 +614,21 @@ void re4_speedrun_event(int kind, int value)
             re4_log("speedrun: a save of play time %u: RTA %lld ms, %d splits", pG->play_time, gRtaMs, gSplits);
         } else {
             gRtaMs = (long long) pG->play_time * 1000;
+            gLoadMs = 0;
             gSplits = 0;
             gEstimated = true;
             roomsStart(gRtaMs / 100);
             re4_log("speedrun: a save of play time %u without a line: RTA from its IGT", pG->play_time);
         }
         startClock();
+        gLastTick = 0;
+        gWasLoading = false;
     } else if ((kind == 1 || kind == 2) && gRun && !gFinished && gSplits < kMaxSplits) {
         Split& s = gSplit[gSplits++];
         s.chapter = kind == 2 ? kEnd : value;
         s.igt = igtTenths();
         s.rta = rtaMsNow() / 100;
+        s.lrt = lrtTenths();
         comparePb(s);
         re4_log("speedrun: split %d (%s %d): IGT %lld, RTA %lld tenths", gSplits, kind == 2 ? "end" : "chapter", value,
                 s.igt, s.rta);
@@ -603,7 +675,34 @@ void re4_speedrun_hold(int on)
     } else if (!on && gHeld) {
         gHeld = false;
         if (gRun) startClock();
+        gLastTick = 0;  // the time held is no loading
     }
+}
+
+// core_api.cpp frameHook, once a game frame after the app's hold (the game's thread): the LRT's loadings
+void re4_speedrun_tick(void)
+{
+    if (!pG) return;
+    std::lock_guard<std::mutex> l(gLock);
+    const long long now = nowMs();
+    if (!gRun || gHeld || gFinished || gSince < 0 || gLastTick == 0) {
+        gLastTick = now;
+        gWasLoading = false;
+        return;
+    }
+    const long long gap = now - gLastTick;
+    gLastTick = now;
+    if (gap <= 0) return;
+    // the init steps of a game, a stage or a room, a block the game waits for
+    const bool loading = pG->Rno0 <= 2 || Block.stopFlagSet != 0;
+    long long load = 0;
+    if (loading || gWasLoading) {
+        load = gap;
+    } else if (gap > 150) {  // a frame far longer than one (a read that held the game's thread): beyond a frame
+        load = gap - 34;
+    }
+    gLoadMs += load;
+    gWasLoading = loading;
 }
 
 // The app's commands (core_api.cpp re4_core_cheat_action), any thread:
@@ -615,25 +714,26 @@ int re4_speedrun_command(int what)
     std::lock_guard<std::mutex> l(gLock);
     // the personal bests, also without a run: 0x30000 + difficulty << 6 + split << 1 + 0 the best total, + 1 the best
     // segment (tenths, -1 none); 0x30200 + difficulty clears that difficulty's (4: all of them), 1 done
-    if (what >= 0x30000 && what < 0x30000 + (kDiffs << 6)) {
+    // (+ 0x800: the LRT's bests, here and for the rooms' count; 0x140000.. the LRT's room bests)
+    if ((what >= 0x30000 && what < 0x30000 + (kDiffs << 6)) || (what >= 0x30800 && what < 0x30800 + (kDiffs << 6))) {
         readPb();
-        const int d = (what >> 6) & 3, i = (what >> 1) & 31;
+        const int t = what >= 0x30800, d = (what >> 6) & 3, i = (what >> 1) & 31;
         if (i >= kPbSplits) return -1;
-        return (int) ((what & 1) ? gBestSegment[d][i] : gBestTotal[d][i]);
+        return (int) ((what & 1) ? gBestSegment[t][d][i] : gBestTotal[t][d][i]);
     }
     // the room bests: 0x30300 + difficulty: how many; 0x100000 + difficulty << 16 + index << 2 + 0 room_id << 8 |
     // visit, + 1 the best total, + 2 the best time in the room (in the order of room and visit)
-    if (what >= 0x30300 && what < 0x30300 + kDiffs) {
+    if ((what >= 0x30300 && what < 0x30300 + kDiffs) || (what >= 0x30B00 && what < 0x30B00 + kDiffs)) {
         readRoomPb();
-        const unsigned d = what - 0x30300;
-        return roomBestLower((d + 1) << 24) - roomBestLower(d << 24);
+        const unsigned t = what >= 0x30B00, d = (what & 0xFF);
+        return roomBestLower(t << 26 | (d + 1) << 24) - roomBestLower(t << 26 | d << 24);
     }
-    if (what >= 0x100000 && what < 0x100000 + (kDiffs << 16)) {
+    if (what >= 0x100000 && what < 0x100000 + (2 << 18)) {
         readRoomPb();
-        const unsigned d = (what >> 16) & 3;
+        const unsigned t = (what >> 18) & 1, d = (what >> 16) & 3;
         const int index = (what & 0xFFFF) >> 2, field = what & 3;
-        const int at = roomBestLower(d << 24) + index;
-        if (at >= roomBestLower((d + 1) << 24)) return -1;
+        const int at = roomBestLower(t << 26 | d << 24) + index;
+        if (at >= roomBestLower(t << 26 | (d + 1) << 24)) return -1;
         const RoomBest& e = gRoomBest[at];
         return field == 0 ? (int) (e.key & 0xFFFFFF) : (int) (field == 1 ? e.total : e.inRoom);
     }
@@ -643,10 +743,13 @@ int re4_speedrun_command(int what)
         const int d = what - 0x30200;
         for (int k = 0; k < kDiffs; k++) {
             if (d != kDiffs && k != d) continue;
-            for (int i = 0; i < kPbSplits; i++) gBestTotal[k][i] = gBestSegment[k][i] = -1;
-            const int from = roomBestLower((unsigned) k << 24), to = roomBestLower((unsigned) (k + 1) << 24);
-            memmove(&gRoomBest[from], &gRoomBest[to], sizeof(RoomBest) * (gRoomBests - to));
-            gRoomBests -= to - from;
+            for (unsigned t = 0; t < 2; t++) {
+                for (int i = 0; i < kPbSplits; i++) gBestTotal[t][k][i] = gBestSegment[t][k][i] = -1;
+                const int from = roomBestLower(t << 26 | (unsigned) k << 24);
+                const int to = roomBestLower(t << 26 | (unsigned) (k + 1) << 24);
+                memmove(&gRoomBest[from], &gRoomBest[to], sizeof(RoomBest) * (gRoomBests - to));
+                gRoomBests -= to - from;
+            }
         }
         writePb();
         writeRoomPb();
@@ -661,6 +764,14 @@ int re4_speedrun_command(int what)
     }
     case 28:
         return (int) (rtaMsNow() / 100);
+    case 33:  // LRT tenths
+        return (int) lrtTenths();
+    case 34: {  // LRT tenths when the chapter now began (as 32)
+        const int now = pG ? pG->chapter : 0;
+        if (now == 0) return 0;
+        if (gSplits > 0 && (gSplit[gSplits - 1].chapter == now - 1 || gFinished)) return (int) gSplit[gSplits - 1].lrt;
+        return -1;
+    }
     case 30:  // the room splits so far
         return gRooms.count;
     case 31: {  // the chapter now (chapter << 8 | section, 255 << 8 after the story's end) for the panel's top line
@@ -683,10 +794,25 @@ int re4_speedrun_command(int what)
         if (gFinished) flags |= 2;
         if (gEstimated) flags |= 4;
         if (!gFinished && !re4_instant_clock_paused() && !gHeld) flags |= 8;
+        if (gSince >= 0 && !gWasLoading) flags |= 16;  // LRT runs (not in a loading)
         return flags;
     }
     default:
         break;
+    }
+    // the LRT of the chapter splits (0x20400 + split << 2 + 0 LRT, 1 its delta << 3 | flags) and of the newest room
+    // splits (0x20C00 + i << 2 + the same)
+    if ((what >= 0x20400 && what < 0x20400 + (kMaxSplits << 2)) || (what >= 0x20C00 && what < 0x20C00 + (kRoomRing << 2))) {
+        const bool room = what >= 0x20C00;
+        const int i = (what - (room ? 0x20C00 : 0x20400)) >> 2, field = what & 3;
+        if (i >= (room ? gRoomRingCount : gSplits)) return -1;
+        const long long lrt = room ? gRoomRing[i].lrt : gSplit[i].lrt;
+        long long dl = room ? gRoomRing[i].deltaL : gSplit[i].deltaL;
+        const int fl = room ? gRoomRing[i].flagsL : gSplit[i].flagsL;
+        if (field == 0) return (int) lrt;
+        if (field != 1) return -1;
+        dl = dl > 0x0FFFFFFF ? 0x0FFFFFFF : dl < -0x0FFFFFFF ? -0x0FFFFFFF : dl;
+        return (int) (dl * 8) | (fl & 7);
     }
     // the newest room splits: 0x20800 + i << 2 (0 the newest) + 0 room_id << 8 | visit, 1 IGT, 2 RTA, 3 delta << 3 | flags
     if (what >= 0x20800 && what < 0x20800 + (kRoomRing << 2)) {

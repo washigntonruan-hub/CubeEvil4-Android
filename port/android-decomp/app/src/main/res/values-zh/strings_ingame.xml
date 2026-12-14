@@ -591,6 +591,10 @@
     <string name="ingame_speedrun_splits_chapter">按章节</string>
     <string name="ingame_speedrun_splits_room">按房间</string>
     <string name="ingame_speedrun_splits_help">分段方式：按章节（1-1 到 END）或按房间（每次换房间时记一个分段：门、电梯、事件；以离开的房间命名，第二次为 r101#2）。两种都会记录，也都有个人最佳；这里只选择显示哪一种。</string>
+    <string name="ingame_speedrun_timing">记录依据</string>
+    <string name="ingame_speedrun_timing_lrt">LRT（不含读取）</string>
+    <string name="ingame_pb_by_rta">RTA（真实时间）</string>
+    <string name="ingame_speedrun_timing_help">记录依据：RTA 为真实时间，LRT 为去除读取时间的真实时间（游戏的初始化步骤、等待的数据块、被读取严重拖慢的帧），这样较慢的手机不会因存储速度吃亏。面板同时显示两者；所选的显示得更大，分段差值和个人最佳以它为准。每个分段都会保存两者。</string>
     <string name="ingame_pb_rooms">房间（%1$d）</string>
     <string name="ingame_pb_room_columns">房间 · 最佳总时间 · 房间内最佳时间</string>
     <string name="ingame_pb_title">个人最佳</string>

@@ -322,6 +322,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String SPEEDRUN = "speedrun";
   /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
   static final String SPEEDRUN_SPLITS = "speedrunSplits";
+  /** (fork mod) the speedrun mode's "Records by" (GAME_PREFS): 0 RTA, 1 LRT (the loadings removed). */
+  static final String SPEEDRUN_TIMING = "speedrunTiming";
   /** (fork mod) the speedrun panel's place, fractions of the room around it (-1: the top left). */
   static final String SPEEDRUN_PANEL_X = "speedrunPanelX", SPEEDRUN_PANEL_Y = "speedrunPanelY";
   /** (fork mod) the panel's look (GAME_PREFS): size 70..150 % (100), the background's transparency 0..100 % (40), the
@@ -448,11 +450,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private String daText = "";
   /** (fork mod) the speedrun mode as last read (updateDaCounter): IGT and RTA in tenths (-1: no run), the flags, when
    *  they were read (uptime ms), the splits' lines (newest last) and how many the core had. */
-  private long runIgt = -1, runRta = -1, runReadAt;
+  private long runIgt = -1, runRta = -1, runLrt = -1, runReadAt;
   private int runFlags, runSplitCount = -1, runRoomCount = -1;
   /** (fork mod) the panel's top line: the chapter now (chapter << 8 | section, -1 not known) and the RTA tenths when it
    *  began (-1 not known). */
   private int runChapter = -1, runChapterStart = -1;
+  /** (fork mod) the splits and the chapter's time by LRT ("Records by"), else by RTA. */
+  private boolean runLrtTiming;
   /** (fork mod) the speedrun mode's LiveSplit-like panel (SpeedrunPanel), above the touch controls; it moves in the
    *  touch editor and keeps its place (GAME_PREFS SPEEDRUN_PANEL_X / _Y, fractions). */
   private SpeedrunPanel speedrunPanel;
@@ -1180,42 +1184,54 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     }
     runIgt = igt;
     runRta = rta;
+    runLrt = Math.max(0, CoreBridge.cheatAction(InfoHud.SPEEDRUN_LRT));
+    runLrtTiming = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_TIMING, 0) == 1;
     runFlags = flags;
     runChapter = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER);
-    runChapterStart = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER_START);
+    runChapterStart = CoreBridge.cheatAction(runLrtTiming ? InfoHud.SPEEDRUN_CHAPTER_START_LRT
+        : InfoHud.SPEEDRUN_CHAPTER_START);
     final boolean byRoom = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_SPLITS, 0) == 1;
     if (byRoom) {
       // (fork mod, room splits) the newest three of the core's room splits, the oldest of them first
       final int count = CoreBridge.cheatAction(InfoHud.SPEEDRUN_ROOM_COUNT);
-      if (count != runRoomCount || runSplitCount != -2) {
+      if (count != runRoomCount || runSplitCount != -2 || runListLrt != runLrtTiming) {
         runSplits.clear();
         for (int i = Math.min(3, Math.max(count, 0)) - 1; i >= 0; i--) {
           final int base = InfoHud.SPEEDRUN_ROOM_SPLIT + (i << 2), code = CoreBridge.cheatAction(base);
-          if (code >= 0) runSplits.add(splitLine(InfoHud.roomName(code), base));
+          if (code >= 0) runSplits.add(splitLine(InfoHud.roomName(code), base, InfoHud.SPEEDRUN_ROOM_LRT + (i << 2)));
         }
         runRoomCount = count;
         runSplitCount = -2;  // the list holds rooms
+        runListLrt = runLrtTiming;
       }
       return;
     }
     final int count = (flags >> 8) & 0xFF;
-    if (count != runSplitCount) {  // a new split, or a load with others: all of them again
+    if (count != runSplitCount || runListLrt != runLrtTiming) {  // a new split, a load, the timing: all of them again
       runSplits.clear();
       for (int i = 0; i < count; i++) {
         final int base = InfoHud.SPEEDRUN_SPLIT + (i << 2);
-        runSplits.add(splitLine(InfoHud.splitName(CoreBridge.cheatAction(base)), base));
+        runSplits.add(splitLine(InfoHud.splitName(CoreBridge.cheatAction(base)), base, InfoHud.SPEEDRUN_SPLIT_LRT + (i << 2)));
       }
       runSplitCount = count;
+      runListLrt = runLrtTiming;
       runRoomCount = -1;
     }
   }
 
   /** (fork mod) A split's line: its name, IGT | RTA, and the difference to the best total there (personal bests):
    *  ahead green, behind red, a new best segment gold. `base` is its first field's command. */
-  private CharSequence splitLine(String name, int base) {
+  private CharSequence splitLine(String name, int base, int lrtBase) {
+    if (runLrtTiming) {  // its LRT and the difference by LRT
+      final int pb = CoreBridge.cheatAction(lrtBase + 1);
+      return SpeedrunPanel.line(name, Math.max(0, CoreBridge.cheatAction(lrtBase)), pb & 7, pb >> 3);
+    }
     final int pb = CoreBridge.cheatAction(base + 3);
     return SpeedrunPanel.line(name, Math.max(0, CoreBridge.cheatAction(base + 2)), pb & 7, pb >> 3);
   }
+
+  /** (fork mod) the timing the split list was read with. */
+  private boolean runListLrt;
 
   /** (fork mod) whether the speedrun panel may show: as the top left texts, and also while the touch editor is open
    *  (there it is dragged to its place). */
@@ -1281,11 +1297,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     if (run) {
       final long since = (SystemClock.uptimeMillis() - runReadAt) / 100;
       final long igt = runIgt + ((runFlags & 8) != 0 ? since : 0), rta = runRta + ((runFlags & 1) != 0 ? since : 0);
+      final long lrt = runLrt + ((runFlags & 16) != 0 ? since : 0);
       final String chapter = runChapter < 0 ? "" : InfoHud.splitName(runChapter);
-      final long chapterTime = runChapterStart < 0 ? -1 : Math.max(0, rta - runChapterStart);
+      final long chapterTime = runChapterStart < 0 ? -1 : Math.max(0, (runLrtTiming ? lrt : rta) - runChapterStart);
       final java.util.List<CharSequence> last =
           runSplits.subList(Math.max(0, runSplits.size() - 3), runSplits.size());
-      speedrunPanel.setText(SpeedrunPanel.text(chapter, chapterTime, last, igt, rta, (runFlags & 4) != 0));
+      speedrunPanel.setText(SpeedrunPanel.text(chapter, chapterTime, last, igt, rta, lrt, runLrtTiming,
+          (runFlags & 4) != 0));
       speedrunPanel.setVisibility(View.VISIBLE);
     } else if (on && touchEditing && menuSupported && resumed) {
       // the editor without a run: a sample, so the panel can be placed
@@ -1293,7 +1311,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sample.add(SpeedrunPanel.line("r100", 1205, 1 | 4, -21));
       sample.add(SpeedrunPanel.line("r101", 2508, 1, 14));
       sample.add(SpeedrunPanel.line("r102", 3044, 1 | 2 | 4, -6));
-      speedrunPanel.setText(SpeedrunPanel.text("1-1", 1346, sample, 3044, 3061, false));
+      speedrunPanel.setText(SpeedrunPanel.text("1-1", 1346, sample, 3044, 3061, 2987,
+          getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_TIMING, 0) == 1, false));
       speedrunPanel.setVisibility(View.VISIBLE);
     } else {
       speedrunPanel.setVisibility(View.GONE);
@@ -2072,6 +2091,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(SPEEDRUN_PANEL_SIZE, size)
           .putInt(SPEEDRUN_PANEL_BOX, box).putInt(SPEEDRUN_PANEL_TEXT, text).apply();
       lookSpeedrunPanel();
+    }
+
+    @Override public void speedrunTimingChanged(int timing) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(SPEEDRUN_TIMING, timing).apply();
+      Log.i(TAG, "speedrun records by " + (timing == 1 ? "LRT" : "RTA"));
+      updateDaCounter();
     }
 
     @Override public void speedrunSplitsChanged(int division) {
