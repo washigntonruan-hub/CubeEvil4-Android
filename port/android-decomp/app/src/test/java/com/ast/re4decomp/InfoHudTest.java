@@ -29,6 +29,12 @@ public class InfoHudTest {
     TestLooper.stopAnimations("left running before " + getClass().getSimpleName());
   }
 
+  @Test public void enemyCounterText() {  // fork mod: runtime/health_bars.cpp's alive | total << 16
+    assertEquals("ENEMIES 4/7", InfoHud.enemyCounter(4 | 7 << 16));
+    assertEquals("ENEMIES 0/0", InfoHud.enemyCounter(0));
+    assertEquals("", InfoHud.enemyCounter(-1));
+  }
+
   @Test public void roomSplitNames() {  // fork mod: runtime/speedrun.cpp's room_id << 8 | visit
     assertEquals("r101", InfoHud.roomName(0x0101 << 8 | 1));
     assertEquals("r101#2", InfoHud.roomName(0x0101 << 8 | 2));

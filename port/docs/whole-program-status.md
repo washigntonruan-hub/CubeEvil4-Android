@@ -22368,3 +22368,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `V4`-Zeilen mit `L <ms>` in `speedrun.txt`, ältere Zeilen werden gelesen). App: „Bestzeiten nach“ RTA/LRT, Befehle
   33/34, `0x20400..`, `0x20C00..`, `+0x800`, `+1 << 18`. In der Cloud mit einem Host-Test der Logik geprüft (Ladezeit,
   Halten, Speichern/Laden, alte Zeilen, Bestzeiten); nicht auf dem Gerät geprüft.
+- **Gegnerzähler** (14.12.2026, Branch `mod/enemy-counter`, `runtime/health_bars.cpp`): „ENEMIES lebend/bisher“ im
+  Raum, je Spielbild auf dem Spiel-Thread gezählt (die Gegner der Lebensbalken), bisher = lebend + seit Raumbeginn
+  getötet (`c_kill_cnt`), nie weniger. Befehl 35, Text hinter der Schwierigkeitsanzeige. Nicht auf dem Gerät geprüft.

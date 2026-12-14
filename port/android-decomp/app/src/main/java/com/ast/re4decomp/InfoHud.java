@@ -115,6 +115,15 @@ final class InfoHud {
     return (code >> 8) + "-" + (code & 0xFF);
   }
 
+  /** (fork mod) the enemy counter's command (runtime/health_bars.cpp): alive | total << 16, -1 outside a game. */
+  static final int ENEMY_COUNTER_COMMAND = 35;
+
+  /** (fork mod) "ENEMIES 4/7": alive in the room now / the room's so far; "" outside a game or from a core without it. */
+  static String enemyCounter(int status) {
+    if (status < 0) return "";
+    return String.format(Locale.ROOT, "ENEMIES %d/%d", status & 0xFFFF, (status >> 16) & 0x7FFF);
+  }
+
   /** (fork mod) "RANK 5 (5500) · KILLS 12" from the command 26's answer; "" outside a game or from a core without it
    *  (below 0). */
   static String daCounter(int status) {

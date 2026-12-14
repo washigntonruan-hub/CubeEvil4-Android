@@ -951,10 +951,53 @@ bool re4_hb_enemy(const cEm* e)
 
 extern "C" void re4_aim_sight_frame(void);  // runtime/laser_colour.cpp (1.2.3)
 
+// (fork mod, 14.12.2026, wish of the fork's owner) The enemy counter for the app's text ("ENEMIES 4/7"): the enemies
+// alive in the room now (the health bars' enemies: listed ids, alive, hp above 0, not the merchant's figure) and how
+// many the room had so far (alive now plus the ones killed since the room began, pG->c_kill_cnt, never fewer than
+// before: one that leaves without dying stays counted). Counted once a game frame on the game's thread (the enemy
+// array changes with the room); the app reads the result from any thread (core_api.cpp, cheat command 35).
+namespace {
+std::atomic<int> gEnemyStatus(-1);  // alive | total << 16, -1 outside a game
+unsigned gEnemyRoom;
+unsigned gEnemyKillsAtEntry;
+int gEnemyTotal;
+}  // namespace
+
+static void enemyCountFrame()
+{
+    if (!pG || !pPL || StaFlagChk(pG, STA_TITLE)) {
+        gEnemyStatus.store(-1, std::memory_order_relaxed);
+        gEnemyRoom = 0;
+        return;
+    }
+    const unsigned kills = pG->c_kill_cnt;
+    if (pG->room_id != gEnemyRoom) {  // a new room: its count starts again
+        gEnemyRoom = pG->room_id;
+        gEnemyKillsAtEntry = kills;
+        gEnemyTotal = 0;
+    }
+    if (kills < gEnemyKillsAtEntry) gEnemyKillsAtEntry = kills;  // the chapter's end cleared the count
+    int alive = 0;
+    for (u32 i = 0; i < EmMgr.getArrayNum(); i++) {
+        cEm* e = EmMgr.fastAt(i);
+        if (e && e->isAlive() && listed(e->id) && e->hp > 0 && !traderForm(e)) alive++;
+    }
+    const int total = alive + (int) (kills - gEnemyKillsAtEntry);
+    if (total > gEnemyTotal) gEnemyTotal = total;
+    const int a = alive > 0x7FFF ? 0x7FFF : alive, t = gEnemyTotal > 0x7FFF ? 0x7FFF : gEnemyTotal;
+    gEnemyStatus.store(a | t << 16, std::memory_order_relaxed);
+}
+
+extern "C" int re4_enemy_count_status(void)
+{
+    return gEnemyStatus.load(std::memory_order_relaxed);
+}
+
 // Patch 0238 declares it at block scope in game.cpp (C++ linkage there); also the aim sight's crosshair (1.2.3), drawn
 // in the same table after the frame's laser sight was set up
 void re4_health_bars_call()
 {
     re4_aim_sight_frame();
     re4_health_bars();
+    enemyCountFrame();  // (fork mod) the enemy counter
 }

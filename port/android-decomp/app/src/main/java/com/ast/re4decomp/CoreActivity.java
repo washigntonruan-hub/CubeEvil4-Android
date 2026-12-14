@@ -318,6 +318,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String NECK_BREAK = "neckBreak";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
   static final String DA_COUNTER = "daCounter";
+  /** (fork mod) the enemy counter (GAME_PREFS; updateDaCounter, runtime/health_bars.cpp): off by default. */
+  static final String ENEMY_COUNTER = "enemyCounter";
   /** (fork mod) "Speedrun mode" (GAME_PREFS; updateDaCounter, runtime/speedrun.cpp): off by default. */
   static final String SPEEDRUN = "speedrun";
   /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
@@ -1149,9 +1151,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
    */
   private void updateDaCounter() {
     if (daView == null) return;
-    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DA_COUNTER, false);
-    final boolean shown = on && menuSupported && resumed && menu == null && !touchEditing && !recording;
-    final String now = shown ? InfoHud.daCounter(CoreBridge.cheatAction(InfoHud.DA_COUNTER_COMMAND)) : "";
+    final SharedPreferences g = getSharedPreferences(GAME_PREFS, MODE_PRIVATE);
+    final boolean on = g.getBoolean(DA_COUNTER, false), enemies = g.getBoolean(ENEMY_COUNTER, false);
+    final boolean base = menuSupported && resumed && menu == null && !touchEditing && !recording;
+    final String da = on && base ? InfoHud.daCounter(CoreBridge.cheatAction(InfoHud.DA_COUNTER_COMMAND)) : "";
+    // (fork mod) the enemy counter after it on the same line: "ENEMIES 4/7"
+    final String foes = enemies && base ? InfoHud.enemyCounter(CoreBridge.cheatAction(InfoHud.ENEMY_COUNTER_COMMAND)) : "";
+    final String now = da.isEmpty() ? foes : foes.isEmpty() ? da : da + InfoHud.GAP + foes;
     final boolean changed = !now.equals(daText);
     daText = now;
     if (changed && fpsPlace != 0) showHud();  // the HUD's line with (or without) it now
@@ -2111,6 +2117,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void speedrunChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(SPEEDRUN, on).apply();
       Log.i(TAG, "speedrun mode " + (on ? "on" : "off"));
+      updateDaCounter();
+    }
+
+    @Override public void enemyCounterChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(ENEMY_COUNTER, on).apply();
+      Log.i(TAG, "enemy counter " + (on ? "on" : "off"));
       updateDaCounter();
     }
 

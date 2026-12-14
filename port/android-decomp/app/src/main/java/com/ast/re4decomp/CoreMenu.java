@@ -198,6 +198,8 @@ final class CoreMenu extends Dialog {
     default void stackKindsChanged(int[] values) {}
     /** The difficulty counter (fork mod, ENEMIES AND WORLD under "Bloody mode"; CoreActivity.DA_COUNTER holds it). */
     default void daCounterChanged(boolean on) {}
+    /** (fork mod) the enemy counter beside the difficulty counter (CoreActivity.ENEMY_COUNTER holds it). */
+    default void enemyCounterChanged(boolean on) {}
     /** (fork mod) "Speedrun mode" beside the difficulty counter (CoreActivity.SPEEDRUN holds it). */
     default void speedrunChanged(boolean on) {}
     /** (fork mod) the speedrun mode's "Split division": 0 by chapter, 1 by room (CoreActivity.SPEEDRUN_SPLITS). */
@@ -2993,6 +2995,10 @@ final class CoreMenu extends Dialog {
     toggle(counter, R.string.ingame_speedrun, game.getBoolean(CoreActivity.SPEEDRUN, false),
         on -> host.speedrunChanged(on));
     // (fork mod) the splits by chapter (1-1 .. END) or by room (each door): a row of its own just below
+    // (fork mod) the enemy counter: the enemies alive in the room and how many it had so far, after the counter's text
+    MenuLayout.Buttons foes = cheatRow(advanced);
+    toggle(foes, R.string.ingame_enemy_counter, game.getBoolean(CoreActivity.ENEMY_COUNTER, false),
+        on -> host.enemyCounterChanged(on));
     MenuLayout.Buttons division = cheatRow(advanced);
     selector(division, R.string.ingame_speedrun_splits, new String[] {s(R.string.ingame_speedrun_splits_chapter),
         s(R.string.ingame_speedrun_splits_room)}, game.getInt(CoreActivity.SPEEDRUN_SPLITS, 0) == 1 ? 1 : 0, 0,
@@ -3026,6 +3032,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_bloody_help);
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_da_counter_help);
+    help(R.string.ingame_enemy_counter_help);
     help(R.string.ingame_speedrun_help);
     help(R.string.ingame_speedrun_panel_help);
     help(R.string.ingame_speedrun_splits_help);
