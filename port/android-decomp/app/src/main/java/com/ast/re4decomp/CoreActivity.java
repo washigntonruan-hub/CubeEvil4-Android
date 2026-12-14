@@ -322,6 +322,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String SPEEDRUN = "speedrun";
   /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
   static final String SPEEDRUN_SPLITS = "speedrunSplits";
+  /** (fork mod) the speedrun panel's place, fractions of the room around it (-1: the top left). */
+  static final String SPEEDRUN_PANEL_X = "speedrunPanelX", SPEEDRUN_PANEL_Y = "speedrunPanelY";
   /** The cheat "Bloody mode" (1.1.3, GAME_PREFS; CoreBridge.setBloody, patch 0258): off by default. */
   static final String BLOODY = "bloodyMode";
   /** "More enemies" (1.1.0, GAME_PREFS; CoreBridge.setMoreEnemies): its seed, 0 off. */
@@ -444,9 +446,15 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
    *  they were read (uptime ms), the splits' lines (newest last) and how many the core had. */
   private long runIgt = -1, runRta = -1, runReadAt;
   private int runFlags, runSplitCount = -1, runRoomCount = -1;
+  /** (fork mod) the panel's top line: the chapter now (chapter << 8 | section, -1 not known) and the RTA tenths when it
+   *  began (-1 not known). */
+  private int runChapter = -1, runChapterStart = -1;
+  /** (fork mod) the speedrun mode's LiveSplit-like panel (SpeedrunPanel), above the touch controls; it moves in the
+   *  touch editor and keeps its place (GAME_PREFS SPEEDRUN_PANEL_X / _Y, fractions). */
+  private SpeedrunPanel speedrunPanel;
   private final java.util.ArrayList<CharSequence> runSplits = new java.util.ArrayList<>();
   /** (fork mod) the top left line's top margin from the screen's insets (daView), before a HUD at the top left. */
-  private int daInsetTop;
+  private int daInsetTop, daInsetLeft;
   /** (fork mod) the clocks' tenths between two reads: the text again every 100 ms while a run shows. */
   private final Runnable speedrunTick = new Runnable() {
     @Override public void run() {
@@ -686,6 +694,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
           false);
       final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) daView.getLayoutParams();
       daInsetTop = at[1];
+      daInsetLeft = at[0];
+      placeSpeedrunPanel();
       if (lp.leftMargin != at[0]) {
         lp.leftMargin = at[0];
         daView.setLayoutParams(lp);
@@ -731,6 +741,16 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     gyroAim.setEnabled(inputPrefs.getBoolean(GYRO_AIM, false));
     root.addView(touchControls.view(), new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
         FrameLayout.LayoutParams.MATCH_PARENT));
+    // (fork mod) the speedrun panel above the touch controls: it takes a touch only while the touch editor is open
+    speedrunPanel = new SpeedrunPanel(this, (fx, fy) -> {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putFloat(SPEEDRUN_PANEL_X, fx)
+          .putFloat(SPEEDRUN_PANEL_Y, fy).apply();
+      Log.i(TAG, "speedrun panel moved to " + fx + ", " + fy);
+    });
+    speedrunPanel.setVisibility(View.GONE);
+    root.addView(speedrunPanel, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
+        FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
+    placeSpeedrunPanel();
     // photo mode's overlay above them (hidden until photo mode is on)
     photo = new PhotoMode(this, main, photoHost);
     root.addView(photo.view(), new FrameLayout.LayoutParams(FrameLayout.LayoutParams.MATCH_PARENT,
@@ -1126,7 +1146,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final boolean changed = !now.equals(daText);
     daText = now;
     if (changed && fpsPlace != 0) showHud();  // the HUD's line with (or without) it now
-    readSpeedrun(shownBase());
+    readSpeedrun(panelShownBase());
     main.removeCallbacks(speedrunTick);
     if (renderTopLeft() && runIgt >= 0) main.postDelayed(speedrunTick, 100);
   }
@@ -1156,6 +1176,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     runIgt = igt;
     runRta = rta;
     runFlags = flags;
+    runChapter = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER);
+    runChapterStart = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER_START);
     final boolean byRoom = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_SPLITS, 0) == 1;
     if (byRoom) {
       // (fork mod, room splits) the newest three of the core's room splits, the oldest of them first
@@ -1186,18 +1208,23 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   /** (fork mod) A split's line: its name, IGT | RTA, and the difference to the best total there (personal bests):
    *  ahead green, behind red, a new best segment gold. `base` is its first field's command. */
   private CharSequence splitLine(String name, int base) {
-    final android.text.SpannableStringBuilder line = new android.text.SpannableStringBuilder(String.format(
-        Locale.ROOT, "%-3s %s | %s", name, InfoHud.clock(CoreBridge.cheatAction(base + 1)),
-        InfoHud.clock(CoreBridge.cheatAction(base + 2))));
-    final int pb = CoreBridge.cheatAction(base + 3), pbFlags = pb & 7, delta = pb >> 3;
-    if ((pbFlags & 1) != 0) {
-      final int from = line.length() + 1;
-      line.append(' ').append(InfoHud.delta(delta));
-      final int colour = (pbFlags & 2) != 0 ? InfoHud.GOLD_SEGMENT : delta < 0 ? InfoHud.AHEAD : InfoHud.BEHIND;
-      line.setSpan(new android.text.style.ForegroundColorSpan(colour), from, line.length(),
-          android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-    }
-    return line;
+    final int pb = CoreBridge.cheatAction(base + 3);
+    return SpeedrunPanel.line(name, Math.max(0, CoreBridge.cheatAction(base + 2)), pb & 7, pb >> 3);
+  }
+
+  /** (fork mod) whether the speedrun panel may show: as the top left texts, and also while the touch editor is open
+   *  (there it is dragged to its place). */
+  private boolean panelShownBase() {
+    return menuSupported && resumed && menu == null && !recording;
+  }
+
+  /** (fork mod) the speedrun panel at its saved place, else at the top left inside the screen's safe edges. */
+  private void placeSpeedrunPanel() {
+    if (speedrunPanel == null) return;
+    final SharedPreferences g = getSharedPreferences(GAME_PREFS, MODE_PRIVATE);
+    final int gap = Math.round(8 * getResources().getDisplayMetrics().density);
+    speedrunPanel.setPlace(g.getFloat(SPEEDRUN_PANEL_X, -1f), g.getFloat(SPEEDRUN_PANEL_Y, -1f), daInsetLeft + gap,
+        daInsetTop + gap);
   }
 
   /**
@@ -1210,15 +1237,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final android.text.SpannableStringBuilder b = new android.text.SpannableStringBuilder();
     final boolean inHud = fpsPlace != 0 && fpsView.getVisibility() == View.VISIBLE;
     if (!inHud && !daText.isEmpty()) b.append(daText);
-    final boolean run = runIgt >= 0 && shownBase();
-    if (run) {
-      final long since = (SystemClock.uptimeMillis() - runReadAt) / 100;
-      final long igt = runIgt + ((runFlags & 8) != 0 ? since : 0), rta = runRta + ((runFlags & 1) != 0 ? since : 0);
-      if (b.length() > 0) b.append('\n');
-      b.append("IGT ").append(InfoHud.clock(igt)).append('\n');
-      b.append("RTA ").append(InfoHud.clock(rta)).append((runFlags & 4) != 0 ? " ~" : "");
-      for (int i = Math.max(0, runSplits.size() - 3); i < runSplits.size(); i++) b.append('\n').append(runSplits.get(i));
-    }
+    final boolean run = renderSpeedrunPanel();
     final FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) daView.getLayoutParams();
     // under a HUD at the top left (place 3), else at the screen's top
     final int top = inHud && fpsPlace == 3 ? Math.max(daInsetTop, fpsView.getBottom()) : daInsetTop;
@@ -1233,6 +1252,39 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       daView.setVisibility(View.VISIBLE);
     }
     return run;
+  }
+
+  /**
+   * (fork mod) The speedrun panel: the chapter now and its time, the three newest splits, IGT and RTA (running on
+   * between the core's reads); while the touch editor is open also without a run (a sample, to place it). True while
+   * a run's clocks show (speedrunTick goes on).
+   */
+  private boolean renderSpeedrunPanel() {
+    if (speedrunPanel == null) return false;
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(SPEEDRUN, false);
+    final boolean run = on && runIgt >= 0 && panelShownBase();
+    speedrunPanel.setEditing(touchEditing);
+    if (run) {
+      final long since = (SystemClock.uptimeMillis() - runReadAt) / 100;
+      final long igt = runIgt + ((runFlags & 8) != 0 ? since : 0), rta = runRta + ((runFlags & 1) != 0 ? since : 0);
+      final String chapter = runChapter < 0 ? "" : InfoHud.splitName(runChapter);
+      final long chapterTime = runChapterStart < 0 ? -1 : Math.max(0, rta - runChapterStart);
+      final java.util.List<CharSequence> last =
+          runSplits.subList(Math.max(0, runSplits.size() - 3), runSplits.size());
+      speedrunPanel.setText(SpeedrunPanel.text(chapter, chapterTime, last, igt, rta, (runFlags & 4) != 0));
+      speedrunPanel.setVisibility(View.VISIBLE);
+    } else if (on && touchEditing && menuSupported && resumed) {
+      // the editor without a run: a sample, so the panel can be placed
+      final java.util.List<CharSequence> sample = new java.util.ArrayList<>();
+      sample.add(SpeedrunPanel.line("r100", 1205, 1 | 4, -21));
+      sample.add(SpeedrunPanel.line("r101", 2508, 1, 14));
+      sample.add(SpeedrunPanel.line("r102", 3044, 1 | 2 | 4, -6));
+      speedrunPanel.setText(SpeedrunPanel.text("1-1", 1346, sample, 3044, 3061, false));
+      speedrunPanel.setVisibility(View.VISIBLE);
+    } else {
+      speedrunPanel.setVisibility(View.GONE);
+    }
+    return run && !touchEditing;
   }
 
   /**
@@ -2190,6 +2242,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   /** RetroTouch's editor (its gear) opened or closed: the game stands while the player arranges the controls. */
   private void touchEditing(boolean on) {
     touchEditing = on;
+    updateDaCounter();  // (fork mod) the speedrun panel can be dragged while the editor is open
     if (touchControls != null) touchControls.view().setAlpha(touchAlpha(recording && !on));  // (1.2.9) the recording mode
     input.clear();
     send();

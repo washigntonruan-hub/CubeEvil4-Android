@@ -663,6 +663,20 @@ int re4_speedrun_command(int what)
         return (int) (rtaMsNow() / 100);
     case 30:  // the room splits so far
         return gRooms.count;
+    case 31: {  // the chapter now (chapter << 8 | section, 255 << 8 after the story's end) for the panel's top line
+        if (gFinished) return kEnd << 8;
+        if (pG && pG->chapter > CHAPTER_FINAL) return -1;
+        int chap = 0, sect = 0;
+        getChapterSection(pG ? pG->chapter : 0, &chap, &sect);
+        return chap << 8 | sect;
+    }
+    case 32: {  // RTA tenths when the chapter now began: its split before (0 for 1-1), -1 not known (a save from before)
+        const int now = pG ? pG->chapter : 0;
+        if (now == 0) return 0;
+        if (gSplits > 0 && gSplit[gSplits - 1].chapter == now - 1) return (int) gSplit[gSplits - 1].rta;
+        if (gFinished && gSplits > 0) return (int) gSplit[gSplits - 1].rta;
+        return -1;
+    }
     case 29: {
         int flags = gSplits << 8;
         if (gSince >= 0) flags |= 1;

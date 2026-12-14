@@ -740,7 +740,7 @@ int re4_core_cheat_action(int what)
     // 0x10000 + kind << 10 + value: "Stack items" per kind of item (fork mod, patch 0281; runtime/cheats.cpp), any thread
     if (what >= 0x10000 && what < 0x10000 + (16 << 10)) return re4_stack_kind_set((what >> 10) & 15, what & 1023);
     // 27..29 and 0x20000..: the speedrun mode's clocks and splits (fork mod, runtime/speedrun.cpp), any thread
-    if ((what >= 27 && what <= 30) || (what >= 0x20000 && what < 0x21000) || (what >= 0x30000 && what < 0x30400)
+    if ((what >= 27 && what <= 32) || (what >= 0x20000 && what < 0x21000) || (what >= 0x30000 && what < 0x30400)
         || (what >= 0x100000 && what < 0x140000)) {
         return re4_speedrun_command(what);  // and the personal bests (0x30000..)
     }

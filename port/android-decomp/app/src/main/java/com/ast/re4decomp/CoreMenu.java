@@ -2994,6 +2994,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_da_counter_help);
     help(R.string.ingame_speedrun_help);
+    help(R.string.ingame_speedrun_panel_help);
     help(R.string.ingame_speedrun_splits_help);
     // (fork mod) the personal bests' page
     MenuLayout.Buttons bests = new MenuLayout.Buttons(getContext(), 1);

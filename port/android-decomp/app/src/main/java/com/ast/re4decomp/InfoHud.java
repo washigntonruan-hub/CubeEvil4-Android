@@ -59,6 +59,9 @@ final class InfoHud {
    *  (0 the newest) + 0 room_id << 8 | visit, + 1 IGT, + 2 RTA, + 3 delta << 3 | flags; the room bests: how many
    *  (PB_ROOM_COUNT + difficulty), PB_ROOM + difficulty << 16 + index << 2 + 0 room_id << 8 | visit, + 1 the best
    *  total, + 2 the best time in the room. */
+  /** (fork mod) the panel's top line: the chapter now (chapter << 8 | section, 255 << 8 the end, -1 not known) and the
+   *  RTA tenths when it began (-1 not known). */
+  static final int SPEEDRUN_CHAPTER = 31, SPEEDRUN_CHAPTER_START = 32;
   static final int SPEEDRUN_ROOM_COUNT = 30, SPEEDRUN_ROOM_SPLIT = 0x20800, PB_ROOM_COUNT = 0x30300, PB_ROOM = 0x100000;
 
   /** (fork mod) "r101" (stage, room as the game's files name them), "r101#2" for the second visit of the run. */

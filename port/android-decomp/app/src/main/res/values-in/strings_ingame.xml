@@ -581,6 +581,7 @@
     <string name="ingame_da_counter_help">Penghitung kesulitan: sudut kiri atas menampilkan kesulitan adaptif (RANK 1 sampai 10, poin tepatnya dalam kurung: peringkat = poin / 1000) dan musuh yang dibunuh di bab ini (KILLS, kembali ke 0 di akhir setiap bab); tidak di adegan dan menu.</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
+    <string name="ingame_speedrun_panel_help">Panel speedrun: bab saat ini dengan waktunya, tiga split terbaru, IGT dan RTA. Untuk memindahkannya, buka editor kontrol sentuh (roda gigi) dan seret panelnya; posisinya akan diingat.</string>
     <string name="ingame_speedrun_splits">Pembagian split</string>
     <string name="ingame_speedrun_splits_chapter">Per bab</string>
     <string name="ingame_speedrun_splits_room">Per ruangan</string>

@@ -589,6 +589,7 @@
     <string name="ingame_da_counter_help">Contador de dificuldade: o canto superior esquerdo (ou o HUD de informações, como sua primeira linha) mostra a dificuldade adaptativa (RANK de 1 a 10, os pontos exatos entre parênteses: rank = pontos / 1000) e os inimigos mortos neste capítulo (KILLS, volta a 0 no fim de cada capítulo); não em cenas e menus.</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: o canto superior esquerdo mostra o IGT (o relógio do próprio jogo, como os saves e as telas de resultado contam) e o RTA (tempo real desde o novo jogo, loadings incluídos) com décimos, e um split no fim de cada capítulo (IGT | RTA). O RTA para enquanto o app está em segundo plano ou com o menu aberto. Cada save guarda o RTA e os splits, então um save carregado continua de onde parou; um save de antes do modo marca o RTA com ~.</string>
+    <string name="ingame_speedrun_panel_help">Painel de speedrun: o capítulo atual com o tempo dele, os três splits mais recentes, IGT e RTA. Para mudar de lugar, abra o editor dos controles de toque (a engrenagem) e arraste o painel; ele guarda a posição.</string>
     <string name="ingame_speedrun_splits">Divisão dos splits</string>
     <string name="ingame_speedrun_splits_chapter">Por capítulo</string>
     <string name="ingame_speedrun_splits_room">Por sala</string>

@@ -603,6 +603,7 @@
     <string name="ingame_da_counter_help">Difficulty counter: the top left corner (or the Information HUD, as its first line) shows the adaptive difficulty (RANK 1 to 10, its exact points in brackets: rank = points / 1000) and the enemies killed in this chapter (KILLS, back to 0 at each chapter end); not in scenes and menus.</string>
     <string name="ingame_speedrun">Speedrun mode</string>
     <string name="ingame_speedrun_help">Speedrun mode: the top left corner shows IGT (the game\'s own clock, as its saves and result screens count it) and RTA (real time from the new game, loadings included) with tenths, and a split at each chapter\'s end (IGT | RTA). RTA stops while the app is in the background or its menu is open. Each save keeps RTA and the splits, so a loaded save goes on from there; a save from before the mode marks RTA with ~.</string>
+    <string name="ingame_speedrun_panel_help">Speedrun panel: the chapter now with its time, the three newest splits, IGT and RTA. To move it, open the touch controls\' editor (its gear) and drag the panel; it keeps its place.</string>
     <string name="ingame_speedrun_splits">Split division</string>
     <string name="ingame_speedrun_splits_chapter">By chapter</string>
     <string name="ingame_speedrun_splits_room">By room</string>

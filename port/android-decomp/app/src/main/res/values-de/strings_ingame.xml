@@ -585,6 +585,7 @@
     <string name="ingame_da_counter_help">Schwierigkeitsanzeige: Oben links stehen die dynamische Schwierigkeit (RANK 1 bis 10, in Klammern die genauen Punkte: Rang = Punkte / 1000) und die in diesem Kapitel besiegten Gegner (KILLS, am Ende jedes Kapitels wieder 0); nicht in Zwischensequenzen und Menüs.</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
+    <string name="ingame_speedrun_panel_help">Speedrun-Panel: das aktuelle Kapitel mit seiner Zeit, die drei neuesten Splits, IGT und RTA. Zum Verschieben den Editor der Touch-Steuerung öffnen (das Zahnrad) und das Panel ziehen; es behält seinen Platz.</string>
     <string name="ingame_speedrun_splits">Split-Aufteilung</string>
     <string name="ingame_speedrun_splits_chapter">Nach Kapitel</string>
     <string name="ingame_speedrun_splits_room">Nach Raum</string>

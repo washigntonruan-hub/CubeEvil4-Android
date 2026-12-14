@@ -22358,3 +22358,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `<data>/speedrun_pb_rooms.txt` (sortierte Tabelle, kein `std::map` in den Spiel-Flags); Raumstand in den Zeilen von
   `speedrun.txt` (Form `V3`, Teil `R`). App: Auswahl „Split-Aufteilung“ (Kapitel/Raum) unter dem Speedrun-Schalter,
   Befehle 30, `0x20800..`, `0x30300 + Schwierigkeit`, `0x100000..`. Nicht auf dem Gerät geprüft.
+- **Speedrun-Panel** (13.12.2026, Branch `mod/speedrun-rooms`, `SpeedrunPanel.java`): Kasten wie LiveSplit (dunkel,
+  halb durchsichtig, runde Ecken): oben das Kapitel mit seiner Zeit (Befehle 31/32), die drei neuesten Splits mit
+  farbigem Abstand, unten IGT und RTA rechtsbündig. Im Touch-Editor verschiebbar, Platz in `GAME_PREFS`
+  `speedrunPanelX/Y`; sonst nimmt es keine Berührung an. Nicht auf dem Gerät geprüft.
