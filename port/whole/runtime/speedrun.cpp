@@ -50,6 +50,10 @@
 // - Random start weapon (fork mod, 14.12.2026): a new game that got a drawn weapon (runtime/random_weapon.cpp,
 //   re4_speedrun_random) is a RANDOM run: the panel shows RANDOM and it sets no records; kept with the saves (" X 1").
 //
+// - Hits (fork mod, 14.12.2026): how often the controlled character lost life, in the run and in the chapter now (a
+//   fall of pG->pl_life; falls within 20 game frames of the last one are the same hit: a grab, a blow in parts); the
+//   chapter's count starts again at each chapter's end. Kept with the saves (" H <run> <chapter>"; command 48).
+//
 // Nothing of the game changes; the events and the frame come through runtime/achievements.cpp (patch 0279), the pause
 // through core_api.cpp. The app reads it with the cheat commands 27..29 and 0x20000 + split << 2 + field (core_api.cpp).
 #include "types.h"
@@ -123,6 +127,7 @@ struct Record {
     bool practice;      // a practice run (a practice point was loaded)
     bool modified;      // the player's speed was not 100 % in it
     bool random;        // a random start weapon (runtime/random_weapon.cpp)
+    int hits, hitsChapter;  // the hits taken in the run and in the chapter then
 };
 
 // The newest room splits for the app (newest first), not kept with the saves
@@ -196,6 +201,9 @@ bool gModified;         // the player's speed was not 100 % in this run: no reco
 std::atomic<int> gSpeedPercent(100);  // the player's speed, 50..150
 bool gRandom;           // this run began with a random start weapon: no records
 bool gRandomPending;    // the new game now being set up got one (re4_speedrun_random, before its event 11)
+int gHits, gHitsChapter;  // the hits taken: in the run, in the chapter now
+int gLastLife = -1;     // pG->pl_life of the last frame (-1: take it as it is)
+int gHitQuiet;          // frames left in which a fall of the life is the same hit
 
 Record gRecord[kMaxRecords];
 int gRecords = -1;      // -1: not read yet
@@ -299,12 +307,15 @@ void readRecords()
         }
         r.loadMs = 0;
         r.practice = r.modified = r.random = false;
+        r.hits = r.hitsChapter = 0;
         if (ok && v4) {
             const char* l = strstr(p, " L ");
             if (l) sscanf(l, " L %lld", &r.loadMs);
             r.practice = strstr(p, " P 1") != nullptr;
             r.modified = strstr(p, " M 1") != nullptr;
             r.random = strstr(p, " X 1") != nullptr;
+            const char* h = strstr(p, " H ");
+            if (h) sscanf(h, " H %d %d", &r.hits, &r.hitsChapter);
         }
         if (ok) gRecords++;
     }
@@ -340,6 +351,7 @@ void writeRecords()
         if (r.practice) fputs(" P 1", f);
         if (r.modified) fputs(" M 1", f);
         if (r.random) fputs(" X 1", f);
+        if (r.hits || r.hitsChapter) fprintf(f, " H %d %d", r.hits, r.hitsChapter);
         fputc('\n', f);
     }
     fclose(f);
@@ -373,6 +385,8 @@ void keep(unsigned playTime)
     r.practice = gPractice;
     r.modified = gModified;
     r.random = gRandom;
+    r.hits = gHits;
+    r.hitsChapter = gHitsChapter;
     writeRecords();
 }
 
@@ -623,6 +637,7 @@ void re4_speedrun_event(int kind, int value)
     std::lock_guard<std::mutex> l(gLock);
     if (kind == 11) {  // a new game or a load
         readRecords();
+        const bool wasRun = gRun;
         gRun = true;
         gFinished = false;
         gLastPlayTime = pG->play_time;
@@ -671,6 +686,15 @@ void re4_speedrun_event(int kind, int value)
         gModified = (found && pG->play_time != 0 && found->modified) || gSpeedPercent.load() != 100;
         gRandom = pG->play_time == 0 ? gRandomPending : found && found->random;
         gRandomPending = false;
+        // the hits: a new game none, a save its own (as kept), a practice point's load as the save it came from
+        // (a continue after a death goes on with the run's own: GameContinue keeps the play time, SYS_CONTINUE)
+        if (!(wasRun && SysFlagChk(pG, SYS_CONTINUE))) {
+            const bool kept = found && pG->play_time != 0;
+            gHits = kept ? found->hits : 0;
+            gHitsChapter = kept ? found->hitsChapter : 0;
+        }
+        gLastLife = -1;
+        gHitQuiet = 0;
         startClock();
         gLastTick = 0;
         gWasLoading = false;
@@ -681,6 +705,7 @@ void re4_speedrun_event(int kind, int value)
         s.rta = rtaMsNow() / 100;
         s.lrt = lrtTenths();
         comparePb(s);
+        gHitsChapter = 0;  // the next chapter's hits start from none
         re4_log("speedrun: split %d (%s %d): IGT %lld, RTA %lld tenths", gSplits, kind == 2 ? "end" : "chapter", value,
                 s.igt, s.rta);
         if (kind == 2) {  // the story's end: both clocks stop there
@@ -709,6 +734,17 @@ void re4_speedrun_frame(void)
         if (gRooms.current != 0 && !gFinished) roomSplit(gRooms.current);
         gRooms.current = room;
     }
+    // the hits: the life fell (a hit; within 20 frames of the last fall the same one), not in a sub screen or event
+    const int life = (s16) pG->pl_life;
+    if (gHitQuiet > 0) gHitQuiet--;
+    if (gLastLife >= 0 && life < gLastLife && pG->Rno0 == 3 && !gFinished) {
+        if (gHitQuiet == 0) {
+            gHits++;
+            gHitsChapter++;
+        }
+        gHitQuiet = 20;
+    }
+    gLastLife = pG->Rno0 == 3 ? life : -1;  // (a room's set-up: the life as it comes)
     if (pG->play_time != gLastPlayTime) {  // the game folded its clock (a save, the app's menu ...)
         gLastPlayTime = pG->play_time;
         keep(gLastPlayTime);
@@ -826,6 +862,8 @@ int re4_speedrun_command(int what)
     std::lock_guard<std::mutex> l(gLock);
     // the difficulty now (0 Easy, 1 Normal, 2 Professional, 3 Berserker), -1 outside a game
     if (what == 43) return pG && pPL && !StaFlagChk(pG, STA_TITLE) ? difficulty() : -1;
+    // the hits taken: of the run | of the chapter << 16 (-1 outside a run)
+    if (what == 48) return gRun ? (gHits & 0x7FFF) | (gHitsChapter & 0x7FFF) << 16 : -1;
     // the sum of best: 0x30E00 + timing << 4 + difficulty its tenths (-1 none), 0x30F00 + ... how many segments are
     // known; complete with 1-1 .. 5-4 and the end (Final's own split may be missing: the end's segment holds it then)
     if ((what >= 0x30E00 && what < 0x30E20) || (what >= 0x30F00 && what < 0x30F20)) {

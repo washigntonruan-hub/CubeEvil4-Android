@@ -603,6 +603,10 @@
     <string name="ingame_restart_none">Belum ada titik awal bab ini</string>
     <string name="ingame_restart_done">Bab %1$s diulang</string>
     <string name="ingame_restart_failed">Bab %1$s: tidak bisa di sini sekarang</string>
+    <string name="ingame_health_numbers">Darah dalam angka</string>
+    <string name="ingame_health_numbers_help">Darah dalam angka: dengan bar darah musuh menyala, sisa darah musuh tampil sebagai angka di atas barnya.</string>
+    <string name="ingame_damage_counter">Penghitung kena</string>
+    <string name="ingame_damage_counter_help">Penghitung kena: HITS 3 (CH 1), berapa kali karaktermu kehilangan darah dalam lari ini dan di bab ini (pukulan yang mengurangi darah dalam beberapa bagian dihitung sekali). Hitungan bab mulai lagi di akhir bab; disimpan bersama save-mu.</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
     <string name="ingame_player_speed">Kecepatan karakter</string>

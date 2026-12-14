@@ -612,6 +612,10 @@
     <string name="ingame_restart_none">Pas encore de point de départ pour ce chapitre</string>
     <string name="ingame_restart_done">Chapitre %1$s relancé</string>
     <string name="ingame_restart_failed">Chapitre %1$s : impossible ici pour le moment</string>
+    <string name="ingame_health_numbers">Vie en chiffres</string>
+    <string name="ingame_health_numbers_help">Vie en chiffres : avec les barres de vie des ennemis activées, la vie qui reste à un ennemi s\'affiche en chiffres au-dessus de sa barre.</string>
+    <string name="ingame_damage_counter">Compteur de coups</string>
+    <string name="ingame_damage_counter_help">Compteur de coups : HITS 3 (CH 1), combien de fois ton personnage a perdu de la vie dans la partie et dans le chapitre (un coup qui retire de la vie en plusieurs fois compte une fois). Le compte du chapitre repart à sa fin ; il est gardé avec tes sauvegardes.</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun : le coin supérieur gauche affiche l\'IGT (l\'horloge du jeu, comme la comptent les sauvegardes et les écrans de résultats) et le RTA (temps réel depuis la nouvelle partie, chargements compris) au dixième, et un split à la fin de chaque chapitre (IGT | RTA). Le RTA s\'arrête tant que l\'appli est en arrière-plan ou son menu ouvert. Chaque sauvegarde garde le RTA et les splits, une sauvegarde chargée reprend donc de là ; une sauvegarde d\'avant le mode marque le RTA d\'un ~.</string>
     <string name="ingame_player_speed">Vitesse du personnage</string>

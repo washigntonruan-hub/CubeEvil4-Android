@@ -22530,3 +22530,11 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Bestabschnitt: kurzes Rütteln und goldenes Panel bei neuem besten Segment (wenn es eine Bestzeit zu schlagen gab).
   Host-Test der Speedrun-Logik grün (RANDOM-Flag, keine Bestzeit, mit dem Spielstand gemerkt); Waffenauswahl und App
   nicht auf dem Gerät geprüft. Sicherung vorher: Branch `backup/master-2026-12-14b`.
+  Auf dem Gerät bestätigt (14.12.2026: Waffe gezogen, SELECT + START); mit Andiwelis 1.3.4 in `master`.
+- **Lebenszahl über den Balken, Trefferzähler** (14.12.2026, Branch `mod/hp-numbers`): `health_bars.cpp` zeichnet
+  über jedem Lebensbalken das verbleibende `hp` als Siebensegment-Ziffern aus flachen Quads (gleicher Weg wie die
+  Balken, keine Schrift), Schalter Befehl `0x184000 + an`, 47 liest. Treffer: `speedrun.cpp` zählt jedes Sinken von
+  `pG->pl_life` (innerhalb von 20 Spielbildern derselbe Treffer) für Lauf und Kapitel, das Kapitel beginnt am
+  Kapitelende neu, ein Continue behält die Zahl (`SYS_CONTINUE`), in `V4` als ` H <Lauf> <Kapitel>`; Befehl 48, App
+  zeigt `HITS 3 (CH 1)`. Host-Test der Trefferlogik grün; nicht auf dem Gerät geprüft. Sicherung vorher: Branch
+  `backup/master-2026-12-14c`.

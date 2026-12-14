@@ -605,6 +605,10 @@
     <string name="ingame_restart_none">本章还没有起点</string>
     <string name="ingame_restart_done">第 %1$s 章已重新开始</string>
     <string name="ingame_restart_failed">第 %1$s 章：现在此处无法进行</string>
+    <string name="ingame_health_numbers">生命数值</string>
+    <string name="ingame_health_numbers_help">生命数值：开启敌人血条时，敌人剩余的生命以数字显示在血条上方。</string>
+    <string name="ingame_damage_counter">受伤计数</string>
+    <string name="ingame_damage_counter_help">受伤计数：HITS 3 (CH 1)，你的角色在本次游戏和本章中失去生命的次数（分几次扣血的一击只算一次）。本章计数在章节结束时重新开始；随存档保存。</string>
     <string name="ingame_speedrun">速通模式</string>
     <string name="ingame_speedrun_help">速通模式：左上角显示 IGT（游戏自身的时钟，与存档和结算画面一致）和 RTA（从新游戏开始的真实时间，包括读取时间），精确到十分之一秒，并在每章结束时记录一个分段（IGT | RTA）。应用在后台或菜单打开时 RTA 暂停。每个存档都会保存 RTA 和分段，读取存档后从那里继续；在此模式之前的存档会用 ~ 标记 RTA。</string>
     <string name="ingame_player_speed">角色速度</string>

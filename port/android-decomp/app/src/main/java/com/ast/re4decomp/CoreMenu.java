@@ -202,6 +202,9 @@ final class CoreMenu extends Dialog {
     default void enemyCounterChanged(boolean on) {}
     /** (fork mod) the death counter (CoreActivity.DEATH_COUNTER). */
     default void deathCounterChanged(boolean on) {}
+    /** (fork mod) the numbers above the health bars (CoreActivity.HEALTH_NUMBERS), the hits counter (DAMAGE_COUNTER). */
+    default void healthNumbersChanged(boolean on) {}
+    default void damageCounterChanged(boolean on) {}
     /** (fork mod) the random start weapon (CoreActivity.RANDOM_WEAPON). */
     default void randomWeaponChanged(boolean on) {}
     /** (fork mod) the input display and its size, 70..150 % (CoreActivity.INPUT_DISPLAY / _SIZE). */
@@ -3142,6 +3145,10 @@ final class CoreMenu extends Dialog {
     // "More enemies" beside it (1.1.0, wish of the project owner, 19.11.2026): a seed of its own, a new one each time
     toggle(world, R.string.ingame_more_enemies, game.getInt(CoreActivity.MORE_ENEMIES, 0) != 0, on ->
         host.moreEnemiesChanged(on ? 1 + new java.util.Random().nextInt((1 << 20) - 1) : 0));
+    // (fork mod) the life left as a number above the health bars, in a row under them
+    MenuLayout.Buttons numbersRow = cheatRow(advanced);
+    toggle(numbersRow, R.string.ingame_health_numbers, game.getBoolean(CoreActivity.HEALTH_NUMBERS, false),
+        on -> host.healthNumbersChanged(on));
     // "Bloody mode" in the row under them (1.1.3, the project owner: the floor's blood pools stay)
     MenuLayout.Buttons blood = cheatRow(advanced);
     toggle(blood, R.string.ingame_cheat_bloody, game.getBoolean(CoreActivity.BLOODY, false),
@@ -3165,6 +3172,10 @@ final class CoreMenu extends Dialog {
     // (fork mod) the death counter beside it
     toggle(foes, R.string.ingame_death_counter, game.getBoolean(CoreActivity.DEATH_COUNTER, false),
         on -> host.deathCounterChanged(on));
+    // (fork mod) the hits taken, in a row under them
+    MenuLayout.Buttons hitsRow = cheatRow(advanced);
+    toggle(hitsRow, R.string.ingame_damage_counter, game.getBoolean(CoreActivity.DAMAGE_COUNTER, false),
+        on -> host.damageCounterChanged(on));
     // (fork mod) the input display and its size
     final boolean[] inputOn = {game.getBoolean(CoreActivity.INPUT_DISPLAY, false)};
     final int[] inputSize = {game.getInt(CoreActivity.INPUT_DISPLAY_SIZE, 100)};
@@ -3211,6 +3222,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_random_enemies_help);
     help(R.string.ingame_random_weapon_help);
     help(R.string.ingame_health_bars_help);
+    help(R.string.ingame_health_numbers_help);
     help(R.string.ingame_more_enemies_help);
     help(R.string.ingame_cheat_bloody_help);
     help(R.string.ingame_cheat_neck_break_help);
@@ -3221,6 +3233,7 @@ final class CoreMenu extends Dialog {
     navigation[RANK_GRAPH] = cellAction(graph, s(R.string.ingame_rank_graph) + "   ›", v -> showPage(RANK_GRAPH, true));
     help(R.string.ingame_enemy_counter_help);
     help(R.string.ingame_death_counter_help);
+    help(R.string.ingame_damage_counter_help);
     help(R.string.ingame_input_display_help);
     help(R.string.ingame_speedrun_help);
     help(R.string.ingame_speedrun_panel_help);

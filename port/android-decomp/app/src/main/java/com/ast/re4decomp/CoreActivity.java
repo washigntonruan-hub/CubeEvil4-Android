@@ -329,6 +329,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
    *  with the chapter its point holds (chapter << 8 | section, -1 none), and the best segment's notice (on). */
   static final String RANDOM_WEAPON = "randomWeapon", RESTART_SHORTCUT = "restartShortcut",
       RESTART_CHAPTER = "restartChapter", GOLD_NOTICE = "goldNotice";
+  /** (fork mod) the life left as a number above the health bars, and the hits counter (both off by default). */
+  static final String HEALTH_NUMBERS = "healthNumbers", DAMAGE_COUNTER = "damageCounter";
   /** (fork mod) "Speedrun mode" (GAME_PREFS; updateDaCounter, runtime/speedrun.cpp): off by default. */
   static final String SPEEDRUN = "speedrun";
   /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
@@ -458,6 +460,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private final Runnable stackKindsSend = this::sendStackKinds;
   /** (fork mod) the character's speed to the core, after the menu's slider stood still. */
   private final Runnable playerSpeedSend = this::sendPlayerSpeed;
+
+  /** (fork mod) the numbers above the health bars (GAME_PREFS HEALTH_NUMBERS) to the core: cheat command 0x184000 + on. */
+  private void sendHealthNumbers() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(HEALTH_NUMBERS, false);
+    CoreBridge.cheatAction(0x184000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "health bar numbers on");
+  }
 
   /** (fork mod) the random start weapon's switch (GAME_PREFS RANDOM_WEAPON) to the core: cheat command 0x183000 + on. */
   private void sendRandomWeapon() {
@@ -916,6 +925,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendStackKinds();  // (fork mod) and each kind's own value
       sendPlayerSpeed();  // (fork mod) the character's speed
       sendRandomWeapon();  // (fork mod) the random start weapon's switch
+      sendHealthNumbers();  // (fork mod) the numbers above the health bars
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
       if (bloody) Log.i(TAG, "cheats: bloody mode on");
       CoreBridge.setBloody(bloody);
@@ -1208,6 +1218,10 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final String deaths = g.getBoolean(DEATH_COUNTER, false) && base
         ? InfoHud.deaths(CoreBridge.cheatAction(InfoHud.DEATHS_COMMAND)) : "";
     if (!deaths.isEmpty()) now = now.isEmpty() ? deaths : now + InfoHud.GAP + deaths;
+    // (fork mod) the hits taken after them: "HITS 3 (CH 1)"
+    final String hits = g.getBoolean(DAMAGE_COUNTER, false) && base
+        ? InfoHud.hits(CoreBridge.cheatAction(InfoHud.HITS_COMMAND)) : "";
+    if (!hits.isEmpty()) now = now.isEmpty() ? hits : now + InfoHud.GAP + hits;
     // (fork mod) the character's speed is never hidden: "SPD 104%" while it is not 100 %, whatever else is on
     final int speed = g.getInt(PLAYER_SPEED, 100);
     if (speed != 100 && menuSupported && resumed && menu == null && !recording) {
@@ -2347,6 +2361,16 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(PLAYER_SPEED, percent).apply();
       main.removeCallbacks(playerSpeedSend);
       main.postDelayed(playerSpeedSend, 300);
+    }
+
+    @Override public void healthNumbersChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(HEALTH_NUMBERS, on).apply();
+      sendHealthNumbers();
+    }
+
+    @Override public void damageCounterChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DAMAGE_COUNTER, on).apply();
+      updateDaCounter();
     }
 
     @Override public void randomWeaponChanged(boolean on) {

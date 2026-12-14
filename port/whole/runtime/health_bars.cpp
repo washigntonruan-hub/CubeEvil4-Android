@@ -69,6 +69,9 @@ extern "C" int re4_recording_mode(void);  // runtime/photo_mode.cpp (1.2.9)
 namespace {
 
 std::atomic<bool> gOn(false);  // the app's switch (runtime/aim_options.cpp, bit 20 of the aim bits)
+// (fork mod, 14.12.2026, wish of the fork's owner, "as the PC version's mods show it"): the life left as a number above
+// each bar (cheat command 0x184000 + on, 47 reads it; core_api.cpp)
+std::atomic<bool> gNumbers(false);
 
 constexpr int kMaxBars = 48;
 constexpr float kFar = 30000.0f;   // 30 m: the figures the room's log line names (nearby)
@@ -80,6 +83,7 @@ struct Bar {
     f32 frac;        // health 0..1
     u8 plaga;        // the Plaga phase: orange
     u8 alpha;        // the fade (255: whole)
+    s16 hp;          // (fork mod) the life left, for the number above the bar
 };
 
 struct Frame {
@@ -437,6 +441,52 @@ extern "C" void re4_hud_quads_end(void)
 
 namespace {
 
+// (fork mod) The life left above a bar: seven-segment digits of flat quads (the bars' own way of drawing, no font):
+// the segments a (top), b (top right), c (bottom right), d (bottom), e (bottom left), f (top left), g (middle)
+const u8 kDigit[10] = {0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F};
+
+int digitsOf(int v, char* out)
+{
+    return snprintf(out, 8, "%d", v < 0 ? 0 : v > 99999 ? 99999 : v);
+}
+
+// the quads the number of `b` takes: a dark box behind it and the lit segments
+int numberQuads(const Bar& b)
+{
+    char s[8];
+    const int n = digitsOf(b.hp, s);
+    int q = 1;
+    for (int i = 0; i < n; i++) {
+        for (int k = 0; k < 7; k++) q += (kDigit[s[i] - '0'] >> k) & 1;
+    }
+    return q;
+}
+
+void number(const Bar& b)
+{
+    char s[8];
+    const int n = digitsOf(b.hp, s);
+    f32 h = b.w * 0.26f;  // the digits' height by the bar's width (its distance)
+    h = h < 5.0f ? 5.0f : h > 9.0f ? 9.0f : h;
+    const f32 dw = h * 0.55f, t = h * 0.15f, gap = h * 0.22f;
+    const f32 total = n * dw + (n - 1) * gap, pad = t * 1.5f;
+    const f32 x0 = b.x - total * 0.5f, y1 = b.y - 1.0f - pad - 1.0f, y0 = y1 - h;
+    const u8 a = (u8) (240 * b.alpha / 255), boxA = (u8) (150 * b.alpha / 255);
+    quad(x0 - pad, y0 - pad, x0 + total + pad, y1 + pad, 0, 0, 0, boxA);
+    const f32 ym = (y0 + y1) * 0.5f;
+    for (int i = 0; i < n; i++) {
+        const u8 m = kDigit[s[i] - '0'];
+        const f32 l = x0 + i * (dw + gap), r = l + dw;
+        if (m & 0x01) quad(l, y0, r, y0 + t, 255, 255, 255, a);                    // a
+        if (m & 0x02) quad(r - t, y0, r, ym, 255, 255, 255, a);                    // b
+        if (m & 0x04) quad(r - t, ym, r, y1, 255, 255, 255, a);                    // c
+        if (m & 0x08) quad(l, y1 - t, r, y1, 255, 255, 255, a);                    // d
+        if (m & 0x10) quad(l, ym, l + t, y1, 255, 255, 255, a);                    // e
+        if (m & 0x20) quad(l, y0, l + t, ym, 255, 255, 255, a);                    // f
+        if (m & 0x40) quad(l, ym - t * 0.5f, r, ym + t * 0.5f, 255, 255, 255, a);  // g
+    }
+}
+
 // The table 0x13 entry: every bar of the frame
 void draw(void* data)
 {
@@ -444,7 +494,10 @@ void draw(void* data)
     if (!f || f->n <= 0) {
         return;
     }
-    re4_hud_quads_begin(f->vw, f->vh, f->n * 3);
+    const bool numbers = gNumbers.load(std::memory_order_relaxed);
+    int quads = f->n * 3;
+    for (int i = 0; numbers && i < f->n; i++) quads += numberQuads(f->bar[i]);
+    re4_hud_quads_begin(f->vw, f->vh, quads);
     for (int i = 0; i < f->n; i++) {
         const Bar& b = f->bar[i];
         const f32 x0 = b.x - b.w * 0.5f, x1 = b.x + b.w * 0.5f, y0 = b.y, y1 = b.y + b.h;
@@ -462,6 +515,7 @@ void draw(void* data)
             r = 235, g = 200, bl = 40;  // yellow
         }
         quad(x0, y0, split, y1, r, g, bl, barA);
+        if (numbers) number(b);
     }
     re4_hud_quads_end();
 }
@@ -685,6 +739,17 @@ const cEm* gLogged[64];
 
 extern "C" {
 
+// (fork mod) The number above the bars: 0x184000 + on sets it, 47 reads it (core_api.cpp)
+int re4_health_numbers_command(int what)
+{
+    if (what == 0x184000 || what == 0x184001) {
+        const bool on = what & 1;
+        if (gNumbers.exchange(on) != on) re4_log("health bars: numbers %s", on ? "on" : "off");
+        return 1;
+    }
+    return what == 47 ? (gNumbers.load() ? 1 : 0) : -1;
+}
+
 // The app's switch (runtime/aim_options.cpp)
 void re4_health_bars_set(int on)
 {
@@ -873,6 +938,7 @@ void re4_health_bars(void)
         }
         b.plaga = plagaPhase(e) ? 1 : 0;
         b.alpha = (u8) (fade * 255.0f + 0.5f);
+        b.hp = e->hp < 0 ? 0 : e->hp;
         bool known = false;
         for (unsigned k = 0; k < gLines && k < 64; k++) {
             known |= gLogged[k] == e;

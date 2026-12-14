@@ -625,6 +625,10 @@
     <string name="ingame_restart_none">No start point of this chapter yet</string>
     <string name="ingame_restart_done">Chapter %1$s restarted</string>
     <string name="ingame_restart_failed">Chapter %1$s: not possible here now</string>
+    <string name="ingame_health_numbers">Health as numbers</string>
+    <string name="ingame_health_numbers_help">Health as numbers: with \"Enemy health bars\" on, the life an enemy has left shows as a number above its bar.</string>
+    <string name="ingame_damage_counter">Hit counter</string>
+    <string name="ingame_damage_counter_help">Hit counter: HITS 3 (CH 1), how often your character lost life in this run and in this chapter (a blow that takes life in several parts counts once). The chapter\'s count starts again at the chapter\'s end; kept with your saves.</string>
     <string name="ingame_speedrun">Speedrun mode</string>
     <string name="ingame_speedrun_help">Speedrun mode: the top left corner shows IGT (the game\'s own clock, as its saves and result screens count it) and RTA (real time from the new game, loadings included) with tenths, and a split at each chapter\'s end (IGT | RTA). RTA stops while the app is in the background or its menu is open. Each save keeps RTA and the splits, so a loaded save goes on from there; a save from before the mode marks RTA with ~.</string>
     <string name="ingame_player_speed">Character speed</string>

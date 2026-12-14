@@ -611,6 +611,10 @@
     <string name="ingame_restart_none">Ainda não há ponto do começo deste capítulo</string>
     <string name="ingame_restart_done">Capítulo %1$s reiniciado</string>
     <string name="ingame_restart_failed">Capítulo %1$s: não é possível aqui agora</string>
+    <string name="ingame_health_numbers">HP em número</string>
+    <string name="ingame_health_numbers_help">HP em número: com \"Barras de vida dos inimigos\" ligada, a vida que resta ao inimigo aparece em número acima da barra.</string>
+    <string name="ingame_damage_counter">Contador de dano</string>
+    <string name="ingame_damage_counter_help">Contador de dano: HITS 3 (CH 1), quantas vezes o seu personagem perdeu vida na run e no capítulo (um golpe que tira vida em várias partes conta uma vez). A contagem do capítulo recomeça no fim dele; fica guardada com os seus saves.</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: o canto superior esquerdo mostra o IGT (o relógio do próprio jogo, como os saves e as telas de resultado contam) e o RTA (tempo real desde o novo jogo, loadings incluídos) com décimos, e um split no fim de cada capítulo (IGT | RTA). O RTA para enquanto o app está em segundo plano ou com o menu aberto. Cada save guarda o RTA e os splits, então um save carregado continua de onde parou; um save de antes do modo marca o RTA com ~.</string>
     <string name="ingame_player_speed">Velocidade do personagem</string>

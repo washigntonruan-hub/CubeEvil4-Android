@@ -122,6 +122,13 @@ final class InfoHud {
   static final int DEATHS_COMMAND = 44, DIFFICULTY_COMMAND = 43, SOB = 0x30E00, SOB_COUNT = 0x30F00;
 
   /** (fork mod) "DEATHS 7 (CH 2)": the game's and the chapter's; "" outside a game or from a core without it. */
+  /** (fork mod) the hits taken (runtime/speedrun.cpp, command HITS_COMMAND): "HITS 3 (CH 1)", "" outside a run. */
+  static final int HITS_COMMAND = 48;
+  static String hits(int status) {
+    if (status < 0) return "";
+    return String.format(Locale.ROOT, "HITS %d (CH %d)", status & 0x7FFF, (status >> 16) & 0x7FFF);
+  }
+
   static String deaths(int status) {
     if (status < 0) return "";
     return String.format(Locale.ROOT, "DEATHS %d (CH %d)", status & 0x7FFF, (status >> 16) & 0x7FFF);

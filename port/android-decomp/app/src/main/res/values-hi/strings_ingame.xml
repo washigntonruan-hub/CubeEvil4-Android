@@ -607,6 +607,10 @@
     <string name="ingame_restart_none">इस अध्याय का अभी कोई आरंभ बिंदु नहीं</string>
     <string name="ingame_restart_done">अध्याय %1$s फिर से शुरू</string>
     <string name="ingame_restart_failed">अध्याय %1$s: अभी यहाँ संभव नहीं</string>
+    <string name="ingame_health_numbers">जीवन संख्या में</string>
+    <string name="ingame_health_numbers_help">जीवन संख्या में: दुश्मन की जीवन पट्टियाँ चालू होने पर, दुश्मन का बचा हुआ जीवन उसकी पट्टी के ऊपर संख्या में दिखता है।</string>
+    <string name="ingame_damage_counter">चोट गिनती</string>
+    <string name="ingame_damage_counter_help">चोट गिनती: HITS 3 (CH 1), इस रन और इस अध्याय में आपके पात्र ने कितनी बार जीवन खोया (कई हिस्सों में जीवन लेने वाला एक वार एक बार गिना जाता है)। अध्याय की गिनती उसके अंत में फिर शुरू होती है; आपके सेव के साथ रहती है।</string>
     <string name="ingame_speedrun">स्पीडरन मोड</string>
     <string name="ingame_speedrun_help">स्पीडरन मोड: ऊपर बाएँ कोने में IGT (खेल की अपनी घड़ी, जैसे सेव और परिणाम स्क्रीन गिनती हैं) और RTA (नए खेल से असली समय, लोडिंग सहित) दशमांश के साथ दिखते हैं, और हर अध्याय के अंत में एक स्प्लिट (IGT | RTA)। ऐप बैकग्राउंड में हो या उसका मेनू खुला हो तो RTA रुकता है। हर सेव RTA और स्प्लिट रखता है, इसलिए लोड किया गया सेव वहीं से आगे चलता है; इस मोड से पहले के सेव में RTA पर ~ लगता है।</string>
     <string name="ingame_player_speed">किरदार की गति</string>

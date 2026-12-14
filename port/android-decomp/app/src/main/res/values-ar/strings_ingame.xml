@@ -624,6 +624,10 @@
     <string name="ingame_restart_none">&#x200F;لا توجد نقطة بداية لهذا الفصل بعد</string>
     <string name="ingame_restart_done">&#x200F;أُعيد الفصل %1$s</string>
     <string name="ingame_restart_failed">&#x200F;الفصل %1$s: غير ممكن هنا الآن</string>
+    <string name="ingame_health_numbers">&#x200F;الصحة بالأرقام</string>
+    <string name="ingame_health_numbers_help">&#x200F;الصحة بالأرقام: مع تشغيل أشرطة صحة الأعداء، تظهر الصحة المتبقية للعدو رقمًا فوق شريطه.</string>
+    <string name="ingame_damage_counter">&#x200F;عداد الإصابات</string>
+    <string name="ingame_damage_counter_help">&#x200F;عداد الإصابات: HITS 3 (CH 1)، كم مرة فقدت شخصيتك صحة في هذه الجولة وفي هذا الفصل (الضربة التي تأخذ الصحة على أجزاء تُحسب مرة واحدة). يبدأ عدّ الفصل من جديد في نهايته؛ ويُحفظ مع حفظاتك.</string>
     <string name="ingame_speedrun">&#x200F;وضع السبيدرن</string>
     <string name="ingame_speedrun_help">&#x200F;وضع السبيدرن: تعرض الزاوية العلوية اليسرى IGT (ساعة اللعبة نفسها، كما تحسبها الحفظات وشاشات النتائج) وRTA (الوقت الحقيقي منذ اللعبة الجديدة، مع أوقات التحميل) بأعشار الثانية، وسبليت عند نهاية كل فصل (IGT | RTA). يتوقف RTA ما دام التطبيق في الخلفية أو قائمته مفتوحة. يحفظ كل حفظ RTA والسبليتات، فيكمل الحفظ المحمَّل من هناك؛ والحفظ السابق لهذا الوضع يعلّم RTA بالعلامة ~.</string>
     <string name="ingame_player_speed">&#x200F;سرعة الشخصية</string>
