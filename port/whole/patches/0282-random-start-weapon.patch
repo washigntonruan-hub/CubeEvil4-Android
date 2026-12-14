@@ -1,0 +1,25 @@
+# Port patch, fork mod (14.12.2026, wish of the fork's owner: "Random start weapon", as the randomizers of the PC
+# version have it): a new game of the story (cItemMgr::gameInit, Leon's start set; not Assignment Ada, The Mercenaries
+# or a new round after a clear, whose case comes from the save) asks runtime/random_weapon.cpp, which, while the app's
+# switch is on, puts a weapon drawn from the "Into the case" list (every one of them tried on every disc kind; never
+# the endless rocket launcher) in place of the handgun, with tune levels drawn within the game's own (the merchant's
+# exclusive tune-up now and then) and its ammo in place of the handgun's. With the switch off nothing changes.
+--- a/src/game/item.cpp	2026-12-14 12:38:01.160986959 -0300
++++ b/src/game/item.cpp	2026-12-14 12:38:01.201827334 -0300
+@@ -1191,6 +1191,8 @@
+ }
+ 
+ 
++extern "C" void re4_random_weapon_start(void); /* port (patch 0282, fork mod): runtime/random_weapon.cpp */
++
+ // Game start: clears the inventory and gives the start set (set_game for Leon, set_ada / set_char for
+ // the extra modes; debug presets via Debug_flg[3]) with 0 pesetas.
+ void cItemMgr::gameInit()
+@@ -1205,6 +1207,7 @@
+         pG->peseta = pG->peseta_bak = 0;
+         get(0xAC, 1);
+         get(0xAD, 1);
++        re4_random_weapon_start(); /* port (patch 0282, fork mod): "Random start weapon" (nothing while it is off) */
+         if (FlagChkSign(pG->Debug_flg, DBG_START_ST2) || FlagChkSign(pG->Debug_flg, DBG_START_ST3)) {
+             get(0xAE, 1);
+             get(0xAF, 1);

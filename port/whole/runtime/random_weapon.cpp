@@ -1,0 +1,149 @@
+// Random start weapon (fork mod, 14.12.2026, wish of the fork's owner, as the randomizers of the PC version have it;
+// patch 0282). While the app's switch is on (CoreActivity RANDOM_WEAPON: cheat command 0x183000 + on, 45 reads it), a
+// new game of the story (cItemMgr::gameInit, Leon's start set) puts a weapon drawn from the cheat page's "Into the
+// case" list (runtime/cheats.cpp kPicks: each of them put in, equipped and fired on every disc kind) in place of the
+// handgun; never the endless rocket launcher (0x6D). The handgun may come again, then with its own levels drawn.
+// - Its tune levels are drawn within the game's own (WeaponId2MaxLevel: each stat from level 1 to its highest), and
+//   now and then (1 in 8, where the weapon has one) the merchant's exclusive tune-up (merchant.cpp: the level above the
+//   table's highest that its last tables sell). The merchant goes on from there as usual.
+// - Its magazine is full; its ammo (one base magazine more) takes the place of the handgun's 20 rounds; the disposable
+//   rocket launcher (0x35) has its one rocket and nothing more.
+// - The knife stays (it is no item), so is the first aid spray; nothing else of the start set changes.
+// - The speedrun mode marks the run RANDOM and sets no records with it (runtime/speedrun.cpp re4_speedrun_random).
+// A new round after a clear and every load keep the case of their save: nothing is drawn then.
+#include "types.h"
+#include "global.h"
+#include "item.h"
+#include "player.h"
+#include "puzzle.h"
+
+#include <atomic>
+#include <time.h>
+
+extern GLOBAL_WK* pG;
+
+extern "C" {
+void re4_log(const char* fmt, ...);
+void re4_speedrun_random(void);  // runtime/speedrun.cpp: this new game's run is a RANDOM one
+}
+
+namespace {
+
+std::atomic<int> gOn(0);
+
+struct Choice {
+    u16 id;
+    const char* name;
+    s8 exStat;   // the stat of the merchant's exclusive tune-up (0 fire, 1 speed, 2 reload, 3 capacity), -1 none
+    u8 exLevel;  // its level (1-based)
+};
+
+// The "Into the case" weapons (cheats.cpp kPicks) without the endless rocket launcher, with the exclusive tune-ups
+// of merchant.cpp's tables (level_r22a, level_r301, level_r305, level_r31d, level_ext_normal/sw500/tompson)
+const Choice kChoices[] = {
+    {0x23, "Handgun", 0, 7},           {0x21, "Punisher", 0, 7},  {0x25, "Red9", 0, 7},
+    {0x27, "Blacktail", 0, 7},         {0x30, "TMP", 0, 7},       {0x2C, "Shotgun", 0, 7},
+    {0x94, "Riot Gun", 0, 7},          {0x2D, "Striker", 3, 7},   {0x2E, "Rifle", 0, 7},
+    {0x2F, "Rifle (semi-auto)", -1, 0}, {0x29, "Broken Butterfly", 0, 7}, {0x2A, "Killer7", -1, 0},
+    {0x36, "Mine Thrower", 0, 4},      {0x35, "Rocket Launcher", -1, 0},  {0x03, "Matilda", 3, 7},
+    {0x34, "Chicago Typewriter", 0, 7}, {0x37, "Handcannon", 0, 7},
+};
+constexpr int kChoiceCount = sizeof(kChoices) / sizeof(kChoices[0]);
+
+unsigned gSeed;
+
+unsigned next()
+{
+    if (gSeed == 0) {
+        struct timespec t;
+        clock_gettime(CLOCK_MONOTONIC, &t);
+        gSeed = (unsigned) (t.tv_nsec ^ (t.tv_sec * 2654435761u)) | 1;
+    }
+    gSeed ^= gSeed << 13;
+    gSeed ^= gSeed >> 17;
+    gSeed ^= gSeed << 5;
+    return gSeed;
+}
+
+// 0 .. n - 1
+int below(int n)
+{
+    return n <= 1 ? 0 : (int) (next() % (unsigned) n);
+}
+
+}  // namespace
+
+extern "C" {
+
+// Patch 0282 (item.cpp cItemMgr::gameInit, a new game's start set for Leon, the handgun armed)
+void re4_random_weapon_start(void)
+{
+    if (!gOn.load() || !pG) return;
+    const Choice& c = kChoices[below(kChoiceCount)];
+    cItem* gun = ItemMgr.search(0x23);
+    cItem* ammo = ItemMgr.search(0x04);
+    cItem* p = gun;
+    if (c.id != 0x23) {
+        // the handgun and its rounds out, the drawn weapon into the case where there is room (as a found one)
+        const bool armed = gun && ItemMgr.weapon() == gun;
+        if (gun) ItemMgr.dumpAll(gun);
+        if (ammo) ItemMgr.dumpAll(ammo);
+        if (armed) ItemMgr.arm(0);
+        p = PutInCase(c.id, 1, 0) == 1 ? ItemMgr.search(c.id) : 0;
+        if (!p) {  // no room (not with the start set): the handgun and its rounds as before
+            re4_log("random weapon: %s does not fit, the handgun stays", c.name);
+            if (PutInCase(0x23, 1, 0) == 1) p = ItemMgr.search(0x23);
+            PutInCase(0x04, 20, 0);
+            if (p) ItemMgr.arm(p);
+            return;
+        }
+    }
+    if (!p) return;
+    // the levels: each stat from 1 to its highest (stored as level - 1), now and then the exclusive tune-up
+    int level[4];
+    for (int s = 0; s < 4; s++) {
+        int most = WeaponId2MaxLevel(c.id, s);
+        if (most < 1) most = 1;
+        level[s] = 1 + below(most);
+    }
+    const bool exclusive = c.exStat >= 0 && below(8) == 0;
+    if (exclusive) level[(int) c.exStat] = c.exLevel;
+    p->setPowerLevel(level[0] - 1);
+    p->setSpeedLevel(level[1] - 1);
+    p->setReloadLevel(level[2] - 1);
+    p->setBulletLevel(level[3] - 1);
+    // the magazine full (as the shop and the cheats fill it)
+    const u16 full = WeaponId2ChargeNum(c.id, p->getBulletLevel() + 1);
+    if (full != 0xFF) p->bullet = (u16) ((p->bullet & 0xE000) | (full & 0x1FFF));
+    // its ammo in place of the handgun's: one base magazine more (the handgun keeps its 20)
+    int spare = 0;
+    if (c.id != 0x23 && c.id != 0x35) {
+        const u16 bullet = WeaponId2BulletId(c.id, 0);
+        const u16 base = WeaponId2ChargeNum(c.id, 1);
+        if (bullet != 0xFF && bullet != 0xFFFF && base != 0xFF && base != 0 && base < 0x1000) {
+            spare = base;
+            const int most = itemMaxNum(bullet);
+            if (most > 0 && spare > most) spare = most;
+            if (PutInCase(bullet, (u16) spare, 0) != 1) spare = 0;
+        }
+    }
+    ItemMgr.arm(p);
+    pG->weapon_no = WeaponId2WeaponNo(ItemMgr.weaponId());
+    pG->weapon_type = WeaponId2WeaponType(ItemMgr.weaponId());
+    re4_speedrun_random();
+    re4_log("random weapon: %s, levels %d/%d/%d/%d%s, %d rounds loaded, %d spare", c.name, level[0], level[1], level[2],
+            level[3], exclusive ? " (exclusive)" : "", p->bullet & 0x1FFF, spare);
+}
+
+// The app's switch: 0x183000 + on sets it, 45 reads it (core_api.cpp)
+int re4_random_weapon_command(int what)
+{
+    if (what == 0x183000 || what == 0x183001) {
+        const int on = what & 1;
+        if (gOn.exchange(on) != on) re4_log("random weapon: %s", on ? "on" : "off");
+        return 1;
+    }
+    if (what == 45) return gOn.load();
+    return -1;
+}
+}

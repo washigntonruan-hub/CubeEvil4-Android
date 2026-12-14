@@ -604,6 +604,15 @@
     <string name="ingame_practice_shortcut_saved">Точка тренировки %1$d сохранена</string>
     <string name="ingame_practice_shortcut_loaded">Точка тренировки %1$d</string>
     <string name="ingame_practice_shortcut_failed">Точка тренировки %1$d: сейчас здесь нельзя</string>
+    <string name="ingame_random_weapon">Случайное стартовое оружие</string>
+    <string name="ingame_random_weapon_help">Случайное стартовое оружие: новая игра сюжета начинается со случайного оружия вместо пистолета, его уровни улучшений выбираются случайно в пределах игровых (иногда эксклюзивный) и с его патронами; нож остаётся. Любое оружие, кроме бесконечного ракетомёта; обычный идёт с одной ракетой. Дальше всё как обычно, торговец тоже. Только в новой игре (загрузка сохраняет свой кейс); не в Assignment Ada и The Mercenaries. Панель спидрана показывает RANDOM, такой забег не ставит рекордов.</string>
+    <string name="ingame_gold_notice">Сигнал лучшего отрезка</string>
+    <string name="ingame_gold_notice_help">Сигнал лучшего отрезка: короткая вибрация и золотая панель спидрана, когда сплит лучше вашего лучшего времени этой главы (или комнаты).</string>
+    <string name="ingame_restart_shortcut">Быстро: SELECT + START перезапускает главу</string>
+    <string name="ingame_restart_shortcut_help">Перезапуск: в начале каждой главы точка её начала сохраняется сама (игра на миг замирает). SELECT + START возвращает к ней, как тренировка (PRACTICE, без рекордов).</string>
+    <string name="ingame_restart_none">Пока нет точки начала этой главы</string>
+    <string name="ingame_restart_done">Глава %1$s перезапущена</string>
+    <string name="ingame_restart_failed">Глава %1$s: сейчас здесь нельзя</string>
     <string name="ingame_speedrun">Режим спидрана</string>
     <string name="ingame_speedrun_help">Режим спидрана: в левом верхнем углу — IGT (часы самой игры, как их считают сохранения и экраны итогов) и RTA (реальное время с начала новой игры, с загрузками) с десятыми, и сплит в конце каждой главы (IGT | RTA). RTA стоит, пока приложение в фоне или открыто его меню. Каждое сохранение хранит RTA и сплиты, поэтому загруженное сохранение продолжает с того же места; у сохранения, сделанного до режима, RTA помечен знаком ~.</string>
     <string name="ingame_player_speed">Скорость персонажа</string>

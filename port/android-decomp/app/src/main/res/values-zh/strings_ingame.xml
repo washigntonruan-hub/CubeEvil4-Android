@@ -596,6 +596,15 @@
     <string name="ingame_practice_shortcut_saved">练习点 %1$d 已保存</string>
     <string name="ingame_practice_shortcut_loaded">练习点 %1$d</string>
     <string name="ingame_practice_shortcut_failed">练习点 %1$d：现在此处无法进行</string>
+    <string name="ingame_random_weapon">随机初始武器</string>
+    <string name="ingame_random_weapon_help">随机初始武器：剧情新游戏以随机武器代替手枪开始，其改造等级在游戏自身范围内随机（偶尔是专属改造），并附带其弹药；小刀保留。除无限火箭筒外任何武器；普通火箭筒只有一发火箭。之后一切照常，商人也是。仅限新游戏（读档保留其手提箱）；不含 Assignment Ada 和 The Mercenaries。速通面板显示 RANDOM，此类游戏不创纪录。</string>
+    <string name="ingame_gold_notice">最佳分段提示</string>
+    <string name="ingame_gold_notice_help">最佳分段提示：当分段打破你在该章节（或房间）的最佳时间时，短暂振动并让速通面板显示金色。</string>
+    <string name="ingame_restart_shortcut">快捷键：SELECT + START 重新开始本章</string>
+    <string name="ingame_restart_shortcut_help">重新开始：每章开始时会自动保存该章起点（游戏会短暂停顿）。SELECT + START 返回该点，作为练习（PRACTICE，不创纪录）。</string>
+    <string name="ingame_restart_none">本章还没有起点</string>
+    <string name="ingame_restart_done">第 %1$s 章已重新开始</string>
+    <string name="ingame_restart_failed">第 %1$s 章：现在此处无法进行</string>
     <string name="ingame_speedrun">速通模式</string>
     <string name="ingame_speedrun_help">速通模式：左上角显示 IGT（游戏自身的时钟，与存档和结算画面一致）和 RTA（从新游戏开始的真实时间，包括读取时间），精确到十分之一秒，并在每章结束时记录一个分段（IGT | RTA）。应用在后台或菜单打开时 RTA 暂停。每个存档都会保存 RTA 和分段，读取存档后从那里继续；在此模式之前的存档会用 ~ 标记 RTA。</string>
     <string name="ingame_player_speed">角色速度</string>

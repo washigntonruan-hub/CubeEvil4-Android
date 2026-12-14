@@ -325,6 +325,10 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String DEATH_COUNTER = "deathCounter", INPUT_DISPLAY = "inputDisplay",
       INPUT_DISPLAY_SIZE = "inputDisplaySize", INPUT_DISPLAY_X = "inputDisplayX", INPUT_DISPLAY_Y = "inputDisplayY",
       PRACTICE_SHORTCUT = "practiceShortcut", PRACTICE_SLOT = "practiceSlot";
+  /** (fork mod) the random start weapon (off by default), the chapter restart's shortcut (SELECT + START; on by default)
+   *  with the chapter its point holds (chapter << 8 | section, -1 none), and the best segment's notice (on). */
+  static final String RANDOM_WEAPON = "randomWeapon", RESTART_SHORTCUT = "restartShortcut",
+      RESTART_CHAPTER = "restartChapter", GOLD_NOTICE = "goldNotice";
   /** (fork mod) "Speedrun mode" (GAME_PREFS; updateDaCounter, runtime/speedrun.cpp): off by default. */
   static final String SPEEDRUN = "speedrun";
   /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
@@ -454,6 +458,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private final Runnable stackKindsSend = this::sendStackKinds;
   /** (fork mod) the character's speed to the core, after the menu's slider stood still. */
   private final Runnable playerSpeedSend = this::sendPlayerSpeed;
+
+  /** (fork mod) the random start weapon's switch (GAME_PREFS RANDOM_WEAPON) to the core: cheat command 0x183000 + on. */
+  private void sendRandomWeapon() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(RANDOM_WEAPON, false);
+    CoreBridge.cheatAction(0x183000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "random start weapon on");
+  }
 
   /** (fork mod) the character's speed (GAME_PREFS PLAYER_SPEED) to the core: cheat command 0x182000 + percent. */
   private void sendPlayerSpeed() {
@@ -904,6 +915,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       CoreBridge.setStackItems(stack);
       sendStackKinds();  // (fork mod) and each kind's own value
       sendPlayerSpeed();  // (fork mod) the character's speed
+      sendRandomWeapon();  // (fork mod) the random start weapon's switch
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
       if (bloody) Log.i(TAG, "cheats: bloody mode on");
       CoreBridge.setBloody(bloody);
@@ -1205,6 +1217,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     daText = now;
     if (changed && fpsPlace != 0) showHud();  // the HUD's line with (or without) it now
     readSpeedrun(panelShownBase());
+    chapterPointTick(base);
     showInputDisplay();
     main.removeCallbacks(speedrunTick);
     if (renderTopLeft() && runIgt >= 0) main.postDelayed(speedrunTick, 100);
@@ -1250,6 +1263,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     if (byRoom) {
       // (fork mod, room splits) the newest three of the core's room splits, the oldest of them first
       final int count = CoreBridge.cheatAction(InfoHud.SPEEDRUN_ROOM_COUNT);
+      // (fork mod) one room split more than before: a new best time in that room gets its notice
+      if (runSplitCount == -2 && runRoomCount >= 0 && count == runRoomCount + 1) {
+        final int pb = runLrtTiming ? CoreBridge.cheatAction(InfoHud.SPEEDRUN_ROOM_LRT + 1)
+            : CoreBridge.cheatAction(InfoHud.SPEEDRUN_ROOM_SPLIT + 3);
+        if (pb != -1 && (pb & 3) == 3) goldNotice();  // (bit 0: there was a best to beat)
+      }
       if (count != runRoomCount || runSplitCount != -2 || runListLrt != runLrtTiming) {
         runSplits.clear();
         for (int i = Math.min(3, Math.max(count, 0)) - 1; i >= 0; i--) {
@@ -1263,6 +1282,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       return;
     }
     final int count = (flags >> 8) & 0xFF;
+    // (fork mod) one split more than before (not a load): a new best segment there gets its notice
+    if (runSplitCount >= 0 && count == runSplitCount + 1) {
+      final int i = count - 1, pb = runLrtTiming ? CoreBridge.cheatAction(InfoHud.SPEEDRUN_SPLIT_LRT + (i << 2) + 1)
+          : CoreBridge.cheatAction(InfoHud.SPEEDRUN_SPLIT + (i << 2) + 3);
+      if (pb != -1 && (pb & 3) == 3) goldNotice();  // (bit 0: there was a best to beat)
+    }
     if (count != runSplitCount || runListLrt != runLrtTiming) {  // a new split, a load, the timing: all of them again
       runSplits.clear();
       for (int i = 0; i < count; i++) {
@@ -1386,6 +1411,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       final int speed = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(PLAYER_SPEED, 100);
       if (speed != 100) mark.append(mark.length() > 0 ? " · " : "").append("SPD ").append(speed).append('%');
       else if ((runFlags & 64) != 0 && (runFlags & 32) == 0) mark.append("NO RECORDS");
+      // (fork mod) a run that began with a random start weapon: its own mark, no records either
+      if ((runFlags & 128) != 0) mark.append(mark.length() > 0 ? " · " : "").append("RANDOM");
       speedrunPanel.setText(SpeedrunPanel.text(mark.toString(), chapter, chapterTime, last, runSob, igt, rta, lrt,
           runLrtTiming, (runFlags & 4) != 0));
       speedrunPanel.setVisibility(View.VISIBLE);
@@ -1737,6 +1764,112 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         updateDaCounter();
       });
     }, "PracticeShortcut").start();
+  }
+
+  /** (fork mod) The chapter's restart point: instant slot 4 (instant_store.cpp), cheat command 46 says when it can be
+   *  saved. */
+  private static final int RESTART_SLOT = 4, INSTANT_READY_COMMAND = 46;
+  private int pointPrevChapter = -2, pointReadyTicks;
+  private boolean pointPending, pointBusy;
+
+  /** (fork mod) The chapter after `code` (chapter << 8 | section; 1-1 .. 5-4, then Final as 6-1). */
+  static int nextChapter(int code) {
+    final int[] sections = {3, 3, 4, 4, 4, 1};
+    final int chap = code >> 8, sect = code & 0xFF;
+    if (chap < 1 || chap > sections.length) return -1;
+    return sect < sections[chap - 1] ? code + 1 : (chap + 1) << 8 | 1;
+  }
+
+  /**
+   * (fork mod) The chapter's restart point, twice a second (updateDaCounter): when a chapter begins in play (the one
+   * after the chapter before, or 1-1 of a new game) the point is saved into slot 4 once the game can save it (for a
+   * second and a half; the game stands a moment then, as for a practice point). SELECT + START goes back to it.
+   */
+  private void chapterPointTick(boolean base) {
+    final SharedPreferences g = getSharedPreferences(GAME_PREFS, MODE_PRIVATE);
+    if (!g.getBoolean(RESTART_SHORTCUT, true) || !menuSupported) {
+      pointPending = false;
+      return;
+    }
+    final int chapter = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER);
+    if (chapter != pointPrevChapter) {
+      final boolean begun = chapter >= 0 && chapter != 255 << 8 && (pointPrevChapter >= 0
+          ? chapter == nextChapter(pointPrevChapter)
+          : chapter == (1 << 8 | 1) && CoreBridge.cheatAction(InfoHud.SPEEDRUN_RTA) >= 0
+              && CoreBridge.cheatAction(InfoHud.SPEEDRUN_RTA) < 600);  // a new game: its first minute
+      if (begun) pointPending = true;
+      else if (chapter < 0 || chapter != pointPrevChapter) pointPending = false;
+      pointPrevChapter = chapter;
+      pointReadyTicks = 0;
+    }
+    if (!pointPending || pointBusy || practiceBusy || !base) return;
+    if (CoreBridge.cheatAction(INSTANT_READY_COMMAND) != 1) {
+      pointReadyTicks = 0;
+      return;
+    }
+    if (++pointReadyTicks < 3) return;
+    pointBusy = true;
+    final int code = chapter;
+    new Thread(() -> {
+      long[] r = null;
+      try {
+        if (CoreBridge.pause(true, 2000)) r = CoreBridge.instant(1 | RESTART_SLOT << 8);
+      } catch (RuntimeException | UnsatisfiedLinkError e) {
+        r = null;
+      } finally {
+        CoreBridge.pause(false, 0);
+      }
+      final boolean ok = r != null && r.length > 0 && r[0] == 0;
+      Log.i(TAG, "restart point: chapter " + (code >> 8) + "-" + (code & 0xFF) + (ok ? " saved" : " not now"));
+      main.post(() -> {
+        pointBusy = false;
+        pointReadyTicks = 0;
+        if (ok) {
+          pointPending = false;
+          getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(RESTART_CHAPTER, code).apply();
+        }
+      });
+    }, "RestartPoint").start();
+  }
+
+  /** (fork mod) SELECT + START: back to the chapter's restart point (a practice run from there: PRACTICE and its time). */
+  private void restartChapter() {
+    if (practiceBusy || pointBusy || !menuSupported || !resumed) return;
+    final int chapter = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER);
+    final int saved = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(RESTART_CHAPTER, -1);
+    if (chapter < 0 || chapter != saved) {
+      note(getString(R.string.ingame_restart_none));
+      Log.i(TAG, "restart: no point of this chapter (" + chapter + ", point " + saved + ")");
+      return;
+    }
+    practiceBusy = true;
+    new Thread(() -> {
+      long[] r = null;
+      try {
+        if (CoreBridge.pause(true, 2000)) r = CoreBridge.instant(2 | RESTART_SLOT << 8);
+      } catch (RuntimeException | UnsatisfiedLinkError e) {
+        r = null;
+      } finally {
+        CoreBridge.pause(false, 0);
+      }
+      final boolean ok = r != null && r.length > 0 && r[0] == 0;
+      Log.i(TAG, "restart: chapter " + (chapter >> 8) + "-" + (chapter & 0xFF) + " -> "
+          + (r != null && r.length > 0 ? r[0] : -99));
+      main.post(() -> {
+        practiceBusy = false;
+        note(getString(ok ? R.string.ingame_restart_done : R.string.ingame_restart_failed,
+            InfoHud.splitName(chapter)));
+        updateDaCounter();
+      });
+    }, "RestartChapter").start();
+  }
+
+  /** (fork mod) A new best segment (gold) at the split just made: a short rumble and the panel lit in gold. */
+  private void goldNotice() {
+    if (!getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(GOLD_NOTICE, true)) return;
+    vibrate(1);
+    if (speedrunPanel != null) speedrunPanel.flashGold();
+    Log.i(TAG, "speedrun: a new best segment");
   }
 
   /** "Prepare shaders at start": every 100 ms while its screen is up. */
@@ -2214,6 +2347,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(PLAYER_SPEED, percent).apply();
       main.removeCallbacks(playerSpeedSend);
       main.postDelayed(playerSpeedSend, 300);
+    }
+
+    @Override public void randomWeaponChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(RANDOM_WEAPON, on).apply();
+      sendRandomWeapon();
     }
 
     @Override public void deathCounterChanged(boolean on) {
@@ -3543,6 +3681,16 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         selectHeld = true;
         main.removeCallbacks(selectHold);
         practiceShortcut(code == KeyEvent.KEYCODE_BUTTON_L1);
+      }
+      return true;
+    }
+    // (fork mod) SELECT held + START: back to the chapter's restart point; START does not reach the game then
+    if (!keyboard && selectDown && menu == null && code == KeyEvent.KEYCODE_BUTTON_START
+        && getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(RESTART_SHORTCUT, true)) {
+      if (first) {
+        selectHeld = true;
+        main.removeCallbacks(selectHold);
+        restartChapter();
       }
       return true;
     }

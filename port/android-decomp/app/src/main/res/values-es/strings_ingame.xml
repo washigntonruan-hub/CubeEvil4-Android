@@ -601,6 +601,15 @@
     <string name="ingame_practice_shortcut_saved">Punto de práctica %1$d guardado</string>
     <string name="ingame_practice_shortcut_loaded">Punto de práctica %1$d</string>
     <string name="ingame_practice_shortcut_failed">Punto de práctica %1$d: no es posible aquí ahora</string>
+    <string name="ingame_random_weapon">Arma inicial aleatoria</string>
+    <string name="ingame_random_weapon_help">Arma inicial aleatoria: una partida nueva de la historia empieza con un arma al azar en lugar de la pistola, con niveles de mejora al azar dentro de los del propio juego (a veces el exclusivo) y su munición; el cuchillo se queda. Cualquier arma menos el lanzacohetes infinito; el normal trae su único cohete. Después todo sigue igual, también el buhonero. Solo en partida nueva (cargar mantiene el maletín); no en Assignment Ada ni The Mercenaries. El panel de speedrun muestra RANDOM y esa partida no marca récords.</string>
+    <string name="ingame_gold_notice">Aviso de mejor segmento</string>
+    <string name="ingame_gold_notice_help">Aviso de mejor segmento: una vibración corta y el panel de speedrun en dorado cuando un split supera tu mejor tiempo de ese capítulo (o sala).</string>
+    <string name="ingame_restart_shortcut">Atajo: SELECT + START reinicia el capítulo</string>
+    <string name="ingame_restart_shortcut_help">Reiniciar: al empezar cada capítulo se guarda solo un punto de su inicio (el juego se detiene un instante). SELECT + START vuelve a él, como práctica (PRACTICE, sin récords).</string>
+    <string name="ingame_restart_none">Aún no hay punto de inicio de este capítulo</string>
+    <string name="ingame_restart_done">Capítulo %1$s reiniciado</string>
+    <string name="ingame_restart_failed">Capítulo %1$s: no es posible aquí ahora</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: la esquina superior izquierda muestra el IGT (el reloj del propio juego, como lo cuentan las partidas guardadas y las pantallas de resultados) y el RTA (tiempo real desde la partida nueva, cargas incluidas) con décimas, y un split al final de cada capítulo (IGT | RTA). El RTA se detiene mientras la app está en segundo plano o su menú abierto. Cada partida guardada conserva el RTA y los splits, así que una partida cargada sigue desde ahí; una partida de antes del modo marca el RTA con ~.</string>
     <string name="ingame_player_speed">Velocidad del personaje</string>

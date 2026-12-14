@@ -615,6 +615,15 @@
     <string name="ingame_practice_shortcut_saved">&#x200F;حُفظت نقطة التدريب %1$d</string>
     <string name="ingame_practice_shortcut_loaded">&#x200F;نقطة التدريب %1$d</string>
     <string name="ingame_practice_shortcut_failed">&#x200F;نقطة التدريب %1$d: غير ممكن هنا الآن</string>
+    <string name="ingame_random_weapon">&#x200F;سلاح بداية عشوائي</string>
+    <string name="ingame_random_weapon_help">&#x200F;سلاح بداية عشوائي: تبدأ لعبة جديدة من القصة بسلاح عشوائي بدل المسدس، بمستويات تطوير عشوائية ضمن مستويات اللعبة نفسها (أحيانًا التطوير الحصري) مع ذخيرته؛ يبقى السكين. أي سلاح ما عدا قاذف الصواريخ اللانهائي؛ العادي يأتي بصاروخه الوحيد. بعد ذلك يسير كل شيء كالمعتاد، والتاجر أيضًا. فقط في لعبة جديدة (التحميل يحتفظ بحقيبته)؛ ليس في Assignment Ada وThe Mercenaries. تعرض لوحة السبيدرن RANDOM ولا تسجّل هذه الجولة أرقامًا قياسية.</string>
+    <string name="ingame_gold_notice">&#x200F;تنبيه أفضل مقطع</string>
+    <string name="ingame_gold_notice_help">&#x200F;تنبيه أفضل مقطع: اهتزاز قصير وتضيء لوحة السبيدرن بالذهبي عندما يتفوق تقسيم على أفضل وقت لك في ذلك الفصل (أو الغرفة).</string>
+    <string name="ingame_restart_shortcut">&#x200F;اختصار: SELECT + START يعيد الفصل</string>
+    <string name="ingame_restart_shortcut_help">&#x200F;إعادة: عند بداية كل فصل تُحفظ نقطة بدايته تلقائيًا (تتوقف اللعبة لحظة). يعيدك SELECT + START إليها كتدريب (PRACTICE، بلا أرقام قياسية).</string>
+    <string name="ingame_restart_none">&#x200F;لا توجد نقطة بداية لهذا الفصل بعد</string>
+    <string name="ingame_restart_done">&#x200F;أُعيد الفصل %1$s</string>
+    <string name="ingame_restart_failed">&#x200F;الفصل %1$s: غير ممكن هنا الآن</string>
     <string name="ingame_speedrun">&#x200F;وضع السبيدرن</string>
     <string name="ingame_speedrun_help">&#x200F;وضع السبيدرن: تعرض الزاوية العلوية اليسرى IGT (ساعة اللعبة نفسها، كما تحسبها الحفظات وشاشات النتائج) وRTA (الوقت الحقيقي منذ اللعبة الجديدة، مع أوقات التحميل) بأعشار الثانية، وسبليت عند نهاية كل فصل (IGT | RTA). يتوقف RTA ما دام التطبيق في الخلفية أو قائمته مفتوحة. يحفظ كل حفظ RTA والسبليتات، فيكمل الحفظ المحمَّل من هناك؛ والحفظ السابق لهذا الوضع يعلّم RTA بالعلامة ~.</string>
     <string name="ingame_player_speed">&#x200F;سرعة الشخصية</string>

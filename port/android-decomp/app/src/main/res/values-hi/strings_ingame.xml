@@ -598,6 +598,15 @@
     <string name="ingame_practice_shortcut_saved">अभ्यास बिंदु %1$d सेव हुआ</string>
     <string name="ingame_practice_shortcut_loaded">अभ्यास बिंदु %1$d</string>
     <string name="ingame_practice_shortcut_failed">अभ्यास बिंदु %1$d: अभी यहाँ संभव नहीं</string>
+    <string name="ingame_random_weapon">बेतरतीब शुरुआती हथियार</string>
+    <string name="ingame_random_weapon_help">बेतरतीब शुरुआती हथियार: कहानी का नया गेम पिस्तौल की जगह एक बेतरतीब हथियार से शुरू होता है, उसके अपग्रेड स्तर खेल की अपनी सीमा में बेतरतीब (कभी-कभी विशेष वाला) और उसकी गोलियों के साथ; चाकू रहता है। अनंत रॉकेट लॉन्चर को छोड़कर कोई भी हथियार; सामान्य वाला अपने एक रॉकेट के साथ। इसके बाद सब सामान्य चलता है, व्यापारी भी। केवल नए गेम में (लोड अपना ब्रीफ़केस रखता है); Assignment Ada और The Mercenaries में नहीं। स्पीडरन पैनल RANDOM दिखाता है और ऐसी रन रिकॉर्ड नहीं बनाती।</string>
+    <string name="ingame_gold_notice">सर्वश्रेष्ठ खंड सूचना</string>
+    <string name="ingame_gold_notice_help">सर्वश्रेष्ठ खंड सूचना: जब कोई स्प्लिट उस अध्याय (या कमरे) का आपका सर्वश्रेष्ठ समय हराता है, तो छोटा कंपन और स्पीडरन पैनल सुनहरा।</string>
+    <string name="ingame_restart_shortcut">शॉर्टकट: SELECT + START अध्याय फिर से शुरू करता है</string>
+    <string name="ingame_restart_shortcut_help">फिर से शुरू: हर अध्याय की शुरुआत में उसका आरंभ बिंदु अपने आप सहेजा जाता है (खेल एक पल रुकता है)। SELECT + START वहाँ लौटाता है, अभ्यास के रूप में (PRACTICE, कोई रिकॉर्ड नहीं)।</string>
+    <string name="ingame_restart_none">इस अध्याय का अभी कोई आरंभ बिंदु नहीं</string>
+    <string name="ingame_restart_done">अध्याय %1$s फिर से शुरू</string>
+    <string name="ingame_restart_failed">अध्याय %1$s: अभी यहाँ संभव नहीं</string>
     <string name="ingame_speedrun">स्पीडरन मोड</string>
     <string name="ingame_speedrun_help">स्पीडरन मोड: ऊपर बाएँ कोने में IGT (खेल की अपनी घड़ी, जैसे सेव और परिणाम स्क्रीन गिनती हैं) और RTA (नए खेल से असली समय, लोडिंग सहित) दशमांश के साथ दिखते हैं, और हर अध्याय के अंत में एक स्प्लिट (IGT | RTA)। ऐप बैकग्राउंड में हो या उसका मेनू खुला हो तो RTA रुकता है। हर सेव RTA और स्प्लिट रखता है, इसलिए लोड किया गया सेव वहीं से आगे चलता है; इस मोड से पहले के सेव में RTA पर ~ लगता है।</string>
     <string name="ingame_player_speed">किरदार की गति</string>

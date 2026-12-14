@@ -603,6 +603,15 @@
     <string name="ingame_practice_shortcut_saved">Point d\'entraînement %1$d sauvé</string>
     <string name="ingame_practice_shortcut_loaded">Point d\'entraînement %1$d</string>
     <string name="ingame_practice_shortcut_failed">Point d\'entraînement %1$d : impossible ici pour le moment</string>
+    <string name="ingame_random_weapon">Arme de départ aléatoire</string>
+    <string name="ingame_random_weapon_help">Arme de départ aléatoire : une nouvelle partie de l\'histoire commence avec une arme tirée au sort à la place du pistolet, ses niveaux d\'amélioration tirés parmi ceux du jeu (parfois l\'exclusif) et ses munitions ; le couteau reste. Toute arme sauf le lance-roquettes infini ; le normal a sa seule roquette. Ensuite tout continue normalement, le marchand aussi. Seulement en nouvelle partie (un chargement garde sa mallette) ; pas dans Assignment Ada ni The Mercenaries. Le panneau speedrun affiche RANDOM et une telle partie ne fait pas de records.</string>
+    <string name="ingame_gold_notice">Signal de meilleur segment</string>
+    <string name="ingame_gold_notice_help">Signal de meilleur segment : une courte vibration et le panneau speedrun doré quand un split bat ton meilleur temps pour ce chapitre (ou cette salle).</string>
+    <string name="ingame_restart_shortcut">Raccourci : SELECT + START relance le chapitre</string>
+    <string name="ingame_restart_shortcut_help">Relancer : au début de chaque chapitre, un point de son début est sauvegardé tout seul (le jeu s\'arrête un instant). SELECT + START y revient, en entraînement (PRACTICE, pas de records).</string>
+    <string name="ingame_restart_none">Pas encore de point de départ pour ce chapitre</string>
+    <string name="ingame_restart_done">Chapitre %1$s relancé</string>
+    <string name="ingame_restart_failed">Chapitre %1$s : impossible ici pour le moment</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun : le coin supérieur gauche affiche l\'IGT (l\'horloge du jeu, comme la comptent les sauvegardes et les écrans de résultats) et le RTA (temps réel depuis la nouvelle partie, chargements compris) au dixième, et un split à la fin de chaque chapitre (IGT | RTA). Le RTA s\'arrête tant que l\'appli est en arrière-plan ou son menu ouvert. Chaque sauvegarde garde le RTA et les splits, une sauvegarde chargée reprend donc de là ; une sauvegarde d\'avant le mode marque le RTA d\'un ~.</string>
     <string name="ingame_player_speed">Vitesse du personnage</string>

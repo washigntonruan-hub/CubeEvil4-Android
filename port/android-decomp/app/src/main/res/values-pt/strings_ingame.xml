@@ -602,6 +602,15 @@
     <string name="ingame_practice_shortcut_saved">Ponto de treino %1$d salvo</string>
     <string name="ingame_practice_shortcut_loaded">Ponto de treino %1$d</string>
     <string name="ingame_practice_shortcut_failed">Ponto de treino %1$d: não é possível aqui agora</string>
+    <string name="ingame_random_weapon">Arma inicial aleatória</string>
+    <string name="ingame_random_weapon_help">Arma inicial aleatória: um jogo novo da história começa com uma arma sorteada no lugar da pistola, com níveis de melhoria sorteados dentro dos do próprio jogo (às vezes o exclusivo) e munição dela; a faca continua. Qualquer arma, menos o lança-foguetes infinito; o normal vem com seu único foguete. Depois tudo segue normal, o mercador também. Só em jogo novo (carregar mantém a maleta do save); não em Assignment Ada e The Mercenaries. O painel do speedrun mostra RANDOM e essa run não conta recorde.</string>
+    <string name="ingame_gold_notice">Aviso de melhor segmento</string>
+    <string name="ingame_gold_notice_help">Aviso de melhor segmento: uma vibração curta e o painel do speedrun em dourado quando um split bate o seu melhor tempo naquele capítulo (ou sala).</string>
+    <string name="ingame_restart_shortcut">Atalho: SELECT + START reinicia o capítulo</string>
+    <string name="ingame_restart_shortcut_help">Reiniciar: quando cada capítulo começa, um ponto do começo dele é salvo sozinho (o jogo para por um instante). SELECT + START volta para ele, como treino (PRACTICE, sem recorde).</string>
+    <string name="ingame_restart_none">Ainda não há ponto do começo deste capítulo</string>
+    <string name="ingame_restart_done">Capítulo %1$s reiniciado</string>
+    <string name="ingame_restart_failed">Capítulo %1$s: não é possível aqui agora</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: o canto superior esquerdo mostra o IGT (o relógio do próprio jogo, como os saves e as telas de resultado contam) e o RTA (tempo real desde o novo jogo, loadings incluídos) com décimos, e um split no fim de cada capítulo (IGT | RTA). O RTA para enquanto o app está em segundo plano ou com o menu aberto. Cada save guarda o RTA e os splits, então um save carregado continua de onde parou; um save de antes do modo marca o RTA com ~.</string>
     <string name="ingame_player_speed">Velocidade do personagem</string>

@@ -594,6 +594,15 @@
     <string name="ingame_practice_shortcut_saved">Titik latihan %1$d disimpan</string>
     <string name="ingame_practice_shortcut_loaded">Titik latihan %1$d</string>
     <string name="ingame_practice_shortcut_failed">Titik latihan %1$d: tidak bisa di sini sekarang</string>
+    <string name="ingame_random_weapon">Senjata awal acak</string>
+    <string name="ingame_random_weapon_help">Senjata awal acak: permainan baru cerita dimulai dengan senjata acak sebagai ganti pistol, tingkat upgrade-nya diacak dalam batas permainan (kadang yang eksklusif) beserta amunisinya; pisau tetap ada. Senjata apa pun kecuali peluncur roket tak terbatas; yang biasa membawa satu roketnya. Setelah itu semua berjalan seperti biasa, pedagang juga. Hanya untuk permainan baru (memuat menyimpan kopernya); tidak di Assignment Ada dan The Mercenaries. Panel speedrun menampilkan RANDOM dan lari seperti itu tidak mencatat rekor.</string>
+    <string name="ingame_gold_notice">Tanda segmen terbaik</string>
+    <string name="ingame_gold_notice_help">Tanda segmen terbaik: getaran singkat dan panel speedrun berwarna emas saat split mengalahkan waktu terbaikmu untuk bab (atau ruangan) itu.</string>
+    <string name="ingame_restart_shortcut">Pintasan: SELECT + START mengulang bab</string>
+    <string name="ingame_restart_shortcut_help">Ulang: saat setiap bab dimulai, titik awalnya disimpan sendiri (permainan berhenti sejenak). SELECT + START kembali ke sana, sebagai latihan (PRACTICE, tanpa rekor).</string>
+    <string name="ingame_restart_none">Belum ada titik awal bab ini</string>
+    <string name="ingame_restart_done">Bab %1$s diulang</string>
+    <string name="ingame_restart_failed">Bab %1$s: tidak bisa di sini sekarang</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
     <string name="ingame_player_speed">Kecepatan karakter</string>

@@ -598,6 +598,15 @@
     <string name="ingame_practice_shortcut_saved">Übungspunkt %1$d gespeichert</string>
     <string name="ingame_practice_shortcut_loaded">Übungspunkt %1$d</string>
     <string name="ingame_practice_shortcut_failed">Übungspunkt %1$d: hier gerade nicht möglich</string>
+    <string name="ingame_random_weapon">Zufällige Startwaffe</string>
+    <string name="ingame_random_weapon_help">Zufällige Startwaffe: Ein neues Spiel der Geschichte beginnt mit einer zufälligen Waffe statt der Pistole, ihre Ausbaustufen zufällig innerhalb der spieleigenen (ab und zu die exklusive), dazu ihre Munition; das Messer bleibt. Jede Waffe außer dem endlosen Raketenwerfer; der normale hat seine eine Rakete. Danach geht alles wie gewohnt weiter, auch der Händler. Nur bei einem neuen Spiel (ein Laden behält seinen Koffer); nicht in Assignment Ada und The Mercenaries. Das Speedrun-Feld zeigt RANDOM, solch ein Lauf setzt keine Rekorde.</string>
+    <string name="ingame_gold_notice">Hinweis auf Bestabschnitt</string>
+    <string name="ingame_gold_notice_help">Hinweis auf Bestabschnitt: kurzes Rütteln und das Speedrun-Feld leuchtet golden, wenn ein Split deine Bestzeit für dieses Kapitel (oder diesen Raum) schlägt.</string>
+    <string name="ingame_restart_shortcut">Kurzbefehl: SELECT + START startet das Kapitel neu</string>
+    <string name="ingame_restart_shortcut_help">Neustart: Zu Beginn jedes Kapitels wird ein Punkt seines Anfangs von selbst gespeichert (das Spiel steht kurz). SELECT + START kehrt dorthin zurück, als Übungslauf (PRACTICE, keine Rekorde).</string>
+    <string name="ingame_restart_none">Noch kein Startpunkt dieses Kapitels</string>
+    <string name="ingame_restart_done">Kapitel %1$s neu gestartet</string>
+    <string name="ingame_restart_failed">Kapitel %1$s: hier gerade nicht möglich</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
     <string name="ingame_player_speed">Figurtempo</string>

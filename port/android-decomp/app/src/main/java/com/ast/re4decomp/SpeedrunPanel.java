@@ -42,6 +42,12 @@ final class SpeedrunPanel extends TextView {
   /** (the menu's sliders) the size in percent (70..150), the box's and the text's transparency in percent */
   private int sizePercent = 100, boxClear = 40, textClear = 0;
   private float fx = -1, fy = -1;  // the saved place, -1: the default
+  /** (fork mod) lit in gold for a moment after a new best segment (flashGold) */
+  private boolean gold;
+  private final Runnable goldOff = () -> {
+    gold = false;
+    frame(editing);
+  };
   private int defaultX, defaultY;
   private float downX, downY, startX, startY;
 
@@ -109,10 +115,20 @@ final class SpeedrunPanel extends TextView {
     final float density = getResources().getDisplayMetrics().density;
     GradientDrawable box = new GradientDrawable();
     // the box's transparency: 0 solid black, 100 none
-    box.setColor(Math.round(255 * (100 - boxClear) / 100f) << 24);
+    final int alpha = Math.round(255 * (100 - boxClear) / 100f);
+    box.setColor(gold ? Math.max(alpha, 0xb0) << 24 | 0x4a3810 : alpha << 24);
     box.setCornerRadius(10 * density * sizePercent / 100f);
     if (edit) box.setStroke(Math.round(2 * density), FRAME_EDIT, 6 * density, 4 * density);
+    else if (gold) box.setStroke(Math.round(2 * density), FRAME_EDIT);
     setBackground(box);
+  }
+
+  /** (fork mod) A new best segment: the box lit in gold for a second and a half. */
+  void flashGold() {
+    gold = true;
+    frame(editing);
+    removeCallbacks(goldOff);
+    postDelayed(goldOff, 1500);
   }
 
   /** RetroTouch's editor opened (it can be dragged) or closed (it takes no touch). */

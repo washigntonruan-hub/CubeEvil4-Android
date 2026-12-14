@@ -47,6 +47,9 @@
 //   and the game's own continue counters (GameContinue: pG->g_continue_cnt of the game, c_continue_cnt of the chapter,
 //   shown on the result screen, kept in the save; command 44).
 //
+// - Random start weapon (fork mod, 14.12.2026): a new game that got a drawn weapon (runtime/random_weapon.cpp,
+//   re4_speedrun_random) is a RANDOM run: the panel shows RANDOM and it sets no records; kept with the saves (" X 1").
+//
 // Nothing of the game changes; the events and the frame come through runtime/achievements.cpp (patch 0279), the pause
 // through core_api.cpp. The app reads it with the cheat commands 27..29 and 0x20000 + split << 2 + field (core_api.cpp).
 #include "types.h"
@@ -119,6 +122,7 @@ struct Record {
     long long loadMs;   // the loadings so far (LRT = RTA - them)
     bool practice;      // a practice run (a practice point was loaded)
     bool modified;      // the player's speed was not 100 % in it
+    bool random;        // a random start weapon (runtime/random_weapon.cpp)
 };
 
 // The newest room splits for the app (newest first), not kept with the saves
@@ -190,6 +194,8 @@ bool gPracticePending;  // the next load (event 11) is a practice point's
 long long gPracticeStart = -1;  // RTA ms when the practice point was loaded
 bool gModified;         // the player's speed was not 100 % in this run: no records
 std::atomic<int> gSpeedPercent(100);  // the player's speed, 50..150
+bool gRandom;           // this run began with a random start weapon: no records
+bool gRandomPending;    // the new game now being set up got one (re4_speedrun_random, before its event 11)
 
 Record gRecord[kMaxRecords];
 int gRecords = -1;      // -1: not read yet
@@ -292,12 +298,13 @@ void readRecords()
             }
         }
         r.loadMs = 0;
-        r.practice = r.modified = false;
+        r.practice = r.modified = r.random = false;
         if (ok && v4) {
             const char* l = strstr(p, " L ");
             if (l) sscanf(l, " L %lld", &r.loadMs);
             r.practice = strstr(p, " P 1") != nullptr;
             r.modified = strstr(p, " M 1") != nullptr;
+            r.random = strstr(p, " X 1") != nullptr;
         }
         if (ok) gRecords++;
     }
@@ -332,6 +339,7 @@ void writeRecords()
         fprintf(f, " L %lld", r.loadMs);
         if (r.practice) fputs(" P 1", f);
         if (r.modified) fputs(" M 1", f);
+        if (r.random) fputs(" X 1", f);
         fputc('\n', f);
     }
     fclose(f);
@@ -364,6 +372,7 @@ void keep(unsigned playTime)
     r.loadMs = gLoadMs;
     r.practice = gPractice;
     r.modified = gModified;
+    r.random = gRandom;
     writeRecords();
 }
 
@@ -459,7 +468,7 @@ bool compareOne(long long& bestTotal, long long& bestSegment, long long value, l
     }
     if (segment >= 0 && (bestSegment < 0 || segment < bestSegment)) flags |= 2;
     if (!(flags & 1) || delta < 0) flags |= 4;
-    if (gEstimated || gPractice || gModified) {  // an estimated RTA, practice, a changed speed: compare, set nothing
+    if (gEstimated || gPractice || gModified || gRandom) {  // estimated, practice, speed, random: compare, set nothing
         flags &= ~6;
         return false;
     }
@@ -660,6 +669,8 @@ void re4_speedrun_event(int kind, int value)
         }
         gPracticePending = false;
         gModified = (found && pG->play_time != 0 && found->modified) || gSpeedPercent.load() != 100;
+        gRandom = pG->play_time == 0 ? gRandomPending : found && found->random;
+        gRandomPending = false;
         startClock();
         gLastTick = 0;
         gWasLoading = false;
@@ -744,6 +755,13 @@ void re4_speedrun_tick(void)
     gLoadMs += load;
     gWasLoading = loading;
     if (gSpeedPercent.load(std::memory_order_relaxed) != 100) gModified = true;
+}
+
+// runtime/random_weapon.cpp: the new game now being set up got a random start weapon (its event 11 comes next)
+void re4_speedrun_random(void)
+{
+    std::lock_guard<std::mutex> l(gLock);
+    gRandomPending = true;
 }
 
 // instant_store.cpp: a practice point (slots 1..3) was loaded; the game's load event comes next
@@ -911,6 +929,7 @@ int re4_speedrun_command(int what)
         if (gSince >= 0 && !gWasLoading) flags |= 16;  // LRT runs (not in a loading)
         if (gPractice) flags |= 32;                      // a practice run
         if (gModified) flags |= 64;                      // the speed was changed in this run
+        if (gRandom) flags |= 128;                       // a random start weapon
         return flags;
     }
     default:

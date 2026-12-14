@@ -202,6 +202,8 @@ final class CoreMenu extends Dialog {
     default void enemyCounterChanged(boolean on) {}
     /** (fork mod) the death counter (CoreActivity.DEATH_COUNTER). */
     default void deathCounterChanged(boolean on) {}
+    /** (fork mod) the random start weapon (CoreActivity.RANDOM_WEAPON). */
+    default void randomWeaponChanged(boolean on) {}
     /** (fork mod) the input display and its size, 70..150 % (CoreActivity.INPUT_DISPLAY / _SIZE). */
     default void inputDisplayChanged(boolean on, int size) {}
     /** (fork mod) "Speedrun mode" beside the difficulty counter (CoreActivity.SPEEDRUN holds it). */
@@ -1214,6 +1216,12 @@ final class CoreMenu extends Dialog {
     toggle(shortcut, R.string.ingame_practice_shortcut, prefs.getBoolean(CoreActivity.PRACTICE_SHORTCUT, true),
         on -> prefs.edit().putBoolean(CoreActivity.PRACTICE_SHORTCUT, on).apply());
     help(R.string.ingame_practice_shortcut_help);
+    // (fork mod) SELECT + START: back to the start of the chapter (its own point, saved by itself as a chapter begins)
+    MenuLayout.Buttons restart = new MenuLayout.Buttons(getContext(), 1);
+    body.addView(restart, new LinearLayout.LayoutParams(-1, -2));
+    toggle(restart, R.string.ingame_restart_shortcut, prefs.getBoolean(CoreActivity.RESTART_SHORTCUT, true),
+        on -> prefs.edit().putBoolean(CoreActivity.RESTART_SHORTCUT, on).apply());
+    help(R.string.ingame_restart_shortcut_help);
     final TextView status = paddedText("");
     status.setVisibility(View.GONE);
     body.addView(status);
@@ -3075,7 +3083,8 @@ final class CoreMenu extends Dialog {
     heading(R.string.ingame_cheat_section_world);
     // "Random items" (wish of the project owner, 07.11.2026, GitHub issue #161): a new seed each time it goes on; with
     // "Random enemies" the first row of ENEMIES AND WORLD (1.1.0, the project owner, 21.11.2026)
-    MenuLayout.Buttons items = cheatRow(labelledOptions(R.string.ingame_side_random));
+    final LinearLayout randomOptions = labelledOptions(R.string.ingame_side_random);
+    MenuLayout.Buttons items = cheatRow(randomOptions);
     toggle(items, R.string.ingame_cheat_random_items, (cheatBits & RANDOM_ITEMS_BIT) != 0, on -> {
       cheatBits = withRandomItems(cheatBits, on, new java.util.Random().nextInt(1 << 20));
       host.cheatsChanged(cheatBits);
@@ -3087,6 +3096,10 @@ final class CoreMenu extends Dialog {
       game.edit().putInt(CoreActivity.ENEMY_SEED, seed).apply();
       host.enemyRandomChanged(seed);
     });
+    // (fork mod) "Random start weapon" in a row under them: a new game begins with a weapon drawn in the handgun's place
+    MenuLayout.Buttons weaponRow = cheatRow(randomOptions);
+    toggle(weaponRow, R.string.ingame_random_weapon, game.getBoolean(CoreActivity.RANDOM_WEAPON, false),
+        on -> host.randomWeaponChanged(on));
     LinearLayout advanced = labelledOptions(R.string.ingame_side_advanced);
     MenuLayout.Buttons world = cheatRow(advanced);
     toggle(world, R.string.ingame_health_bars, game.getBoolean(CoreActivity.HEALTH_BARS, false),
@@ -3156,8 +3169,12 @@ final class CoreMenu extends Dialog {
       look[2] = v;
       host.speedrunPanelLookChanged(look[0], look[1], look[2]);
     });
+    // (fork mod) the best segment's notice beside it: a short rumble and the panel lit in gold
+    toggle(panelText, R.string.ingame_gold_notice, game.getBoolean(CoreActivity.GOLD_NOTICE, true),
+        on -> game.edit().putBoolean(CoreActivity.GOLD_NOTICE, on).apply());
     help(R.string.ingame_cheat_random_items_help);
     help(R.string.ingame_cheat_random_enemies_help);
+    help(R.string.ingame_random_weapon_help);
     help(R.string.ingame_health_bars_help);
     help(R.string.ingame_more_enemies_help);
     help(R.string.ingame_cheat_bloody_help);
@@ -3174,6 +3191,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_speedrun_panel_help);
     help(R.string.ingame_speedrun_splits_help);
     help(R.string.ingame_speedrun_timing_help);
+    help(R.string.ingame_gold_notice_help);
     // (fork mod) the personal bests' page
     MenuLayout.Buttons bests = new MenuLayout.Buttons(getContext(), 1);
     body.addView(bests, new LinearLayout.LayoutParams(-1, -2));

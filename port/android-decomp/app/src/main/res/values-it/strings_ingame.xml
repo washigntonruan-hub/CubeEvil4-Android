@@ -601,6 +601,15 @@
     <string name="ingame_practice_shortcut_saved">Punto di allenamento %1$d salvato</string>
     <string name="ingame_practice_shortcut_loaded">Punto di allenamento %1$d</string>
     <string name="ingame_practice_shortcut_failed">Punto di allenamento %1$d: non possibile qui ora</string>
+    <string name="ingame_random_weapon">Arma iniziale casuale</string>
+    <string name="ingame_random_weapon_help">Arma iniziale casuale: una nuova partita della storia inizia con un\'arma a caso al posto della pistola, con livelli di potenziamento a caso entro quelli del gioco (a volte l\'esclusivo) e le sue munizioni; il coltello resta. Qualsiasi arma tranne il lanciarazzi infinito; quello normale ha il suo unico razzo. Poi tutto prosegue come sempre, anche il mercante. Solo con una nuova partita (un caricamento tiene la sua valigetta); non in Assignment Ada e The Mercenaries. Il pannello speedrun mostra RANDOM e una tale partita non fa record.</string>
+    <string name="ingame_gold_notice">Avviso miglior segmento</string>
+    <string name="ingame_gold_notice_help">Avviso miglior segmento: una breve vibrazione e il pannello speedrun dorato quando uno split batte il tuo miglior tempo per quel capitolo (o stanza).</string>
+    <string name="ingame_restart_shortcut">Scorciatoia: SELECT + START riavvia il capitolo</string>
+    <string name="ingame_restart_shortcut_help">Riavvio: all\'inizio di ogni capitolo un punto del suo inizio viene salvato da solo (il gioco si ferma un attimo). SELECT + START ci torna, come allenamento (PRACTICE, niente record).</string>
+    <string name="ingame_restart_none">Ancora nessun punto d\'inizio di questo capitolo</string>
+    <string name="ingame_restart_done">Capitolo %1$s riavviato</string>
+    <string name="ingame_restart_failed">Capitolo %1$s: non possibile qui ora</string>
     <string name="ingame_speedrun">Modalità speedrun</string>
     <string name="ingame_speedrun_help">Modalità speedrun: l\'angolo in alto a sinistra mostra l\'IGT (l\'orologio del gioco, come lo contano i salvataggi e le schermate dei risultati) e l\'RTA (tempo reale dalla nuova partita, caricamenti inclusi) con i decimi, e uno split alla fine di ogni capitolo (IGT | RTA). L\'RTA si ferma mentre l\'app è in background o il suo menu è aperto. Ogni salvataggio conserva RTA e split, quindi un salvataggio caricato riprende da lì; un salvataggio di prima della modalità segna l\'RTA con ~.</string>
     <string name="ingame_player_speed">Velocità del personaggio</string>

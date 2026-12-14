@@ -126,9 +126,12 @@ extern "C" int re4_instant_perform(int operation, Re4InstantInfo* info)
 {
     if (!info)
         return RE4_INSTANT_BAD;
-    // (fork mod) operation | slot << 8: slot 0 the instant save, 1..3 the speedrun mode's practice points (files
-    // slot-1..3 beside it; saving one does not count as a save of the game, loading one makes a practice run)
-    const int slot = (operation >> 8) & 3;
+    // (fork mod) operation | slot << 8: slot 0 the instant save, 1..3 the speedrun mode's practice points, 4 the
+    // chapter's restart point (the app saves it once a chapter begins; files slot-1..4 beside it; saving one does not
+    // count as a save of the game, loading one makes a practice run)
+    const int slot = (operation >> 8) & 7;
+    if (slot > 4)
+        return RE4_INSTANT_BAD;
     operation &= 0xFF;
     memset(info, 0, sizeof(*info));
     char directory[1024], path[1100], temporary[1120];

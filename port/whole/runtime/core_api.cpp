@@ -692,7 +692,7 @@ int re4_core_pause(int on, int waitMs)
 int re4_core_instant(int operation, Re4InstantInfo* info)
 {
     // (fork mod) operation | slot << 8: slot 0 the instant save, 1..3 the practice points (instant_store.cpp)
-    if (!info || (operation & 0xFF) > RE4_INSTANT_LOAD || operation < 0 || (operation >> 8) > 3) return RE4_INSTANT_BAD;
+    if (!info || (operation & 0xFF) > RE4_INSTANT_LOAD || operation < 0 || (operation >> 8) > 4) return RE4_INSTANT_BAD;
     memset(info, 0, sizeof(*info));
     pthread_mutex_lock(&gPauseLock);
     int attached;
@@ -733,6 +733,8 @@ extern "C" int re4_enemy_count_status(void);  // runtime/health_bars.cpp (fork m
 extern "C" int re4_da_counter_status(void);     // runtime/da_counter.cpp (fork mod: the difficulty counter)
 extern "C" int re4_speedrun_command(int what);  // runtime/speedrun.cpp (fork mod)
 extern "C" int re4_stack_kind_set(int kind, int value);  // runtime/cheats.cpp (fork mod, patch 0281)
+extern "C" int re4_random_weapon_command(int what);  // runtime/random_weapon.cpp (fork mod, patch 0282)
+extern "C" int re4_instant_game_ready(void);  // runtime/instant_game.cpp
 
 int re4_core_cheat_action(int what)
 {
@@ -748,6 +750,11 @@ int re4_core_cheat_action(int what)
     if (what == 36 || what == 37 || (what >= 0x181000 && what < 0x181400)) return re4_rank_graph_command(what);
     // 0x10000 + kind << 10 + value: "Stack items" per kind of item (fork mod, patch 0281; runtime/cheats.cpp), any thread
     if (what >= 0x10000 && what < 0x10000 + (16 << 10)) return re4_stack_kind_set((what >> 10) & 15, what & 1023);
+    // 45, 0x183000 + on: the random start weapon's switch (fork mod, patch 0282), any thread
+    if (what == 45 || what == 0x183000 || what == 0x183001) return re4_random_weapon_command(what);
+    // 46: 1 while an instant slot could be saved now (fork mod: the chapter's restart point waits for it; a hint read
+    // from the app's thread, the save itself still asks the game's thread), any thread
+    if (what == 46) return re4_instant_game_ready() ? 1 : 0;
     // 27..29 and 0x20000..: the speedrun mode's clocks and splits (fork mod, runtime/speedrun.cpp), any thread
     if ((what >= 27 && what <= 34) || (what >= 38 && what <= 39) || what == 43 || what == 44
         || (what >= 0x182000 && what <= 0x182000 + 150) || (what >= 0x30C00 && what < 0x31000) || (what >= 0x20000 && what < 0x21000) || (what >= 0x30000 && what < 0x30C00)

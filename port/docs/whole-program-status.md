@@ -22391,3 +22391,14 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Panel und auf der Bestzeiten-Seite, Todeszähler aus `g_continue_cnt`/`c_continue_cnt` (Befehl 44), Tastenanzeige
   (`InputDisplayView`, aus `CoreInput.pad()`, im Touch-Editor verschiebbar). Host-Test der Logik grün; nicht auf dem
   Gerät geprüft. Sicherung vorher: Branch `backup/master-2026-12-14`.
+  Auf dem Gerät bestätigt (14.12.2026), in `master`.
+- **Zufällige Startwaffe, Kapitel-Neustart, Bestabschnitt-Hinweis** (14.12.2026, Branch `mod/random-weapon`):
+  Patch `0282-random-start-weapon.patch` (`item.cpp` `cItemMgr::gameInit`, nur neues Spiel der Geschichte) ruft
+  `runtime/random_weapon.cpp`: Waffe aus der Liste „In den Koffer“ (ohne endlosen Raketenwerfer) statt der Pistole,
+  Ausbaustufen zufällig in `WeaponId2MaxLevel`, 1 zu 8 die exklusive Stufe des Händlers, eigene Munition statt der
+  20 Pistolenpatronen; Schalter Befehl `0x183000 + an`, 45 liest. Speedrun: `RANDOM` (Flag 128, ` X 1` in `V4`),
+  keine Bestzeiten. Kapitel-Neustart: Sofortspeicher-Platz 4 (`instant_store.cpp`), die App speichert ihn bei
+  Kapitelbeginn, sobald Befehl 46 (`re4_instant_game_ready`) es erlaubt; SELECT + START lädt ihn als Übungslauf.
+  Bestabschnitt: kurzes Rütteln und goldenes Panel bei neuem besten Segment (wenn es eine Bestzeit zu schlagen gab).
+  Host-Test der Speedrun-Logik grün (RANDOM-Flag, keine Bestzeit, mit dem Spielstand gemerkt); Waffenauswahl und App
+  nicht auf dem Gerät geprüft. Sicherung vorher: Branch `backup/master-2026-12-14b`.
