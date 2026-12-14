@@ -581,6 +581,9 @@
     <string name="ingame_cheat_neck_break_help">扭断脖子 (HUNK)：里昂像 The Mercenaries 中的 HUNK 一样，扭断踉跄的村民（Ganado）的脖子来终结，必定致死。寄生体露出时改为踢击；对跪地的村民或从背后，仍是原来的踢击或背摔。</string>
     <string name="ingame_da_counter">难度计数器</string>
     <string name="ingame_da_counter_help">难度计数器：左上角显示自适应难度（RANK 1 到 10，括号内为精确点数：等级 = 点数 / 1000）和本章击杀的敌人数（KILLS，每章结束时归零）；过场动画和菜单中不显示。</string>
+    <string name="ingame_rank_graph">等级图表</string>
+    <string name="ingame_rank_graph_help">等级图表：自适应难度（其点数，1 到 10 级以色带表示）在当前章节中的升降，每秒游戏时间一个点；新章节会重新开始。</string>
+    <string name="ingame_rank_graph_empty">还没有数据：游玩章节时会逐渐填满。</string>
     <string name="ingame_enemy_counter">敌人计数器</string>
     <string name="ingame_enemy_counter_help">敌人计数器：在难度计数器之后（或单独）显示 ENEMIES 4/7：房间里当前存活的敌人数和该房间到目前为止出现过的敌人数（每个房间重新计数）。友方角色、动物和陷阱不计入。</string>
     <string name="ingame_speedrun">速通模式</string>

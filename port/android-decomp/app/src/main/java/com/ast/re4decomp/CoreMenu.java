@@ -246,7 +246,7 @@ final class CoreMenu extends Dialog {
   private interface Changed<T> { void accept(T value); }
   // the pages, the main menu's buttons in this order (wish of the project owner, 30.10.2026)
   private static final int HOME = 0, DISPLAY = 1, AUDIO = 2, CONTROLS = 3, PERFORMANCE = 4, CHEATS = 5,
-      MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8, PERSONAL_BESTS = 9;
+      MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8, PERSONAL_BESTS = 9, RANK_GRAPH = 10;
   private static final long CHEAT_FLASH_MS = 1500;
   /** The story's player character in the cheat switches: its player type << 5 (runtime/cheats.cpp). */
   static final int CHARACTER_SHIFT = 5, CHARACTER_BITS = 7 << CHARACTER_SHIFT;
@@ -280,8 +280,8 @@ final class CoreMenu extends Dialog {
   // the Benchmark button: the green of "Up to date", quieter (wish of the project owner, 06.11.2026)
   private static final int BENCH_GREEN = 0xff223a27, BENCH_GREEN_EDGE = 0xff3b6343, BENCH_TEXT = 0xffc3d6c5;
   private final Handler main = new Handler(Looper.getMainLooper());
-  private final int[] scrollY = new int[10];
-  private final Button[] navigation = new Button[10];
+  private final int[] scrollY = new int[11];
+  private final Button[] navigation = new Button[11];
   // the button mapping: the button of each action, the device shown, the action whose keys are being
   // pressed (-1: none) with a combination's first key (0 before it), what the last change did
   private Button[] bindingButtons;
@@ -969,7 +969,7 @@ final class CoreMenu extends Dialog {
     int[] titles = {R.string.ingame_title, R.string.ingame_display, R.string.ingame_audio,
         R.string.ingame_controls_page, R.string.ingame_performance, R.string.ingame_cheats,
         R.string.ingame_management, R.string.ingame_controller_config, R.string.ingame_achievements,
-        R.string.ingame_pb_title};
+        R.string.ingame_pb_title, R.string.ingame_rank_graph};
     // only the page's name; the installed version is left of the update button since 0.99.18 (versionLabel); the main
     // page with the app's icon before "CubeEvil4 Options" (1.1.0, the project owner, 21.11.2026: "App Icon und 'CubeEvil4
     // Optionen' nur auf der Hauptseite, bei den Subseiten bleiben die bestehenden Titel")
@@ -989,6 +989,7 @@ final class CoreMenu extends Dialog {
     else if (page == CHEATS) cheats(); else if (page == CONTROLLER) controller();
     else if (page == ACHIEVEMENTS) achievements();
     else if (page == PERSONAL_BESTS) personalBests();
+    else if (page == RANK_GRAPH) rankGraph();
     else management();
     separator(body);
     TextView footer = text(s(R.string.ingame_navigation), 14, false);
@@ -1001,7 +1002,11 @@ final class CoreMenu extends Dialog {
   private void goBack() {
     if (working) return;
     if (page == HOME) close();
-    else if (page == PERSONAL_BESTS) {
+    else if (page == RANK_GRAPH) {
+      // (fork mod) back to the cheats, on the button that opened it
+      showPage(CHEATS, false);
+      main.post(() -> { if (navigation[RANK_GRAPH] != null) navigation[RANK_GRAPH].requestFocus(); });
+    } else if (page == PERSONAL_BESTS) {
       // (fork mod) back to the cheats, on the button that opened it
       showPage(CHEATS, false);
       main.post(() -> { if (navigation[PERSONAL_BESTS] != null) navigation[PERSONAL_BESTS].requestFocus(); });
@@ -1182,6 +1187,35 @@ final class CoreMenu extends Dialog {
       }
       for (Achievements.Def d : Achievements.ALL) if (d.group == group) achievementRow(d, st, locale, grid);
     }
+  }
+
+  /**
+   * (fork mod, wish of the fork's owner, 14.12.2026) The rank graph's page: the difficulty's points through the chapter
+   * now (runtime/da_counter.cpp, sampled once a second of play), the ranks as bands, the rank and points now.
+   */
+  private void rankGraph() {
+    help(R.string.ingame_rank_graph_help);
+    final int head = CoreBridge.cheatAction(36);
+    final int n = head < 0 ? 0 : head & 0xFFFF, seconds = head < 0 ? 1 : Math.max(1, head >>> 16);
+    final int chapter = CoreBridge.cheatAction(37);
+    if (n == 0) {
+      body.addView(paddedText(s(R.string.ingame_rank_graph_empty)));
+      return;
+    }
+    final int[] points = new int[n];
+    for (int k = 0; 2 * k < n; k++) {
+      final int pair = CoreBridge.cheatAction(0x181000 + k);
+      points[2 * k] = pair & 0x3FFF;
+      if (2 * k + 1 < n) points[2 * k + 1] = (pair >> 14) & 0x3FFF;
+    }
+    final int now = points[n - 1];
+    body.addView(paddedText(String.format(Locale.ROOT, "CAP %s · RANK %d (%d) · %s",
+        chapter < 0 ? "?" : InfoHud.splitName(chapter), Math.max(1, Math.min(10, now / 1000)), now,
+        RankGraphView.clock((long) (n - 1) * seconds))));
+    RankGraphView view = new RankGraphView(getContext(), points, seconds);
+    final LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+    lp.setMargins(dp(MenuLayout.GAP), dp(6), dp(MenuLayout.GAP), dp(6));
+    body.addView(view, lp);
   }
 
   /** (fork mod) the personal bests' difficulties in the core's order (runtime/speedrun.cpp difficulty()). */
@@ -3032,6 +3066,10 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_bloody_help);
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_da_counter_help);
+    // (fork mod) the rank graph's page
+    MenuLayout.Buttons graph = new MenuLayout.Buttons(getContext(), 1);
+    body.addView(graph, new LinearLayout.LayoutParams(-1, -2));
+    navigation[RANK_GRAPH] = cellAction(graph, s(R.string.ingame_rank_graph) + "   ›", v -> showPage(RANK_GRAPH, true));
     help(R.string.ingame_enemy_counter_help);
     help(R.string.ingame_speedrun_help);
     help(R.string.ingame_speedrun_panel_help);

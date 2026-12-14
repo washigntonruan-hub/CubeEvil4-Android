@@ -588,6 +588,9 @@
     <string name="ingame_cheat_neck_break_help">Brise-nuque (HUNK)\u00A0: Leon achève un Ganado sonné en lui brisant la nuque comme HUNK dans The Mercenaries\u00A0; toujours mortel. Si le parasite est sorti, il donne un coup de pied\u00A0; un Ganado à genoux ou pris par-derrière reçoit son coup de pied ou son suplex habituels.</string>
     <string name="ingame_da_counter">Compteur de difficulté</string>
     <string name="ingame_da_counter_help">Compteur de difficulté : le coin supérieur gauche affiche la difficulté adaptative (RANK de 1 à 10, ses points exacts entre parenthèses : rang = points / 1000) et les ennemis tués dans ce chapitre (KILLS, remis à 0 à la fin de chaque chapitre) ; pas dans les cinématiques ni les menus.</string>
+    <string name="ingame_rank_graph">Graphique du rang</string>
+    <string name="ingame_rank_graph_help">Graphique du rang : comment la difficulté adaptative (ses points, les rangs 1 à 10 en bandes) a monté et baissé pendant le chapitre en cours, un point par seconde de jeu ; un nouveau chapitre le recommence.</string>
+    <string name="ingame_rank_graph_empty">Rien pour l\'instant : il se remplit pendant que vous jouez un chapitre.</string>
     <string name="ingame_enemy_counter">Compteur d\'ennemis</string>
     <string name="ingame_enemy_counter_help">Compteur d\'ennemis : ENEMIES 4/7 après le compteur de difficulté (ou seul) : les ennemis vivants dans la salle et combien la salle en a eu jusqu\'ici (recompté dans chaque salle). Les personnages amis, les animaux et les pièges ne comptent pas.</string>
     <string name="ingame_speedrun">Mode speedrun</string>

@@ -583,6 +583,9 @@
     <string name="ingame_cheat_neck_break_help">गर्दन तोड़ (HUNK): लियोन लड़खड़ाते गनाडो को The Mercenaries के HUNK की तरह गर्दन तोड़कर खत्म करता है; यह हमेशा जानलेवा है। परजीवी बाहर हो तो वह लात मारता है; घुटनों पर बैठे गनाडो पर या पीछे से पहले जैसी लात या सुपलेक्स।</string>
     <string name="ingame_da_counter">कठिनाई काउंटर</string>
     <string name="ingame_da_counter_help">कठिनाई काउंटर: ऊपर बाएँ कोने में अनुकूली कठिनाई (RANK 1 से 10, कोष्ठक में सटीक अंक: रैंक = अंक / 1000) और इस अध्याय में मारे गए दुश्मन (KILLS, हर अध्याय के अंत में फिर 0) दिखते हैं; कटसीन और मेनू में नहीं।</string>
+    <string name="ingame_rank_graph">रैंक ग्राफ़</string>
+    <string name="ingame_rank_graph_help">रैंक ग्राफ़: अनुकूली कठिनाई (उसके अंक, रैंक 1 से 10 पट्टियों में) अभी के अध्याय में कैसे ऊपर-नीचे हुई, खेल के हर सेकंड पर एक बिंदु; नया अध्याय इसे फिर से शुरू करता है।</string>
+    <string name="ingame_rank_graph_empty">अभी कुछ नहीं: अध्याय खेलते समय यह भरता है।</string>
     <string name="ingame_enemy_counter">दुश्मन काउंटर</string>
     <string name="ingame_enemy_counter_help">दुश्मन काउंटर: कठिनाई काउंटर के बाद (या अकेले) ENEMIES 4/7: कमरे में अभी ज़िंदा दुश्मन और अब तक कमरे में कितने थे (हर कमरे में फिर से गिना जाता है)। दोस्ताना किरदार, जानवर और जाल नहीं गिने जाते।</string>
     <string name="ingame_speedrun">स्पीडरन मोड</string>

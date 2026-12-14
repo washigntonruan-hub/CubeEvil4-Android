@@ -22371,3 +22371,14 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - **Gegnerzähler** (14.12.2026, Branch `mod/enemy-counter`, `runtime/health_bars.cpp`): „ENEMIES lebend/bisher“ im
   Raum, je Spielbild auf dem Spiel-Thread gezählt (die Gegner der Lebensbalken), bisher = lebend + seit Raumbeginn
   getötet (`c_kill_cnt`), nie weniger. Befehl 35, Text hinter der Schwierigkeitsanzeige. Nicht auf dem Gerät geprüft.
+- **Rang-Verlauf** (14.12.2026, Branch `mod/rank-graph`, `runtime/da_counter.cpp`): `pG->point` je Sekunde Spielzeit
+  im aktuellen Kapitel (höchstens 1200 Werte, danach je zwei gemittelt), Befehle 36/37 und `0x181000 + k` (zwei Werte
+  je Antwort); App-Seite „Rang-Verlauf“ unter Cheats mit Bändern der Ränge 1–10 (`RankGraphView`). Nicht auf dem Gerät
+  geprüft.
+
+### Fork-Ideen (noch nicht gebaut)
+
+- **Leon-Geschwindigkeit, offen sichtbar** (Wunsch des Fork-Inhabers, 14.12.2026): Schieberegler 50–150 % unter den
+  Cheats; solange ≠ 100 % zeigt das Speedrun-Panel immer `SPD 104%` in Rot, persönliche Bestzeiten werden nicht
+  gesetzt und der Lauf gilt im Spielstand als „mit Cheat“. Keine verdeckte Variante.
+- Übungsmodus (eigener Speicherpunkt ohne die Speicherkarte), Spielgeschwindigkeit.

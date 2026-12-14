@@ -601,6 +601,9 @@
     <string name="ingame_cheat_neck_break_help">Neck break (HUNK): Leon finishes a staggered Ganado with HUNK\'s neck break from The Mercenaries; it always kills. With the parasite out he kicks; a kneeling Ganado or one from behind gets his own kick or suplex as before.</string>
     <string name="ingame_da_counter">Difficulty counter</string>
     <string name="ingame_da_counter_help">Difficulty counter: the top left corner (or the Information HUD, as its first line) shows the adaptive difficulty (RANK 1 to 10, its exact points in brackets: rank = points / 1000) and the enemies killed in this chapter (KILLS, back to 0 at each chapter end); not in scenes and menus.</string>
+    <string name="ingame_rank_graph">Rank graph</string>
+    <string name="ingame_rank_graph_help">Rank graph: how the adaptive difficulty (its points, the ranks 1 to 10 as bands) went up and down through the chapter now, one point a second of play; a new chapter starts it again.</string>
+    <string name="ingame_rank_graph_empty">Nothing yet: it fills while you play a chapter.</string>
     <string name="ingame_enemy_counter">Enemy counter</string>
     <string name="ingame_enemy_counter_help">Enemy counter: ENEMIES 4/7 after the difficulty counter (or alone): the enemies alive in the room now and how many the room had so far (counted again in each room). Friendly figures, animals and traps do not count.</string>
     <string name="ingame_speedrun">Speedrun mode</string>

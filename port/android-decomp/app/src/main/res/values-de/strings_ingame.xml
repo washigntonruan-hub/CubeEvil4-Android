@@ -583,6 +583,9 @@
     <string name="ingame_cheat_neck_break_help">Genickbruch (HUNK): Leon erledigt einen taumelnden Ganado mit HUNKs Genickbruch aus The Mercenaries – immer tödlich. Ist der Parasit draußen, tritt er; einen knienden Ganado oder einen von hinten erledigt er wie bisher mit Tritt oder Suplex.</string>
     <string name="ingame_da_counter">Schwierigkeitsanzeige</string>
     <string name="ingame_da_counter_help">Schwierigkeitsanzeige: Oben links stehen die dynamische Schwierigkeit (RANK 1 bis 10, in Klammern die genauen Punkte: Rang = Punkte / 1000) und die in diesem Kapitel besiegten Gegner (KILLS, am Ende jedes Kapitels wieder 0); nicht in Zwischensequenzen und Menüs.</string>
+    <string name="ingame_rank_graph">Rang-Verlauf</string>
+    <string name="ingame_rank_graph_help">Rang-Verlauf: wie die dynamische Schwierigkeit (ihre Punkte, die Ränge 1 bis 10 als Bänder) im aktuellen Kapitel stieg und fiel, ein Punkt je Sekunde Spielzeit; ein neues Kapitel beginnt ihn neu.</string>
+    <string name="ingame_rank_graph_empty">Noch nichts: er füllt sich, während du ein Kapitel spielst.</string>
     <string name="ingame_enemy_counter">Gegnerzähler</string>
     <string name="ingame_enemy_counter_help">Gegnerzähler: ENEMIES 4/7 nach der Schwierigkeitsanzeige (oder allein): die lebenden Gegner im Raum und wie viele der Raum bisher hatte (in jedem Raum neu gezählt). Freundliche Figuren, Tiere und Fallen zählen nicht.</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>

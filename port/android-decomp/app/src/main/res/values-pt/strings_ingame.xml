@@ -587,6 +587,9 @@
     <string name="ingame_cheat_neck_break_help">Quebrar pescoço (HUNK): Leon finaliza um Ganado atordoado quebrando o pescoço dele como o HUNK em The Mercenaries; sempre mata. Se o parasita estiver para fora, ele chuta; um Ganado ajoelhado ou pego por trás leva o chute ou o suplex de sempre.</string>
     <string name="ingame_da_counter">Contador de dificuldade</string>
     <string name="ingame_da_counter_help">Contador de dificuldade: o canto superior esquerdo (ou o HUD de informações, como sua primeira linha) mostra a dificuldade adaptativa (RANK de 1 a 10, os pontos exatos entre parênteses: rank = pontos / 1000) e os inimigos mortos neste capítulo (KILLS, volta a 0 no fim de cada capítulo); não em cenas e menus.</string>
+    <string name="ingame_rank_graph">Gráfico do Rank</string>
+    <string name="ingame_rank_graph_help">Gráfico do Rank: como a dificuldade adaptativa (os pontos, com os ranks de 1 a 10 em faixas) subiu e desceu durante o capítulo atual, um ponto por segundo de jogo; um novo capítulo começa o gráfico de novo.</string>
+    <string name="ingame_rank_graph_empty">Nada ainda: o gráfico se preenche enquanto você joga um capítulo.</string>
     <string name="ingame_enemy_counter">Contador de inimigos</string>
     <string name="ingame_enemy_counter_help">Contador de inimigos: ENEMIES 4/7 depois do contador de dificuldade (ou sozinho): os inimigos vivos na sala agora e quantos a sala teve até aqui (a contagem recomeça em cada sala). Personagens amigos, animais e armadilhas não contam.</string>
     <string name="ingame_speedrun">Modo speedrun</string>
