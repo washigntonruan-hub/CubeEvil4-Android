@@ -22376,9 +22376,13 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   je Antwort); App-Seite „Rang-Verlauf“ unter Cheats mit Bändern der Ränge 1–10 (`RankGraphView`). Nicht auf dem Gerät
   geprüft.
 
+- **Figurtempo und Übungsmodus** (14.12.2026, Branch `mod/speed-practice`): Tempo der gesteuerten Figur 50–150 %
+  (`re4_player_speed_frame`: `Motion.Seq_speed` der Figur und ihrer Waffe, der Wert des Spiels wird übernommen und
+  skaliert), nie versteckt (`SPD` in der Zählerzeile und im Panel), Lauf „modified“ ohne Bestzeiten. Drei Übungspunkte
+  als Sofortspeicher-Plätze 1–3 (`instant_store.cpp`, Operation `| slot << 8`), Laden macht einen Übungslauf
+  (`PRACTICE` mit eigener Zeit, keine Bestzeiten), beides in `V4`-Zeilen (` P 1`, ` M 1`). Host-Test der Logik grün;
+  nicht auf dem Gerät geprüft.
+
 ### Fork-Ideen (noch nicht gebaut)
 
-- **Leon-Geschwindigkeit, offen sichtbar** (Wunsch des Fork-Inhabers, 14.12.2026): Schieberegler 50–150 % unter den
-  Cheats; solange ≠ 100 % zeigt das Speedrun-Panel immer `SPD 104%` in Rot, persönliche Bestzeiten werden nicht
-  gesetzt und der Lauf gilt im Spielstand als „mit Cheat“. Keine verdeckte Variante.
-- Übungsmodus (eigener Speicherpunkt ohne die Speicherkarte), Spielgeschwindigkeit.
+- Spielgeschwindigkeit (ganzes Spiel), offen markiert wie das Figurtempo; Hinweis „Rang fest“ im Profi-Modus.

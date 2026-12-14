@@ -691,7 +691,8 @@ int re4_core_pause(int on, int waitMs)
 
 int re4_core_instant(int operation, Re4InstantInfo* info)
 {
-    if (!info || operation < RE4_INSTANT_STATUS || operation > RE4_INSTANT_LOAD) return RE4_INSTANT_BAD;
+    // (fork mod) operation | slot << 8: slot 0 the instant save, 1..3 the practice points (instant_store.cpp)
+    if (!info || (operation & 0xFF) > RE4_INSTANT_LOAD || operation < 0 || (operation >> 8) > 3) return RE4_INSTANT_BAD;
     memset(info, 0, sizeof(*info));
     pthread_mutex_lock(&gPauseLock);
     int attached;
@@ -748,7 +749,7 @@ int re4_core_cheat_action(int what)
     // 0x10000 + kind << 10 + value: "Stack items" per kind of item (fork mod, patch 0281; runtime/cheats.cpp), any thread
     if (what >= 0x10000 && what < 0x10000 + (16 << 10)) return re4_stack_kind_set((what >> 10) & 15, what & 1023);
     // 27..29 and 0x20000..: the speedrun mode's clocks and splits (fork mod, runtime/speedrun.cpp), any thread
-    if ((what >= 27 && what <= 34) || (what >= 0x20000 && what < 0x21000) || (what >= 0x30000 && what < 0x30C00)
+    if ((what >= 27 && what <= 34) || what == 38 || what == 39 || (what >= 0x182000 && what <= 0x182000 + 150) || (what >= 0x20000 && what < 0x21000) || (what >= 0x30000 && what < 0x30C00)
         || (what >= 0x100000 && what < 0x180000)) {
         return re4_speedrun_command(what);  // and the personal bests (0x30000..)
     }

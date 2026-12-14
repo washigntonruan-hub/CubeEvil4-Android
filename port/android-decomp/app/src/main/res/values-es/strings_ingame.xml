@@ -593,6 +593,16 @@
     <string name="ingame_enemy_counter_help">Contador de enemigos: ENEMIES 4/7 después del contador de dificultad (o solo): los enemigos vivos en la sala ahora y cuántos ha tenido la sala hasta ahora (se cuenta de nuevo en cada sala). Los personajes amigos, los animales y las trampas no cuentan.</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: la esquina superior izquierda muestra el IGT (el reloj del propio juego, como lo cuentan las partidas guardadas y las pantallas de resultados) y el RTA (tiempo real desde la partida nueva, cargas incluidas) con décimas, y un split al final de cada capítulo (IGT | RTA). El RTA se detiene mientras la app está en segundo plano o su menú abierto. Cada partida guardada conserva el RTA y los splits, así que una partida cargada sigue desde ahí; una partida de antes del modo marca el RTA con ~.</string>
+    <string name="ingame_player_speed">Velocidad del personaje</string>
+    <string name="ingame_player_speed_help">Velocidad del personaje: el personaje que controlas (Leon, Ada, HUNK, Wesker, Krauser) se mueve y actúa de la mitad a una vez y media más rápido; los demás quedan igual. Nunca oculto: mientras no esté a la velocidad normal la pantalla muestra SPD y la partida no guarda récords personales.</string>
+    <string name="ingame_practice">Modo práctica</string>
+    <string name="ingame_practice_help">Modo práctica: tres puntos de práctica propios, aparte de la tarjeta de memoria y del guardado instantáneo. Guarda uno donde se pueda guardar y vuelve a él cuantas veces quieras: devuelve la sala, tu posición, vida, objetos, dinero y dificultad (los enemigos de la sala como al entrar). Desde un punto de práctica el panel muestra PRACTICE y el tiempo desde el punto, y no se guardan récords personales.</string>
+    <string name="ingame_practice_point">Punto %1$d</string>
+    <string name="ingame_practice_save">Guardar punto %1$d</string>
+    <string name="ingame_practice_load">Ir al punto %1$d</string>
+    <string name="ingame_practice_empty">vacío</string>
+    <string name="ingame_practice_saved">Hecho.</string>
+    <string name="ingame_practice_failed">No es posible aquí ahora.</string>
     <string name="ingame_speedrun_panel_help">Panel de speedrun: el capítulo actual con su tiempo, los tres splits más recientes, IGT y RTA. Para moverlo, abre el editor de los controles táctiles (el engranaje) y arrastra el panel; guarda su posición.</string>
     <string name="ingame_speedrun_panel_size">Tamaño del panel</string>
     <string name="ingame_speedrun_panel_box">Transparencia del fondo</string>

@@ -608,6 +608,16 @@
     <string name="ingame_enemy_counter_help">Enemy counter: ENEMIES 4/7 after the difficulty counter (or alone): the enemies alive in the room now and how many the room had so far (counted again in each room). Friendly figures, animals and traps do not count.</string>
     <string name="ingame_speedrun">Speedrun mode</string>
     <string name="ingame_speedrun_help">Speedrun mode: the top left corner shows IGT (the game\'s own clock, as its saves and result screens count it) and RTA (real time from the new game, loadings included) with tenths, and a split at each chapter\'s end (IGT | RTA). RTA stops while the app is in the background or its menu is open. Each save keeps RTA and the splits, so a loaded save goes on from there; a save from before the mode marks RTA with ~.</string>
+    <string name="ingame_player_speed">Character speed</string>
+    <string name="ingame_player_speed_help">Character speed: the character you control (Leon, Ada, HUNK, Wesker, Krauser) moves and acts from half to one and a half times as fast; the others stay as they are. Never hidden: while it is not the normal speed the screen shows SPD, and the run sets no personal bests.</string>
+    <string name="ingame_practice">Practice mode</string>
+    <string name="ingame_practice_help">Practice mode: three practice points of your own, apart from the memory card and the instant save. Save one anywhere you can save, go back to it as often as you like: it brings back the room, your place, life, items, money and difficulty (the room\'s enemies as when you enter it). From a practice point the panel shows PRACTICE and the time since the point, and no personal bests are set.</string>
+    <string name="ingame_practice_point">Point %1$d</string>
+    <string name="ingame_practice_save">Save point %1$d</string>
+    <string name="ingame_practice_load">Go to point %1$d</string>
+    <string name="ingame_practice_empty">empty</string>
+    <string name="ingame_practice_saved">Done.</string>
+    <string name="ingame_practice_failed">Not possible here now.</string>
     <string name="ingame_speedrun_panel_help">Speedrun panel: the chapter now with its time, the three newest splits, IGT and RTA. To move it, open the touch controls\' editor (its gear) and drag the panel; it keeps its place.</string>
     <string name="ingame_speedrun_panel_size">Panel size</string>
     <string name="ingame_speedrun_panel_box">Background transparency</string>

@@ -120,15 +120,21 @@ extern "C" int re4_bench_place_payload(unsigned char* out)
     return convert(out, 0);
 }
 
+extern "C" void re4_speedrun_practice_load(void);  // runtime/speedrun.cpp (fork mod)
+
 extern "C" int re4_instant_perform(int operation, Re4InstantInfo* info)
 {
     if (!info)
         return RE4_INSTANT_BAD;
+    // (fork mod) operation | slot << 8: slot 0 the instant save, 1..3 the speedrun mode's practice points (files
+    // slot-1..3 beside it; saving one does not count as a save of the game, loading one makes a practice run)
+    const int slot = (operation >> 8) & 3;
+    operation &= 0xFF;
     memset(info, 0, sizeof(*info));
     char directory[1024], path[1100], temporary[1120];
     if (snprintf(directory, sizeof(directory), "%s/instant", re4_data_dir()) >= (int) sizeof(directory))
         return RE4_INSTANT_IO;
-    snprintf(path, sizeof(path), "%s/slot-0.ce4save", directory);
+    snprintf(path, sizeof(path), "%s/slot-%d.ce4save", directory, slot);
     snprintf(temporary, sizeof(temporary), "%s.tmp", path);
     unsigned char* file = gFile;
     const int previous = readSlot(path, file, info);
@@ -143,7 +149,9 @@ extern "C" int re4_instant_perform(int operation, Re4InstantInfo* info)
             return RE4_INSTANT_BUSY;
         if (previous != RE4_INSTANT_OK)
             return previous;
-        return re4_instant_game_restore(file + kHeader);
+        const int restored = re4_instant_game_restore(file + kHeader);
+        if (restored == RE4_INSTANT_OK && slot != 0) re4_speedrun_practice_load();
+        return restored;
     }
     if (operation != RE4_INSTANT_SAVE)
         return RE4_INSTANT_BAD;
@@ -180,7 +188,7 @@ extern "C" int re4_instant_perform(int operation, Re4InstantInfo* info)
         fsync(dirfd);
         close(dirfd);
     }
-    re4_instant_game_saved();
+    if (slot == 0) re4_instant_game_saved();  // (a practice point is no save of the game)
     const int result = readSlot(path, file, info);
     info->canSave = ready;
     info->canLoad = result == RE4_INSTANT_OK;

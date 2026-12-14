@@ -35,6 +35,13 @@
 //   the app holds the game counts for neither. Every split keeps its LRT too, and every best is kept twice: by RTA and
 //   by LRT (the app's "Records by" chooses which it shows). Kept with the saves (V4 lines: "L <loading ms>").
 //
+// - Practice and speed (fork mod, 14.12.2026, wishes of the fork's owner): a game loaded from one of the practice
+//   points (instant_store.cpp slots 1..3, re4_speedrun_practice_load) is a practice run: the panel shows PRACTICE and
+//   the time since that point, and it sets no records. The player's speed (re4_player_speed_frame: the controlled
+//   character's motion, so Leon, Ada, HUNK, Wesker and Krauser alike, at 50..150 %) is never hidden: while it is not
+//   100 % the panel shows SPD, and a run that used it ("modified") sets no records either. Both are kept with the saves
+//   (" P 1", " M 1" in the V4 lines), so a save made then stays marked.
+//
 // Nothing of the game changes; the events and the frame come through runtime/achievements.cpp (patch 0279), the pause
 // through core_api.cpp. The app reads it with the cheat commands 27..29 and 0x20000 + split << 2 + field (core_api.cpp).
 #include "types.h"
@@ -42,6 +49,10 @@
 #include "sce.h"
 #include "dolphin/os.h"
 #include "block.h"
+#include "player.h"
+#include "pl_wep.h"
+
+#include <atomic>
 
 #include <mutex>
 #include <stdio.h>
@@ -101,6 +112,8 @@ struct Record {
     bool hasRooms;
     Rooms rooms;
     long long loadMs;   // the loadings so far (LRT = RTA - them)
+    bool practice;      // a practice run (a practice point was loaded)
+    bool modified;      // the player's speed was not 100 % in it
 };
 
 // The newest room splits for the app (newest first), not kept with the saves
@@ -167,6 +180,11 @@ long long gFinalIgt;    // tenths, at the story's end
 long long gLoadMs;      // the run's loadings so far (LRT = RTA - them)
 long long gLastTick;    // monotonic ms of the last game frame (re4_speedrun_tick), 0 none
 bool gWasLoading;       // the last game frame was a loading
+bool gPractice;         // this run came from a practice point: no records
+bool gPracticePending;  // the next load (event 11) is a practice point's
+long long gPracticeStart = -1;  // RTA ms when the practice point was loaded
+bool gModified;         // the player's speed was not 100 % in this run: no records
+std::atomic<int> gSpeedPercent(100);  // the player's speed, 50..150
 
 Record gRecord[kMaxRecords];
 int gRecords = -1;      // -1: not read yet
@@ -269,9 +287,12 @@ void readRecords()
             }
         }
         r.loadMs = 0;
+        r.practice = r.modified = false;
         if (ok && v4) {
             const char* l = strstr(p, " L ");
             if (l) sscanf(l, " L %lld", &r.loadMs);
+            r.practice = strstr(p, " P 1") != nullptr;
+            r.modified = strstr(p, " M 1") != nullptr;
         }
         if (ok) gRecords++;
     }
@@ -304,6 +325,8 @@ void writeRecords()
             fprintf(f, " %u %u", (unsigned) rm.room[k], (unsigned) rm.visits[k]);
         }
         fprintf(f, " L %lld", r.loadMs);
+        if (r.practice) fputs(" P 1", f);
+        if (r.modified) fputs(" M 1", f);
         fputc('\n', f);
     }
     fclose(f);
@@ -334,6 +357,8 @@ void keep(unsigned playTime)
     r.hasRooms = true;
     r.rooms = gRooms;
     r.loadMs = gLoadMs;
+    r.practice = gPractice;
+    r.modified = gModified;
     writeRecords();
 }
 
@@ -429,7 +454,7 @@ bool compareOne(long long& bestTotal, long long& bestSegment, long long value, l
     }
     if (segment >= 0 && (bestSegment < 0 || segment < bestSegment)) flags |= 2;
     if (!(flags & 1) || delta < 0) flags |= 4;
-    if (gEstimated) {  // an estimated RTA compares, sets nothing
+    if (gEstimated || gPractice || gModified) {  // an estimated RTA, practice, a changed speed: compare, set nothing
         flags &= ~6;
         return false;
     }
@@ -620,6 +645,16 @@ void re4_speedrun_event(int kind, int value)
             roomsStart(gRtaMs / 100);
             re4_log("speedrun: a save of play time %u without a line: RTA from its IGT", pG->play_time);
         }
+        // a practice point's load: a practice run from here, its own time from now; any other load or new game: as kept
+        if (gPracticePending) {
+            gPractice = true;
+            gPracticeStart = gRtaMs;
+        } else {
+            gPractice = found && pG->play_time != 0 && found->practice;
+            gPracticeStart = -1;
+        }
+        gPracticePending = false;
+        gModified = (found && pG->play_time != 0 && found->modified) || gSpeedPercent.load() != 100;
         startClock();
         gLastTick = 0;
         gWasLoading = false;
@@ -703,6 +738,48 @@ void re4_speedrun_tick(void)
     }
     gLoadMs += load;
     gWasLoading = loading;
+    if (gSpeedPercent.load(std::memory_order_relaxed) != 100) gModified = true;
+}
+
+// instant_store.cpp: a practice point (slots 1..3) was loaded; the game's load event comes next
+void re4_speedrun_practice_load(void)
+{
+    std::lock_guard<std::mutex> l(gLock);
+    gPracticePending = true;
+}
+
+// Once a game frame (runtime/health_bars.cpp's frame call), the game's thread: the controlled character's speed. Its
+// motion and its weapon's play `percent` / 100 as fast as the game wants them: the game's own value (a new motion,
+// the slow walk, a reload's speed) is taken up whenever it changed, then scaled; back at 100 % it gets its own again.
+void re4_player_speed_frame(void)
+{
+    static f32 base = 1.0f, written = -1.0f, wepBase = 1.0f, wepWritten = -1.0f;
+    static cPlayer* who;
+    static cObjWep* wepWho;
+    if (!pPL) return;
+    const int percent = gSpeedPercent.load(std::memory_order_relaxed);
+    cObjWep* wep = pPL->Wep ? pPL->Wep->m_pWep : nullptr;
+    if (pPL != who) {  // another character (a new game, Mercenaries): nothing of ours on it yet
+        who = pPL;
+        written = -1.0f;
+    }
+    if (wep != wepWho) {
+        wepWho = wep;
+        wepWritten = -1.0f;
+    }
+    if (percent == 100) {
+        if (written >= 0.0f && pPL->Motion.Seq_speed == written) pPL->Motion.Seq_speed = base;
+        if (wep && wepWritten >= 0.0f && wep->Motion.Seq_speed == wepWritten) wep->Motion.Seq_speed = wepBase;
+        written = wepWritten = -1.0f;
+        return;
+    }
+    const f32 f = percent / 100.0f;
+    if (pPL->Motion.Seq_speed != written) base = pPL->Motion.Seq_speed;
+    pPL->Motion.Seq_speed = written = base * f;
+    if (wep) {
+        if (wep->Motion.Seq_speed != wepWritten) wepBase = wep->Motion.Seq_speed;
+        wep->Motion.Seq_speed = wepWritten = wepBase * f;
+    }
 }
 
 // The app's commands (core_api.cpp re4_core_cheat_action), any thread:
@@ -711,6 +788,13 @@ void re4_speedrun_tick(void)
 //   the end, given as chapter << 8 | section), 1 its IGT, 2 its RTA in tenths
 int re4_speedrun_command(int what)
 {
+    // the player's speed, also without a run: 0x182000 + percent (50..150) sets it, 39 gives it
+    if (what >= 0x182000 + 50 && what <= 0x182000 + 150) {
+        const int percent = what - 0x182000;
+        if (gSpeedPercent.exchange(percent) != percent) re4_log("speedrun: the player's speed %d %%", percent);
+        return 1;
+    }
+    if (what == 39) return gSpeedPercent.load();
     std::lock_guard<std::mutex> l(gLock);
     // the personal bests, also without a run: 0x30000 + difficulty << 6 + split << 1 + 0 the best total, + 1 the best
     // segment (tenths, -1 none); 0x30200 + difficulty clears that difficulty's (4: all of them), 1 done
@@ -764,6 +848,8 @@ int re4_speedrun_command(int what)
     }
     case 28:
         return (int) (rtaMsNow() / 100);
+    case 38:  // the practice point's time: RTA tenths since it was loaded (-1 not a practice run)
+        return gPractice && gPracticeStart >= 0 ? (int) ((rtaMsNow() - gPracticeStart) / 100) : -1;
     case 33:  // LRT tenths
         return (int) lrtTenths();
     case 34: {  // LRT tenths when the chapter now began (as 32)
@@ -795,6 +881,8 @@ int re4_speedrun_command(int what)
         if (gEstimated) flags |= 4;
         if (!gFinished && !re4_instant_clock_paused() && !gHeld) flags |= 8;
         if (gSince >= 0 && !gWasLoading) flags |= 16;  // LRT runs (not in a loading)
+        if (gPractice) flags |= 32;                      // a practice run
+        if (gModified) flags |= 64;                      // the speed was changed in this run
         return flags;
     }
     default:

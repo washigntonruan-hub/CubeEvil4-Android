@@ -204,6 +204,8 @@ final class CoreMenu extends Dialog {
     default void speedrunChanged(boolean on) {}
     /** (fork mod) the speedrun mode's "Split division": 0 by chapter, 1 by room (CoreActivity.SPEEDRUN_SPLITS). */
     default void speedrunSplitsChanged(int division) {}
+    /** (fork mod) the controlled character's speed, 50..150 % (CoreActivity.PLAYER_SPEED). */
+    default void playerSpeedChanged(int percent) {}
     /** (fork mod) the speedrun mode's "Records by": 0 RTA, 1 LRT (CoreActivity.SPEEDRUN_TIMING). */
     default void speedrunTimingChanged(int timing) {}
     /** (fork mod) the speedrun panel's size (70..150 %), the background's and the text's transparency (percent). */
@@ -246,7 +248,7 @@ final class CoreMenu extends Dialog {
   private interface Changed<T> { void accept(T value); }
   // the pages, the main menu's buttons in this order (wish of the project owner, 30.10.2026)
   private static final int HOME = 0, DISPLAY = 1, AUDIO = 2, CONTROLS = 3, PERFORMANCE = 4, CHEATS = 5,
-      MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8, PERSONAL_BESTS = 9, RANK_GRAPH = 10;
+      MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8, PERSONAL_BESTS = 9, RANK_GRAPH = 10, PRACTICE = 11;
   private static final long CHEAT_FLASH_MS = 1500;
   /** The story's player character in the cheat switches: its player type << 5 (runtime/cheats.cpp). */
   static final int CHARACTER_SHIFT = 5, CHARACTER_BITS = 7 << CHARACTER_SHIFT;
@@ -280,8 +282,8 @@ final class CoreMenu extends Dialog {
   // the Benchmark button: the green of "Up to date", quieter (wish of the project owner, 06.11.2026)
   private static final int BENCH_GREEN = 0xff223a27, BENCH_GREEN_EDGE = 0xff3b6343, BENCH_TEXT = 0xffc3d6c5;
   private final Handler main = new Handler(Looper.getMainLooper());
-  private final int[] scrollY = new int[11];
-  private final Button[] navigation = new Button[11];
+  private final int[] scrollY = new int[12];
+  private final Button[] navigation = new Button[12];
   // the button mapping: the button of each action, the device shown, the action whose keys are being
   // pressed (-1: none) with a combination's first key (0 before it), what the last change did
   private Button[] bindingButtons;
@@ -969,7 +971,7 @@ final class CoreMenu extends Dialog {
     int[] titles = {R.string.ingame_title, R.string.ingame_display, R.string.ingame_audio,
         R.string.ingame_controls_page, R.string.ingame_performance, R.string.ingame_cheats,
         R.string.ingame_management, R.string.ingame_controller_config, R.string.ingame_achievements,
-        R.string.ingame_pb_title, R.string.ingame_rank_graph};
+        R.string.ingame_pb_title, R.string.ingame_rank_graph, R.string.ingame_practice};
     // only the page's name; the installed version is left of the update button since 0.99.18 (versionLabel); the main
     // page with the app's icon before "CubeEvil4 Options" (1.1.0, the project owner, 21.11.2026: "App Icon und 'CubeEvil4
     // Optionen' nur auf der Hauptseite, bei den Subseiten bleiben die bestehenden Titel")
@@ -990,6 +992,7 @@ final class CoreMenu extends Dialog {
     else if (page == ACHIEVEMENTS) achievements();
     else if (page == PERSONAL_BESTS) personalBests();
     else if (page == RANK_GRAPH) rankGraph();
+    else if (page == PRACTICE) practice();
     else management();
     separator(body);
     TextView footer = text(s(R.string.ingame_navigation), 14, false);
@@ -1002,7 +1005,11 @@ final class CoreMenu extends Dialog {
   private void goBack() {
     if (working) return;
     if (page == HOME) close();
-    else if (page == RANK_GRAPH) {
+    else if (page == PRACTICE) {
+      // (fork mod) back to the cheats, on the button that opened it
+      showPage(CHEATS, false);
+      main.post(() -> { if (navigation[PRACTICE] != null) navigation[PRACTICE].requestFocus(); });
+    } else if (page == RANK_GRAPH) {
       // (fork mod) back to the cheats, on the button that opened it
       showPage(CHEATS, false);
       main.post(() -> { if (navigation[RANK_GRAPH] != null) navigation[RANK_GRAPH].requestFocus(); });
@@ -1187,6 +1194,61 @@ final class CoreMenu extends Dialog {
       }
       for (Achievements.Def d : Achievements.ALL) if (d.group == group) achievementRow(d, st, locale, grid);
     }
+  }
+
+  /**
+   * (fork mod, wish of the fork's owner, 14.12.2026) The practice mode's page: three practice points (the instant save's
+   * kind, in their own files: instant_store.cpp slots 1..3), each with its place and "Save" / "Go to". Going to one
+   * makes a practice run: the panel shows PRACTICE and the time since the point, and no records are set.
+   */
+  private void practice() {
+    help(R.string.ingame_practice_help);
+    final TextView status = paddedText("");
+    status.setVisibility(View.GONE);
+    body.addView(status);
+    for (int slot = 1; slot <= 3; slot++) {
+      final int which = slot;
+      final TextView line = paddedText(getContext().getString(R.string.ingame_practice_point, slot) + ": …");
+      body.addView(line);
+      MenuLayout.Buttons row = new MenuLayout.Buttons(getContext(), 2);
+      body.addView(row, new LinearLayout.LayoutParams(-1, -2));
+      final Button save = cellAction(row, getContext().getString(R.string.ingame_practice_save, slot),
+          v -> practicePoint(which, 1, line, status));
+      final Button load = cellAction(row, getContext().getString(R.string.ingame_practice_load, slot),
+          v -> practicePoint(which, 2, line, status));
+      save.setTag(load);  // the status read sets both
+      line.setTag(save);
+      practicePoint(slot, 0, line, status);
+    }
+  }
+
+  /** One practice point's status (0), save (1) or load (2) on a worker (the core answers once the game stands). */
+  private void practicePoint(int slot, int operation, TextView line, TextView status) {
+    final int serial = requestSerial;
+    final Button save = (Button) line.getTag(), load = save == null ? null : (Button) save.getTag();
+    new Thread(() -> {
+      long[] r;
+      try { r = CoreBridge.instant(operation | slot << 8); }
+      catch (RuntimeException | UnsatisfiedLinkError e) { r = new long[] {-5, 0, 0, 0, 0, 0, 0, 0, 0}; }
+      final long[] done = r;
+      main.post(() -> {
+        if (!isShowing() || serial != requestSerial || page != PRACTICE || done == null || done.length < 8) return;
+        final String name = getContext().getString(R.string.ingame_practice_point, slot);
+        if (done[1] != 0) {
+          line.setText(String.format(Locale.ROOT, "%s: CAP %d-%d · r%03x · %02d:%02d:%02d", name, done[5] / 100,
+              done[5] % 100, done[4], done[6] / 3600, done[6] / 60 % 60, done[6] % 60));
+        } else {
+          line.setText(name + ": " + s(R.string.ingame_practice_empty));
+        }
+        if (save != null) save.setEnabled(done[2] != 0);
+        if (load != null) load.setEnabled(done[3] != 0);
+        if (operation == 2 && done[0] == 0) { close(); return; }
+        if (operation != 0) {
+          status.setText(done[0] == 0 ? s(R.string.ingame_practice_saved) : s(R.string.ingame_practice_failed));
+          status.setVisibility(View.VISIBLE);
+        }
+      });
+    }, "PracticePoint").start();
   }
 
   /**
@@ -3079,6 +3141,16 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons bests = new MenuLayout.Buttons(getContext(), 1);
     body.addView(bests, new LinearLayout.LayoutParams(-1, -2));
     navigation[PERSONAL_BESTS] = cellAction(bests, s(R.string.ingame_pb_title) + "   ›", v -> showPage(PERSONAL_BESTS, true));
+    // (fork mod) the practice points' page
+    MenuLayout.Buttons practice = new MenuLayout.Buttons(getContext(), 1);
+    body.addView(practice, new LinearLayout.LayoutParams(-1, -2));
+    navigation[PRACTICE] = cellAction(practice, s(R.string.ingame_practice) + "   ›", v -> showPage(PRACTICE, true));
+    // (fork mod) the controlled character's speed, never hidden: SPD shows on the screen while it is not 100 %
+    MenuLayout.Buttons speedRow = cheatRow(body);
+    sliderCell(speedRow, R.string.ingame_player_speed, 100,
+        Math.max(0, Math.min(100, game.getInt(CoreActivity.PLAYER_SPEED, 100) - 50)), v -> (v + 50) + "%",
+        v -> host.playerSpeedChanged(v + 50));
+    help(R.string.ingame_player_speed_help);
     help(R.string.ingame_cheats_help);
     playerCharacter();
     mods();

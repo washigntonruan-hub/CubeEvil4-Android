@@ -607,6 +607,16 @@
     <string name="ingame_enemy_counter_help">&#x200F;عداد الأعداء: ENEMIES 4/7 بعد عداد الصعوبة (أو وحده): الأعداء الأحياء في الغرفة الآن وكم كان فيها حتى الآن (يُعاد العد في كل غرفة). الشخصيات الصديقة والحيوانات والفخاخ لا تُحسب.</string>
     <string name="ingame_speedrun">&#x200F;وضع السبيدرن</string>
     <string name="ingame_speedrun_help">&#x200F;وضع السبيدرن: تعرض الزاوية العلوية اليسرى IGT (ساعة اللعبة نفسها، كما تحسبها الحفظات وشاشات النتائج) وRTA (الوقت الحقيقي منذ اللعبة الجديدة، مع أوقات التحميل) بأعشار الثانية، وسبليت عند نهاية كل فصل (IGT | RTA). يتوقف RTA ما دام التطبيق في الخلفية أو قائمته مفتوحة. يحفظ كل حفظ RTA والسبليتات، فيكمل الحفظ المحمَّل من هناك؛ والحفظ السابق لهذا الوضع يعلّم RTA بالعلامة ~.</string>
+    <string name="ingame_player_speed">&#x200F;سرعة الشخصية</string>
+    <string name="ingame_player_speed_help">&#x200F;سرعة الشخصية: الشخصية التي تتحكم بها (Leon وAda وHUNK وWesker وKrauser) تتحرك وتتصرف من نصف السرعة إلى مرة ونصف؛ والبقية كما هم. لا تُخفى أبدًا: ما دامت السرعة غير عادية تعرض الشاشة SPD، ولا تسجّل الجولة أرقامًا شخصية.</string>
+    <string name="ingame_practice">&#x200F;وضع التدريب</string>
+    <string name="ingame_practice_help">&#x200F;وضع التدريب: ثلاث نقاط تدريب خاصة بك، منفصلة عن بطاقة الذاكرة والحفظ الفوري. احفظ واحدة في أي مكان يمكن الحفظ فيه وارجع إليها كلما شئت: تعود الغرفة ومكانك والصحة والعناصر والمال والصعوبة (أعداء الغرفة كما عند دخولها). من نقطة تدريب تعرض اللوحة PRACTICE والزمن منذ النقطة، ولا تُسجَّل أرقام شخصية.</string>
+    <string name="ingame_practice_point">&#x200F;النقطة %1$d</string>
+    <string name="ingame_practice_save">&#x200F;حفظ النقطة %1$d</string>
+    <string name="ingame_practice_load">&#x200F;الذهاب إلى النقطة %1$d</string>
+    <string name="ingame_practice_empty">&#x200F;فارغة</string>
+    <string name="ingame_practice_saved">&#x200F;تم.</string>
+    <string name="ingame_practice_failed">&#x200F;غير ممكن هنا الآن.</string>
     <string name="ingame_speedrun_panel_help">&#x200F;لوحة السبيدرن: الفصل الحالي وزمنه، وأحدث ثلاثة سبليتات، وIGT وRTA. لنقلها افتح محرر أزرار اللمس (الترس) واسحب اللوحة؛ وهي تحفظ مكانها.</string>
     <string name="ingame_speedrun_panel_size">&#x200F;حجم اللوحة</string>
     <string name="ingame_speedrun_panel_box">&#x200F;شفافية الخلفية</string>

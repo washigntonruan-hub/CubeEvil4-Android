@@ -176,9 +176,16 @@ final class SpeedrunPanel extends TextView {
    * The panel's text: `chapter` its name ("1-2", "END", "" not known) and `chapterTime` its time (tenths, -1 not
    * known); `splits` the newest lines (oldest first, from line()); IGT and RTA (tenths); `estimated` marks RTA with ~.
    */
-  static CharSequence text(String chapter, long chapterTime, List<CharSequence> splits, long igt, long rta, long lrt,
-      boolean byLrt, boolean estimated) {
+  static CharSequence text(String mark, String chapter, long chapterTime, List<CharSequence> splits, long igt, long rta,
+      long lrt, boolean byLrt, boolean estimated) {
     final SpannableStringBuilder b = new SpannableStringBuilder();
+    // practice, a changed speed: in red on top, never hidden (no records then)
+    if (!mark.isEmpty()) {
+      b.append(mark);
+      b.setSpan(new ForegroundColorSpan(InfoHud.BEHIND), 0, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      b.setSpan(new StyleSpan(Typeface.BOLD), 0, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      b.append('\n');
+    }
     // the chapter now, its time to the right of the same line (the columns are monospaced)
     final String name = "CAP " + (chapter.isEmpty() ? "?" : chapter);
     final String time = chapterTime < 0 ? "–" : InfoHud.clock(chapterTime);

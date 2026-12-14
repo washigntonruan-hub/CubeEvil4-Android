@@ -586,6 +586,16 @@
     <string name="ingame_enemy_counter_help">Penghitung musuh: ENEMIES 4/7 setelah penghitung kesulitan (atau sendiri): musuh yang masih hidup di ruangan sekarang dan berapa banyak yang ada di ruangan itu sejauh ini (dihitung ulang di tiap ruangan). Tokoh kawan, hewan, dan jebakan tidak dihitung.</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
+    <string name="ingame_player_speed">Kecepatan karakter</string>
+    <string name="ingame_player_speed_help">Kecepatan karakter: karakter yang kamu kendalikan (Leon, Ada, HUNK, Wesker, Krauser) bergerak dan beraksi dari setengah sampai satu setengah kali lebih cepat; yang lain tetap. Tidak pernah tersembunyi: selama bukan kecepatan normal layar menampilkan SPD, dan run tidak mencatat rekor pribadi.</string>
+    <string name="ingame_practice">Mode latihan</string>
+    <string name="ingame_practice_help">Mode latihan: tiga titik latihan milikmu, terpisah dari memory card dan simpan instan. Simpan satu di mana pun bisa menyimpan, lalu kembali ke sana sesering yang kamu mau: ruangan, posisimu, nyawa, item, uang, dan kesulitan kembali (musuh ruangan seperti saat masuk). Dari titik latihan panel menampilkan PRACTICE dan waktu sejak titik itu, dan tidak ada rekor pribadi yang dicatat.</string>
+    <string name="ingame_practice_point">Titik %1$d</string>
+    <string name="ingame_practice_save">Simpan titik %1$d</string>
+    <string name="ingame_practice_load">Ke titik %1$d</string>
+    <string name="ingame_practice_empty">kosong</string>
+    <string name="ingame_practice_saved">Selesai.</string>
+    <string name="ingame_practice_failed">Tidak bisa di sini sekarang.</string>
     <string name="ingame_speedrun_panel_help">Panel speedrun: bab saat ini dengan waktunya, tiga split terbaru, IGT dan RTA. Untuk memindahkannya, buka editor kontrol sentuh (roda gigi) dan seret panelnya; posisinya akan diingat.</string>
     <string name="ingame_speedrun_panel_size">Ukuran panel</string>
     <string name="ingame_speedrun_panel_box">Transparansi latar</string>

@@ -324,6 +324,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String SPEEDRUN = "speedrun";
   /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
   static final String SPEEDRUN_SPLITS = "speedrunSplits";
+  /** (fork mod) the controlled character's speed (GAME_PREFS), 50..150 %, 100 by default. */
+  static final String PLAYER_SPEED = "playerSpeed";
   /** (fork mod) the speedrun mode's "Records by" (GAME_PREFS): 0 RTA, 1 LRT (the loadings removed). */
   static final String SPEEDRUN_TIMING = "speedrunTiming";
   /** (fork mod) the speedrun panel's place, fractions of the room around it (-1: the top left). */
@@ -445,6 +447,16 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private TextView fpsView;
   /** (fork mod) the per-kind "Stack items" values to the core, after the menu's sliders stood still (stackKindsChanged). */
   private final Runnable stackKindsSend = this::sendStackKinds;
+  /** (fork mod) the character's speed to the core, after the menu's slider stood still. */
+  private final Runnable playerSpeedSend = this::sendPlayerSpeed;
+
+  /** (fork mod) the character's speed (GAME_PREFS PLAYER_SPEED) to the core: cheat command 0x182000 + percent. */
+  private void sendPlayerSpeed() {
+    final int percent = Math.max(50, Math.min(150,
+        getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(PLAYER_SPEED, 100)));
+    CoreBridge.cheatAction(0x182000 + percent);
+    if (percent != 100) Log.i(TAG, "character speed " + percent + " %");
+  }
   /** (fork mod) the difficulty counter's own line at the top left, while the Information HUD is off (updateDaCounter);
    *  with the HUD on it is the HUD's first line instead, just above its other one. */
   private TextView daView;
@@ -457,6 +469,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   /** (fork mod) the panel's top line: the chapter now (chapter << 8 | section, -1 not known) and the RTA tenths when it
    *  began (-1 not known). */
   private int runChapter = -1, runChapterStart = -1;
+  /** (fork mod) tenths since the practice point was loaded, -1 not a practice run. */
+  private int runPractice = -1;
   /** (fork mod) the splits and the chapter's time by LRT ("Records by"), else by RTA. */
   private boolean runLrtTiming;
   /** (fork mod) the speedrun mode's LiveSplit-like panel (SpeedrunPanel), above the touch controls; it moves in the
@@ -870,6 +884,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       if (stack != 0) Log.i(TAG, "cheats: stack items up to " + stack);
       CoreBridge.setStackItems(stack);
       sendStackKinds();  // (fork mod) and each kind's own value
+      sendPlayerSpeed();  // (fork mod) the character's speed
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
       if (bloody) Log.i(TAG, "cheats: bloody mode on");
       CoreBridge.setBloody(bloody);
@@ -1157,7 +1172,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final String da = on && base ? InfoHud.daCounter(CoreBridge.cheatAction(InfoHud.DA_COUNTER_COMMAND)) : "";
     // (fork mod) the enemy counter after it on the same line: "ENEMIES 4/7"
     final String foes = enemies && base ? InfoHud.enemyCounter(CoreBridge.cheatAction(InfoHud.ENEMY_COUNTER_COMMAND)) : "";
-    final String now = da.isEmpty() ? foes : foes.isEmpty() ? da : da + InfoHud.GAP + foes;
+    String now = da.isEmpty() ? foes : foes.isEmpty() ? da : da + InfoHud.GAP + foes;
+    // (fork mod) the character's speed is never hidden: "SPD 104%" while it is not 100 %, whatever else is on
+    final int speed = g.getInt(PLAYER_SPEED, 100);
+    if (speed != 100 && menuSupported && resumed && menu == null && !recording) {
+      now = (now.isEmpty() ? "" : now + InfoHud.GAP) + "SPD " + speed + "%";
+    }
     final boolean changed = !now.equals(daText);
     daText = now;
     if (changed && fpsPlace != 0) showHud();  // the HUD's line with (or without) it now
@@ -1194,6 +1214,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     runLrtTiming = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_TIMING, 0) == 1;
     runFlags = flags;
     runChapter = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER);
+    runPractice = CoreBridge.cheatAction(InfoHud.SPEEDRUN_PRACTICE);
     runChapterStart = CoreBridge.cheatAction(runLrtTiming ? InfoHud.SPEEDRUN_CHAPTER_START_LRT
         : InfoHud.SPEEDRUN_CHAPTER_START);
     final boolean byRoom = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_SPLITS, 0) == 1;
@@ -1308,7 +1329,16 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       final long chapterTime = runChapterStart < 0 ? -1 : Math.max(0, (runLrtTiming ? lrt : rta) - runChapterStart);
       final java.util.List<CharSequence> last =
           runSplits.subList(Math.max(0, runSplits.size() - 3), runSplits.size());
-      speedrunPanel.setText(SpeedrunPanel.text(chapter, chapterTime, last, igt, rta, lrt, runLrtTiming,
+      // (fork mod) practice and a changed speed, marked on top: no records then
+      final StringBuilder mark = new StringBuilder();
+      if ((runFlags & 32) != 0) {
+        mark.append("PRACTICE");
+        if (runPractice >= 0) mark.append(' ').append(InfoHud.clock(runPractice + ((runFlags & 1) != 0 ? since : 0)));
+      }
+      final int speed = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(PLAYER_SPEED, 100);
+      if (speed != 100) mark.append(mark.length() > 0 ? " · " : "").append("SPD ").append(speed).append('%');
+      else if ((runFlags & 64) != 0 && (runFlags & 32) == 0) mark.append("NO RECORDS");
+      speedrunPanel.setText(SpeedrunPanel.text(mark.toString(), chapter, chapterTime, last, igt, rta, lrt, runLrtTiming,
           (runFlags & 4) != 0));
       speedrunPanel.setVisibility(View.VISIBLE);
     } else if (on && touchEditing && menuSupported && resumed) {
@@ -1317,7 +1347,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sample.add(SpeedrunPanel.line("r100", 1205, 1 | 4, -21));
       sample.add(SpeedrunPanel.line("r101", 2508, 1, 14));
       sample.add(SpeedrunPanel.line("r102", 3044, 1 | 2 | 4, -6));
-      speedrunPanel.setText(SpeedrunPanel.text("1-1", 1346, sample, 3044, 3061, 2987,
+      speedrunPanel.setText(SpeedrunPanel.text("", "1-1", 1346, sample, 3044, 3061, 2987,
           getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_TIMING, 0) == 1, false));
       speedrunPanel.setVisibility(View.VISIBLE);
     } else {
@@ -2103,6 +2133,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(SPEEDRUN_TIMING, timing).apply();
       Log.i(TAG, "speedrun records by " + (timing == 1 ? "LRT" : "RTA"));
       updateDaCounter();
+    }
+
+    @Override public void playerSpeedChanged(int percent) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(PLAYER_SPEED, percent).apply();
+      main.removeCallbacks(playerSpeedSend);
+      main.postDelayed(playerSpeedSend, 300);
     }
 
     @Override public void speedrunSplitsChanged(int division) {

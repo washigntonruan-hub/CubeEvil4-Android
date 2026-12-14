@@ -588,6 +588,16 @@
     <string name="ingame_enemy_counter_help">敌人计数器：在难度计数器之后（或单独）显示 ENEMIES 4/7：房间里当前存活的敌人数和该房间到目前为止出现过的敌人数（每个房间重新计数）。友方角色、动物和陷阱不计入。</string>
     <string name="ingame_speedrun">速通模式</string>
     <string name="ingame_speedrun_help">速通模式：左上角显示 IGT（游戏自身的时钟，与存档和结算画面一致）和 RTA（从新游戏开始的真实时间，包括读取时间），精确到十分之一秒，并在每章结束时记录一个分段（IGT | RTA）。应用在后台或菜单打开时 RTA 暂停。每个存档都会保存 RTA 和分段，读取存档后从那里继续；在此模式之前的存档会用 ~ 标记 RTA。</string>
+    <string name="ingame_player_speed">角色速度</string>
+    <string name="ingame_player_speed_help">角色速度：你控制的角色（Leon、Ada、HUNK、Wesker、Krauser）以一半到一倍半的速度移动和行动；其他角色不变。绝不隐藏：只要不是正常速度，屏幕就会显示 SPD，且该次速通不记录个人最佳。</string>
+    <string name="ingame_practice">练习模式</string>
+    <string name="ingame_practice_help">练习模式：三个属于你的练习点，与记忆卡和即时存档分开。在可以存档的地方保存一个，想回去几次都行：房间、位置、体力、物品、金钱和难度都会恢复（房间里的敌人如同刚进入时）。从练习点开始时，面板显示 PRACTICE 和自该点起的时间，且不记录个人最佳。</string>
+    <string name="ingame_practice_point">点 %1$d</string>
+    <string name="ingame_practice_save">保存点 %1$d</string>
+    <string name="ingame_practice_load">前往点 %1$d</string>
+    <string name="ingame_practice_empty">空</string>
+    <string name="ingame_practice_saved">完成。</string>
+    <string name="ingame_practice_failed">现在此处无法进行。</string>
     <string name="ingame_speedrun_panel_help">速通面板：当前章节及其用时、最近三个分段、IGT 和 RTA。要移动它，请打开触控按键编辑器（齿轮）并拖动面板；它会记住位置。</string>
     <string name="ingame_speedrun_panel_size">面板大小</string>
     <string name="ingame_speedrun_panel_box">背景透明度</string>

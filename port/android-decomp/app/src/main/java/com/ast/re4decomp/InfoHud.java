@@ -62,6 +62,8 @@ final class InfoHud {
   /** (fork mod) the panel's top line: the chapter now (chapter << 8 | section, 255 << 8 the end, -1 not known) and the
    *  RTA tenths when it began (-1 not known). */
   static final int SPEEDRUN_CHAPTER = 31, SPEEDRUN_CHAPTER_START = 32;
+  /** (fork mod) tenths since the practice point was loaded (-1 not a practice run). */
+  static final int SPEEDRUN_PRACTICE = 38;
   /** (fork mod) LRT (the loadings removed): now, when the chapter now began, a chapter split's (SPEEDRUN_SPLIT_LRT +
    *  split << 2 + 0 LRT, + 1 its delta << 3 | flags), a room split's (SPEEDRUN_ROOM_LRT + i << 2, the same); the
    *  personal bests by LRT are at PB_LRT added to PB_BASE and PB_ROOM_COUNT, PB_ROOM_LRT added to PB_ROOM. */

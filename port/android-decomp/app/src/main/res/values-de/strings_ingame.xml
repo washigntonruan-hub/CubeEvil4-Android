@@ -590,6 +590,16 @@
     <string name="ingame_enemy_counter_help">Gegnerzähler: ENEMIES 4/7 nach der Schwierigkeitsanzeige (oder allein): die lebenden Gegner im Raum und wie viele der Raum bisher hatte (in jedem Raum neu gezählt). Freundliche Figuren, Tiere und Fallen zählen nicht.</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
+    <string name="ingame_player_speed">Figurtempo</string>
+    <string name="ingame_player_speed_help">Figurtempo: die Figur, die du steuerst (Leon, Ada, HUNK, Wesker, Krauser), bewegt sich und handelt halb bis anderthalbmal so schnell; die anderen bleiben, wie sie sind. Nie versteckt: solange es nicht das normale Tempo ist, zeigt der Bildschirm SPD, und der Lauf setzt keine Bestzeiten.</string>
+    <string name="ingame_practice">Übungsmodus</string>
+    <string name="ingame_practice_help">Übungsmodus: drei eigene Übungspunkte, getrennt von der Speicherkarte und dem Sofortspeicher. Speichere einen überall, wo Speichern geht, und kehre so oft du willst dorthin zurück: Raum, Platz, Leben, Gegenstände, Geld und Schwierigkeit kommen zurück (die Gegner des Raums wie beim Betreten). Ab einem Übungspunkt zeigt das Panel PRACTICE und die Zeit seit dem Punkt, und es werden keine Bestzeiten gesetzt.</string>
+    <string name="ingame_practice_point">Punkt %1$d</string>
+    <string name="ingame_practice_save">Punkt %1$d speichern</string>
+    <string name="ingame_practice_load">Zu Punkt %1$d</string>
+    <string name="ingame_practice_empty">leer</string>
+    <string name="ingame_practice_saved">Erledigt.</string>
+    <string name="ingame_practice_failed">Hier gerade nicht möglich.</string>
     <string name="ingame_speedrun_panel_help">Speedrun-Panel: das aktuelle Kapitel mit seiner Zeit, die drei neuesten Splits, IGT und RTA. Zum Verschieben den Editor der Touch-Steuerung öffnen (das Zahnrad) und das Panel ziehen; es behält seinen Platz.</string>
     <string name="ingame_speedrun_panel_size">Panel-Größe</string>
     <string name="ingame_speedrun_panel_box">Hintergrund-Transparenz</string>
