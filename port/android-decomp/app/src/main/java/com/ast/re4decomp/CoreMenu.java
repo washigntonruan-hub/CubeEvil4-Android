@@ -202,6 +202,8 @@ final class CoreMenu extends Dialog {
     default void speedrunChanged(boolean on) {}
     /** (fork mod) the speedrun mode's "Split division": 0 by chapter, 1 by room (CoreActivity.SPEEDRUN_SPLITS). */
     default void speedrunSplitsChanged(int division) {}
+    /** (fork mod) the speedrun panel's size (70..150 %), the background's and the text's transparency (percent). */
+    default void speedrunPanelLookChanged(int size, int box, int text) {}
     /** "More enemies" (1.1.0, ENEMIES AND WORLD): a new seed each time it goes on, 0 off (CoreActivity.MORE_ENEMIES). */
     void moreEnemiesChanged(int seed);
     /** "Photo mode" switched on and photo mode not on yet: the header's button starts it (1.1.0, the way on touch). */
@@ -2986,6 +2988,25 @@ final class CoreMenu extends Dialog {
     selector(division, R.string.ingame_speedrun_splits, new String[] {s(R.string.ingame_speedrun_splits_chapter),
         s(R.string.ingame_speedrun_splits_room)}, game.getInt(CoreActivity.SPEEDRUN_SPLITS, 0) == 1 ? 1 : 0, 0,
         i -> host.speedrunSplitsChanged(i));
+    // (fork mod) the panel's size and its transparencies, under the split division
+    final int[] look = {game.getInt(CoreActivity.SPEEDRUN_PANEL_SIZE, 100), game.getInt(CoreActivity.SPEEDRUN_PANEL_BOX, 40),
+        game.getInt(CoreActivity.SPEEDRUN_PANEL_TEXT, 0)};
+    final java.util.function.IntFunction<String> percent = v -> v + "%";
+    MenuLayout.Buttons panelLook = cheatRow(advanced);
+    sliderCell(panelLook, R.string.ingame_speedrun_panel_size, 80, Math.max(0, Math.min(80, look[0] - 70)),
+        v -> (v + 70) + "%", v -> {
+          look[0] = v + 70;
+          host.speedrunPanelLookChanged(look[0], look[1], look[2]);
+        });
+    sliderCell(panelLook, R.string.ingame_speedrun_panel_box, 100, Math.max(0, Math.min(100, look[1])), percent, v -> {
+      look[1] = v;
+      host.speedrunPanelLookChanged(look[0], look[1], look[2]);
+    });
+    MenuLayout.Buttons panelText = cheatRow(advanced);
+    sliderCell(panelText, R.string.ingame_speedrun_panel_text, 90, Math.max(0, Math.min(90, look[2])), percent, v -> {
+      look[2] = v;
+      host.speedrunPanelLookChanged(look[0], look[1], look[2]);
+    });
     help(R.string.ingame_cheat_random_items_help);
     help(R.string.ingame_cheat_random_enemies_help);
     help(R.string.ingame_health_bars_help);

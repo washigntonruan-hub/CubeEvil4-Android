@@ -591,6 +591,9 @@
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun : le coin supérieur gauche affiche l\'IGT (l\'horloge du jeu, comme la comptent les sauvegardes et les écrans de résultats) et le RTA (temps réel depuis la nouvelle partie, chargements compris) au dixième, et un split à la fin de chaque chapitre (IGT | RTA). Le RTA s\'arrête tant que l\'appli est en arrière-plan ou son menu ouvert. Chaque sauvegarde garde le RTA et les splits, une sauvegarde chargée reprend donc de là ; une sauvegarde d\'avant le mode marque le RTA d\'un ~.</string>
     <string name="ingame_speedrun_panel_help">Panneau speedrun : le chapitre en cours avec son temps, les trois splits les plus récents, IGT et RTA. Pour le déplacer, ouvrez l\'éditeur des commandes tactiles (l\'engrenage) et faites glisser le panneau ; il garde sa place.</string>
+    <string name="ingame_speedrun_panel_size">Taille du panneau</string>
+    <string name="ingame_speedrun_panel_box">Transparence du fond</string>
+    <string name="ingame_speedrun_panel_text">Transparence du texte</string>
     <string name="ingame_speedrun_splits">Découpage des splits</string>
     <string name="ingame_speedrun_splits_chapter">Par chapitre</string>
     <string name="ingame_speedrun_splits_room">Par salle</string>

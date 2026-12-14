@@ -324,6 +324,10 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String SPEEDRUN_SPLITS = "speedrunSplits";
   /** (fork mod) the speedrun panel's place, fractions of the room around it (-1: the top left). */
   static final String SPEEDRUN_PANEL_X = "speedrunPanelX", SPEEDRUN_PANEL_Y = "speedrunPanelY";
+  /** (fork mod) the panel's look (GAME_PREFS): size 70..150 % (100), the background's transparency 0..100 % (40), the
+   *  text's 0..90 % (0). */
+  static final String SPEEDRUN_PANEL_SIZE = "speedrunPanelSize", SPEEDRUN_PANEL_BOX = "speedrunPanelBox",
+      SPEEDRUN_PANEL_TEXT = "speedrunPanelText";
   /** The cheat "Bloody mode" (1.1.3, GAME_PREFS; CoreBridge.setBloody, patch 0258): off by default. */
   static final String BLOODY = "bloodyMode";
   /** "More enemies" (1.1.0, GAME_PREFS; CoreBridge.setMoreEnemies): its seed, 0 off. */
@@ -748,6 +752,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       Log.i(TAG, "speedrun panel moved to " + fx + ", " + fy);
     });
     speedrunPanel.setVisibility(View.GONE);
+    lookSpeedrunPanel();
     root.addView(speedrunPanel, new FrameLayout.LayoutParams(FrameLayout.LayoutParams.WRAP_CONTENT,
         FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT));
     placeSpeedrunPanel();
@@ -1216,6 +1221,15 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
    *  (there it is dragged to its place). */
   private boolean panelShownBase() {
     return menuSupported && resumed && menu == null && !recording;
+  }
+
+  /** (fork mod) the speedrun panel's size and transparencies from the menu's sliders. */
+  private void lookSpeedrunPanel() {
+    if (speedrunPanel == null) return;
+    final SharedPreferences g = getSharedPreferences(GAME_PREFS, MODE_PRIVATE);
+    speedrunPanel.setLook(g.getInt(SPEEDRUN_PANEL_SIZE, 100), g.getInt(SPEEDRUN_PANEL_BOX, 40),
+        g.getInt(SPEEDRUN_PANEL_TEXT, 0));
+    renderTopLeft();  // the text again, its colours with the new transparency
   }
 
   /** (fork mod) the speedrun panel at its saved place, else at the top left inside the screen's safe edges. */
@@ -2052,6 +2066,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(NECK_BREAK, on).apply();
       Log.i(TAG, "cheats: neck break (HUNK) " + (on ? "on" : "off"));
       CoreBridge.setNeckBreak(on);
+    }
+
+    @Override public void speedrunPanelLookChanged(int size, int box, int text) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(SPEEDRUN_PANEL_SIZE, size)
+          .putInt(SPEEDRUN_PANEL_BOX, box).putInt(SPEEDRUN_PANEL_TEXT, text).apply();
+      lookSpeedrunPanel();
     }
 
     @Override public void speedrunSplitsChanged(int division) {

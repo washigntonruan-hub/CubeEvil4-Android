@@ -603,6 +603,9 @@
     <string name="ingame_speedrun">&#x200F;وضع السبيدرن</string>
     <string name="ingame_speedrun_help">&#x200F;وضع السبيدرن: تعرض الزاوية العلوية اليسرى IGT (ساعة اللعبة نفسها، كما تحسبها الحفظات وشاشات النتائج) وRTA (الوقت الحقيقي منذ اللعبة الجديدة، مع أوقات التحميل) بأعشار الثانية، وسبليت عند نهاية كل فصل (IGT | RTA). يتوقف RTA ما دام التطبيق في الخلفية أو قائمته مفتوحة. يحفظ كل حفظ RTA والسبليتات، فيكمل الحفظ المحمَّل من هناك؛ والحفظ السابق لهذا الوضع يعلّم RTA بالعلامة ~.</string>
     <string name="ingame_speedrun_panel_help">&#x200F;لوحة السبيدرن: الفصل الحالي وزمنه، وأحدث ثلاثة سبليتات، وIGT وRTA. لنقلها افتح محرر أزرار اللمس (الترس) واسحب اللوحة؛ وهي تحفظ مكانها.</string>
+    <string name="ingame_speedrun_panel_size">&#x200F;حجم اللوحة</string>
+    <string name="ingame_speedrun_panel_box">&#x200F;شفافية الخلفية</string>
+    <string name="ingame_speedrun_panel_text">&#x200F;شفافية النص</string>
     <string name="ingame_speedrun_splits">&#x200F;تقسيم السبليتات</string>
     <string name="ingame_speedrun_splits_chapter">&#x200F;حسب الفصل</string>
     <string name="ingame_speedrun_splits_room">&#x200F;حسب الغرفة</string>

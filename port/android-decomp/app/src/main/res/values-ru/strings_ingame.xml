@@ -592,6 +592,9 @@
     <string name="ingame_speedrun">Режим спидрана</string>
     <string name="ingame_speedrun_help">Режим спидрана: в левом верхнем углу — IGT (часы самой игры, как их считают сохранения и экраны итогов) и RTA (реальное время с начала новой игры, с загрузками) с десятыми, и сплит в конце каждой главы (IGT | RTA). RTA стоит, пока приложение в фоне или открыто его меню. Каждое сохранение хранит RTA и сплиты, поэтому загруженное сохранение продолжает с того же места; у сохранения, сделанного до режима, RTA помечен знаком ~.</string>
     <string name="ingame_speedrun_panel_help">Панель спидрана: текущая глава и её время, три последних сплита, IGT и RTA. Чтобы переместить её, откройте редактор сенсорного управления (шестерёнка) и перетащите панель; она запоминает место.</string>
+    <string name="ingame_speedrun_panel_size">Размер панели</string>
+    <string name="ingame_speedrun_panel_box">Прозрачность фона</string>
+    <string name="ingame_speedrun_panel_text">Прозрачность текста</string>
     <string name="ingame_speedrun_splits">Разбивка сплитов</string>
     <string name="ingame_speedrun_splits_chapter">По главам</string>
     <string name="ingame_speedrun_splits_room">По комнатам</string>

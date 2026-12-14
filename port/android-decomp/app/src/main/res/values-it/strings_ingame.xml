@@ -589,6 +589,9 @@
     <string name="ingame_speedrun">Modalità speedrun</string>
     <string name="ingame_speedrun_help">Modalità speedrun: l\'angolo in alto a sinistra mostra l\'IGT (l\'orologio del gioco, come lo contano i salvataggi e le schermate dei risultati) e l\'RTA (tempo reale dalla nuova partita, caricamenti inclusi) con i decimi, e uno split alla fine di ogni capitolo (IGT | RTA). L\'RTA si ferma mentre l\'app è in background o il suo menu è aperto. Ogni salvataggio conserva RTA e split, quindi un salvataggio caricato riprende da lì; un salvataggio di prima della modalità segna l\'RTA con ~.</string>
     <string name="ingame_speedrun_panel_help">Pannello speedrun: il capitolo attuale con il suo tempo, i tre split più recenti, IGT e RTA. Per spostarlo, apri l\'editor dei comandi touch (l\'ingranaggio) e trascina il pannello; mantiene la sua posizione.</string>
+    <string name="ingame_speedrun_panel_size">Dimensione del pannello</string>
+    <string name="ingame_speedrun_panel_box">Trasparenza dello sfondo</string>
+    <string name="ingame_speedrun_panel_text">Trasparenza del testo</string>
     <string name="ingame_speedrun_splits">Divisione degli split</string>
     <string name="ingame_speedrun_splits_chapter">Per capitolo</string>
     <string name="ingame_speedrun_splits_room">Per stanza</string>

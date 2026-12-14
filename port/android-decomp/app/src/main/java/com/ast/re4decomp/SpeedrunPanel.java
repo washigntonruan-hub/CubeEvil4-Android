@@ -35,10 +35,12 @@ final class SpeedrunPanel extends TextView {
 
   /** Characters a line: the splits' columns "r104#2  -00:02.1  0:04:18.6". */
   static final int WIDTH = 27;
-  private static final int BOX = 0x99000000, FRAME_EDIT = 0xffd8b35a, DIM = 0xffa8a8a8, LINE = 0x66ffffff;
+  private static final int FRAME_EDIT = 0xffd8b35a, DIM = 0xffa8a8a8, LINE = 0x66ffffff;
 
   private final Moved moved;
   private boolean editing;
+  /** (the menu's sliders) the size in percent (70..150), the box's and the text's transparency in percent */
+  private int sizePercent = 100, boxClear = 40, textClear = 0;
   private float fx = -1, fy = -1;  // the saved place, -1: the default
   private int defaultX, defaultY;
   private float downX, downY, startX, startY;
@@ -46,16 +48,10 @@ final class SpeedrunPanel extends TextView {
   SpeedrunPanel(Context context, Moved moved) {
     super(context);
     this.moved = moved;
-    final float density = context.getResources().getDisplayMetrics().density;
     setTypeface(Typeface.MONOSPACE);
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12);
-    setTextColor(0xffffffff);
-    setShadowLayer(2f, 0f, 1f, 0xff000000);
     setIncludeFontPadding(false);
     setLineSpacing(0f, 1.1f);
-    final int h = Math.round(10 * density), v = Math.round(7 * density);
-    setPadding(h, v, h, v);
-    frame(false);
+    look();
     setFocusable(false);
     setClickable(false);
     setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
@@ -64,11 +60,57 @@ final class SpeedrunPanel extends TextView {
     });
   }
 
+  /**
+   * The menu's "Panel size", "Background transparency" and "Text transparency": `size` 70..150 percent, `boxClear` and
+   * `textClear` 0 (solid) .. 100 (gone) percent.
+   */
+  void setLook(int size, int boxClear, int textClear) {
+    final int s = Math.max(70, Math.min(150, size)), b = Math.max(0, Math.min(100, boxClear)),
+        t = Math.max(0, Math.min(100, textClear));
+    if (s == sizePercent && b == this.boxClear && t == this.textClear) return;
+    sizePercent = s;
+    this.boxClear = b;
+    this.textClear = t;
+    look();  // the coloured parts follow with the next text (CoreActivity renders it again)
+  }
+
+  private void look() {
+    final float density = getResources().getDisplayMetrics().density, scale = sizePercent / 100f;
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12 * scale);
+    final int text = textAlpha(0xffffffff);
+    setTextColor(text);
+    setShadowLayer(2f * scale, 0f, scale, textAlpha(0xff000000));
+    final int h = Math.round(10 * density * scale), v = Math.round(7 * density * scale);
+    setPadding(h, v, h, v);
+    frame(editing);
+  }
+
+  /** `colour` with the text's transparency. */
+  private int textAlpha(int colour) {
+    final int a = Math.round(((colour >>> 24) & 0xff) * (100 - textClear) / 100f);
+    return (a << 24) | (colour & 0xffffff);
+  }
+
+  /** The text, its coloured parts (the differences, the names) with the text's transparency too. */
+  @Override public void setText(CharSequence text, BufferType type) {
+    if (text instanceof Spanned && textClear > 0) {
+      final SpannableStringBuilder b = new SpannableStringBuilder(text);
+      for (ForegroundColorSpan span : b.getSpans(0, b.length(), ForegroundColorSpan.class)) {
+        final int start = b.getSpanStart(span), end = b.getSpanEnd(span), flags = b.getSpanFlags(span);
+        b.removeSpan(span);
+        b.setSpan(new ForegroundColorSpan(textAlpha(span.getForegroundColor())), start, end, flags);
+      }
+      text = b;
+    }
+    super.setText(text, type);
+  }
+
   private void frame(boolean edit) {
     final float density = getResources().getDisplayMetrics().density;
     GradientDrawable box = new GradientDrawable();
-    box.setColor(BOX);
-    box.setCornerRadius(10 * density);
+    // the box's transparency: 0 solid black, 100 none
+    box.setColor(Math.round(255 * (100 - boxClear) / 100f) << 24);
+    box.setCornerRadius(10 * density * sizePercent / 100f);
     if (edit) box.setStroke(Math.round(2 * density), FRAME_EDIT, 6 * density, 4 * density);
     setBackground(box);
   }
