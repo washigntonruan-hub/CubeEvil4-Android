@@ -22538,3 +22538,9 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Kapitelende neu, ein Continue behält die Zahl (`SYS_CONTINUE`), in `V4` als ` H <Lauf> <Kapitel>`; Befehl 48, App
   zeigt `HITS 3 (CH 1)`. Host-Test der Trefferlogik grün; nicht auf dem Gerät geprüft. Sicherung vorher: Branch
   `backup/master-2026-12-14c`.
+  Auf dem Gerät bestätigt (14.12.2026: Zahlen lesbar, HITS zählt, Kapitel setzt zurück); in `master`.
+- **Speedrun-Feld: Stile und Zusatzzeilen** (15.12.2026, Branch `mod/panel-extras`): Stil Einfach / Standard (wie
+  bisher, Vorgabe) / Ausführlich / Eigene (Zeilen einzeln: SOB, BPT, IGT, zweite Zeit, LOADS, Peseten). Neu im Kern:
+  Befehl 49/50 bestmögliche Zeit (RTA/LRT: Kapitelbeginn + max(eigene Zeit, bester Abschnitt) + beste Abschnitte bis
+  zum Ende, Finale ggf. im Ende enthalten; -1 solange einer fehlt), 51 Peseten. LOADS = RTA − LRT in der App.
+  Host-Test grün (Peseten, BPT ≥ RTA oder unbekannt); nicht auf dem Gerät geprüft.

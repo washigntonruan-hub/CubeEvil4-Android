@@ -331,6 +331,23 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       RESTART_CHAPTER = "restartChapter", GOLD_NOTICE = "goldNotice";
   /** (fork mod) the life left as a number above the health bars, and the hits counter (both off by default). */
   static final String HEALTH_NUMBERS = "healthNumbers", DAMAGE_COUNTER = "damageCounter";
+  /** (fork mod) the speedrun panel's style (0 simple, 1 standard: as before, 2 detailed, 3 custom) and the custom
+   *  lines (SpeedrunPanel.LINE_*). */
+  static final String SPEEDRUN_STYLE = "speedrunStyle", SPEEDRUN_LINES = "speedrunLines";
+  static final int LINES_STANDARD = SpeedrunPanel.LINE_SOB | SpeedrunPanel.LINE_IGT | SpeedrunPanel.LINE_OTHER;
+  /** (fork mod) the panel's extras: the best possible time (tenths, -1 not known), the pesetas (-1 none). */
+  private int runBpt = -1, runPtas = -1;
+
+  /** (fork mod) The panel's lines by its style. */
+  private int panelLines() {
+    final SharedPreferences g = getSharedPreferences(GAME_PREFS, MODE_PRIVATE);
+    switch (g.getInt(SPEEDRUN_STYLE, 1)) {
+      case 0: return 0;
+      case 2: return SpeedrunPanel.LINE_ALL;
+      case 3: return g.getInt(SPEEDRUN_LINES, LINES_STANDARD);
+      default: return LINES_STANDARD;
+    }
+  }
   /** (fork mod) "Speedrun mode" (GAME_PREFS; updateDaCounter, runtime/speedrun.cpp): off by default. */
   static final String SPEEDRUN = "speedrun";
   /** (fork mod) the speedrun mode's "Split division" (GAME_PREFS): 0 by chapter, 1 by room. */
@@ -1267,6 +1284,9 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     runChapter = CoreBridge.cheatAction(InfoHud.SPEEDRUN_CHAPTER);
     runPractice = CoreBridge.cheatAction(InfoHud.SPEEDRUN_PRACTICE);
     // (fork mod) the sum of best of the difficulty now, by the chosen timing
+    // (fork mod) the panel's extras: the best possible time by the records' timing, the pesetas
+    runBpt = CoreBridge.cheatAction(runLrtTiming ? 50 : 49);
+    runPtas = CoreBridge.cheatAction(51);
     final int difficulty = CoreBridge.cheatAction(InfoHud.DIFFICULTY_COMMAND);
     runSob = difficulty < 0 ? "" : InfoHud.sob(
         CoreBridge.cheatAction(InfoHud.SOB + (runLrtTiming ? 16 : 0) + difficulty),
@@ -1428,7 +1448,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       // (fork mod) a run that began with a random start weapon: its own mark, no records either
       if ((runFlags & 128) != 0) mark.append(mark.length() > 0 ? " · " : "").append("RANDOM");
       speedrunPanel.setText(SpeedrunPanel.text(mark.toString(), chapter, chapterTime, last, runSob, igt, rta, lrt,
-          runLrtTiming, (runFlags & 4) != 0));
+          runLrtTiming, (runFlags & 4) != 0, panelLines(), runBpt, Math.max(0, rta - lrt), runPtas));
       speedrunPanel.setVisibility(View.VISIBLE);
     } else if (on && touchEditing && menuSupported && resumed) {
       // the editor without a run: a sample, so the panel can be placed
@@ -1437,7 +1457,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sample.add(SpeedrunPanel.line("r101", 2508, 1, 14));
       sample.add(SpeedrunPanel.line("r102", 3044, 1 | 2 | 4, -6));
       speedrunPanel.setText(SpeedrunPanel.text("", "1-1", 1346, sample, "SOB 1:42:10.3", 3044, 3061, 2987,
-          getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_TIMING, 0) == 1, false));
+          getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(SPEEDRUN_TIMING, 0) == 1, false, panelLines(), 61306,
+          74, 12500));
       speedrunPanel.setVisibility(View.VISIBLE);
     } else {
       speedrunPanel.setVisibility(View.GONE);

@@ -3196,6 +3196,25 @@ final class CoreMenu extends Dialog {
     // (fork mod) the records (and the splits' differences) by RTA or by LRT, beside it
     selector(division, R.string.ingame_speedrun_timing, new String[] {"RTA", s(R.string.ingame_speedrun_timing_lrt)},
         game.getInt(CoreActivity.SPEEDRUN_TIMING, 0) == 1 ? 1 : 0, 0, i -> host.speedrunTimingChanged(i));
+    // (fork mod) the panel's style: simple, standard (as before), detailed, custom (the lines below)
+    MenuLayout.Buttons styleRow = cheatRow(advanced);
+    selector(styleRow, R.string.ingame_speedrun_style, new String[] {s(R.string.ingame_speedrun_style_simple),
+        s(R.string.ingame_speedrun_style_standard), s(R.string.ingame_speedrun_style_detailed),
+        s(R.string.ingame_speedrun_style_custom)}, Math.max(0, Math.min(3, game.getInt(CoreActivity.SPEEDRUN_STYLE, 1))),
+        1, i -> game.edit().putInt(CoreActivity.SPEEDRUN_STYLE, i).apply());
+    final int[] lineNames = {R.string.ingame_speedrun_line_sob, R.string.ingame_speedrun_line_bpt,
+        R.string.ingame_speedrun_line_igt, R.string.ingame_speedrun_line_other, R.string.ingame_speedrun_line_loads,
+        R.string.ingame_speedrun_line_ptas};
+    final int[] lines = {game.getInt(CoreActivity.SPEEDRUN_LINES, CoreActivity.LINES_STANDARD)};
+    MenuLayout.Buttons lineRow = null;
+    for (int k = 0; k < lineNames.length; k++) {
+      if (k % 2 == 0) lineRow = cheatRow(advanced);
+      final int bit = 1 << k;
+      toggle(lineRow, lineNames[k], (lines[0] & bit) != 0, on -> {
+        lines[0] = on ? lines[0] | bit : lines[0] & ~bit;
+        game.edit().putInt(CoreActivity.SPEEDRUN_LINES, lines[0]).apply();
+      });
+    }
     // (fork mod) the panel's size and its transparencies, under the split division
     final int[] look = {game.getInt(CoreActivity.SPEEDRUN_PANEL_SIZE, 100), game.getInt(CoreActivity.SPEEDRUN_PANEL_BOX, 40),
         game.getInt(CoreActivity.SPEEDRUN_PANEL_TEXT, 0)};
@@ -3240,6 +3259,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_speedrun_splits_help);
     help(R.string.ingame_speedrun_timing_help);
     help(R.string.ingame_gold_notice_help);
+    help(R.string.ingame_speedrun_style_help);
     // (fork mod) the personal bests' page
     MenuLayout.Buttons bests = new MenuLayout.Buttons(getContext(), 1);
     body.addView(bests, new LinearLayout.LayoutParams(-1, -2));

@@ -841,6 +841,38 @@ void re4_player_speed_frame(void)
     }
 }
 
+// (fork mod) The best possible time (49, 50; gLock held): with the run's chapter start and the best segments of this
+// difficulty. Final's own split may be missing (the end's segment holds it then, as the sum of best counts it).
+static int bestPossible(int t)
+{
+    if (!gRun || !pG || gFinished) return gFinished && gSplits > 0 ? (int) (t ? gSplit[gSplits - 1].lrt
+                                                                               : gSplit[gSplits - 1].rta) : -1;
+    const int cur = pG->chapter;
+    if (cur < 0 || cur > CHAPTER_FINAL) return -1;
+    long long start = -1;
+    if (cur == 0) start = 0;
+    else if (gSplits > 0 && gSplit[gSplits - 1].chapter == cur - 1) start = t ? gSplit[gSplits - 1].lrt : gSplit[gSplits - 1].rta;
+    if (start < 0) return -1;
+    readPb();
+    const int d = difficulty();
+    const long long now = t ? lrtTenths() : rtaMsNow() / 100;
+    const long long* best = gBestSegment[t][d];
+    long long sum = start;
+    // the segment now: its time so far or its best (Final merged into the end's when it has none of its own)
+    int i = cur;
+    long long seg = best[i];
+    if (i == CHAPTER_FINAL && seg < 0) seg = best[kPbSplits - 1], i = kPbSplits - 1;
+    if (seg < 0) return -1;
+    const long long elapsed = now - start;
+    sum += elapsed > seg ? elapsed : seg;
+    for (int j = i + 1; j < kPbSplits; j++) {
+        if (j == CHAPTER_FINAL && best[j] < 0) continue;  // (held by the end's)
+        if (best[j] < 0) return -1;
+        sum += best[j];
+    }
+    return (int) sum;
+}
+
 // The app's commands (core_api.cpp re4_core_cheat_action), any thread:
 //   27 IGT in tenths, 28 RTA in tenths (-1 outside a run), 29 flags: bit 0 RTA runs, bit 1 the story ended, bit 2 RTA
 //   estimated, bit 3 IGT runs, bits 8..15 the splits; 0x20000 + split << 2 + field: 0 its chapter (CHAPTER_NO, 255
@@ -864,6 +896,11 @@ int re4_speedrun_command(int what)
     if (what == 43) return pG && pPL && !StaFlagChk(pG, STA_TITLE) ? difficulty() : -1;
     // the hits taken: of the run | of the chapter << 16 (-1 outside a run)
     if (what == 48) return gRun ? (gHits & 0x7FFF) | (gHitsChapter & 0x7FFF) << 16 : -1;
+    // (fork mod, the panel's extras) 51: the pesetas now (-1 outside a game)
+    if (what == 51) return pG && pPL && !StaFlagChk(pG, STA_TITLE) ? (int) (pG->peseta & 0x7FFFFFFF) : -1;
+    // 49 (RTA), 50 (LRT): the best possible time, tenths: the time the chapter now began, its own time or its best
+    // segment (the longer), and the best segments of the chapters after it to the end; -1 while one is not known
+    if (what == 49 || what == 50) return bestPossible(what - 49);
     // the sum of best: 0x30E00 + timing << 4 + difficulty its tenths (-1 none), 0x30F00 + ... how many segments are
     // known; complete with 1-1 .. 5-4 and the end (Final's own split may be missing: the end's segment holds it then)
     if ((what >= 0x30E00 && what < 0x30E20) || (what >= 0x30F00 && what < 0x30F20)) {

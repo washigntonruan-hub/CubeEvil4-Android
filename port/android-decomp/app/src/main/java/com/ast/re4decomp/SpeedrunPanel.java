@@ -192,8 +192,12 @@ final class SpeedrunPanel extends TextView {
    * The panel's text: `chapter` its name ("1-2", "END", "" not known) and `chapterTime` its time (tenths, -1 not
    * known); `splits` the newest lines (oldest first, from line()); IGT and RTA (tenths); `estimated` marks RTA with ~.
    */
+  /** (fork mod) The lines above the big clock the panel's style shows (CoreActivity.panelLines). */
+  static final int LINE_SOB = 1, LINE_BPT = 2, LINE_IGT = 4, LINE_OTHER = 8, LINE_LOADS = 16, LINE_PTAS = 32,
+      LINE_ALL = 63;
+
   static CharSequence text(String mark, String chapter, long chapterTime, List<CharSequence> splits, String sob, long igt,
-      long rta, long lrt, boolean byLrt, boolean estimated) {
+      long rta, long lrt, boolean byLrt, boolean estimated, int lines, long bpt, long loads, int ptas) {
     final SpannableStringBuilder b = new SpannableStringBuilder();
     // practice, a changed speed: in red on top, never hidden (no records then)
     if (!mark.isEmpty()) {
@@ -217,7 +221,7 @@ final class SpeedrunPanel extends TextView {
     }
     rule(b);
     // (the sum of best, dim, to the right above the clocks)
-    if (!sob.isEmpty()) {
+    if ((lines & LINE_SOB) != 0 && !sob.isEmpty()) {
       b.append('\n');
       final int at = b.length();
       b.append(sob);
@@ -225,20 +229,21 @@ final class SpeedrunPanel extends TextView {
       b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), at, b.length(),
           Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     }
+    // (fork mod) the best possible time: dim label, the time bright (not known yet: a dash)
+    if ((lines & LINE_BPT) != 0) labelled(b, "BPT", bpt < 0 ? "–" : InfoHud.clock(bpt));
     // IGT and RTA to the right, RTA larger
-    b.append('\n');
-    from = b.length();
-    b.append("IGT ").append(InfoHud.clock(igt));
-    b.setSpan(new ForegroundColorSpan(DIM), from, from + 3, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-    b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), from, b.length(),
-        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    if ((lines & LINE_IGT) != 0) labelled(b, "IGT", InfoHud.clock(igt));
     // the timing the records go by last and larger, the other one small above it
-    b.append('\n');
-    from = b.length();
-    b.append(byLrt ? "RTA " : "LRT ").append(InfoHud.clock(byLrt ? rta : lrt)).append(byLrt && estimated ? "~" : "");
-    b.setSpan(new ForegroundColorSpan(DIM), from, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-    b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), from, b.length(),
-        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    if ((lines & LINE_OTHER) != 0) {
+      b.append('\n');
+      from = b.length();
+      b.append(byLrt ? "RTA " : "LRT ").append(InfoHud.clock(byLrt ? rta : lrt)).append(byLrt && estimated ? "~" : "");
+      b.setSpan(new ForegroundColorSpan(DIM), from, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), from, b.length(),
+          Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
+    // (fork mod) the time lost to loads: RTA - LRT
+    if ((lines & LINE_LOADS) != 0) labelled(b, "LOADS", InfoHud.clock(loads));
     b.append('\n');
     from = b.length();
     b.append(byLrt ? "LRT " : "RTA ").append(InfoHud.clock(byLrt ? lrt : rta)).append(!byLrt && estimated ? "~" : "");
@@ -247,7 +252,27 @@ final class SpeedrunPanel extends TextView {
     b.setSpan(new RelativeSizeSpan(1.3f), from, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
     b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), from, b.length(),
         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    // (fork mod) the pesetas under a rule, in gold
+    if ((lines & LINE_PTAS) != 0 && ptas >= 0) {
+      rule(b);
+      b.append('\n');
+      from = b.length();
+      b.append(String.valueOf(ptas)).append(" PTAS");
+      b.setSpan(new ForegroundColorSpan(InfoHud.GOLD_SEGMENT), from, b.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+      b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), from, b.length(),
+          Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    }
     return b;
+  }
+
+  /** (fork mod) A line to the right: "LABEL value", the label dim. */
+  private static void labelled(SpannableStringBuilder b, String label, String value) {
+    b.append('\n');
+    final int from = b.length();
+    b.append(label).append(' ').append(value);
+    b.setSpan(new ForegroundColorSpan(DIM), from, from + label.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+    b.setSpan(new AlignmentSpan.Standard(Layout.Alignment.ALIGN_OPPOSITE), from, b.length(),
+        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
   }
 
   /** A split's line: "r104#2  -00:02.1  0:04:18.6", the difference green (ahead), red (behind), gold (a best segment). */
