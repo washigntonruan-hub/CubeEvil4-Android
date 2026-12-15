@@ -632,6 +632,10 @@
     <string name="ingame_report_none">Ainda não há run: comece um jogo novo ou carregue um save.</string>
     <string name="ingame_report_no_chapter">Nenhum capítulo terminado nesta run ainda.</string>
     <string name="ingame_report_legend">★ melhor segmento naquele capítulo · ✓ capítulo sem dano · – desconhecido (capítulo de antes desta versão)</string>
+    <string name="ingame_berserker_level">Nível do Berserker</string>
+    <string name="ingame_berserker_level_help">Nível do Berserker: vale para um jogo novo no Berserker. Berserker: 40 por cento mais inimigos no começo de cada sala, inimigos 1,25× mais resistentes. Berserker II: 60 por cento mais, Ganados 1,5×. Berserker III: o dobro de inimigos, Ganados 2×. Os chefes ficam em 1,25×; as ondas vêm como o jogo manda. O nível fica gravado no save (um save de antes é Berserker); cada nível tem os próprios recordes.</string>
+    <string name="ingame_pb_berserker2">Berserker II</string>
+    <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: o canto superior esquerdo mostra o IGT (o relógio do próprio jogo, como os saves e as telas de resultado contam) e o RTA (tempo real desde o novo jogo, loadings incluídos) com décimos, e um split no fim de cada capítulo (IGT | RTA). O RTA para enquanto o app está em segundo plano ou com o menu aberto. Cada save guarda o RTA e os splits, então um save carregado continua de onde parou; um save de antes do modo marca o RTA com ~.</string>
     <string name="ingame_player_speed">Velocidade do personagem</string>

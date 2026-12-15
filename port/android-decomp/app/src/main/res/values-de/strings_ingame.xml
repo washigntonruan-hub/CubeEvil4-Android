@@ -628,6 +628,10 @@
     <string name="ingame_report_none">Noch kein Lauf: starte ein neues Spiel oder lade einen Spielstand.</string>
     <string name="ingame_report_no_chapter">In diesem Lauf ist noch kein Kapitel beendet.</string>
     <string name="ingame_report_legend">★ neuer Bestabschnitt in diesem Kapitel · ✓ Kapitel ohne Schaden · – unbekannt (Kapitel von vor dieser Version)</string>
+    <string name="ingame_berserker_level">Berserker-Stufe</string>
+    <string name="ingame_berserker_level_help">Berserker-Stufe: gilt für ein neues Spiel in Berserker. Berserker: 40 Prozent mehr Gegner zu Beginn eines Raums, Gegner 1,25-mal so zäh. Berserker II: 60 Prozent mehr, Ganados 1,5-mal. Berserker III: doppelt so viele Gegner, Ganados 2-mal. Bosse bleiben bei 1,25; die Wellen kommen, wie das Spiel sie schickt. Die Stufe bleibt im Spielstand (ein älterer Stand ist Berserker); jede Stufe hat eigene Rekorde.</string>
+    <string name="ingame_pb_berserker2">Berserker II</string>
+    <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
     <string name="ingame_player_speed">Figurtempo</string>

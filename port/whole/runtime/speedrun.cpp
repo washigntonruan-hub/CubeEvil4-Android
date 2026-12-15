@@ -75,6 +75,7 @@ extern GLOBAL_WK* pG;
 
 extern "C" {
 int re4_berserker_on(void);  // runtime/berserker.cpp: the game is Berserker
+int re4_berserker_level(void);  // runtime/berserker.cpp (fork mod): 1..3, each its own records (difficulty 3..5)
 void re4_log(const char* fmt, ...);
 const char* re4_data_dir(void);
 int re4_instant_clock_paused(void);  // runtime/instant_game.cpp: the app's menu folded the game's clock
@@ -100,7 +101,8 @@ struct Split {
 
 // The personal bests: [timing][difficulty][split] (timing 0 RTA, 1 LRT; split = CHAPTER_NO 0..18, 19 the story's
 // end), tenths, -1 none
-constexpr int kDiffs = 4, kPbSplits = 20;  // 0 Easy (and Very easy), 1 Normal, 2 Professional, 3 Berserker
+constexpr int kDiffs = 6, kPbSplits = 20;  // 0 Easy (and Very easy), 1 Normal, 2 Professional, 3 Berserker,
+                                           // (fork mod) 4 Berserker II, 5 Berserker III
 long long gBestTotal[2][kDiffs][kPbSplits], gBestSegment[2][kDiffs][kPbSplits];
 bool gPbRead;
 
@@ -143,7 +145,7 @@ constexpr int kRoomRing = 8;
 RoomSplit gRoomRing[kRoomRing];
 int gRoomRingCount;
 Rooms gRooms;
-// the room bests, sorted by key timing << 26 | d << 24 | room << 8 | visit: the best total and the best time in the room (tenths, -1
+// the room bests, sorted by key timing << 27 | d << 24 | room << 8 | visit: the best total and the best time in the room (tenths, -1
 // none); a plain sorted table (the game's flags build this file, no node containers)
 struct RoomBest {
     unsigned key;
@@ -416,7 +418,7 @@ void startClock()
 // Berserker is professional with its mark, runtime/berserker.cpp)
 int difficulty()
 {
-    if (re4_berserker_on()) return 3;
+    if (re4_berserker_on()) return 2 + re4_berserker_level();  // 3, (fork mod) 4 II, 5 III
     if (pG->game_mode == 6) return 2;
     if (pG->game_mode == 5) return 1;
     return 0;
@@ -565,7 +567,7 @@ void readRoomPb()
         const unsigned t = line[0] == 'L' ? 1 : 0;
         if (sscanf(line + t, "%d %u %u %lld %lld", &d, &room, &visit, &total, &inRoom) != 5) continue;
         if (d >= 0 && d < kDiffs && room < 0x10000 && visit > 0 && visit < 256) {
-            roomBestSet(t << 26 | (unsigned) d << 24 | room << 8 | visit, total, inRoom);
+            roomBestSet(t << 27 | (unsigned) d << 24 | room << 8 | visit, total, inRoom);
         }
     }
     fclose(f);
@@ -584,7 +586,7 @@ void writeRoomPb()
     }
     for (int i = 0; i < gRoomBests; i++) {
         const RoomBest& e = gRoomBest[i];
-        fprintf(f, "%s%u %u %u %lld %lld\n", (e.key >> 26) ? "L" : "", (e.key >> 24) & 3, (e.key >> 8) & 0xFFFF,
+        fprintf(f, "%s%u %u %u %lld %lld\n", (e.key >> 27) ? "L" : "", (e.key >> 24) & 7, (e.key >> 8) & 0xFFFF,
                 e.key & 0xFF, e.total, e.inRoom);
     }
     fclose(f);
@@ -623,7 +625,7 @@ void roomSplit(unsigned from)
     readRoomPb();
     bool changed = false;
     for (unsigned t = 0; t < 2; t++) {
-        const unsigned key = t << 26 | (unsigned) difficulty() << 24 | from << 8 | s.visit;
+        const unsigned key = t << 27 | (unsigned) difficulty() << 24 | from << 8 | s.visit;
         const int at2 = roomBestLower(key);
         const bool known = at2 < gRoomBests && gRoomBest[at2].key == key;
         long long bestTotal = known ? gRoomBest[at2].total : -1, bestIn = known ? gRoomBest[at2].inRoom : -1;
@@ -943,7 +945,7 @@ int re4_speedrun_command(int what)
     // (+ 0x800: the LRT's bests, here and for the rooms' count; 0x140000.. the LRT's room bests)
     if ((what >= 0x30000 && what < 0x30000 + (kDiffs << 6)) || (what >= 0x30800 && what < 0x30800 + (kDiffs << 6))) {
         readPb();
-        const int t = what >= 0x30800, d = (what >> 6) & 3, i = (what >> 1) & 31;
+        const int t = what >= 0x30800, d = (what >> 6) & 7, i = (what >> 1) & 31;
         if (i >= kPbSplits) return -1;
         return (int) ((what & 1) ? gBestSegment[t][d][i] : gBestTotal[t][d][i]);
     }
@@ -952,14 +954,15 @@ int re4_speedrun_command(int what)
     if ((what >= 0x30300 && what < 0x30300 + kDiffs) || (what >= 0x30B00 && what < 0x30B00 + kDiffs)) {
         readRoomPb();
         const unsigned t = what >= 0x30B00, d = (what & 0xFF);
-        return roomBestLower(t << 26 | (d + 1) << 24) - roomBestLower(t << 26 | d << 24);
+        return roomBestLower(t << 27 | (d + 1) << 24) - roomBestLower(t << 27 | d << 24);
     }
-    if (what >= 0x100000 && what < 0x100000 + (2 << 18)) {
+    if (what >= 0x100000 && what < 0x100000 + (2 << 19)) {  // (fork mod: the LRT's at 1 << 19, six difficulties)
         readRoomPb();
-        const unsigned t = (what >> 18) & 1, d = (what >> 16) & 3;
+        const unsigned t = (what >> 19) & 1, d = (what >> 16) & 7;
+        if (d >= (unsigned) kDiffs) return -1;
         const int index = (what & 0xFFFF) >> 2, field = what & 3;
-        const int at = roomBestLower(t << 26 | d << 24) + index;
-        if (at >= roomBestLower(t << 26 | (d + 1) << 24)) return -1;
+        const int at = roomBestLower(t << 27 | d << 24) + index;
+        if (at >= roomBestLower(t << 27 | (d + 1) << 24)) return -1;
         const RoomBest& e = gRoomBest[at];
         return field == 0 ? (int) (e.key & 0xFFFFFF) : (int) (field == 1 ? e.total : e.inRoom);
     }
@@ -971,8 +974,8 @@ int re4_speedrun_command(int what)
             if (d != kDiffs && k != d) continue;
             for (unsigned t = 0; t < 2; t++) {
                 for (int i = 0; i < kPbSplits; i++) gBestTotal[t][k][i] = gBestSegment[t][k][i] = -1;
-                const int from = roomBestLower(t << 26 | (unsigned) k << 24);
-                const int to = roomBestLower(t << 26 | (unsigned) (k + 1) << 24);
+                const int from = roomBestLower(t << 27 | (unsigned) k << 24);
+                const int to = roomBestLower(t << 27 | (unsigned) (k + 1) << 24);
                 memmove(&gRoomBest[from], &gRoomBest[to], sizeof(RoomBest) * (gRoomBests - to));
                 gRoomBests -= to - from;
             }

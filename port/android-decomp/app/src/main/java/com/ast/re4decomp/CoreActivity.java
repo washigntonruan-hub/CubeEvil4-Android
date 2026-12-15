@@ -334,6 +334,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   /** (fork mod) the speedrun panel's style (0 simple, 1 standard: as before, 2 detailed, 3 custom) and the custom
    *  lines (SpeedrunPanel.LINE_*). */
   static final String SPEEDRUN_STYLE = "speedrunStyle", SPEEDRUN_LINES = "speedrunLines";
+  /** (fork mod) Berserker's level for the next new Berserker game: 1 Berserker, 2 Berserker II, 3 Berserker III. */
+  static final String BERSERKER_LEVEL = "berserkerLevel";
   static final int LINES_STANDARD = SpeedrunPanel.LINE_SOB | SpeedrunPanel.LINE_IGT | SpeedrunPanel.LINE_OTHER;
   /** (fork mod) the panel's extras: the best possible time (tenths, -1 not known), the pesetas (-1 none). */
   private int runBpt = -1, runPtas = -1;
@@ -477,6 +479,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private final Runnable stackKindsSend = this::sendStackKinds;
   /** (fork mod) the character's speed to the core, after the menu's slider stood still. */
   private final Runnable playerSpeedSend = this::sendPlayerSpeed;
+
+  /** (fork mod) Berserker's level (GAME_PREFS BERSERKER_LEVEL) to the core: cheat command 0x185000 + level. */
+  private void sendBerserkerLevel() {
+    final int level = Math.max(1, Math.min(3, getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(BERSERKER_LEVEL, 1)));
+    CoreBridge.cheatAction(0x185000 + level);
+  }
 
   /** (fork mod) the numbers above the health bars (GAME_PREFS HEALTH_NUMBERS) to the core: cheat command 0x184000 + on. */
   private void sendHealthNumbers() {
@@ -943,6 +951,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendPlayerSpeed();  // (fork mod) the character's speed
       sendRandomWeapon();  // (fork mod) the random start weapon's switch
       sendHealthNumbers();  // (fork mod) the numbers above the health bars
+      sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
       if (bloody) Log.i(TAG, "cheats: bloody mode on");
       CoreBridge.setBloody(bloody);
@@ -1447,6 +1456,9 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       else if ((runFlags & 64) != 0 && (runFlags & 32) == 0) mark.append("NO RECORDS");
       // (fork mod) a run that began with a random start weapon: its own mark, no records either
       if ((runFlags & 128) != 0) mark.append(mark.length() > 0 ? " · " : "").append("RANDOM");
+      // (fork mod) Berserker II and III: their own mark, no records either
+      final int bsk = CoreBridge.cheatAction(52);
+      if (bsk >= 2) mark.append(mark.length() > 0 ? " · " : "").append(bsk == 2 ? "BSK II" : "BSK III");
       speedrunPanel.setText(SpeedrunPanel.text(mark.toString(), chapter, chapterTime, last, runSob, igt, rta, lrt,
           runLrtTiming, (runFlags & 4) != 0, panelLines(), runBpt, Math.max(0, rta - lrt), runPtas));
       speedrunPanel.setVisibility(View.VISIBLE);
@@ -2382,6 +2394,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(PLAYER_SPEED, percent).apply();
       main.removeCallbacks(playerSpeedSend);
       main.postDelayed(playerSpeedSend, 300);
+    }
+
+    @Override public void berserkerLevelChanged(int level) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(BERSERKER_LEVEL, level).apply();
+      sendBerserkerLevel();
     }
 
     @Override public void healthNumbersChanged(boolean on) {

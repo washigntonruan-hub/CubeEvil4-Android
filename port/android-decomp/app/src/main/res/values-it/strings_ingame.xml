@@ -631,6 +631,10 @@
     <string name="ingame_report_none">Ancora nessuna partita: inizia una nuova partita o carica un salvataggio.</string>
     <string name="ingame_report_no_chapter">Nessun capitolo finito in questa partita finora.</string>
     <string name="ingame_report_legend">★ miglior segmento in quel capitolo · ✓ capitolo senza danni · – sconosciuto (capitolo di prima di questa versione)</string>
+    <string name="ingame_berserker_level">Livello Berserker</string>
+    <string name="ingame_berserker_level_help">Livello Berserker: vale per una nuova partita in Berserker. Berserker: 40 per cento di nemici in più all\'inizio di una stanza, nemici 1,25 volte più resistenti. Berserker II: 60 per cento in più, Ganados 1,5 volte. Berserker III: il doppio dei nemici, Ganados 2 volte. I boss restano a 1,25; le ondate arrivano come le manda il gioco. Il livello resta nel salvataggio (uno precedente è Berserker); ogni livello ha i suoi record.</string>
+    <string name="ingame_pb_berserker2">Berserker II</string>
+    <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_speedrun">Modalità speedrun</string>
     <string name="ingame_speedrun_help">Modalità speedrun: l\'angolo in alto a sinistra mostra l\'IGT (l\'orologio del gioco, come lo contano i salvataggi e le schermate dei risultati) e l\'RTA (tempo reale dalla nuova partita, caricamenti inclusi) con i decimi, e uno split alla fine di ogni capitolo (IGT | RTA). L\'RTA si ferma mentre l\'app è in background o il suo menu è aperto. Ogni salvataggio conserva RTA e split, quindi un salvataggio caricato riprende da lì; un salvataggio di prima della modalità segna l\'RTA con ~.</string>
     <string name="ingame_player_speed">Velocità del personaggio</string>

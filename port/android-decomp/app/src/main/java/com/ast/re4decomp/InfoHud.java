@@ -68,7 +68,7 @@ final class InfoHud {
    *  split << 2 + 0 LRT, + 1 its delta << 3 | flags), a room split's (SPEEDRUN_ROOM_LRT + i << 2, the same); the
    *  personal bests by LRT are at PB_LRT added to PB_BASE and PB_ROOM_COUNT, PB_ROOM_LRT added to PB_ROOM. */
   static final int SPEEDRUN_LRT = 33, SPEEDRUN_CHAPTER_START_LRT = 34, SPEEDRUN_SPLIT_LRT = 0x20400,
-      SPEEDRUN_ROOM_LRT = 0x20C00, PB_LRT = 0x800, PB_ROOM_LRT = 1 << 18;
+      SPEEDRUN_ROOM_LRT = 0x20C00, PB_LRT = 0x800, PB_ROOM_LRT = 1 << 19;
   static final int SPEEDRUN_ROOM_COUNT = 30, SPEEDRUN_ROOM_SPLIT = 0x20800, PB_ROOM_COUNT = 0x30300, PB_ROOM = 0x100000;
 
   /** (fork mod) "r101" (stage, room as the game's files name them), "r101#2" for the second visit of the run. */
@@ -88,7 +88,7 @@ final class InfoHud {
   /** (fork mod) the personal bests' commands (runtime/speedrun.cpp): PB_BASE + difficulty << 6 + split << 1 + 0 the
    *  best total, + 1 the best segment (tenths, -1 none); PB_CLEAR + difficulty clears it (PB_DIFFICULTIES: all). A
    *  split's field 3: its delta << 3 | flags (bit 0 a best to compare with, 1 a new best segment, 2 a new best total). */
-  static final int PB_BASE = 0x30000, PB_CLEAR = 0x30200, PB_DIFFICULTIES = 4, PB_SPLITS = 20;
+  static final int PB_BASE = 0x30000, PB_CLEAR = 0x30200, PB_DIFFICULTIES = 6, PB_SPLITS = 20;  // (fork mod) 4, 5: Berserker II, III
   /** (fork mod) the deltas' colours: ahead green, behind red, a new best segment gold (LiveSplit's). */
   static final int AHEAD = 0xff5ad75a, BEHIND = 0xffff5a5a, GOLD_SEGMENT = 0xffffc94a;
 

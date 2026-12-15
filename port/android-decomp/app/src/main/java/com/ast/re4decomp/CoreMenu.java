@@ -204,6 +204,8 @@ final class CoreMenu extends Dialog {
     default void deathCounterChanged(boolean on) {}
     /** (fork mod) the numbers above the health bars (CoreActivity.HEALTH_NUMBERS), the hits counter (DAMAGE_COUNTER). */
     default void healthNumbersChanged(boolean on) {}
+    /** (fork mod) Berserker's level for the next new game (CoreActivity.BERSERKER_LEVEL). */
+    default void berserkerLevelChanged(int level) {}
     default void damageCounterChanged(boolean on) {}
     /** (fork mod) the random start weapon (CoreActivity.RANDOM_WEAPON). */
     default void randomWeaponChanged(boolean on) {}
@@ -1346,7 +1348,7 @@ final class CoreMenu extends Dialog {
 
   /** (fork mod) the personal bests' difficulties in the core's order (runtime/speedrun.cpp difficulty()). */
   static final int[] PB_DIFFICULTY_NAMES = {R.string.ingame_pb_easy, R.string.ingame_pb_normal, R.string.ingame_pb_pro,
-      R.string.ingame_pb_berserker};
+      R.string.ingame_pb_berserker, R.string.ingame_pb_berserker2, R.string.ingame_pb_berserker3};
 
   /**
    * (fork mod, wish of the fork's owner, 13.12.2026: personal bests "like LiveSplit") The page of the speedrun mode's
@@ -3213,6 +3215,11 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons weaponRow = cheatRow(randomOptions);
     toggle(weaponRow, R.string.ingame_random_weapon, game.getBoolean(CoreActivity.RANDOM_WEAPON, false),
         on -> host.randomWeaponChanged(on));
+    // (fork mod) Berserker's level for the next new Berserker game
+    MenuLayout.Buttons bskRow = cheatRow(randomOptions);
+    selector(bskRow, R.string.ingame_berserker_level, new String[] {"Berserker", "Berserker II", "Berserker III"},
+        Math.max(0, Math.min(2, game.getInt(CoreActivity.BERSERKER_LEVEL, 1) - 1)), 1,
+        i -> host.berserkerLevelChanged(i + 1));
     LinearLayout advanced = labelledOptions(R.string.ingame_side_advanced);
     MenuLayout.Buttons world = cheatRow(advanced);
     toggle(world, R.string.ingame_health_bars, game.getBoolean(CoreActivity.HEALTH_BARS, false),
@@ -3315,6 +3322,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_random_items_help);
     help(R.string.ingame_cheat_random_enemies_help);
     help(R.string.ingame_random_weapon_help);
+    help(R.string.ingame_berserker_level_help);
     help(R.string.ingame_health_bars_help);
     help(R.string.ingame_health_numbers_help);
     help(R.string.ingame_more_enemies_help);

@@ -634,6 +634,10 @@
     <string name="ingame_report_none">Забега пока нет: начните новую игру или загрузите сохранение.</string>
     <string name="ingame_report_no_chapter">В этом забеге ещё нет пройденных глав.</string>
     <string name="ingame_report_legend">★ лучший отрезок в этой главе · ✓ глава без урона · – неизвестно (глава до этой версии)</string>
+    <string name="ingame_berserker_level">Уровень Berserker</string>
+    <string name="ingame_berserker_level_help">Уровень Berserker: для новой игры в Berserker. Berserker: на 40 процентов больше врагов в начале комнаты, враги в 1,25 раза крепче. Berserker II: на 60 процентов больше, Ганадо в 1,5 раза. Berserker III: вдвое больше врагов, Ганадо в 2 раза. Боссы остаются на 1,25; волны идут, как задумала игра. Уровень хранится в сохранении (старое сохранение — Berserker); у каждого уровня свои рекорды.</string>
+    <string name="ingame_pb_berserker2">Berserker II</string>
+    <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_speedrun">Режим спидрана</string>
     <string name="ingame_speedrun_help">Режим спидрана: в левом верхнем углу — IGT (часы самой игры, как их считают сохранения и экраны итогов) и RTA (реальное время с начала новой игры, с загрузками) с десятыми, и сплит в конце каждой главы (IGT | RTA). RTA стоит, пока приложение в фоне или открыто его меню. Каждое сохранение хранит RTA и сплиты, поэтому загруженное сохранение продолжает с того же места; у сохранения, сделанного до режима, RTA помечен знаком ~.</string>
     <string name="ingame_player_speed">Скорость персонажа</string>

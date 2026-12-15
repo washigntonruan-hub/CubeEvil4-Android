@@ -22553,3 +22553,12 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   während des Spiels): Summen und je Kapitel Zeit, Kills, Tode, Treffer, ★ bester Abschnitt, ✓ ohne Schaden.
   Speedrun-Feld und Tastenanzeige ab 50 % statt 70 %. Host-Test grün; nicht auf dem Gerät geprüft. Sicherung vorher:
   Branch `backup/master-2026-12-15`.
+  Auf dem Gerät bestätigt (15.12.2026, nach der Korrektur des Seitentitels); in `master`.
+- **Berserker II / III** (15.12.2026, Branch `mod/berserker-levels`): Stufe im Marker des Spielstands (0xB5 Berserker
+  wie bisher, 0xB6 II, 0xB7 III; ältere Versionen laden II/III als Professional), gewählt in der App für das nächste
+  neue Berserker-Spiel (Befehl `0x185000 + Stufe`, 52 liest). Mehr Gegner beim Raumbeginn 40/60/100 %
+  (`enemy_random.cpp`, `kMaxCopies` 16 → 24; Wellen unverändert), gewöhnliche Ganados (0x10..0x20 ohne Händler)
+  1,25×/1,5×/2× so zäh, Bosse und alle anderen bleiben bei 1,25×. Eigene Rekorde je Stufe: `speedrun.cpp` sechs
+  Schwierigkeiten (4 II, 5 III), Raumschlüssel jetzt Timing bei Bit 27 und Schwierigkeit 3 Bit, Raumbefehle LRT bei
+  `1 << 19`, „alle löschen“ `0x30206`. Host-Test grün (Schwierigkeit 4/5, Löschen, ältere Dateien); nicht auf dem
+  Gerät geprüft, Stufe III ist ein Versuch (fällt bei Problemen weg).

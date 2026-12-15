@@ -736,6 +736,7 @@ extern "C" int re4_stack_kind_set(int kind, int value);  // runtime/cheats.cpp (
 extern "C" int re4_random_weapon_command(int what);  // runtime/random_weapon.cpp (fork mod, patch 0282)
 extern "C" int re4_instant_game_ready(void);  // runtime/instant_game.cpp
 extern "C" int re4_health_numbers_command(int what);  // runtime/health_bars.cpp (fork mod)
+extern "C" int re4_berserker_level_command(int what);  // runtime/berserker.cpp (fork mod)
 
 int re4_core_cheat_action(int what)
 {
@@ -753,6 +754,8 @@ int re4_core_cheat_action(int what)
     if (what >= 0x10000 && what < 0x10000 + (16 << 10)) return re4_stack_kind_set((what >> 10) & 15, what & 1023);
     // 45, 0x183000 + on: the random start weapon's switch (fork mod, patch 0282), any thread
     if (what == 45 || what == 0x183000 || what == 0x183001) return re4_random_weapon_command(what);
+    // 52, 0x185001..3: Berserker's level, the game's and the app's choice for the next new game (fork mod), any thread
+    if (what == 52 || (what >= 0x185001 && what <= 0x185003)) return re4_berserker_level_command(what);
     // 47, 0x184000 + on: the life left as a number above the health bars (fork mod, runtime/health_bars.cpp), any thread
     if (what == 47 || what == 0x184000 || what == 0x184001) return re4_health_numbers_command(what);
     // 46: 1 while an instant slot could be saved now (fork mod: the chapter's restart point waits for it; a hint read
@@ -761,7 +764,7 @@ int re4_core_cheat_action(int what)
     // 27..29 and 0x20000..: the speedrun mode's clocks and splits (fork mod, runtime/speedrun.cpp), any thread
     if ((what >= 27 && what <= 34) || (what >= 38 && what <= 39) || what == 43 || what == 44 || (what >= 48 && what <= 51)
         || (what >= 0x182000 && what <= 0x182000 + 150) || (what >= 0x30C00 && what < 0x31000) || (what >= 0x20000 && what < 0x21100) || (what >= 0x30000 && what < 0x30C00)
-        || (what >= 0x100000 && what < 0x180000)) {
+        || (what >= 0x100000 && what < 0x200000)) {
         return re4_speedrun_command(what);  // and the personal bests (0x30000..)
     }
     // (10: "Refill ammo", 1.1.0; 0x100 + an item: "Into the case", 1.2.3, runtime/cheats.cpp)

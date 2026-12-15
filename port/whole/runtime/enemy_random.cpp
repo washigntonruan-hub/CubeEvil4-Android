@@ -77,6 +77,7 @@ extern "C" int re4_enemy_random_extra(EM_LIST* out);
 extern "C" void re4_enemy_random_extra_made(int ok);
 extern "C" void re4_add_frame_hook(void (*hook)(unsigned));  // runtime/pad.cpp
 extern "C" int re4_berserker_more_seed(void);                 // runtime/berserker.cpp
+extern "C" int re4_berserker_more_percent(void);              // runtime/berserker.cpp (fork mod: 40, 60 or 100)
 
 namespace {
 
@@ -189,7 +190,7 @@ struct Place {
     s16 rot[3];
 };
 
-constexpr int kMaxCopies = 16;  // +/- 2 of "Random enemies", 40 % of "More enemies"
+constexpr int kMaxCopies = 24;  // +/- 2 of "Random enemies", 40 % of "More enemies" (fork mod: 24 for Berserker III)
 
 struct Plan {
     bool on;
@@ -951,7 +952,9 @@ extern "C" void re4_enemy_random_room(void)
     // (SceCountEmAlive, SceDestroyEm, EmMgr: a copy counts and goes with them) or name list entries (a copy is none);
     // only adding, nothing waits for an enemy that never comes. Bosses and the kept rooms stay as they are.
     if (moreSeed && (p.kind == kOpen || p.kind == kPlacesOnly)) {
-        p.more = (p.ganados * 4 + 5) / 10;
+        // (fork mod) Berserker's level: 40, 60 or 100 percent; the app's switch alone 40
+        const int percent = re4_berserker_more_percent() > 0 ? re4_berserker_more_percent() : 40;
+        p.more = (p.ganados * percent + 50) / 100;
     }
     int wanted = (p.change > 0 ? p.change : 0) + p.more;
     wanted = wanted > kMaxCopies ? kMaxCopies : wanted;

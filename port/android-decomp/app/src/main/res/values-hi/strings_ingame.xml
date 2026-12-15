@@ -628,6 +628,10 @@
     <string name="ingame_report_none">अभी कोई रन नहीं: नया गेम शुरू करें या सेव लोड करें।</string>
     <string name="ingame_report_no_chapter">इस रन में अभी कोई अध्याय पूरा नहीं हुआ।</string>
     <string name="ingame_report_legend">★ उस अध्याय में सर्वश्रेष्ठ खंड · ✓ बिना चोट का अध्याय · – अज्ञात (इस संस्करण से पहले का अध्याय)</string>
+    <string name="ingame_berserker_level">Berserker स्तर</string>
+    <string name="ingame_berserker_level_help">Berserker स्तर: Berserker में नए गेम के लिए। Berserker: कमरे की शुरुआत में 40 प्रतिशत अधिक दुश्मन, दुश्मन 1.25 गुना मज़बूत। Berserker II: 60 प्रतिशत अधिक, Ganado 1.5 गुना। Berserker III: दोगुने दुश्मन, Ganado 2 गुना। बॉस 1.25 पर रहते हैं; लहरें वैसे ही आती हैं जैसे खेल भेजता है। स्तर सेव में रहता है (पुराना सेव Berserker है); हर स्तर के अपने रिकॉर्ड।</string>
+    <string name="ingame_pb_berserker2">Berserker II</string>
+    <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_speedrun">स्पीडरन मोड</string>
     <string name="ingame_speedrun_help">स्पीडरन मोड: ऊपर बाएँ कोने में IGT (खेल की अपनी घड़ी, जैसे सेव और परिणाम स्क्रीन गिनती हैं) और RTA (नए खेल से असली समय, लोडिंग सहित) दशमांश के साथ दिखते हैं, और हर अध्याय के अंत में एक स्प्लिट (IGT | RTA)। ऐप बैकग्राउंड में हो या उसका मेनू खुला हो तो RTA रुकता है। हर सेव RTA और स्प्लिट रखता है, इसलिए लोड किया गया सेव वहीं से आगे चलता है; इस मोड से पहले के सेव में RTA पर ~ लगता है।</string>
     <string name="ingame_player_speed">किरदार की गति</string>

@@ -624,6 +624,10 @@
     <string name="ingame_report_none">Belum ada lari: mulai permainan baru atau muat save.</string>
     <string name="ingame_report_no_chapter">Belum ada bab yang selesai di lari ini.</string>
     <string name="ingame_report_legend">★ segmen terbaik di bab itu · ✓ bab tanpa kena · – tidak diketahui (bab dari sebelum versi ini)</string>
+    <string name="ingame_berserker_level">Tingkat Berserker</string>
+    <string name="ingame_berserker_level_help">Tingkat Berserker: berlaku untuk permainan baru di Berserker. Berserker: 40 persen musuh lebih banyak di awal ruangan, musuh 1,25 kali lebih kuat. Berserker II: 60 persen lebih, Ganado 1,5 kali. Berserker III: musuh dua kali lipat, Ganado 2 kali. Bos tetap 1,25; gelombang datang seperti yang dikirim permainan. Tingkatnya tersimpan di save (save lama adalah Berserker); setiap tingkat punya rekornya sendiri.</string>
+    <string name="ingame_pb_berserker2">Berserker II</string>
+    <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
     <string name="ingame_player_speed">Kecepatan karakter</string>
