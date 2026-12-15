@@ -621,6 +621,11 @@
     <string name="ingame_speedrun_line_loads">LOADS</string>
     <string name="ingame_speedrun_line_ptas">比塞塔</string>
     <string name="ingame_speedrun_style_help">面板样式：简单显示章节、分段和大时钟；标准再加 SOB、IGT 和第二时间（与以前相同）；详细再加 BPT（最佳可能时间：当前时间加上到结束为止的最佳分段）、LOADS（加载损失的时间，RTA 减 LRT）和你的比塞塔。自定义显示下方开启的行。PRACTICE、RANDOM 和 SPD 始终显示。</string>
+    <string name="ingame_report_title">战役报告</string>
+    <string name="ingame_report_help">战役报告：你正在进行的游戏（含其来源存档），每个已完成章节的用时、击杀、死亡和受伤，顶部为总计。随存档保存。</string>
+    <string name="ingame_report_none">尚无游戏：开始新游戏或读取存档。</string>
+    <string name="ingame_report_no_chapter">本次游戏尚未完成任何章节。</string>
+    <string name="ingame_report_legend">★ 该章节的最佳分段 · ✓ 无伤章节 · – 未知（此版本之前的章节）</string>
     <string name="ingame_speedrun">速通模式</string>
     <string name="ingame_speedrun_help">速通模式：左上角显示 IGT（游戏自身的时钟，与存档和结算画面一致）和 RTA（从新游戏开始的真实时间，包括读取时间），精确到十分之一秒，并在每章结束时记录一个分段（IGT | RTA）。应用在后台或菜单打开时 RTA 暂停。每个存档都会保存 RTA 和分段，读取存档后从那里继续；在此模式之前的存档会用 ~ 标记 RTA。</string>
     <string name="ingame_player_speed">角色速度</string>

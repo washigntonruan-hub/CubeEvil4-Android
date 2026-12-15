@@ -623,6 +623,11 @@
     <string name="ingame_speedrun_line_loads">LOADS</string>
     <string name="ingame_speedrun_line_ptas">पेसेटा</string>
     <string name="ingame_speedrun_style_help">पैनल शैली: सरल अध्याय, स्प्लिट और बड़ी घड़ी दिखाती है; मानक SOB, IGT और दूसरा समय जोड़ती है (पहले जैसा); विस्तृत BPT (सर्वश्रेष्ठ संभव समय: अब तक का आपका समय और अंत तक के आपके सर्वश्रेष्ठ खंड), LOADS (लोड में गया समय, RTA घटा LRT) और आपके पेसेटा जोड़ती है। अपनी नीचे चालू की गई पंक्तियाँ दिखाती है। PRACTICE, RANDOM और SPD हमेशा दिखते हैं।</string>
+    <string name="ingame_report_title">अभियान रिपोर्ट</string>
+    <string name="ingame_report_help">अभियान रिपोर्ट: आप जो रन खेल रहे हैं (जिस सेव से वह आया उसके साथ), हर पूरा अध्याय अपने समय, किल, मौतों और चोटों के साथ, और ऊपर कुल। आपके सेव के साथ रहता है।</string>
+    <string name="ingame_report_none">अभी कोई रन नहीं: नया गेम शुरू करें या सेव लोड करें।</string>
+    <string name="ingame_report_no_chapter">इस रन में अभी कोई अध्याय पूरा नहीं हुआ।</string>
+    <string name="ingame_report_legend">★ उस अध्याय में सर्वश्रेष्ठ खंड · ✓ बिना चोट का अध्याय · – अज्ञात (इस संस्करण से पहले का अध्याय)</string>
     <string name="ingame_speedrun">स्पीडरन मोड</string>
     <string name="ingame_speedrun_help">स्पीडरन मोड: ऊपर बाएँ कोने में IGT (खेल की अपनी घड़ी, जैसे सेव और परिणाम स्क्रीन गिनती हैं) और RTA (नए खेल से असली समय, लोडिंग सहित) दशमांश के साथ दिखते हैं, और हर अध्याय के अंत में एक स्प्लिट (IGT | RTA)। ऐप बैकग्राउंड में हो या उसका मेनू खुला हो तो RTA रुकता है। हर सेव RTA और स्प्लिट रखता है, इसलिए लोड किया गया सेव वहीं से आगे चलता है; इस मोड से पहले के सेव में RTA पर ~ लगता है।</string>
     <string name="ingame_player_speed">किरदार की गति</string>

@@ -619,6 +619,11 @@
     <string name="ingame_speedrun_line_loads">LOADS</string>
     <string name="ingame_speedrun_line_ptas">Peseta</string>
     <string name="ingame_speedrun_style_help">Gaya panel: Sederhana menampilkan bab, split, dan jam besar; Standar menambah SOB, IGT, dan waktu kedua (seperti sebelumnya); Lengkap menambah BPT (waktu terbaik yang mungkin: waktumu sejauh ini ditambah segmen terbaikmu sampai akhir), LOADS (waktu yang hilang untuk memuat, RTA dikurangi LRT), dan pesetamu. Kustom menampilkan baris yang dinyalakan di bawah. PRACTICE, RANDOM, dan SPD selalu tampil.</string>
+    <string name="ingame_report_title">Laporan kampanye</string>
+    <string name="ingame_report_help">Laporan kampanye: lari yang sedang kamu mainkan (dengan save asalnya), setiap bab yang selesai dengan waktunya sendiri, kill, kematian, dan kena, dan totalnya di atas. Waktunya mengikuti \"Rekor menurut\". Disimpan bersama save-mu.</string>
+    <string name="ingame_report_none">Belum ada lari: mulai permainan baru atau muat save.</string>
+    <string name="ingame_report_no_chapter">Belum ada bab yang selesai di lari ini.</string>
+    <string name="ingame_report_legend">★ segmen terbaik di bab itu · ✓ bab tanpa kena · – tidak diketahui (bab dari sebelum versi ini)</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
     <string name="ingame_player_speed">Kecepatan karakter</string>

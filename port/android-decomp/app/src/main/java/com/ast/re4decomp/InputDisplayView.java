@@ -71,7 +71,7 @@ final class InputDisplayView extends View {
   }
 
   void setSize(int percent) {
-    final int p = Math.max(70, Math.min(150, percent));
+    final int p = Math.max(50, Math.min(150, percent));
     if (p == sizePercent) return;
     sizePercent = p;
     requestLayout();

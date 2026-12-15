@@ -640,6 +640,11 @@
     <string name="ingame_speedrun_line_loads">&#x200F;LOADS</string>
     <string name="ingame_speedrun_line_ptas">بيزيتا</string>
     <string name="ingame_speedrun_style_help">&#x200F;نمط اللوحة: البسيط يعرض الفصل والتقسيمات والساعة الكبيرة؛ القياسي يضيف SOB وIGT والوقت الثاني (كما من قبل)؛ المفصّل يضيف BPT (أفضل وقت ممكن: وقتك حتى الآن مع أفضل مقاطعك حتى النهاية) وLOADS (الوقت الضائع في التحميل، RTA ناقص LRT) والبيزيتا. المخصّص يعرض الأسطر المفعّلة أدناه. تظهر PRACTICE وRANDOM وSPD دائمًا.</string>
+    <string name="ingame_report_title">&#x200F;تقرير الحملة</string>
+    <string name="ingame_report_help">&#x200F;تقرير الحملة: الجولة التي تلعبها (مع الحفظ الذي جاءت منه)، كل فصل أنهيته بوقته وعدد القتلى والوفيات والإصابات، والمجاميع في الأعلى. يُحفظ مع حفظاتك.</string>
+    <string name="ingame_report_none">&#x200F;لا توجد جولة بعد: ابدأ لعبة جديدة أو حمّل حفظًا.</string>
+    <string name="ingame_report_no_chapter">&#x200F;لم تُنهِ أي فصل في هذه الجولة بعد.</string>
+    <string name="ingame_report_legend">&#x200F;★ أفضل مقطع في ذلك الفصل · ✓ فصل بلا ضرر · – غير معروف (فصل من قبل هذا الإصدار)</string>
     <string name="ingame_speedrun">&#x200F;وضع السبيدرن</string>
     <string name="ingame_speedrun_help">&#x200F;وضع السبيدرن: تعرض الزاوية العلوية اليسرى IGT (ساعة اللعبة نفسها، كما تحسبها الحفظات وشاشات النتائج) وRTA (الوقت الحقيقي منذ اللعبة الجديدة، مع أوقات التحميل) بأعشار الثانية، وسبليت عند نهاية كل فصل (IGT | RTA). يتوقف RTA ما دام التطبيق في الخلفية أو قائمته مفتوحة. يحفظ كل حفظ RTA والسبليتات، فيكمل الحفظ المحمَّل من هناك؛ والحفظ السابق لهذا الوضع يعلّم RTA بالعلامة ~.</string>
     <string name="ingame_player_speed">&#x200F;سرعة الشخصية</string>

@@ -623,6 +623,11 @@
     <string name="ingame_speedrun_line_loads">LOADS</string>
     <string name="ingame_speedrun_line_ptas">Peseten</string>
     <string name="ingame_speedrun_style_help">Feldstil: Einfach zeigt das Kapitel, die Splits und die große Uhr; Standard fügt SOB, IGT und die zweite Zeit hinzu (wie bisher); Ausführlich fügt BPT (bestmögliche Zeit: deine bisherige Zeit plus deine besten Abschnitte bis zum Ende), LOADS (die Ladezeit, RTA minus LRT) und deine Peseten hinzu. Eigene zeigt die unten eingeschalteten Zeilen. PRACTICE, RANDOM und SPD stehen immer da.</string>
+    <string name="ingame_report_title">Kampagnenbericht</string>
+    <string name="ingame_report_help">Kampagnenbericht: der Lauf, den du spielst (mit dem Spielstand, aus dem er kommt), jedes beendete Kapitel mit eigener Zeit, Kills, Toden und Treffern, oben die Summen. Die Zeit folgt „Rekorde nach“. Bleibt mit deinen Spielständen erhalten.</string>
+    <string name="ingame_report_none">Noch kein Lauf: starte ein neues Spiel oder lade einen Spielstand.</string>
+    <string name="ingame_report_no_chapter">In diesem Lauf ist noch kein Kapitel beendet.</string>
+    <string name="ingame_report_legend">★ neuer Bestabschnitt in diesem Kapitel · ✓ Kapitel ohne Schaden · – unbekannt (Kapitel von vor dieser Version)</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
     <string name="ingame_player_speed">Figurtempo</string>

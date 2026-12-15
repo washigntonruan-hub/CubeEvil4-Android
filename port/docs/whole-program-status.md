@@ -22544,3 +22544,12 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Befehl 49/50 bestmögliche Zeit (RTA/LRT: Kapitelbeginn + max(eigene Zeit, bester Abschnitt) + beste Abschnitte bis
   zum Ende, Finale ggf. im Ende enthalten; -1 solange einer fehlt), 51 Peseten. LOADS = RTA − LRT in der App.
   Host-Test grün (Peseten, BPT ≥ RTA oder unbekannt); nicht auf dem Gerät geprüft.
+  Auf dem Gerät bestätigt (15.12.2026: Stil Ausführlich, LOADS = RTA − LRT, Peseten); in `master`. Fester
+  Debug-Signaturschlüssel aus dem Secret `DEBUG_KEYSTORE_B64` (Workflow-Schritt „Fixed signing key“), damit APKs
+  übereinander installieren.
+- **Kampagnenbericht, kleinere Größe** (15.12.2026, Branch `mod/campaign-report`): jeder Kapitel-Split speichert die
+  eigenen Kills (`c_kill_cnt`), Tode (`c_continue_cnt`) und Treffer des Kapitels (` K <n> [k d h]...` in `V4`,
+  Zeile bis 8192 Zeichen), Befehl `0x21000 + split << 2 + 0/1/2`. Menüseite „Kampagnenbericht“ (nur im Menü, nicht
+  während des Spiels): Summen und je Kapitel Zeit, Kills, Tode, Treffer, ★ bester Abschnitt, ✓ ohne Schaden.
+  Speedrun-Feld und Tastenanzeige ab 50 % statt 70 %. Host-Test grün; nicht auf dem Gerät geprüft. Sicherung vorher:
+  Branch `backup/master-2026-12-15`.

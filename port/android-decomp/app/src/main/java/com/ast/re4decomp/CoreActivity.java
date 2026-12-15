@@ -358,7 +358,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String SPEEDRUN_TIMING = "speedrunTiming";
   /** (fork mod) the speedrun panel's place, fractions of the room around it (-1: the top left). */
   static final String SPEEDRUN_PANEL_X = "speedrunPanelX", SPEEDRUN_PANEL_Y = "speedrunPanelY";
-  /** (fork mod) the panel's look (GAME_PREFS): size 70..150 % (100), the background's transparency 0..100 % (40), the
+  /** (fork mod) the panel's look (GAME_PREFS): size 50..150 % (100), the background's transparency 0..100 % (40), the
    *  text's 0..90 % (0). */
   static final String SPEEDRUN_PANEL_SIZE = "speedrunPanelSize", SPEEDRUN_PANEL_BOX = "speedrunPanelBox",
       SPEEDRUN_PANEL_TEXT = "speedrunPanelText";

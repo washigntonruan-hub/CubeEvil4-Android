@@ -95,6 +95,7 @@ struct Split {
     long long lrt;   // tenths: LRT, and its delta and flags as RTA's
     long long deltaL;
     int flagsL;
+    int kills, deaths, hits;  // (fork mod, the campaign report) the chapter's own, at its end; -1 not known
 };
 
 // The personal bests: [timing][difficulty][split] (timing 0 RTA, 1 LRT; split = CHAPTER_NO 0..18, 19 the story's
@@ -252,7 +253,7 @@ void readRecords()
     path(file, sizeof(file), "");
     FILE* f = fopen(file, "r");
     if (!f) return;
-    char line[2048];
+    char line[8192];
     while (gRecords < kMaxRecords && fgets(line, sizeof(line), f)) {
         Record& r = gRecord[gRecords];
         int est = 0, used = 0;
@@ -273,6 +274,7 @@ void readRecords()
             sp.flags = 0;
             sp.deltaL = 0;
             sp.flagsL = 0;
+            sp.kills = sp.deaths = sp.hits = -1;
             if (v4) {
                 ok = sscanf(p, " %d %lld %lld %lld %d %lld %lld %d%n", &sp.chapter, &sp.igt, &sp.rta, &sp.delta,
                             &sp.flags, &sp.lrt, &sp.deltaL, &sp.flagsL, &n) == 8;
@@ -316,6 +318,17 @@ void readRecords()
             r.random = strstr(p, " X 1") != nullptr;
             const char* h = strstr(p, " H ");
             if (h) sscanf(h, " H %d %d", &r.hits, &r.hitsChapter);
+            // (fork mod) " K <splits> [<kills> <deaths> <hits>]...": each chapter's own for the campaign report
+            const char* k = strstr(p, " K ");
+            int kn = 0, used2 = 0;
+            if (k && sscanf(k, " K %d%n", &kn, &used2) == 1 && kn == r.splits) {
+                k += used2;
+                for (int i = 0; i < kn; i++) {
+                    Split& sp = r.split[i];
+                    if (sscanf(k, " %d %d %d%n", &sp.kills, &sp.deaths, &sp.hits, &used2) != 3) break;
+                    k += used2;
+                }
+            }
         }
         if (ok) gRecords++;
     }
@@ -352,6 +365,10 @@ void writeRecords()
         if (r.modified) fputs(" M 1", f);
         if (r.random) fputs(" X 1", f);
         if (r.hits || r.hitsChapter) fprintf(f, " H %d %d", r.hits, r.hitsChapter);
+        if (r.splits > 0) {
+            fprintf(f, " K %d", r.splits);
+            for (int k = 0; k < r.splits; k++) fprintf(f, " %d %d %d", r.split[k].kills, r.split[k].deaths, r.split[k].hits);
+        }
         fputc('\n', f);
     }
     fclose(f);
@@ -704,6 +721,10 @@ void re4_speedrun_event(int kind, int value)
         s.igt = igtTenths();
         s.rta = rtaMsNow() / 100;
         s.lrt = lrtTenths();
+        // (fork mod) the chapter's own kills, deaths and hits for the campaign report (the game's counts of the chapter)
+        s.kills = (int) (pG->c_kill_cnt & 0x7FFFFFFF);
+        s.deaths = (int) (pG->c_continue_cnt & 0x7FFF);
+        s.hits = gHitsChapter;
         comparePb(s);
         gHitsChapter = 0;  // the next chapter's hits start from none
         re4_log("speedrun: split %d (%s %d): IGT %lld, RTA %lld tenths", gSplits, kind == 2 ? "end" : "chapter", value,
@@ -1053,6 +1074,14 @@ int re4_speedrun_command(int what)
             return (int) (dl * 8) | (s.flags & 7);
         }
         return (int) (field == 1 ? s.igt : s.rta);
+    }
+    // (fork mod, the campaign report) 0x21000 + split << 2 + field: 0 the chapter's kills, 1 its deaths, 2 its hits
+    // (-1 not known: a split of a record from before)
+    if (what >= 0x21000 && what < 0x21000 + (kMaxSplits << 2)) {
+        const int i = (what - 0x21000) >> 2, field = what & 3;
+        if (i >= gSplits || field > 2) return -1;
+        const Split& s = gSplit[i];
+        return field == 0 ? s.kills : field == 1 ? s.deaths : s.hits;
     }
     return -1;
 }

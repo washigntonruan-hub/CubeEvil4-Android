@@ -626,6 +626,11 @@
     <string name="ingame_speedrun_line_loads">LOADS</string>
     <string name="ingame_speedrun_line_ptas">Pesetas</string>
     <string name="ingame_speedrun_style_help">Stile del pannello: Semplice mostra il capitolo, gli split e l\'orologio grande; Standard aggiunge SOB, IGT e il secondo tempo (come prima); Dettagliato aggiunge BPT (miglior tempo possibile: il tuo tempo finora più i tuoi migliori segmenti fino alla fine), LOADS (il tempo perso nei caricamenti, RTA meno LRT) e le tue pesetas. Personalizzato mostra le righe attivate qui sotto. PRACTICE, RANDOM e SPD restano sempre.</string>
+    <string name="ingame_report_title">Rapporto della campagna</string>
+    <string name="ingame_report_help">Rapporto della campagna: la partita in corso (con il salvataggio da cui viene), ogni capitolo finito con il suo tempo, kill, morti e colpi, e i totali in alto. Il tempo segue «Record per». Resta con i tuoi salvataggi.</string>
+    <string name="ingame_report_none">Ancora nessuna partita: inizia una nuova partita o carica un salvataggio.</string>
+    <string name="ingame_report_no_chapter">Nessun capitolo finito in questa partita finora.</string>
+    <string name="ingame_report_legend">★ miglior segmento in quel capitolo · ✓ capitolo senza danni · – sconosciuto (capitolo di prima di questa versione)</string>
     <string name="ingame_speedrun">Modalità speedrun</string>
     <string name="ingame_speedrun_help">Modalità speedrun: l\'angolo in alto a sinistra mostra l\'IGT (l\'orologio del gioco, come lo contano i salvataggi e le schermate dei risultati) e l\'RTA (tempo reale dalla nuova partita, caricamenti inclusi) con i decimi, e uno split alla fine di ogni capitolo (IGT | RTA). L\'RTA si ferma mentre l\'app è in background o il suo menu è aperto. Ogni salvataggio conserva RTA e split, quindi un salvataggio caricato riprende da lì; un salvataggio di prima della modalità segna l\'RTA con ~.</string>
     <string name="ingame_player_speed">Velocità del personaggio</string>

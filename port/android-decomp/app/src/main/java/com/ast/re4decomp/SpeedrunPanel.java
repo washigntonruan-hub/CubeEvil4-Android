@@ -39,7 +39,7 @@ final class SpeedrunPanel extends TextView {
 
   private final Moved moved;
   private boolean editing;
-  /** (the menu's sliders) the size in percent (70..150), the box's and the text's transparency in percent */
+  /** (the menu's sliders) the size in percent (50..150), the box's and the text's transparency in percent */
   private int sizePercent = 100, boxClear = 40, textClear = 0;
   private float fx = -1, fy = -1;  // the saved place, -1: the default
   /** (fork mod) lit in gold for a moment after a new best segment (flashGold) */
@@ -67,11 +67,11 @@ final class SpeedrunPanel extends TextView {
   }
 
   /**
-   * The menu's "Panel size", "Background transparency" and "Text transparency": `size` 70..150 percent, `boxClear` and
+   * The menu's "Panel size", "Background transparency" and "Text transparency": `size` 50..150 percent, `boxClear` and
    * `textClear` 0 (solid) .. 100 (gone) percent.
    */
   void setLook(int size, int boxClear, int textClear) {
-    final int s = Math.max(70, Math.min(150, size)), b = Math.max(0, Math.min(100, boxClear)),
+    final int s = Math.max(50, Math.min(150, size)), b = Math.max(0, Math.min(100, boxClear)),
         t = Math.max(0, Math.min(100, textClear));
     if (s == sizePercent && b == this.boxClear && t == this.textClear) return;
     sizePercent = s;

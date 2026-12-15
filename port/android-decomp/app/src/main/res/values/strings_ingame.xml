@@ -641,6 +641,11 @@
     <string name="ingame_speedrun_line_loads">LOADS</string>
     <string name="ingame_speedrun_line_ptas">Pesetas</string>
     <string name="ingame_speedrun_style_help">Panel style: Simple shows the chapter, the splits and the big clock; Standard adds SOB, IGT and the second timing (as before); Detailed adds BPT (best possible time: your time so far plus your best segments to the end), LOADS (the time lost to loads, RTA minus LRT) and your pesetas. Custom shows the lines switched on below. PRACTICE, RANDOM and SPD always show.</string>
+    <string name="ingame_report_title">Campaign report</string>
+    <string name="ingame_report_help">Campaign report: the run you are playing (with the save it came from), each chapter you finished with its own time, kills, deaths and hits, the totals on top. The time follows \"Records by\". Kept with your saves.</string>
+    <string name="ingame_report_none">No run yet: start a new game or load a save.</string>
+    <string name="ingame_report_no_chapter">No chapter finished in this run yet.</string>
+    <string name="ingame_report_legend">★ a new best segment in that chapter · ✓ a chapter without damage · – not known (a chapter from before this version)</string>
     <string name="ingame_speedrun">Speedrun mode</string>
     <string name="ingame_speedrun_help">Speedrun mode: the top left corner shows IGT (the game\'s own clock, as its saves and result screens count it) and RTA (real time from the new game, loadings included) with tenths, and a split at each chapter\'s end (IGT | RTA). RTA stops while the app is in the background or its menu is open. Each save keeps RTA and the splits, so a loaded save goes on from there; a save from before the mode marks RTA with ~.</string>
     <string name="ingame_player_speed">Character speed</string>

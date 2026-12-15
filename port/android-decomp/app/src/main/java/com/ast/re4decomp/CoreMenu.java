@@ -207,7 +207,7 @@ final class CoreMenu extends Dialog {
     default void damageCounterChanged(boolean on) {}
     /** (fork mod) the random start weapon (CoreActivity.RANDOM_WEAPON). */
     default void randomWeaponChanged(boolean on) {}
-    /** (fork mod) the input display and its size, 70..150 % (CoreActivity.INPUT_DISPLAY / _SIZE). */
+    /** (fork mod) the input display and its size, 50..150 % (CoreActivity.INPUT_DISPLAY / _SIZE). */
     default void inputDisplayChanged(boolean on, int size) {}
     /** (fork mod) "Speedrun mode" beside the difficulty counter (CoreActivity.SPEEDRUN holds it). */
     default void speedrunChanged(boolean on) {}
@@ -217,7 +217,7 @@ final class CoreMenu extends Dialog {
     default void playerSpeedChanged(int percent) {}
     /** (fork mod) the speedrun mode's "Records by": 0 RTA, 1 LRT (CoreActivity.SPEEDRUN_TIMING). */
     default void speedrunTimingChanged(int timing) {}
-    /** (fork mod) the speedrun panel's size (70..150 %), the background's and the text's transparency (percent). */
+    /** (fork mod) the speedrun panel's size (50..150 %), the background's and the text's transparency (percent). */
     default void speedrunPanelLookChanged(int size, int box, int text) {}
     /** "More enemies" (1.1.0, ENEMIES AND WORLD): a new seed each time it goes on, 0 off (CoreActivity.MORE_ENEMIES). */
     void moreEnemiesChanged(int seed);
@@ -257,7 +257,8 @@ final class CoreMenu extends Dialog {
   private interface Changed<T> { void accept(T value); }
   // the pages, the main menu's buttons in this order (wish of the project owner, 30.10.2026)
   private static final int HOME = 0, DISPLAY = 1, AUDIO = 2, CONTROLS = 3, PERFORMANCE = 4, CHEATS = 5,
-      MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8, PERSONAL_BESTS = 9, RANK_GRAPH = 10, PRACTICE = 11;
+      MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8, PERSONAL_BESTS = 9, RANK_GRAPH = 10, PRACTICE = 11,
+      CAMPAIGN_REPORT = 12;
   private static final long CHEAT_FLASH_MS = 1500;
   /** The story's player character in the cheat switches: its player type << 5 (runtime/cheats.cpp). */
   static final int CHARACTER_SHIFT = 5, CHARACTER_BITS = 7 << CHARACTER_SHIFT;
@@ -296,8 +297,8 @@ final class CoreMenu extends Dialog {
   // the Benchmark button: the green of "Up to date", quieter (wish of the project owner, 06.11.2026)
   private static final int BENCH_GREEN = 0xff223a27, BENCH_GREEN_EDGE = 0xff3b6343, BENCH_TEXT = 0xffc3d6c5;
   private final Handler main = new Handler(Looper.getMainLooper());
-  private final int[] scrollY = new int[12];
-  private final Button[] navigation = new Button[12];
+  private final int[] scrollY = new int[13];
+  private final Button[] navigation = new Button[13];
   // the button mapping: the button of each action, the device shown, the action whose keys are being
   // pressed (-1: none) with a combination's first key (0 before it), what the last change did
   private Button[] bindingButtons;
@@ -1033,6 +1034,7 @@ final class CoreMenu extends Dialog {
     else if (page == PERSONAL_BESTS) personalBests();
     else if (page == RANK_GRAPH) rankGraph();
     else if (page == PRACTICE) practice();
+    else if (page == CAMPAIGN_REPORT) campaignReport();
     else management();
     separator(body);
     TextView footer = text(s(R.string.ingame_navigation), 14, false);
@@ -1053,6 +1055,10 @@ final class CoreMenu extends Dialog {
       // (fork mod) back to the cheats, on the button that opened it
       showPage(CHEATS, false);
       main.post(() -> { if (navigation[RANK_GRAPH] != null) navigation[RANK_GRAPH].requestFocus(); });
+    } else if (page == CAMPAIGN_REPORT) {
+      // (fork mod) back to the cheats, on the button that opened it
+      showPage(CHEATS, false);
+      main.post(() -> { if (navigation[CAMPAIGN_REPORT] != null) navigation[CAMPAIGN_REPORT].requestFocus(); });
     } else if (page == PERSONAL_BESTS) {
       // (fork mod) back to the cheats, on the button that opened it
       showPage(CHEATS, false);
@@ -1408,6 +1414,74 @@ final class CoreMenu extends Dialog {
       final int which = d;
       quietRed(cellAction(row, getContext().getString(R.string.ingame_pb_clear, name), v -> askClearBests(which, name)));
     }
+  }
+
+  /**
+   * (fork mod) The campaign report: the run now (the save it came from included), each chapter ended with its time,
+   * kills, deaths and hits (the core keeps them with the splits: runtime/speedrun.cpp, 0x21000..), the totals above.
+   * The time by the menu's "Records by"; ★ a new best segment there, hits 0 a chapter without damage.
+   */
+  private void campaignReport() {
+    help(R.string.ingame_report_help);
+    final boolean byLrt = getContext().getSharedPreferences(CoreActivity.GAME_PREFS, Context.MODE_PRIVATE)
+        .getInt(CoreActivity.SPEEDRUN_TIMING, 0) == 1;
+    final int flags = CoreBridge.cheatAction(InfoHud.SPEEDRUN_FLAGS);
+    final int rta = CoreBridge.cheatAction(InfoHud.SPEEDRUN_RTA), difficulty = CoreBridge.cheatAction(InfoHud.DIFFICULTY_COMMAND);
+    if (flags < 0 || rta < 0) {
+      body.addView(paddedText(s(R.string.ingame_report_none)));
+      return;
+    }
+    final int splits = (flags >> 8) & 0xFF;
+    final int lrt = CoreBridge.cheatAction(InfoHud.SPEEDRUN_LRT);
+    final int deaths = CoreBridge.cheatAction(InfoHud.DEATHS_COMMAND), hits = CoreBridge.cheatAction(InfoHud.HITS_COMMAND);
+    final StringBuilder lines = new StringBuilder();
+    long before = -1, killsSum = 0;
+    boolean killsKnown = false;
+    for (int i = 0; i < splits; i++) {
+      final int code = CoreBridge.cheatAction(InfoHud.SPEEDRUN_SPLIT + (i << 2));
+      final long total = byLrt ? CoreBridge.cheatAction(InfoHud.SPEEDRUN_SPLIT_LRT + (i << 2))
+          : CoreBridge.cheatAction(InfoHud.SPEEDRUN_SPLIT + (i << 2) + 2);
+      final int pb = byLrt ? CoreBridge.cheatAction(InfoHud.SPEEDRUN_SPLIT_LRT + (i << 2) + 1)
+          : CoreBridge.cheatAction(InfoHud.SPEEDRUN_SPLIT + (i << 2) + 3);
+      final int kills = CoreBridge.cheatAction(0x21000 + (i << 2)), dead = CoreBridge.cheatAction(0x21001 + (i << 2)),
+          hit = CoreBridge.cheatAction(0x21002 + (i << 2));
+      // the chapter's own time: from the split before it (1-1 from the start)
+      final long own = before >= 0 ? total - before : code == (1 << 8 | 1) ? total : -1;
+      before = total;
+      if (kills >= 0) {
+        killsSum += kills;
+        killsKnown = true;
+      }
+      if (lines.length() > 0) lines.append('\n');
+      lines.append(String.format(Locale.ROOT, "%-5s %9s%s %5s %6s %4s%s", InfoHud.splitName(code),
+          own < 0 ? "–" : InfoHud.clock(own).replaceFirst("^0:", ""), pb != -1 && (pb & 2) != 0 ? "★" : " ",
+          kills < 0 ? "–" : String.valueOf(kills), dead < 0 ? "–" : String.valueOf(dead),
+          hit < 0 ? "–" : String.valueOf(hit), hit == 0 ? " ✓" : ""));
+    }
+    if (difficulty >= 0 && difficulty < PB_DIFFICULTY_NAMES.length) heading(PB_DIFFICULTY_NAMES[difficulty]);
+    final StringBuilder sum = new StringBuilder();
+    sum.append("RTA ").append(InfoHud.clock(rta));
+    if (lrt >= 0) sum.append("   LRT ").append(InfoHud.clock(lrt));
+    sum.append('\n');
+    sum.append("KILLS ").append(killsKnown ? String.valueOf(killsSum) : "–");
+    if (deaths >= 0) sum.append("   DEATHS ").append(deaths & 0x7FFF);
+    if (hits >= 0) sum.append("   HITS ").append(hits & 0x7FFF);
+    if ((flags & 32) != 0) sum.append("\nPRACTICE");
+    if ((flags & 128) != 0) sum.append((flags & 32) != 0 ? " · RANDOM" : "\nRANDOM");
+    TextView totals = paddedText(sum.toString());
+    totals.setTypeface(Typeface.MONOSPACE);
+    body.addView(totals);
+    if (lines.length() == 0) {
+      body.addView(paddedText(s(R.string.ingame_report_no_chapter)));
+      return;
+    }
+    TextView head = paddedText("CH         TIME  KILLS DEATHS HITS");
+    head.setTypeface(Typeface.MONOSPACE);
+    body.addView(head);
+    TextView table = paddedText(lines.toString());
+    table.setTypeface(Typeface.MONOSPACE);
+    body.addView(table);
+    body.addView(paddedText(s(R.string.ingame_report_legend)));
   }
 
   private TextView paddedText(String words) {
@@ -3184,9 +3258,9 @@ final class CoreMenu extends Dialog {
       inputOn[0] = on;
       host.inputDisplayChanged(on, inputSize[0]);
     });
-    sliderCell(inputRow, R.string.ingame_input_display_size, 80, Math.max(0, Math.min(80, inputSize[0] - 70)),
-        v -> (v + 70) + "%", v -> {
-          inputSize[0] = v + 70;
+    sliderCell(inputRow, R.string.ingame_input_display_size, 100, Math.max(0, Math.min(100, inputSize[0] - 50)),
+        v -> (v + 50) + "%", v -> {
+          inputSize[0] = v + 50;
           host.inputDisplayChanged(inputOn[0], inputSize[0]);
         });
     MenuLayout.Buttons division = cheatRow(advanced);
@@ -3220,9 +3294,9 @@ final class CoreMenu extends Dialog {
         game.getInt(CoreActivity.SPEEDRUN_PANEL_TEXT, 0)};
     final java.util.function.IntFunction<String> percent = v -> v + "%";
     MenuLayout.Buttons panelLook = cheatRow(advanced);
-    sliderCell(panelLook, R.string.ingame_speedrun_panel_size, 80, Math.max(0, Math.min(80, look[0] - 70)),
-        v -> (v + 70) + "%", v -> {
-          look[0] = v + 70;
+    sliderCell(panelLook, R.string.ingame_speedrun_panel_size, 100, Math.max(0, Math.min(100, look[0] - 50)),
+        v -> (v + 50) + "%", v -> {
+          look[0] = v + 50;
           host.speedrunPanelLookChanged(look[0], look[1], look[2]);
         });
     sliderCell(panelLook, R.string.ingame_speedrun_panel_box, 100, Math.max(0, Math.min(100, look[1])), percent, v -> {
@@ -3264,6 +3338,11 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons bests = new MenuLayout.Buttons(getContext(), 1);
     body.addView(bests, new LinearLayout.LayoutParams(-1, -2));
     navigation[PERSONAL_BESTS] = cellAction(bests, s(R.string.ingame_pb_title) + "   ›", v -> showPage(PERSONAL_BESTS, true));
+    // (fork mod) the campaign report's page
+    MenuLayout.Buttons report = new MenuLayout.Buttons(getContext(), 1);
+    body.addView(report, new LinearLayout.LayoutParams(-1, -2));
+    navigation[CAMPAIGN_REPORT] = cellAction(report, s(R.string.ingame_report_title) + "   ›",
+        v -> showPage(CAMPAIGN_REPORT, true));
     // (fork mod) the practice points' page
     MenuLayout.Buttons practice = new MenuLayout.Buttons(getContext(), 1);
     body.addView(practice, new LinearLayout.LayoutParams(-1, -2));

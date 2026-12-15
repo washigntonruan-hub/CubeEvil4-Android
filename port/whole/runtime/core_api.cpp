@@ -760,7 +760,7 @@ int re4_core_cheat_action(int what)
     if (what == 46) return re4_instant_game_ready() ? 1 : 0;
     // 27..29 and 0x20000..: the speedrun mode's clocks and splits (fork mod, runtime/speedrun.cpp), any thread
     if ((what >= 27 && what <= 34) || (what >= 38 && what <= 39) || what == 43 || what == 44 || (what >= 48 && what <= 51)
-        || (what >= 0x182000 && what <= 0x182000 + 150) || (what >= 0x30C00 && what < 0x31000) || (what >= 0x20000 && what < 0x21000) || (what >= 0x30000 && what < 0x30C00)
+        || (what >= 0x182000 && what <= 0x182000 + 150) || (what >= 0x30C00 && what < 0x31000) || (what >= 0x20000 && what < 0x21100) || (what >= 0x30000 && what < 0x30C00)
         || (what >= 0x100000 && what < 0x180000)) {
         return re4_speedrun_command(what);  // and the personal bests (0x30000..)
     }

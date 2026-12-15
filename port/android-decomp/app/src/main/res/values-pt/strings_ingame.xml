@@ -627,6 +627,11 @@
     <string name="ingame_speedrun_line_loads">LOADS</string>
     <string name="ingame_speedrun_line_ptas">Pesetas</string>
     <string name="ingame_speedrun_style_help">Estilo do painel: Simples mostra o capítulo, os splits e o tempo grande; Padrão acrescenta SOB, IGT e o segundo tempo (como antes); Detalhado acrescenta BPT (melhor tempo possível: o seu tempo até agora mais os seus melhores segmentos até o fim), LOADS (o tempo perdido em carregamentos, RTA menos LRT) e as suas pesetas. Personalizado mostra as linhas ligadas abaixo. PRACTICE, RANDOM e SPD sempre aparecem.</string>
+    <string name="ingame_report_title">Relatório da campanha</string>
+    <string name="ingame_report_help">Relatório da campanha: a run que você está jogando (com o save de onde ela veio), cada capítulo terminado com o próprio tempo, kills, mortes e hits, e os totais em cima. O tempo segue \"Recordes por\". Fica guardado com os seus saves.</string>
+    <string name="ingame_report_none">Ainda não há run: comece um jogo novo ou carregue um save.</string>
+    <string name="ingame_report_no_chapter">Nenhum capítulo terminado nesta run ainda.</string>
+    <string name="ingame_report_legend">★ melhor segmento naquele capítulo · ✓ capítulo sem dano · – desconhecido (capítulo de antes desta versão)</string>
     <string name="ingame_speedrun">Modo speedrun</string>
     <string name="ingame_speedrun_help">Modo speedrun: o canto superior esquerdo mostra o IGT (o relógio do próprio jogo, como os saves e as telas de resultado contam) e o RTA (tempo real desde o novo jogo, loadings incluídos) com décimos, e um split no fim de cada capítulo (IGT | RTA). O RTA para enquanto o app está em segundo plano ou com o menu aberto. Cada save guarda o RTA e os splits, então um save carregado continua de onde parou; um save de antes do modo marca o RTA com ~.</string>
     <string name="ingame_player_speed">Velocidade do personagem</string>
