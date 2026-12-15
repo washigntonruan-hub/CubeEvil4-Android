@@ -1012,7 +1012,8 @@ final class CoreMenu extends Dialog {
     int[] titles = {R.string.ingame_title, R.string.ingame_display, R.string.ingame_audio,
         R.string.ingame_controls_page, R.string.ingame_performance, R.string.ingame_cheats,
         R.string.ingame_management, R.string.ingame_controller_config, R.string.ingame_achievements,
-        R.string.ingame_pb_title, R.string.ingame_rank_graph, R.string.ingame_practice};
+        R.string.ingame_pb_title, R.string.ingame_rank_graph, R.string.ingame_practice,
+        R.string.ingame_report_title};
     // only the page's name; the installed version is left of the update button since 0.99.18 (versionLabel); the main
     // page with the app's icon before "CubeEvil4 Options" (1.1.0, the project owner, 21.11.2026: "App Icon und 'CubeEvil4
     // Optionen' nur auf der Hauptseite, bei den Subseiten bleiben die bestehenden Titel")
