@@ -72,6 +72,21 @@ jobs:
           path: port/build/*.log
           if-no-files-found: ignore
 
+      # A fixed signing key, so each new APK installs over the one before (saves, records and settings stay). Without
+      # the secret DEBUG_KEYSTORE_B64 (Settings -> Secrets and variables -> Actions) Gradle makes a new debug key
+      # each run, and the APK only installs after uninstalling.
+      - name: Fixed signing key
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            printf '%s' "$DEBUG_KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > ~/.android/debug.keystore
+            keytool -list -keystore ~/.android/debug.keystore -storepass android | grep -i fingerprint || true
+          else
+            echo "No DEBUG_KEYSTORE_B64 secret: a new debug key this run"
+          fi
+
       - name: Build the app (core debug)
         working-directory: port/android-decomp
         run: |
