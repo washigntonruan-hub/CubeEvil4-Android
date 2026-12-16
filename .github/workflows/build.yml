@@ -82,6 +82,8 @@ jobs:
           if [ -n "$DEBUG_KEYSTORE_B64" ]; then
             mkdir -p ~/.android
             printf '%s' "$DEBUG_KEYSTORE_B64" | tr -d ' \r\n' | base64 -d > ~/.android/debug.keystore
+            cp ~/.android/debug.keystore "$RUNNER_TEMP/re4-debug.keystore"
+            echo "RE4_DEBUG_KEYSTORE=$RUNNER_TEMP/re4-debug.keystore" >> "$GITHUB_ENV"
             keytool -list -keystore ~/.android/debug.keystore -storepass android | grep -i fingerprint || true
           else
             echo "No DEBUG_KEYSTORE_B64 secret: a new debug key this run"
@@ -92,6 +94,10 @@ jobs:
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :app:assembleCoreDebug
+          # the APK's own signature (the fixed key's fingerprint starts AB:67:66:2D)
+          apk=$(find app/build/outputs/apk -name '*.apk' | head -1)
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
+          "$signer" verify --print-certs "$apk" | grep -i "SHA-256" || true
 
       - name: Upload the APK
         uses: actions/upload-artifact@v4

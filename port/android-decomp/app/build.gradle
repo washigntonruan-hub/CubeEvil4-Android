@@ -34,6 +34,19 @@ tasks.configureEach { Task nativeTask ->
 }
 
 android {
+    // (fork mod) the fork's builds on GitHub sign with one fixed debug key (the workflow's secret DEBUG_KEYSTORE_B64,
+    // its path in RE4_DEBUG_KEYSTORE), so each new APK installs over the one before; without it Gradle's own debug key
+    signingConfigs {
+        debug {
+            def fixedKey = System.getenv('RE4_DEBUG_KEYSTORE')
+            if (fixedKey && new File(fixedKey).isFile()) {
+                storeFile file(fixedKey)
+                storePassword 'android'
+                keyAlias 'androiddebugkey'
+                keyPassword 'android'
+            }
+        }
+    }
     namespace 'com.ast.re4decomp'
     compileSdk 35
     ndkVersion '28.2.13676358'
