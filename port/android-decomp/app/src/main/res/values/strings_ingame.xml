@@ -650,6 +650,15 @@
     <string name="ingame_berserker_level_help">Berserker level: for a new game in Berserker. Berserker: 40 percent more enemies at a room\'s start, enemies 1.25x as tough. Berserker II: 60 percent more, Ganados 1.5x. Berserker III: twice the enemies, Ganados 2x. Bosses stay at 1.25x; the waves come as the game sends them. The level stays with the save (a save from before is Berserker); each level keeps its own records.</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_damage_numbers">Damage as numbers</string>
+    <string name="ingame_damage_numbers_help">Damage as numbers: each hit\'s damage rises from the enemy\'s bar for a moment (hits close together add up); a critical hit shows in gold with a !. Needs \"Enemy health bars\" on.</string>
+    <string name="ingame_records_export">Export records</string>
+    <string name="ingame_records_import">Import records</string>
+    <string name="ingame_records_backup_help">Records backup: Export records puts your personal bests, the rooms\' bests, the runs kept (the campaign report) and the practice points into one ZIP file. Import records brings such a file back (it replaces this device\'s). The whole player backup (memory card) holds them too.</string>
+    <string name="ingame_records_imported">Records imported: %1$d files.</string>
+    <string name="ingame_records_bad">The records could not be imported: %1$s</string>
+    <string name="ingame_records_none">No records yet to export.</string>
+    <string name="ingame_records_exported">Records exported: %1$d files.</string>
     <string name="ingame_speedrun">Speedrun mode</string>
     <string name="ingame_speedrun_help">Speedrun mode: the top left corner shows IGT (the game\'s own clock, as its saves and result screens count it) and RTA (real time from the new game, loadings included) with tenths, and a split at each chapter\'s end (IGT | RTA). RTA stops while the app is in the background or its menu is open. Each save keeps RTA and the splits, so a loaded save goes on from there; a save from before the mode marks RTA with ~.</string>
     <string name="ingame_player_speed">Character speed</string>

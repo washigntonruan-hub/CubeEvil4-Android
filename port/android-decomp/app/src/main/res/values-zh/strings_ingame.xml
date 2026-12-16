@@ -630,6 +630,15 @@
     <string name="ingame_berserker_level_help">Berserker 等级：用于 Berserker 新游戏。Berserker：房间开始时敌人多 40 个百分点，敌人耐打 1.25 倍。Berserker II：多 60 个百分点，Ganado 1.5 倍。Berserker III：敌人翻倍，Ganado 2 倍。头目保持 1.25 倍；波次按游戏原样到来。等级随存档保存（旧存档为 Berserker）；每个等级有自己的纪录。</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_damage_numbers">伤害数值</string>
+    <string name="ingame_damage_numbers_help">伤害数值：每次命中的伤害会从敌人血条上短暂升起（连续命中会累加）；暴击以金色并带 ! 显示。需要开启敌人血条。</string>
+    <string name="ingame_records_export">导出纪录</string>
+    <string name="ingame_records_import">导入纪录</string>
+    <string name="ingame_records_backup_help">纪录备份：导出纪录会把你的个人纪录、房间纪录、保存的游戏（战役报告）和练习点放进一个 ZIP 文件。导入纪录会把这样的文件取回（替换本设备的纪录）。完整的玩家备份（记忆卡）也包含它们。</string>
+    <string name="ingame_records_imported">已导入纪录：%1$d 个文件。</string>
+    <string name="ingame_records_bad">无法导入纪录：%1$s</string>
+    <string name="ingame_records_none">还没有可导出的纪录。</string>
+    <string name="ingame_records_exported">已导出纪录：%1$d 个文件。</string>
     <string name="ingame_speedrun">速通模式</string>
     <string name="ingame_speedrun_help">速通模式：左上角显示 IGT（游戏自身的时钟，与存档和结算画面一致）和 RTA（从新游戏开始的真实时间，包括读取时间），精确到十分之一秒，并在每章结束时记录一个分段（IGT | RTA）。应用在后台或菜单打开时 RTA 暂停。每个存档都会保存 RTA 和分段，读取存档后从那里继续；在此模式之前的存档会用 ~ 标记 RTA。</string>
     <string name="ingame_player_speed">角色速度</string>

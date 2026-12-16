@@ -331,6 +331,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       RESTART_CHAPTER = "restartChapter", GOLD_NOTICE = "goldNotice";
   /** (fork mod) the life left as a number above the health bars, and the hits counter (both off by default). */
   static final String HEALTH_NUMBERS = "healthNumbers", DAMAGE_COUNTER = "damageCounter";
+  /** (fork mod) the damage of each hit as a number rising from the bar (off by default). */
+  static final String DAMAGE_NUMBERS = "damageNumbers";
   /** (fork mod) the speedrun panel's style (0 simple, 1 standard: as before, 2 detailed, 3 custom) and the custom
    *  lines (SpeedrunPanel.LINE_*). */
   static final String SPEEDRUN_STYLE = "speedrunStyle", SPEEDRUN_LINES = "speedrunLines";
@@ -369,7 +371,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   /** "More enemies" (1.1.0, GAME_PREFS; CoreBridge.setMoreEnemies): its seed, 0 off. */
   static final String MORE_ENEMIES = "moreEnemiesSeed";
   private static final int REQUEST_EXPORT_ALL = 2, REQUEST_IMPORT = 3, REQUEST_REPORT = 4, REQUEST_TEXTURES = 5,
-      REQUEST_EXPORT_ZIP = 6, REQUEST_LANGUAGE_FOLDER = 7, REQUEST_LANGUAGE_ZIP = 8;
+      REQUEST_EXPORT_ZIP = 6, REQUEST_LANGUAGE_FOLDER = 7, REQUEST_LANGUAGE_ZIP = 8,
+      REQUEST_EXPORT_RECORDS = 9;  // (fork mod) the mod's records alone
   // "Import language pack" (Cheats & Mods, LanguagePacks): who hears the import, its cancel switch; the pack in use now
   private LanguagePacks.Listener languageListener;
   private final java.util.concurrent.atomic.AtomicBoolean languageCancel = new java.util.concurrent.atomic.AtomicBoolean();
@@ -439,6 +442,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   // the parts of the app's own ZIP (PlayerBackup, 0.99.15) after the touch layout: the instant save, the settings file
   // with the ZIP's manifest (where it was made); whether the import put settings in place (then a restart is offered)
   private byte[] pendingInstant, pendingSettings, pendingManifest, pendingAchievements;
+  /** (fork mod) the mod's records of an import (PlayerBackup.RECORD_FILES), null none. */
+  private java.util.Map<String, byte[]> pendingRecords;
   private boolean importedSettings;
   // (read by the picture's beat on its own thread too)
   private volatile boolean resumed;
@@ -484,6 +489,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private void sendBerserkerLevel() {
     final int level = Math.max(1, Math.min(3, getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(BERSERKER_LEVEL, 1)));
     CoreBridge.cheatAction(0x185000 + level);
+  }
+
+  /** (fork mod) the damage numbers (GAME_PREFS DAMAGE_NUMBERS) to the core: cheat command 0x186000 + on. */
+  private void sendDamageNumbers() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DAMAGE_NUMBERS, false);
+    CoreBridge.cheatAction(0x186000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "damage numbers on");
   }
 
   /** (fork mod) the numbers above the health bars (GAME_PREFS HEALTH_NUMBERS) to the core: cheat command 0x184000 + on. */
@@ -951,6 +963,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendPlayerSpeed();  // (fork mod) the character's speed
       sendRandomWeapon();  // (fork mod) the random start weapon's switch
       sendHealthNumbers();  // (fork mod) the numbers above the health bars
+      sendDamageNumbers();  // (fork mod) the damage numbers
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
       if (bloody) Log.i(TAG, "cheats: bloody mode on");
@@ -2023,6 +2036,18 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       startForResult(new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE), REQUEST_EXPORT_ALL);
     }
 
+    @Override public void exportRecords() {
+      Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+          .setType("application/zip").putExtra(Intent.EXTRA_TITLE,
+              PlayerBackup.recordsFileName(System.currentTimeMillis()));
+      startForResult(i, REQUEST_EXPORT_RECORDS);
+    }
+
+    @Override public void damageNumbersChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DAMAGE_NUMBERS, on).apply();
+      sendDamageNumbers();
+    }
+
     @Override public void exportZip() {
       // the card must be readable (the game neither saves nor loads), else no file is made
       if (CoreBridge.cardList() == null) {
@@ -2663,6 +2688,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         exportAllInto(data.getData());
       } else if (request == REQUEST_EXPORT_ZIP && data.getData() != null) {
         exportZipInto(data.getData());
+      } else if (request == REQUEST_EXPORT_RECORDS && data.getData() != null) {
+        exportRecordsInto(data.getData());
       } else if (request == REQUEST_TEXTURES && data.getData() != null) {
         importTextures(data.getData());
       } else if ((request == REQUEST_LANGUAGE_FOLDER || request == REQUEST_LANGUAGE_ZIP) && data.getData() != null) {
@@ -2670,6 +2697,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       } else if (request == REQUEST_IMPORT) {
         pendingImports.clear();
         pendingTouch = pendingInstant = pendingSettings = pendingManifest = pendingAchievements = null;
+        pendingRecords = null;
         importedSettings = false;
         if (data.getClipData() != null) {
           for (int i = 0; i < data.getClipData().getItemCount(); i++) readImport(data.getClipData().getItemAt(i).getUri());
@@ -2908,6 +2936,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         // the app's own ZIP (PlayerBackup): its instant save and its settings with its manifest
         if (parts.instant != null) pendingInstant = parts.instant;
         if (parts.achievements != null) pendingAchievements = parts.achievements;
+        if (!parts.records.isEmpty()) pendingRecords = parts.records;
         if (parts.settings != null) {
           pendingSettings = parts.settings;
           pendingManifest = parts.manifest;
@@ -2952,6 +2981,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       }
       if (pendingAchievements != null) {
         importAchievements(report);
+        importNext(report);
+        return;
+      }
+      if (pendingRecords != null) {
+        importRecords(report);
         importNext(report);
         return;
       }
@@ -3194,6 +3228,47 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   }
 
   /** Every file of the card as .gci, the touch layout, the instant save and the settings in one ZIP (PlayerBackup). */
+  /** (fork mod) The ZIP's records written over this device's (a restore: the file's runs, bests and points), then the
+   *  core reads them again (cheat command 54). */
+  private void importRecords(StringBuilder report) {
+    java.util.Map<String, byte[]> files = pendingRecords;
+    pendingRecords = null;
+    ImportManager imports = ((Re4Application) getApplication()).imports;
+    try {
+      if (imports.root == null) throw new IOException("no data folder");
+      for (java.util.Map.Entry<String, byte[]> f : files.entrySet()) {
+        PlayerBackup.writeAtomically(new File(imports.root, f.getKey()), f.getValue());
+      }
+      CoreBridge.cheatAction(54);
+      Log.i(TAG, "import: " + files.size() + " record files");
+      report.append(getString(R.string.ingame_records_imported, files.size())).append('\n');
+    } catch (IOException | RuntimeException e) {
+      Log.w(TAG, "import: records: " + e);
+      report.append(getString(R.string.ingame_records_bad, String.valueOf(e.getMessage()))).append('\n');
+    }
+  }
+
+  /** (fork mod) The mod's records alone into a ZIP (PlayerBackup.RECORD_FILES, the manifest first). */
+  private void exportRecordsInto(Uri uri) throws IOException {
+    ImportManager imports = ((Re4Application) getApplication()).imports;
+    PlayerBackup.Contents c = new PlayerBackup.Contents();
+    int n = imports.root == null ? 0 : PlayerBackup.addRecords(c, imports.root);
+    if (n == 0) {
+      try { DocumentsContract.deleteDocument(getContentResolver(), uri); } catch (Exception ignored) {}
+      message(getString(R.string.ingame_records_none));
+      return;
+    }
+    try (OutputStream out = getContentResolver().openOutputStream(uri)) {
+      if (out == null) throw new IOException("no stream");
+      PlayerBackup.write(out, c, appVersion(), appVersionCode(), deviceName(), System.currentTimeMillis());
+    } catch (IOException | RuntimeException e) {
+      try { DocumentsContract.deleteDocument(getContentResolver(), uri); } catch (Exception ignored) {}
+      throw e;
+    }
+    Log.i(TAG, "export: records ZIP " + displayName(uri) + ": " + n + " files");
+    Toast.makeText(this, getString(R.string.ingame_records_exported, n), Toast.LENGTH_SHORT).show();
+  }
+
   private void exportZipInto(Uri uri) throws IOException {
     String[] rows = CoreBridge.cardList();
     if (rows == null) {
@@ -3228,6 +3303,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       File achievements = new File(imports.root, Achievements.FILE);
       byte[] a = achievements.isFile() ? PlayerBackup.read(achievements, 65536) : null;
       if (a != null && Achievements.isFile(a)) c.achievements = a;
+      // (fork mod) the mod's records too
+      PlayerBackup.addRecords(c, imports.root);
     }
     java.util.Map<String, java.util.Map<String, ?>> groups = new java.util.LinkedHashMap<>();
     for (String group : PlayerBackup.GROUPS) groups.put(group, getSharedPreferences(group, MODE_PRIVATE).getAll());

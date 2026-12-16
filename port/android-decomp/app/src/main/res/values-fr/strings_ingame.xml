@@ -637,6 +637,15 @@
     <string name="ingame_berserker_level_help">Niveau Berserker : vaut pour une nouvelle partie en Berserker. Berserker : 40 pour cent d\'ennemis en plus au début d\'une salle, ennemis 1,25 fois plus résistants. Berserker II : 60 pour cent en plus, Ganados 1,5 fois. Berserker III : deux fois plus d\'ennemis, Ganados 2 fois. Les boss restent à 1,25 ; les vagues arrivent comme le jeu les envoie. Le niveau reste dans la sauvegarde (une plus ancienne est Berserker) ; chaque niveau a ses propres records.</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_damage_numbers">Dégâts en chiffres</string>
+    <string name="ingame_damage_numbers_help">Dégâts en chiffres : les dégâts de chaque coup montent un instant de la barre de l\'ennemi (les coups rapprochés s\'additionnent) ; un coup critique s\'affiche en doré avec un !. Il faut les barres de vie des ennemis activées.</string>
+    <string name="ingame_records_export">Exporter les records</string>
+    <string name="ingame_records_import">Importer les records</string>
+    <string name="ingame_records_backup_help">Sauvegarde des records : Exporter les records met tes records, ceux des salles, les parties gardées (le rapport de campagne) et les points d\'entraînement dans un fichier ZIP. Importer les records ramène un tel fichier (il remplace ceux de cet appareil). La sauvegarde complète du joueur (carte mémoire) les contient aussi.</string>
+    <string name="ingame_records_imported">Records importés : %1$d fichiers.</string>
+    <string name="ingame_records_bad">Impossible d\'importer les records : %1$s</string>
+    <string name="ingame_records_none">Pas encore de records à exporter.</string>
+    <string name="ingame_records_exported">Records exportés : %1$d fichiers.</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun : le coin supérieur gauche affiche l\'IGT (l\'horloge du jeu, comme la comptent les sauvegardes et les écrans de résultats) et le RTA (temps réel depuis la nouvelle partie, chargements compris) au dixième, et un split à la fin de chaque chapitre (IGT | RTA). Le RTA s\'arrête tant que l\'appli est en arrière-plan ou son menu ouvert. Chaque sauvegarde garde le RTA et les splits, une sauvegarde chargée reprend donc de là ; une sauvegarde d\'avant le mode marque le RTA d\'un ~.</string>
     <string name="ingame_player_speed">Vitesse du personnage</string>

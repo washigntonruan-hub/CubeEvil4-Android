@@ -53,6 +53,10 @@ final class CoreMenu extends Dialog {
      *  and the settings in one ZIP the player names. */
     void exportZip();
     void importFiles();
+    /** (fork mod) the mod's records alone into a ZIP (PlayerBackup.RECORD_FILES); importFiles brings them back. */
+    default void exportRecords() {}
+    /** (fork mod) the damage numbers (CoreActivity.DAMAGE_NUMBERS). */
+    default void damageNumbersChanged(boolean on) {}
     /** "Delete All Data" (the menu asked first, 0.99.15, PlayerWipe): the game restarts and the memory card and the
      *  instant save are deleted before the core opens them. */
     void wipePlayerData();
@@ -1368,6 +1372,12 @@ final class CoreMenu extends Dialog {
     body.addView(top, new LinearLayout.LayoutParams(-1, -2));
     quietRed(cellAction(top, s(R.string.ingame_pb_clear_all),
         v -> askClearBests(InfoHud.PB_DIFFICULTIES, s(R.string.ingame_pb_all))));
+    // (fork mod) the records' backup: export them alone into a ZIP, import one (or the whole player backup) back
+    MenuLayout.Buttons backup = new MenuLayout.Buttons(getContext(), 2);
+    body.addView(backup, new LinearLayout.LayoutParams(-1, -2));
+    cellAction(backup, s(R.string.ingame_records_export), v -> host.exportRecords());
+    cellAction(backup, s(R.string.ingame_records_import), v -> host.importFiles());
+    help(R.string.ingame_records_backup_help);
     for (int d = 0; d < InfoHud.PB_DIFFICULTIES; d++) {
       heading(PB_DIFFICULTY_NAMES[d]);
       final StringBuilder lines = new StringBuilder();
@@ -3231,6 +3241,9 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons numbersRow = cheatRow(advanced);
     toggle(numbersRow, R.string.ingame_health_numbers, game.getBoolean(CoreActivity.HEALTH_NUMBERS, false),
         on -> host.healthNumbersChanged(on));
+    // (fork mod) the damage of each hit rising from the bar, beside it
+    toggle(numbersRow, R.string.ingame_damage_numbers, game.getBoolean(CoreActivity.DAMAGE_NUMBERS, false),
+        on -> host.damageNumbersChanged(on));
     // "Bloody mode" in the row under them (1.1.3, the project owner: the floor's blood pools stay)
     MenuLayout.Buttons blood = cheatRow(advanced);
     toggle(blood, R.string.ingame_cheat_bloody, game.getBoolean(CoreActivity.BLOODY, false),
@@ -3325,6 +3338,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_berserker_level_help);
     help(R.string.ingame_health_bars_help);
     help(R.string.ingame_health_numbers_help);
+    help(R.string.ingame_damage_numbers_help);
     help(R.string.ingame_more_enemies_help);
     help(R.string.ingame_cheat_bloody_help);
     help(R.string.ingame_cheat_neck_break_help);

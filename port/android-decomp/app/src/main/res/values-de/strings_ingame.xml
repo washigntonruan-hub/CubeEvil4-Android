@@ -632,6 +632,15 @@
     <string name="ingame_berserker_level_help">Berserker-Stufe: gilt für ein neues Spiel in Berserker. Berserker: 40 Prozent mehr Gegner zu Beginn eines Raums, Gegner 1,25-mal so zäh. Berserker II: 60 Prozent mehr, Ganados 1,5-mal. Berserker III: doppelt so viele Gegner, Ganados 2-mal. Bosse bleiben bei 1,25; die Wellen kommen, wie das Spiel sie schickt. Die Stufe bleibt im Spielstand (ein älterer Stand ist Berserker); jede Stufe hat eigene Rekorde.</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_damage_numbers">Schaden als Zahl</string>
+    <string name="ingame_damage_numbers_help">Schaden als Zahl: Der Schaden jedes Treffers steigt kurz aus dem Balken des Gegners auf (dicht aufeinander folgende Treffer zählen zusammen); ein kritischer Treffer erscheint golden mit einem !. Braucht eingeschaltete Gegner-Lebensbalken.</string>
+    <string name="ingame_records_export">Rekorde exportieren</string>
+    <string name="ingame_records_import">Rekorde importieren</string>
+    <string name="ingame_records_backup_help">Rekord-Sicherung: Rekorde exportieren legt deine Bestzeiten, die der Räume, die gespeicherten Läufe (den Kampagnenbericht) und die Übungspunkte in eine ZIP-Datei. Rekorde importieren holt eine solche Datei zurück (sie ersetzt die dieses Geräts). Die ganze Spielersicherung (Memory Card) enthält sie auch.</string>
+    <string name="ingame_records_imported">Rekorde importiert: %1$d Dateien.</string>
+    <string name="ingame_records_bad">Die Rekorde ließen sich nicht importieren: %1$s</string>
+    <string name="ingame_records_none">Noch keine Rekorde zum Exportieren.</string>
+    <string name="ingame_records_exported">Rekorde exportiert: %1$d Dateien.</string>
     <string name="ingame_speedrun">Speedrun-Modus</string>
     <string name="ingame_speedrun_help">Speedrun-Modus: Oben links stehen IGT (die Uhr des Spiels, wie Spielstände und Ergebnisbildschirme zählen) und RTA (echte Zeit seit dem neuen Spiel, Ladezeiten eingeschlossen) mit Zehnteln, dazu ein Split am Ende jedes Kapitels (IGT | RTA). RTA steht, solange die App im Hintergrund oder ihr Menü offen ist. Jeder Spielstand behält RTA und Splits, ein geladener Spielstand macht dort weiter; ein Spielstand von vor dem Modus markiert RTA mit ~.</string>
     <string name="ingame_player_speed">Figurtempo</string>

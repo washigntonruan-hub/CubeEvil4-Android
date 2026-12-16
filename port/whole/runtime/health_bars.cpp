@@ -72,6 +72,20 @@ std::atomic<bool> gOn(false);  // the app's switch (runtime/aim_options.cpp, bit
 // (fork mod, 14.12.2026, wish of the fork's owner, "as the PC version's mods show it"): the life left as a number above
 // each bar (cheat command 0x184000 + on, 47 reads it; core_api.cpp)
 std::atomic<bool> gNumbers(false);
+// (fork mod, 16.12.2026) the damage of each hit as a number rising from the bar ("-150", a critical hit "-480!" in
+// gold): cheat command 0x186000 + on, 53 reads it; hits within kDmgJoin frames of each other add up
+std::atomic<bool> gDamage(false);
+constexpr u32 kDmgShow = 24, kDmgJoin = 18;  // 0.8 s on the screen; 0.6 s joins the hits
+u32 gCritFrame = 0xFFFFFFF0u;                 // the game frame of the last critical hit (patch 0283)
+struct Dmg {
+    const cEm* e;
+    u32 seen;  // the frame it was last looked at
+    u32 hit;   // the frame of its last hit
+    s16 hp;    // its life then
+    s32 sum;
+    u8 crit;
+};
+Dmg gDmg[256];
 
 constexpr int kMaxBars = 48;
 constexpr float kFar = 30000.0f;   // 30 m: the figures the room's log line names (nearby)
@@ -84,6 +98,9 @@ struct Bar {
     u8 plaga;        // the Plaga phase: orange
     u8 alpha;        // the fade (255: whole)
     s16 hp;          // (fork mod) the life left, for the number above the bar
+    s32 dmg;         // (fork mod) the damage of the last hits (summed while they come close together), 0 none
+    u8 dmgAge;       // its age in game frames
+    u8 crit;         // a critical hit among them (GameAddPoint(LVADD_CRITICALHIT), patch 0283)
 };
 
 struct Frame {
@@ -450,41 +467,106 @@ int digitsOf(int v, char* out)
     return snprintf(out, 8, "%d", v < 0 ? 0 : v > 99999 ? 99999 : v);
 }
 
-// the quads the number of `b` takes: a dark box behind it and the lit segments
-int numberQuads(const Bar& b)
+// (fork mod) the damage's text: "-150", a critical hit "-480!"
+int damageOf(const Bar& b, char* out)
 {
-    char s[8];
-    const int n = digitsOf(b.hp, s);
-    int q = 1;
-    for (int i = 0; i < n; i++) {
-        for (int k = 0; k < 7; k++) q += (kDigit[s[i] - '0'] >> k) & 1;
+    return snprintf(out, 10, "-%d%s", b.dmg > 99999 ? 99999 : b.dmg, b.crit ? "!" : "");
+}
+
+// the quads of one glyph: a digit's lit segments, '-' one, '!' two
+int glyphQuads(char c)
+{
+    if (c >= '0' && c <= '9') {
+        int q = 0;
+        for (int k = 0; k < 7; k++) q += (kDigit[c - '0'] >> k) & 1;
+        return q;
     }
+    return c == '-' ? 1 : c == '!' ? 2 : 0;
+}
+
+// the quads a text takes: a dark box behind it and its glyphs
+int textQuads(const char* s)
+{
+    int q = 1;
+    for (; *s; s++) q += glyphQuads(*s);
     return q;
 }
 
-void number(const Bar& b)
+// A text of seven-segment glyphs centred on x, its bottom at y1, `h` high, over a dark box
+f32 text(const char* s, f32 x, f32 y1, f32 h, u8 cr, u8 cg, u8 cb, u8 a, u8 boxA)
+{
+    const f32 dw = h * 0.55f, t = h * 0.15f, gap = h * 0.22f, bang = t * 1.2f;
+    f32 total = 0.0f;
+    for (const char* p = s; *p; p++) total += (*p == '!' ? bang : dw) + (p[1] ? gap : 0.0f);
+    const f32 pad = t * 1.5f, x0 = x - total * 0.5f, y0 = y1 - h, ym = (y0 + y1) * 0.5f;
+    quad(x0 - pad, y0 - pad, x0 + total + pad, y1 + pad, 0, 0, 0, boxA);
+    f32 l = x0;
+    for (const char* p = s; *p; p++) {
+        if (*p == '!') {
+            quad(l, y0, l + bang, y1 - t * 2.2f, cr, cg, cb, a);
+            quad(l, y1 - t * 1.2f, l + bang, y1, cr, cg, cb, a);
+            l += bang + gap;
+            continue;
+        }
+        const u8 m = *p == '-' ? 0x40 : *p >= '0' && *p <= '9' ? kDigit[*p - '0'] : 0;
+        const f32 r = l + dw;
+        if (m & 0x01) quad(l, y0, r, y0 + t, cr, cg, cb, a);                    // a
+        if (m & 0x02) quad(r - t, y0, r, ym, cr, cg, cb, a);                    // b
+        if (m & 0x04) quad(r - t, ym, r, y1, cr, cg, cb, a);                    // c
+        if (m & 0x08) quad(l, y1 - t, r, y1, cr, cg, cb, a);                    // d
+        if (m & 0x10) quad(l, ym, l + t, y1, cr, cg, cb, a);                    // e
+        if (m & 0x20) quad(l, y0, l + t, ym, cr, cg, cb, a);                    // f
+        if (m & 0x40) quad(l, ym - t * 0.5f, r, ym + t * 0.5f, cr, cg, cb, a);  // g
+        l = r + gap;
+    }
+    return y0 - pad;  // the top of its box
+}
+
+// the digits' height by the bar's width (its distance)
+f32 digitHeight(const Bar& b)
+{
+    const f32 h = b.w * 0.26f;
+    return h < 5.0f ? 5.0f : h > 9.0f ? 9.0f : h;
+}
+
+// the quads the number of `b` takes
+int numberQuads(const Bar& b)
 {
     char s[8];
-    const int n = digitsOf(b.hp, s);
-    f32 h = b.w * 0.26f;  // the digits' height by the bar's width (its distance)
-    h = h < 5.0f ? 5.0f : h > 9.0f ? 9.0f : h;
-    const f32 dw = h * 0.55f, t = h * 0.15f, gap = h * 0.22f;
-    const f32 total = n * dw + (n - 1) * gap, pad = t * 1.5f;
-    const f32 x0 = b.x - total * 0.5f, y1 = b.y - 1.0f - pad - 1.0f, y0 = y1 - h;
-    const u8 a = (u8) (240 * b.alpha / 255), boxA = (u8) (150 * b.alpha / 255);
-    quad(x0 - pad, y0 - pad, x0 + total + pad, y1 + pad, 0, 0, 0, boxA);
-    const f32 ym = (y0 + y1) * 0.5f;
-    for (int i = 0; i < n; i++) {
-        const u8 m = kDigit[s[i] - '0'];
-        const f32 l = x0 + i * (dw + gap), r = l + dw;
-        if (m & 0x01) quad(l, y0, r, y0 + t, 255, 255, 255, a);                    // a
-        if (m & 0x02) quad(r - t, y0, r, ym, 255, 255, 255, a);                    // b
-        if (m & 0x04) quad(r - t, ym, r, y1, 255, 255, 255, a);                    // c
-        if (m & 0x08) quad(l, y1 - t, r, y1, 255, 255, 255, a);                    // d
-        if (m & 0x10) quad(l, ym, l + t, y1, 255, 255, 255, a);                    // e
-        if (m & 0x20) quad(l, y0, l + t, ym, 255, 255, 255, a);                    // f
-        if (m & 0x40) quad(l, ym - t * 0.5f, r, ym + t * 0.5f, 255, 255, 255, a);  // g
-    }
+    digitsOf(b.hp, s);
+    return textQuads(s);
+}
+
+// the life left above the bar; returns the top of its box
+f32 number(const Bar& b)
+{
+    char s[8];
+    digitsOf(b.hp, s);
+    const f32 h = digitHeight(b), pad = h * 0.15f * 1.5f;
+    return text(s, b.x, b.y - 1.0f - pad - 1.0f, h, 255, 255, 255, (u8) (240 * b.alpha / 255),
+                (u8) (150 * b.alpha / 255));
+}
+
+// (fork mod) the damage rising from above the bar (or its number): white, a critical hit gold and larger; it fades
+// in its last third
+void damage(const Bar& b, f32 top)
+{
+    char s[10];
+    damageOf(b, s);
+    const f32 h = digitHeight(b) * (b.crit ? 1.3f : 1.0f), pad = h * 0.15f * 1.5f;
+    const f32 rise = b.dmgAge * 0.45f;
+    const u32 fadeFrom = kDmgShow * 2 / 3;
+    const f32 left = b.dmgAge <= fadeFrom ? 1.0f : (f32) (kDmgShow - b.dmgAge) / (f32) (kDmgShow - fadeFrom);
+    const u8 a = (u8) (250 * left * b.alpha / 255), boxA = (u8) (120 * left * b.alpha / 255);
+    if (b.crit) text(s, b.x, top - 1.0f - pad - rise, h, 255, 200, 60, a, boxA);
+    else text(s, b.x, top - 1.0f - pad - rise, h, 255, 255, 255, a, boxA);
+}
+
+int damageQuads(const Bar& b)
+{
+    char s[10];
+    damageOf(b, s);
+    return textQuads(s);
 }
 
 // The table 0x13 entry: every bar of the frame
@@ -495,8 +577,10 @@ void draw(void* data)
         return;
     }
     const bool numbers = gNumbers.load(std::memory_order_relaxed);
+    const bool damages = gDamage.load(std::memory_order_relaxed);
     int quads = f->n * 3;
     for (int i = 0; numbers && i < f->n; i++) quads += numberQuads(f->bar[i]);
+    for (int i = 0; damages && i < f->n; i++) quads += f->bar[i].dmg > 0 ? damageQuads(f->bar[i]) : 0;
     re4_hud_quads_begin(f->vw, f->vh, quads);
     for (int i = 0; i < f->n; i++) {
         const Bar& b = f->bar[i];
@@ -515,7 +599,8 @@ void draw(void* data)
             r = 235, g = 200, bl = 40;  // yellow
         }
         quad(x0, y0, split, y1, r, g, bl, barA);
-        if (numbers) number(b);
+        const f32 top = numbers ? number(b) : y0 - e;
+        if (damages && b.dmg > 0) damage(b, top);
     }
     re4_hud_quads_end();
 }
@@ -739,6 +824,23 @@ const cEm* gLogged[64];
 
 extern "C" {
 
+// (fork mod) Patch 0283 (game.cpp GameAddPoint(LVADD_CRITICALHIT)): a critical hit this frame
+void re4_damage_critical(void)
+{
+    if (pG) gCritFrame = (u32) pG->Frame_cnt;
+}
+
+// (fork mod) The damage numbers: 0x186000 + on sets it, 53 reads it (core_api.cpp)
+int re4_damage_numbers_command(int what)
+{
+    if (what == 0x186000 || what == 0x186001) {
+        const bool on = what & 1;
+        if (gDamage.exchange(on) != on) re4_log("health bars: damage numbers %s", on ? "on" : "off");
+        return 1;
+    }
+    return what == 53 ? (gDamage.load() ? 1 : 0) : -1;
+}
+
 // (fork mod) The number above the bars: 0x184000 + on sets it, 47 reads it (core_api.cpp)
 int re4_health_numbers_command(int what)
 {
@@ -939,6 +1041,36 @@ void re4_health_bars(void)
         b.plaga = plagaPhase(e) ? 1 : 0;
         b.alpha = (u8) (fade * 255.0f + 0.5f);
         b.hp = e->hp < 0 ? 0 : e->hp;
+        // (fork mod) the damage of its hits: a fall of its life since the frame before (a new enemy in the slot or a
+        // gap of more than 3 frames starts from its life now); hits close together add up
+        b.dmg = 0;
+        if (i < 256) {
+            Dmg& d = gDmg[i];
+            const u32 now = (u32) pG->Frame_cnt;
+            if (d.e != e || now - d.seen > 3) {
+                d.e = e;
+                d.hp = e->hp;
+                d.sum = 0;
+                d.hit = now - 1000;
+                d.crit = 0;
+            }
+            if (e->hp < d.hp) {
+                if (now - d.hit > kDmgJoin) {
+                    d.sum = 0;
+                    d.crit = 0;
+                }
+                d.sum += d.hp - (e->hp < 0 ? 0 : e->hp);
+                d.hit = now;
+                if (now - gCritFrame <= 2) d.crit = 1;
+            }
+            d.hp = e->hp;
+            d.seen = now;
+            if (d.sum > 0 && now - d.hit <= kDmgShow) {
+                b.dmg = d.sum;
+                b.dmgAge = (u8) (now - d.hit);
+                b.crit = d.crit;
+            }
+        }
         bool known = false;
         for (unsigned k = 0; k < gLines && k < 64; k++) {
             known |= gLogged[k] == e;

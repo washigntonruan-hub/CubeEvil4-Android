@@ -638,6 +638,15 @@
     <string name="ingame_berserker_level_help">Уровень Berserker: для новой игры в Berserker. Berserker: на 40 процентов больше врагов в начале комнаты, враги в 1,25 раза крепче. Berserker II: на 60 процентов больше, Ганадо в 1,5 раза. Berserker III: вдвое больше врагов, Ганадо в 2 раза. Боссы остаются на 1,25; волны идут, как задумала игра. Уровень хранится в сохранении (старое сохранение — Berserker); у каждого уровня свои рекорды.</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_damage_numbers">Урон числом</string>
+    <string name="ingame_damage_numbers_help">Урон числом: урон каждого попадания на миг поднимается над полоской врага (близкие попадания складываются); критическое попадание — золотым с !. Нужны включённые полоски здоровья врагов.</string>
+    <string name="ingame_records_export">Экспорт рекордов</string>
+    <string name="ingame_records_import">Импорт рекордов</string>
+    <string name="ingame_records_backup_help">Резервная копия рекордов: Экспорт рекордов сохраняет в ZIP-файл ваши рекорды, рекорды комнат, сохранённые забеги (отчёт о кампании) и точки тренировки. Импорт рекордов возвращает такой файл (он заменяет данные этого устройства). Полная копия игрока (карта памяти) тоже их содержит.</string>
+    <string name="ingame_records_imported">Рекорды импортированы: файлов %1$d.</string>
+    <string name="ingame_records_bad">Не удалось импортировать рекорды: %1$s</string>
+    <string name="ingame_records_none">Пока нет рекордов для экспорта.</string>
+    <string name="ingame_records_exported">Рекорды экспортированы: файлов %1$d.</string>
     <string name="ingame_speedrun">Режим спидрана</string>
     <string name="ingame_speedrun_help">Режим спидрана: в левом верхнем углу — IGT (часы самой игры, как их считают сохранения и экраны итогов) и RTA (реальное время с начала новой игры, с загрузками) с десятыми, и сплит в конце каждой главы (IGT | RTA). RTA стоит, пока приложение в фоне или открыто его меню. Каждое сохранение хранит RTA и сплиты, поэтому загруженное сохранение продолжает с того же места; у сохранения, сделанного до режима, RTA помечен знаком ~.</string>
     <string name="ingame_player_speed">Скорость персонажа</string>

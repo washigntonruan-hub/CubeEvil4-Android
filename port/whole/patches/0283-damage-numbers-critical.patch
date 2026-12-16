@@ -1,0 +1,18 @@
+# Port patch, fork mod (16.12.2026, wish of the fork's owner: the damage of each hit as a number rising from the
+# enemy's bar, a critical hit in gold): GameAddPoint(LVADD_CRITICALHIT), which every critical hit of the game calls
+# for the adaptive difficulty, also tells runtime/health_bars.cpp the frame of it. Nothing of the game changes; no
+# line moves (the LP64 cast list goes by line).
+--- a/src/game/game.cpp	2026-12-16 13:01:12.198240820 -0300
++++ b/src/game/game.cpp	2026-12-16 13:01:12.222496860 -0300
+@@ -1365,9 +1365,9 @@
+ // -1..-50, critical hit / kill / recovery +1..+75), scaled by the current rank (upTbl/dnTbl), clamps
+ // to 0..11000 (fixed 9999 for Ada, max in professional/shooting range, min 1000 outside Japan) and
+ // recomputes pG->Game_level (points/1000; /1833 easy, /2750 Separate Ways, fixed 10 professional).
+-void GameAddPoint(int type)
++extern "C" void re4_damage_critical(void); void GameAddPoint(int type) /* port (patch 0283, fork mod) */
+ {
+-    int add;
++    int add; if (type == LVADD_CRITICALHIT) re4_damage_critical(); /* port (patch 0283): damage numbers' critical */
+ 
+     switch (type) {
+     default:

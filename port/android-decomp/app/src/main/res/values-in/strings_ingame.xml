@@ -628,6 +628,15 @@
     <string name="ingame_berserker_level_help">Tingkat Berserker: berlaku untuk permainan baru di Berserker. Berserker: 40 persen musuh lebih banyak di awal ruangan, musuh 1,25 kali lebih kuat. Berserker II: 60 persen lebih, Ganado 1,5 kali. Berserker III: musuh dua kali lipat, Ganado 2 kali. Bos tetap 1,25; gelombang datang seperti yang dikirim permainan. Tingkatnya tersimpan di save (save lama adalah Berserker); setiap tingkat punya rekornya sendiri.</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_damage_numbers">Kerusakan dalam angka</string>
+    <string name="ingame_damage_numbers_help">Kerusakan dalam angka: kerusakan setiap tembakan naik sesaat dari bar musuh (tembakan beruntun dijumlah); tembakan kritis tampil emas dengan !. Perlu bar darah musuh menyala.</string>
+    <string name="ingame_records_export">Ekspor rekor</string>
+    <string name="ingame_records_import">Impor rekor</string>
+    <string name="ingame_records_backup_help">Cadangan rekor: Ekspor rekor menyimpan rekormu, rekor ruangan, lari yang disimpan (laporan kampanye), dan titik latihan ke satu file ZIP. Impor rekor mengembalikan file seperti itu (menggantikan milik perangkat ini). Cadangan pemain lengkap (memory card) juga memuatnya.</string>
+    <string name="ingame_records_imported">Rekor diimpor: %1$d file.</string>
+    <string name="ingame_records_bad">Rekor tidak bisa diimpor: %1$s</string>
+    <string name="ingame_records_none">Belum ada rekor untuk diekspor.</string>
+    <string name="ingame_records_exported">Rekor diekspor: %1$d file.</string>
     <string name="ingame_speedrun">Mode speedrun</string>
     <string name="ingame_speedrun_help">Mode speedrun: sudut kiri atas menampilkan IGT (jam game sendiri, seperti yang dihitung save dan layar hasil) dan RTA (waktu nyata sejak game baru, termasuk loading) dengan persepuluhan detik, serta split di akhir setiap bab (IGT | RTA). RTA berhenti selama aplikasi di latar belakang atau menunya terbuka. Setiap save menyimpan RTA dan split, jadi save yang dimuat melanjutkan dari sana; save dari sebelum mode ini menandai RTA dengan ~.</string>
     <string name="ingame_player_speed">Kecepatan karakter</string>

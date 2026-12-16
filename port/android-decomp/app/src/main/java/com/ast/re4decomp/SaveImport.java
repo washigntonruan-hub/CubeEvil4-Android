@@ -28,10 +28,13 @@ final class SaveImport {
     /** PlayerBackup's manifest, settings file, instant save and (1.3.0) achievements (the last of each kind; null
      *  when none). */
     byte[] manifest, settings, instant, achievements;
+    /** (fork mod) the mod's records (PlayerBackup.RECORD_FILES): their path under the game's folder and bytes. */
+    final java.util.Map<String, byte[]> records = new java.util.LinkedHashMap<>();
 
     /** Anything besides saves, a touch layout counted when `withTouch`. */
     boolean extras(boolean withTouch) {
-      return (withTouch && !touch.isEmpty()) || settings != null || instant != null || achievements != null;
+      return (withTouch && !touch.isEmpty()) || settings != null || instant != null || achievements != null
+          || !records.isEmpty();
     }
   }
 
@@ -89,7 +92,10 @@ final class SaveImport {
           byte[] file = read(zip, MAX_FILE);
           total += file.length;
           if (total > MAX_ZIP) throw new IllegalArgumentException("the ZIP file holds more than 64 MB");
-          if (DolphinCard.isCard(file)) {
+          final String record = extras ? PlayerBackup.recordPath(name) : null;
+          if (record != null) {  // (fork mod) the mod's records, by their place in the ZIP (before the instant save)
+            found.records.put(record, file);
+          } else if (DolphinCard.isCard(file)) {
             found.gci.addAll(DolphinCard.split(file).gci);
             cards++;
           } else if (base.endsWith(".gci") && file.length <= MAX_GCI) {
@@ -116,6 +122,7 @@ final class SaveImport {
           .append(found.instant != null ? "an instant save, " : "")
           .append(found.settings != null ? "the settings, " : "")
           .append(found.achievements != null ? "the achievements, " : "")
+          .append(!found.records.isEmpty() ? found.records.size() + " record files, " : "")
           .append(found.manifest != null ? "a CubeEvil4 manifest, " : "")
           .append(skipped).append(" other files left out");
       if (found.gci.isEmpty() && !found.extras(true)) {

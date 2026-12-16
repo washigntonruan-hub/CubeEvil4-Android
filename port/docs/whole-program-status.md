@@ -22562,3 +22562,12 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Schwierigkeiten (4 II, 5 III), Raumschlüssel jetzt Timing bei Bit 27 und Schwierigkeit 3 Bit, Raumbefehle LRT bei
   `1 << 19`, „alle löschen“ `0x30206`. Host-Test grün (Schwierigkeit 4/5, Löschen, ältere Dateien); nicht auf dem
   Gerät geprüft, Stufe III ist ein Versuch (fällt bei Problemen weg).
+  Auf dem Gerät gespielt (15./16.12.2026: Stufe III bis 2-2 ohne Tod, Dorf und Hütte flüssig); in `master`.
+- **Schadenszahlen, Rekord-Sicherung** (16.12.2026, Branch `mod/damage-backup`): `health_bars.cpp` zeigt den Schaden
+  jedes Treffers als aufsteigende Zahl über dem Balken (Treffer innerhalb von 18 Bildern addiert, 24 Bilder sichtbar),
+  kritische Treffer golden mit „!“: Patch `0283-damage-numbers-critical.patch` (`game.cpp` GameAddPoint meldet
+  `LVADD_CRITICALHIT`, ohne Zeilenverschiebung wegen der LP64-Liste). Schalter `0x186000 + an`, 53 liest. Sicherung:
+  `PlayerBackup.RECORD_FILES` (`speedrun.txt`, `speedrun_pb.txt`, `speedrun_pb_rooms.txt`, `instant/slot-1..4`) unter
+  `records/` im ZIP, eigene Ausfuhr auf der Rekordseite und in der ganzen Spielersicherung, Einfuhr über den
+  normalen Import (ersetzt), danach liest der Kern neu (Befehl 54). Host-Test grün; nicht auf dem Gerät geprüft.
+  Sicherung vorher: Branch `backup/master-2026-12-16`.

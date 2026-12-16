@@ -919,6 +919,13 @@ int re4_speedrun_command(int what)
     if (what == 43) return pG && pPL && !StaFlagChk(pG, STA_TITLE) ? difficulty() : -1;
     // the hits taken: of the run | of the chapter << 16 (-1 outside a run)
     if (what == 48) return gRun ? (gHits & 0x7FFF) | (gHitsChapter & 0x7FFF) << 16 : -1;
+    // (fork mod, the records' backup) 54: the files were replaced (an import): read them again
+    if (what == 54) {
+        gPbRead = gRoomPbRead = false;
+        readRecords();
+        re4_log("speedrun: records read again (an import)");
+        return 1;
+    }
     // (fork mod, the panel's extras) 51: the pesetas now (-1 outside a game)
     if (what == 51) return pG && pPL && !StaFlagChk(pG, STA_TITLE) ? (int) (pG->peseta & 0x7FFFFFFF) : -1;
     // 49 (RTA), 50 (LRT): the best possible time, tenths: the time the chapter now began, its own time or its best

@@ -105,6 +105,8 @@ final class PlayerBackup {
     final List<byte[]> cardFiles = new ArrayList<>();
     byte[] touch, instant, achievements;
     String settings;
+    /** (fork mod) the mod's records (RECORD_FILES): their name in the ZIP and their bytes. */
+    final java.util.Map<String, byte[]> records = new java.util.LinkedHashMap<>();
 
     void card(String name, byte[] gci) { cardNames.add(name); cardFiles.add(gci); }
   }
@@ -118,7 +120,43 @@ final class PlayerBackup {
       if (c.instant != null) entry(zip, INSTANT, c.instant);
       if (c.settings != null) entry(zip, SETTINGS, c.settings.getBytes(StandardCharsets.UTF_8));
       if (c.achievements != null) entry(zip, Achievements.FILE, c.achievements);
+      for (java.util.Map.Entry<String, byte[]> r : c.records.entrySet()) entry(zip, r.getKey(), r.getValue());
     }
+  }
+
+  // --- (fork mod) the mod's records -------------------------------------------------------------------------------
+
+  /** The mod's own files under the game's folder (runtime/speedrun.cpp, instant_store.cpp): the runs kept (with the
+   *  campaign report), the personal bests, the rooms' bests and the practice and restart points. In a ZIP each is
+   *  RECORDS_FOLDER + its path here. */
+  static final String RECORDS_FOLDER = "records/";
+  static final String[] RECORD_FILES = {"speedrun.txt", "speedrun_pb.txt", "speedrun_pb_rooms.txt",
+      "instant/slot-1.ce4save", "instant/slot-2.ce4save", "instant/slot-3.ce4save", "instant/slot-4.ce4save"};
+  static final int MAX_RECORD = 8 << 20;
+
+  /** The record's path (one of RECORD_FILES) for a ZIP entry's name, null for any other. */
+  static String recordPath(String zipName) {
+    if (zipName == null || !zipName.startsWith(RECORDS_FOLDER)) return null;
+    String path = zipName.substring(RECORDS_FOLDER.length());
+    for (String known : RECORD_FILES) if (known.equals(path)) return known;
+    return null;
+  }
+
+  /** The mod's records there are under `gameRoot` into `c`. */
+  static int addRecords(Contents c, File gameRoot) throws IOException {
+    int n = 0;
+    for (String path : RECORD_FILES) {
+      byte[] data = read(new File(gameRoot, path), MAX_RECORD);
+      if (data == null) continue;
+      c.records.put(RECORDS_FOLDER + path, data);
+      n++;
+    }
+    return n;
+  }
+
+  /** A ZIP of the mod's records alone ("CubeEvil4-records-<time>.zip"), the manifest first. */
+  static String recordsFileName(long now) {
+    return "CubeEvil4-records-" + time(now).replace(':', '-').replace(' ', '_') + ".zip";
   }
 
   private static void entry(ZipOutputStream zip, String name, byte[] data) throws IOException {
