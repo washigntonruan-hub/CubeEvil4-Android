@@ -5,9 +5,10 @@
 //  - Only the game's default camera (CameraControl r0 0xA, the shoulder camera "quasi FPS" that RE4 uses for walking
 //    and aiming alike) is taken over. Fixed area cameras, motion and event cameras, the scope (r0 0x10), the boss
 //    cameras (m_pExtraCamera, applied after Move) and any event (STA_EVENT, the player's event bit) keep the normal view.
-//  - Player routines: idle, walk, back, run, weapon out / ready / fire / reload, the knife, crouch get first person;
-//    all others (damage, push, kick and suplex in the aux routine 0x40000, ladder, fall, death, unknown) the normal
-//    camera, which also hides the turns of the camera those make.
+//  - Player routines (read directly, see allowed): stand, walk, turn, quick turn, back, run, the weapon routine in
+//    every step (raising, ready, fire, reload, the knife), crouch get first person; all others (damage, push, kick and
+//    suplex, ladder, fall, death) the normal camera, which also hides the turns of the camera those make. A gap of up
+//    to 4 frames keeps first person.
 //  - Where: the head (parts 4, as PlSetDamageSe uses it) plus 6 cm up, then 15 cm forward along the view, so the
 //    head is behind the camera (ZNEAR is 10 cm); the offset head - model is taken from one and the same parts pass and
 //    added to the current position, so a head computed in the frame before does not lag behind a running player.
@@ -45,15 +46,25 @@ f32 gBobY;        // the smoothed head height above the model
 bool gHaveAim;
 Vec gAimDir;      // the smoothed view toward the laser's end, aiming
 
-const u32 kAllowed = 0x1 | 0x2 | 0x4 | 0x8 | 0x10 | 0x20 | 0x40 | 0x800 | 0x4000 | 0x8000;
+int gOutFrames;   // frames in a row the first person camera was not allowed (a short gap does not leave it)
 
+// The player's routine, read directly (pl_sub.cpp PlGetStatus gives the weapon routine's first step, r_no_2 0, and
+// its other unnamed steps the "unknown" bit 0x80000000; the fork owner's device test, 16.12.2026: "toda vez que mira,
+// aparece brevemente o leon ainda"): r_no_0 0 and r_no_1 0 stand, 1/4/5 walk, turn, quick turn, 2 back, 3 run,
+// 6/0xB weapon (every step), 0x11 crouch. Not in an event.
 bool allowed(int r0)
 {
     if (r0 != 0xA || !pG || !pPL) return false;
     if (StaFlagChk(pG, STA_EVENT)) return false;
-    const u32 st = PlGetStatus();
-    if (st & ~kAllowed) return false;
-    return st != 0;
+    cPlayer* pl = pPL;
+    if (pl->stat.check(cPlayer::F_EVENT)) return false;
+    if (pl->r_no_0 != 0) return false;
+    switch (pl->r_no_1) {
+    case 0: case 1: case 2: case 3: case 4: case 5: case 6: case 0xB: case 0x11:
+        return true;
+    default:
+        return false;
+    }
 }
 
 Vec eye()
@@ -108,7 +119,13 @@ f32 lerp(f32 a, f32 b, f32 t) { return a + (b - a) * t; }
 
 extern "C" void re4_fpv_camera(CAMERA_POINT* p, int r0)
 {
-    const bool want = gOn.load(std::memory_order_relaxed) && allowed(r0);
+    bool want = gOn.load(std::memory_order_relaxed) && allowed(r0);
+    // a gap of up to 4 frames (a routine's change of step) keeps first person
+    if (want) {
+        gOutFrames = 0;
+    } else if (gOn.load(std::memory_order_relaxed) && r0 == 0xA && gBlend > 0.0f && ++gOutFrames <= 4) {
+        want = true;
+    }
     if (want) {
         gBlend = gBlend + 0.125f > 1.0f ? 1.0f : gBlend + 0.125f;
     } else {
