@@ -57,6 +57,8 @@ final class CoreMenu extends Dialog {
     default void exportRecords() {}
     /** (fork mod) the damage numbers (CoreActivity.DAMAGE_NUMBERS). */
     default void damageNumbersChanged(boolean on) {}
+    /** (fork mod, proof of concept) play one of Leon's dodges once (1 back flip, 2 duck, 3 jump aside). */
+    default void dodgeTest(int which) {}
     /** "Delete All Data" (the menu asked first, 0.99.15, PlayerWipe): the game restarts and the memory card and the
      *  instant save are deleted before the core opens them. */
     void wipePlayerData();
@@ -3252,6 +3254,15 @@ final class CoreMenu extends Dialog {
     // staggered Ganado as HUNK does in The Mercenaries; off by default
     toggle(blood, R.string.ingame_cheat_neck_break, game.getBoolean(CoreActivity.NECK_BREAK, false),
         on -> host.neckBreakChanged(on));
+    // (fork mod, proof of concept) the dodge test: Leon plays one of his Verdugo-fight dodges once, a second after
+    // the menu closed
+    MenuLayout.Buttons dodge = new MenuLayout.Buttons(getContext(), 3);
+    advanced.addView(dodge, new LinearLayout.LayoutParams(-1, -2));
+    final int[] dodgeLabels = {R.string.ingame_dodge_flip, R.string.ingame_dodge_duck, R.string.ingame_dodge_aside};
+    for (int i = 0; i < 3; i++) {
+      final int which = i + 1;
+      cellAction(dodge, s(dodgeLabels[i]), v -> host.dodgeTest(which));
+    }
     // the difficulty counter (fork mod) in a row of its own under them: the rank and the chapter's kills on the screen
     MenuLayout.Buttons counter = cheatRow(advanced);
     toggle(counter, R.string.ingame_da_counter, game.getBoolean(CoreActivity.DA_COUNTER, false),
@@ -3341,6 +3352,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_damage_numbers_help);
     help(R.string.ingame_more_enemies_help);
     help(R.string.ingame_cheat_bloody_help);
+    help(R.string.ingame_dodge_help);
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_da_counter_help);
     // (fork mod) the rank graph's page

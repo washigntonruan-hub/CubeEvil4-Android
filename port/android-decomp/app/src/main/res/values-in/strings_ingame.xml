@@ -630,6 +630,10 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Kerusakan dalam angka</string>
     <string name="ingame_damage_numbers_help">Kerusakan dalam angka: kerusakan setiap tembakan naik sesaat dari bar musuh (tembakan beruntun dijumlah); tembakan kritis tampil emas dengan !. Perlu bar darah musuh menyala.</string>
+    <string name="ingame_dodge_flip">Salto belakang (uji)</string>
+    <string name="ingame_dodge_duck">Merunduk (uji)</string>
+    <string name="ingame_dodge_aside">Lompat ke samping (uji)</string>
+    <string name="ingame_dodge_help">Uji menghindar: Leon melakukan sekali salah satu gerakan menghindar dari pertarungan melawan Verdugo, satu detik setelah menu ditutup, saat diam atau berjalan. Hanya untuk melihat apakah gerakannya bekerja di ruangan lain; belum ada musuh dan waktu tepat.</string>
     <string name="ingame_records_export">Ekspor rekor</string>
     <string name="ingame_records_import">Impor rekor</string>
     <string name="ingame_records_backup_help">Cadangan rekor: Ekspor rekor menyimpan rekormu, rekor ruangan, lari yang disimpan (laporan kampanye), dan titik latihan ke satu file ZIP. Impor rekor mengembalikan file seperti itu (menggantikan milik perangkat ini). Cadangan pemain lengkap (memory card) juga memuatnya.</string>

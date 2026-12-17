@@ -632,6 +632,10 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">伤害数值</string>
     <string name="ingame_damage_numbers_help">伤害数值：每次命中的伤害会从敌人血条上短暂升起（连续命中会累加）；暴击以金色并带 ! 显示。需要开启敌人血条。</string>
+    <string name="ingame_dodge_flip">后空翻（测试）</string>
+    <string name="ingame_dodge_duck">下蹲（测试）</string>
+    <string name="ingame_dodge_aside">侧跳（测试）</string>
+    <string name="ingame_dodge_help">闪避测试：关闭菜单一秒后，Leon 站立或行走时会做一次与 Verdugo 战斗中的闪避动作。仅用于查看这些动作在其他房间是否可用；暂无敌人和时机判定。</string>
     <string name="ingame_records_export">导出纪录</string>
     <string name="ingame_records_import">导入纪录</string>
     <string name="ingame_records_backup_help">纪录备份：导出纪录会把你的个人纪录、房间纪录、保存的游戏（战役报告）和练习点放进一个 ZIP 文件。导入纪录会把这样的文件取回（替换本设备的纪录）。完整的玩家备份（记忆卡）也包含它们。</string>

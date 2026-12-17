@@ -22571,3 +22571,14 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `records/` im ZIP, eigene Ausfuhr auf der Rekordseite und in der ganzen Spielersicherung, Einfuhr über den
   normalen Import (ersetzt), danach liest der Kern neu (Befehl 54). Host-Test grün; nicht auf dem Gerät geprüft.
   Sicherung vorher: Branch `backup/master-2026-12-16`.
+
+### Fork mod (17.12.2026, proof of concept): dodge test (`mod/dodge`)
+
+- `runtime/dodge.cpp` (new): Leon's dodges of the Verdugo fight (em2c: `EM2C_MOT_085` back flip, `EM2C_MOT_PL_SIT`
+  duck, `EM2C_MOT_PL_ESCAPE` + `EM2C_SEQ_PL_ESCAPE` jump aside) read once from the player's disc (`em/em2c.das`) into
+  an archive of their own at `RE4_MEM1_CHEAT_ADDR + 0x120000` (at most 0xD0000, below Krauser's weapon buffer) and
+  converted as a read archive (as cheats.cpp `loadStandInSet`). Command `0x189000`+k (1 flip, 2 duck, 3 aside), 57
+  reads the load state; 30 frames after the menu closed, standing or walking, `SetPlDamage` with a routine as em2c's
+  `plemBackjump` (the motion, 60 frames without damage, `EndPlDamage` at its end). No enemy and no window yet.
+- App: three test buttons under "Bloody mode" (11 languages).
+- Checked: syntax of `dodge.cpp` without errors, translations ok. Not tested yet on the device.

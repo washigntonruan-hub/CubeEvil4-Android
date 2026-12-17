@@ -637,6 +637,10 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Danni in numeri</string>
     <string name="ingame_damage_numbers_help">Danni in numeri: il danno di ogni colpo sale per un attimo dalla barra del nemico (i colpi ravvicinati si sommano); un colpo critico appare dorato con un !. Servono le barre della vita dei nemici attive.</string>
+    <string name="ingame_dodge_flip">Salto all\'indietro (test)</string>
+    <string name="ingame_dodge_duck">Abbassarsi (test)</string>
+    <string name="ingame_dodge_aside">Salto laterale (test)</string>
+    <string name="ingame_dodge_help">Test di schivata: Leon esegue una volta una delle schivate dello scontro con il Verdugo, un secondo dopo la chiusura del menu, fermo o camminando. Solo per vedere se i movimenti funzionano in altre stanze; ancora senza nemico né tempismo.</string>
     <string name="ingame_records_export">Esporta record</string>
     <string name="ingame_records_import">Importa record</string>
     <string name="ingame_records_backup_help">Backup dei record: Esporta record mette in un file ZIP i tuoi record, quelli delle stanze, le partite salvate (il rapporto della campagna) e i punti di allenamento. Importa record riporta un file così (sostituisce quelli di questo dispositivo). Anche il backup completo del giocatore (memory card) li contiene.</string>

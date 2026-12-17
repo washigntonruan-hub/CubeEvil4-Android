@@ -639,6 +639,10 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Dégâts en chiffres</string>
     <string name="ingame_damage_numbers_help">Dégâts en chiffres : les dégâts de chaque coup montent un instant de la barre de l\'ennemi (les coups rapprochés s\'additionnent) ; un coup critique s\'affiche en doré avec un !. Il faut les barres de vie des ennemis activées.</string>
+    <string name="ingame_dodge_flip">Salto arrière (test)</string>
+    <string name="ingame_dodge_duck">S\'accroupir (test)</string>
+    <string name="ingame_dodge_aside">Saut de côté (test)</string>
+    <string name="ingame_dodge_help">Test d\'esquive : Leon fait une fois l\'une de ses esquives du combat contre le Verdugo, une seconde après la fermeture du menu, immobile ou en marchant. Seulement pour voir si les mouvements marchent dans d\'autres salles ; pas encore d\'ennemi ni de timing.</string>
     <string name="ingame_records_export">Exporter les records</string>
     <string name="ingame_records_import">Importer les records</string>
     <string name="ingame_records_backup_help">Sauvegarde des records : Exporter les records met tes records, ceux des salles, les parties gardées (le rapport de campagne) et les points d\'entraînement dans un fichier ZIP. Importer les records ramène un tel fichier (il remplace ceux de cet appareil). La sauvegarde complète du joueur (carte mémoire) les contient aussi.</string>

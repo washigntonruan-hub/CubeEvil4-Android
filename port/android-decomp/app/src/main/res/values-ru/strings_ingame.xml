@@ -640,6 +640,10 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Урон числом</string>
     <string name="ingame_damage_numbers_help">Урон числом: урон каждого попадания на миг поднимается над полоской врага (близкие попадания складываются); критическое попадание — золотым с !. Нужны включённые полоски здоровья врагов.</string>
+    <string name="ingame_dodge_flip">Сальто назад (тест)</string>
+    <string name="ingame_dodge_duck">Пригнуться (тест)</string>
+    <string name="ingame_dodge_aside">Прыжок в сторону (тест)</string>
+    <string name="ingame_dodge_help">Тест уклонения: Леон один раз выполняет одно из уклонений из боя с Вердуго через секунду после закрытия меню, стоя или на ходу. Только чтобы проверить, работают ли движения в других комнатах; пока без врага и тайминга.</string>
     <string name="ingame_records_export">Экспорт рекордов</string>
     <string name="ingame_records_import">Импорт рекордов</string>
     <string name="ingame_records_backup_help">Резервная копия рекордов: Экспорт рекордов сохраняет в ZIP-файл ваши рекорды, рекорды комнат, сохранённые забеги (отчёт о кампании) и точки тренировки. Импорт рекордов возвращает такой файл (он заменяет данные этого устройства). Полная копия игрока (карта памяти) тоже их содержит.</string>

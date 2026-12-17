@@ -634,6 +634,10 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Schaden als Zahl</string>
     <string name="ingame_damage_numbers_help">Schaden als Zahl: Der Schaden jedes Treffers steigt kurz aus dem Balken des Gegners auf (dicht aufeinander folgende Treffer zählen zusammen); ein kritischer Treffer erscheint golden mit einem !. Braucht eingeschaltete Gegner-Lebensbalken.</string>
+    <string name="ingame_dodge_flip">Rückwärtssalto (Test)</string>
+    <string name="ingame_dodge_duck">Ducken (Test)</string>
+    <string name="ingame_dodge_aside">Seitensprung (Test)</string>
+    <string name="ingame_dodge_help">Ausweich-Test: Leon macht eine seiner Ausweichbewegungen aus dem Kampf gegen den Verdugo einmal, eine Sekunde nach dem Schließen des Menüs, im Stehen oder Gehen. Nur um zu sehen, ob die Bewegungen in anderen Räumen funktionieren; noch ohne Gegner und Timing.</string>
     <string name="ingame_records_export">Rekorde exportieren</string>
     <string name="ingame_records_import">Rekorde importieren</string>
     <string name="ingame_records_backup_help">Rekord-Sicherung: Rekorde exportieren legt deine Bestzeiten, die der Räume, die gespeicherten Läufe (den Kampagnenbericht) und die Übungspunkte in eine ZIP-Datei. Rekorde importieren holt eine solche Datei zurück (sie ersetzt die dieses Geräts). Die ganze Spielersicherung (Memory Card) enthält sie auch.</string>

@@ -1,0 +1,236 @@
+// (fork mod, 17.12.2026, proof of concept of a dodge, wish of the fork's owner) Leon's own dodges of the Verdugo fight
+// (em2c: the back flip away from the tail, ducking, the jump aside), played in any room. The motions are the player's
+// moves that em2c's archive carries (EM2C_MOT_085 the back flip, EM2C_MOT_PL_SIT ducking, EM2C_MOT_PL_ESCAPE with its
+// sequence EM2C_SEQ_PL_ESCAPE the jump aside, include/arc/em2c.h); they come from the player's own disc
+// (em/em2c.das), read once into a small archive of their own and converted as a read archive is, as the cheats'
+// stand-in set does (cheats.cpp loadStandInSet). Nothing of the game is in the repository.
+//
+// This step only shows whether the motions play on Leon outside that room: the app's menu asks for one (cheat command
+// 0x189000 + k: 1 back flip, 2 duck, 3 jump aside; 57 reads the state), and 30 frames after the menu closed, standing
+// or walking, Leon plays it as the game's own dodge does (SetPlDamage with a player routine: the motion with the
+// root's movement, 60 frames that do not hurt, EndPlDamage at its end). No enemy, no timing window yet.
+#include "types.h"
+#include "global.h"
+#include "main.h"
+#include "player.h"
+#include "em.h"
+#include "pl_sub.h"
+#include "motion.h"
+#include "dvd.h"
+#include "read.h"
+#include <dolphin/dvd.h>
+#include "re4_mem1_map.h"
+
+#include <atomic>
+#include <string.h>
+
+extern "C" void re4_log(const char* fmt, ...);
+extern "C" void re4_formats_part_loaded(const char* name, int nest, int index, const void* part, unsigned addr);
+extern "C" void re4_add_frame_hook(void (*hook)(unsigned));  // runtime/pad.cpp
+extern GLOBAL_WK* pG;
+extern cPlayer* pPL;
+
+namespace {
+
+// In the cheats' place of MEM1 (re4_mem1_map.h), between Leon's archive copy (kLeonArcAddr, at most 0x118000) and
+// Krauser's weapon buffer (kWepPlaceAddr, + 0x200000), which nothing else uses.
+const u32 kAddr = RE4_MEM1_CHEAT_ADDR + 0x120000u;
+const u32 kMax = 0xD0000u;
+static_assert(0x120000u + 0xD0000u <= 0x200000u, "the dodge's motions reach Krauser's weapon buffer");
+
+const char kFile[] = "em/em2c.das";
+const u16 kIdx[] = {0x085, 0x073, 0x074, 0x075};  // back flip, duck, jump aside, its sequence
+enum { kEntries = 4 };
+
+int gLoaded;                    // 0 not tried, 1 read, -1 not readable
+u32 gEntry[kEntries];           // each entry's address in the set (0 = missing)
+std::atomic<int> gPending{0};   // the dodge the menu asked for (1..3), 0 none
+int gWait;                      // frames left before it plays
+int gWhich;                     // the one playing
+std::atomic<bool> gHooked{false};
+
+u32 be32At(const u8* p) { return (u32) p[0] << 24 | (u32) p[1] << 16 | (u32) p[2] << 8 | p[3]; }
+
+void putBe32At(u8* p, u32 v)
+{
+    p[0] = (u8) (v >> 24);
+    p[1] = (u8) (v >> 16);
+    p[2] = (u8) (v >> 8);
+    p[3] = (u8) v;
+}
+
+// The archive's first part (the file header names it), its table, then each wanted entry's data (up to the next
+// entry's offset or the REL), sorted by offset, to kAddr as an archive of its own with the tag of the entry that owns
+// the data, then converted (re4_formats_part_loaded).
+void load()
+{
+    if (gLoaded) return;
+    gLoaded = -1;
+    memset(gEntry, 0, sizeof(gEntry));
+    DVDFileInfo fi;
+    if (!DVDOpen((char*) kFile, &fi)) {
+        re4_log("dodge: %s not readable", kFile);
+        return;
+    }
+    static u8 head[0x400];
+    static u8 table[0x4000];
+    u32 partOfs = 0, partSize = 0, count = 0, rel = 0;
+    if (DVDReadPrio(&fi, head, 0x400, 0, 2) == 0x400) {
+        for (u32 at = 0x20; at + 0x20 <= 0x400; at += 0x20) {
+            const u32 kind = be32At(head + at);
+            if (kind == 0xFFFFFFFFu) break;
+            if (kind == TRANS_MRAM) {
+                partSize = be32At(head + at + 4);
+                partOfs = be32At(head + at + 0xC);
+                break;
+            }
+        }
+    }
+    if (partSize >= 0x10 && DVDReadPrio(&fi, head, 0x20, (s32) partOfs, 2) == 0x20) {
+        count = be32At(head);
+        rel = be32At(head + 4);
+    }
+    const u32 tableSize = (0x10 + count * 8 + 0x1F) & ~0x1Fu;
+    bool ok = count > 0x85 && tableSize <= sizeof(table) && rel && rel <= partSize &&
+              DVDReadPrio(&fi, table, (s32) tableSize, (s32) partOfs, 2) == (s32) tableSize;
+    u32 pOfs[kEntries], pEnd[kEntries], pOwner[kEntries], pAt[kEntries];
+    unsigned n = 0;
+    for (unsigned k = 0; ok && k < kEntries; k++) {
+        const unsigned no = kIdx[k];
+        const u32 o = be32At(table + 0x10 + no * 4);
+        if (o >= rel) continue;
+        bool have = false;
+        for (unsigned j = 0; j < n; j++) have = have || pOfs[j] == o;
+        if (have) continue;
+        u32 end = rel;
+        unsigned owner = no;
+        for (u32 i = 0; i < count; i++) {
+            const u32 oi = be32At(table + 0x10 + i * 4);
+            if (oi > o && oi < end) end = oi;
+            if (oi == o && i > owner) owner = i;
+        }
+        if ((o & 0x1F) || end <= o) {
+            ok = false;
+            break;
+        }
+        unsigned at = n;
+        while (at > 0 && pOfs[at - 1] > o) {
+            pOfs[at] = pOfs[at - 1];
+            pEnd[at] = pEnd[at - 1];
+            pOwner[at] = pOwner[at - 1];
+            at--;
+        }
+        pOfs[at] = o;
+        pEnd[at] = end;
+        pOwner[at] = owner;
+        n++;
+    }
+    const u32 setHead = (0x10 + n * 8 + 0x1F) & ~0x1Fu;
+    u32 total = setHead;
+    for (unsigned j = 0; ok && j < n; j++) {
+        pAt[j] = total;
+        total += (pEnd[j] - pOfs[j] + 0x1F) & ~0x1Fu;
+        ok = total <= kMax;
+    }
+    u8* const base = (u8*) (unsigned long) kAddr;
+    if (ok && n) {
+        for (unsigned j = 0; ok && j < n; j++) {
+            const u32 len = (pEnd[j] - pOfs[j] + 0x1F) & ~0x1Fu;
+            ok = DVDReadPrio(&fi, base + pAt[j], (s32) len, (s32) (partOfs + pOfs[j]), 2) == (s32) len;
+        }
+        memset(base, 0, setHead);
+        putBe32At(base, n);
+        for (unsigned j = 0; j < n; j++) {
+            putBe32At(base + 0x10 + j * 4, pAt[j]);
+            memcpy(base + 0x10 + n * 4 + j * 4, table + 0x10 + count * 4 + pOwner[j] * 4, 4);
+        }
+    }
+    DVDClose(&fi);
+    if (!ok || !n) {
+        re4_log("dodge: %s has not the dodges (%u entries, REL at 0x%x, %u bytes)", kFile, (unsigned) count,
+                (unsigned) rel, (unsigned) total);
+        return;
+    }
+    for (unsigned k = 0; k < kEntries; k++) {
+        const u32 o = be32At(table + 0x10 + kIdx[k] * 4);
+        for (unsigned j = 0; j < n; j++) {
+            if (pOfs[j] == o) gEntry[k] = kAddr + pAt[j];
+        }
+    }
+    DvdHeader h;
+    memset(&h, 0, sizeof(h));
+    h.type = TRANS_MRAM;
+    h.size = total;
+    h.dest = kAddr;
+    re4_formats_part_loaded(kFile, 0, 0, &h, kAddr);
+    gLoaded = 1;
+    re4_log("dodge: %u pieces of %s (%u bytes) read to 0x%08x: flip %08x duck %08x aside %08x/%08x", n, kFile,
+            (unsigned) total, (unsigned) kAddr, (unsigned) gEntry[0], (unsigned) gEntry[1], (unsigned) gEntry[2],
+            (unsigned) gEntry[3]);
+}
+
+// The player routine, as em2c's plemBackjump: the motion once, 60 frames without damage, back to normal at its end.
+void dodgeRoutine(cPlayer* pl)
+{
+    pl->dmg.m_Timer = 0x3C;
+    switch (pl->r_no_2) {
+    case 0: {
+        void* mot = (void*) (unsigned long) (gWhich == 1 ? gEntry[0] : gWhich == 2 ? gEntry[1] : gEntry[2]);
+        void* seq = gWhich == 3 ? (void*) (unsigned long) gEntry[3] : 0;
+        MotionSetCore(pl, &pl->Motion, mot, seq, 5, 1, gWhich == 1 ? 5 : 0);
+        pl->r_no_2++;
+    }
+        // fall through
+    case 1:
+        if (MotionMove(pl, 0)) {
+            re4_log("dodge: %d done", gWhich);
+            EndPlDamage();
+        }
+        break;
+    }
+}
+
+bool canStart()
+{
+    cPlayer* pl = pPL;
+    if (!pG || !pl || pG->Rno0 != 3) return false;
+    if (StaFlagChk(pG, STA_EVENT)) return false;
+    if (pl->r_no_0 != 0) return false;
+    return pl->r_no_1 <= 3;  // standing, walking, backing, running
+}
+
+void hook(unsigned)
+{
+    const int want = gPending.load();
+    if (!want) return;
+    if (gWait > 0) {
+        gWait--;
+        return;
+    }
+    if (!canStart()) return;
+    gPending.store(0);
+    load();
+    const u32 m = want == 1 ? gEntry[0] : want == 2 ? gEntry[1] : gEntry[2];
+    if (gLoaded != 1 || !m) {
+        re4_log("dodge: %d asked, no motion", want);
+        return;
+    }
+    gWhich = want;
+    re4_log("dodge: %d starts", want);
+    SetPlDamage(0, dodgeRoutine);
+}
+
+}  // namespace
+
+// 0x189000 + k asks for dodge k (1 back flip, 2 duck, 3 jump aside), 57 reads: 1 read, -1 not readable, 0 not
+// tried (core_api.cpp), any thread
+extern "C" int re4_dodge_command(int what)
+{
+    if (what >= 0x189001 && what <= 0x189003) {
+        if (!gHooked.exchange(true)) re4_add_frame_hook(hook);  // as the parry does (runtime/parry.cpp)
+        gWait = 30;
+        gPending.store(what - 0x189000);
+        return 1;
+    }
+    return what == 57 ? gLoaded : -1;
+}

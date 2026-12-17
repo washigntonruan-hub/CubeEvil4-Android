@@ -2043,6 +2043,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       startForResult(i, REQUEST_EXPORT_RECORDS);
     }
 
+    @Override public void dodgeTest(int which) {
+      // (fork mod, proof of concept) the core plays it 30 frames after the game runs again (runtime/dodge.cpp)
+      CoreBridge.cheatAction(0x189000 + which);
+      Log.i(TAG, "dodge test " + which);
+      if (menu != null) menu.dismiss();
+    }
+
     @Override public void damageNumbersChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DAMAGE_NUMBERS, on).apply();
       sendDamageNumbers();

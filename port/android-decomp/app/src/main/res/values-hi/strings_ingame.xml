@@ -634,6 +634,10 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">नुकसान संख्या में</string>
     <string name="ingame_damage_numbers_help">नुकसान संख्या में: हर वार का नुकसान पल भर दुश्मन की पट्टी से ऊपर उठता है (पास-पास के वार जुड़ते हैं); क्रिटिकल वार ! के साथ सुनहरा दिखता है। दुश्मन की जीवन पट्टियाँ चालू होनी चाहिए।</string>
+    <string name="ingame_dodge_flip">बैक फ़्लिप (टेस्ट)</string>
+    <string name="ingame_dodge_duck">झुकना (टेस्ट)</string>
+    <string name="ingame_dodge_aside">साइड जंप (टेस्ट)</string>
+    <string name="ingame_dodge_help">डॉज टेस्ट: मेन्यू बंद होने के एक सेकंड बाद Leon खड़े या चलते हुए Verdugo की लड़ाई वाला एक डॉज एक बार करता है। सिर्फ़ यह देखने के लिए कि ये चालें दूसरे कमरों में चलती हैं या नहीं; अभी दुश्मन और टाइमिंग नहीं।</string>
     <string name="ingame_records_export">रिकॉर्ड निर्यात करें</string>
     <string name="ingame_records_import">रिकॉर्ड आयात करें</string>
     <string name="ingame_records_backup_help">रिकॉर्ड बैकअप: रिकॉर्ड निर्यात करें आपके रिकॉर्ड, कमरों के रिकॉर्ड, सहेजे गए रन (अभियान रिपोर्ट) और अभ्यास बिंदु एक ZIP फ़ाइल में रखता है। रिकॉर्ड आयात करें ऐसी फ़ाइल वापस लाता है (यह इस डिवाइस के रिकॉर्ड बदल देता है)। पूरा खिलाड़ी बैकअप (मेमोरी कार्ड) भी इन्हें रखता है।</string>

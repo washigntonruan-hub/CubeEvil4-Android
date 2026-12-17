@@ -652,6 +652,10 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Damage as numbers</string>
     <string name="ingame_damage_numbers_help">Damage as numbers: each hit\'s damage rises from the enemy\'s bar for a moment (hits close together add up); a critical hit shows in gold with a !. Needs \"Enemy health bars\" on.</string>
+    <string name="ingame_dodge_flip">Back flip (test)</string>
+    <string name="ingame_dodge_duck">Duck (test)</string>
+    <string name="ingame_dodge_aside">Jump aside (test)</string>
+    <string name="ingame_dodge_help">Dodge test: Leon plays one of his dodges from the Verdugo fight once, a second after the menu closes, standing or walking. Only to see whether the moves work in other rooms; no enemy or timing yet.</string>
     <string name="ingame_records_export">Export records</string>
     <string name="ingame_records_import">Import records</string>
     <string name="ingame_records_backup_help">Records backup: Export records puts your personal bests, the rooms\' bests, the runs kept (the campaign report) and the practice points into one ZIP file. Import records brings such a file back (it replaces this device\'s). The whole player backup (memory card) holds them too.</string>

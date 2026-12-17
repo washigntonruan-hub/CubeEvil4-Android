@@ -651,6 +651,10 @@
     <string name="ingame_pb_berserker3">&#x200F;Berserker III</string>
     <string name="ingame_damage_numbers">&#x200F;الضرر بالأرقام</string>
     <string name="ingame_damage_numbers_help">&#x200F;الضرر بالأرقام: يرتفع ضرر كل إصابة لحظة من شريط العدو (الإصابات المتقاربة تُجمع)؛ والضربة الحرجة تظهر ذهبية مع !. يلزم تشغيل أشرطة صحة الأعداء.</string>
+    <string name="ingame_dodge_flip">شقلبة للخلف (اختبار)</string>
+    <string name="ingame_dodge_duck">انحناء (اختبار)</string>
+    <string name="ingame_dodge_aside">قفزة جانبية (اختبار)</string>
+    <string name="ingame_dodge_help">اختبار المراوغة: يؤدي ليون مرة واحدة إحدى مراوغاته من القتال ضد فيردوغو بعد ثانية من إغلاق القائمة، واقفًا أو ماشيًا. فقط لمعرفة ما إذا كانت الحركات تعمل في غرف أخرى؛ بدون عدو أو توقيت بعد.</string>
     <string name="ingame_records_export">&#x200F;تصدير الأرقام القياسية</string>
     <string name="ingame_records_import">&#x200F;استيراد الأرقام القياسية</string>
     <string name="ingame_records_backup_help">&#x200F;نسخ الأرقام القياسية: يضع التصدير أرقامك القياسية وأرقام الغرف والجولات المحفوظة (تقرير الحملة) ونقاط التدريب في ملف ZIP واحد. ويعيد الاستيراد ملفًا كهذا (يستبدل ما على هذا الجهاز). النسخة الكاملة للاعب (بطاقة الذاكرة) تحتويها أيضًا.</string>
