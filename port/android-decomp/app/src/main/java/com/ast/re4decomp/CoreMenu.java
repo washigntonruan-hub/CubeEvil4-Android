@@ -57,6 +57,8 @@ final class CoreMenu extends Dialog {
     default void exportRecords() {}
     /** (fork mod) the damage numbers (CoreActivity.DAMAGE_NUMBERS). */
     default void damageNumbersChanged(boolean on) {}
+    /** (fork mod, experimental) the first person camera (CoreActivity.FIRST_PERSON). */
+    default void firstPersonChanged(boolean on) {}
     /** "Delete All Data" (the menu asked first, 0.99.15, PlayerWipe): the game restarts and the memory card and the
      *  instant save are deleted before the core opens them. */
     void wipePlayerData();
@@ -3248,6 +3250,9 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons blood = cheatRow(advanced);
     toggle(blood, R.string.ingame_cheat_bloody, game.getBoolean(CoreActivity.BLOODY, false),
         on -> host.bloodyChanged(on));
+    // (fork mod, experimental) the first person camera, beside it
+    toggle(blood, R.string.ingame_first_person, game.getBoolean(CoreActivity.FIRST_PERSON, false),
+        on -> host.firstPersonChanged(on));
     // "Neck break (HUNK)" beside it (1.2.2, GitHub issue 401, the project owner: "noch in 1.2.2"): Leon finishes a
     // staggered Ganado as HUNK does in The Mercenaries; off by default
     toggle(blood, R.string.ingame_cheat_neck_break, game.getBoolean(CoreActivity.NECK_BREAK, false),
@@ -3341,6 +3346,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_damage_numbers_help);
     help(R.string.ingame_more_enemies_help);
     help(R.string.ingame_cheat_bloody_help);
+    help(R.string.ingame_first_person_help);
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_da_counter_help);
     // (fork mod) the rank graph's page

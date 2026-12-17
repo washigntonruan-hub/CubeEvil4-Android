@@ -632,6 +632,8 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">伤害数值</string>
     <string name="ingame_damage_numbers_help">伤害数值：每次命中的伤害会从敌人血条上短暂升起（连续命中会累加）；暴击以金色并带 ! 显示。需要开启敌人血条。</string>
+    <string name="ingame_first_person">第一人称（实验性）</string>
+    <string name="ingame_first_person_help">第一人称（实验性）：行走和瞄准时镜头位于 Leon 的眼睛处；过场动画、事件、踢击和其他动作会暂时切回普通镜头。速通面板上标记为 FPV。</string>
     <string name="ingame_records_export">导出纪录</string>
     <string name="ingame_records_import">导入纪录</string>
     <string name="ingame_records_backup_help">纪录备份：导出纪录会把你的个人纪录、房间纪录、保存的游戏（战役报告）和练习点放进一个 ZIP 文件。导入纪录会把这样的文件取回（替换本设备的纪录）。完整的玩家备份（记忆卡）也包含它们。</string>

@@ -634,6 +634,8 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">नुकसान संख्या में</string>
     <string name="ingame_damage_numbers_help">नुकसान संख्या में: हर वार का नुकसान पल भर दुश्मन की पट्टी से ऊपर उठता है (पास-पास के वार जुड़ते हैं); क्रिटिकल वार ! के साथ सुनहरा दिखता है। दुश्मन की जीवन पट्टियाँ चालू होनी चाहिए।</string>
+    <string name="ingame_first_person">फ़र्स्ट पर्सन (प्रायोगिक)</string>
+    <string name="ingame_first_person_help">फ़र्स्ट पर्सन (प्रायोगिक): चलते और निशाना लगाते समय कैमरा Leon की आँखों पर; कटसीन, इवेंट, किक और दूसरी चालों में कुछ पल के लिए सामान्य कैमरा लौट आता है। स्पीडरन पैनल पर FPV दिखता है।</string>
     <string name="ingame_records_export">रिकॉर्ड निर्यात करें</string>
     <string name="ingame_records_import">रिकॉर्ड आयात करें</string>
     <string name="ingame_records_backup_help">रिकॉर्ड बैकअप: रिकॉर्ड निर्यात करें आपके रिकॉर्ड, कमरों के रिकॉर्ड, सहेजे गए रन (अभियान रिपोर्ट) और अभ्यास बिंदु एक ZIP फ़ाइल में रखता है। रिकॉर्ड आयात करें ऐसी फ़ाइल वापस लाता है (यह इस डिवाइस के रिकॉर्ड बदल देता है)। पूरा खिलाड़ी बैकअप (मेमोरी कार्ड) भी इन्हें रखता है।</string>

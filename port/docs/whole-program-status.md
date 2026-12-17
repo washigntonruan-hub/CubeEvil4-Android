@@ -22571,3 +22571,16 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `records/` im ZIP, eigene Ausfuhr auf der Rekordseite und in der ganzen Spielersicherung, Einfuhr über den
   normalen Import (ersetzt), danach liest der Kern neu (Befehl 54). Host-Test grün; nicht auf dem Gerät geprüft.
   Sicherung vorher: Branch `backup/master-2026-12-16`.
+
+### Fork mod (16.12.2026, experimental): first person camera (`mod/first-person`)
+
+- `runtime/first_person.cpp` (new), patch `0284-first-person-camera.patch` (cam_ctrl.cpp `CameraControl::Move`: the
+  frame's final camera goes to `re4_fpv_camera` after the smoothing; no line moves). Only the default camera (r0 0xA,
+  the shoulder camera) outside events and in the plain routines (walk, run, weapon, knife, crouch); the head (parts 4)
+  plus 6 cm, 15 cm forward along the view, a wall pulls it back; aiming turns the view to the game camera's point 5 m
+  ahead; +10 degrees of field of view when not aiming; 8 frames of blend. Command `0x187000`+on, 55 reads it.
+- App: toggle "First person (experimental)" beside "Bloody mode" (11 languages), panel mark FPV.
+- The branch builds a test copy that installs next to the normal app: `-Pre4.testCopy=fpv` (app id
+  `com.ast.cubeevil4.fpv`, "CubeEvil4 FPV", own saves and settings); manifest label through the placeholder `appLabel`.
+- Checked: the patched tree prepares, syntax of `first_person.cpp` and the patched `cam_ctrl.cpp` without errors,
+  translations ok. Not tested yet on the device.

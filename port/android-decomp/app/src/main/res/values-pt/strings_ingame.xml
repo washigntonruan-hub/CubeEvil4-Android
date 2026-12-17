@@ -638,6 +638,8 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Dano em número</string>
     <string name="ingame_damage_numbers_help">Dano em número: o dano de cada tiro sobe da barra do inimigo por um instante (tiros seguidos se somam); o crítico aparece em dourado com um !. Precisa de \"Barras de vida dos inimigos\" ligada.</string>
+    <string name="ingame_first_person">Primeira pessoa (experimental)</string>
+    <string name="ingame_first_person_help">Primeira pessoa (experimental): a câmera nos olhos do Leon ao andar e mirar; cenas, eventos, chutes e outros golpes voltam por um momento à câmera normal. Marcado FPV no painel de speedrun.</string>
     <string name="ingame_records_export">Exportar recordes</string>
     <string name="ingame_records_import">Importar recordes</string>
     <string name="ingame_records_backup_help">Backup dos recordes: Exportar recordes guarda num arquivo ZIP os seus recordes, os das salas, as runs guardadas (o relatório da campanha) e os pontos de treino. Importar recordes traz um arquivo desses de volta (ele substitui os deste aparelho). O backup completo do jogador (memória card) também os inclui.</string>

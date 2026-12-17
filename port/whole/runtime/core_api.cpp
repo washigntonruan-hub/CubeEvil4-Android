@@ -738,6 +738,7 @@ extern "C" int re4_instant_game_ready(void);  // runtime/instant_game.cpp
 extern "C" int re4_health_numbers_command(int what);  // runtime/health_bars.cpp (fork mod)
 extern "C" int re4_berserker_level_command(int what);  // runtime/berserker.cpp (fork mod)
 extern "C" int re4_damage_numbers_command(int what);  // runtime/health_bars.cpp (fork mod)
+extern "C" int re4_fpv_command(int what);  // runtime/first_person.cpp (fork mod, experimental)
 
 int re4_core_cheat_action(int what)
 {
@@ -761,6 +762,8 @@ int re4_core_cheat_action(int what)
     if (what == 47 || what == 0x184000 || what == 0x184001) return re4_health_numbers_command(what);
     // 53, 0x186000 + on: the damage numbers (fork mod, runtime/health_bars.cpp), any thread
     if (what == 53 || what == 0x186000 || what == 0x186001) return re4_damage_numbers_command(what);
+    // 55, 0x187000 + on: the first person camera (fork mod, experimental, runtime/first_person.cpp), any thread
+    if (what == 55 || what == 0x187000 || what == 0x187001) return re4_fpv_command(what);
     // 46: 1 while an instant slot could be saved now (fork mod: the chapter's restart point waits for it; a hint read
     // from the app's thread, the save itself still asks the game's thread), any thread
     if (what == 46) return re4_instant_game_ready() ? 1 : 0;

@@ -333,6 +333,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String HEALTH_NUMBERS = "healthNumbers", DAMAGE_COUNTER = "damageCounter";
   /** (fork mod) the damage of each hit as a number rising from the bar (off by default). */
   static final String DAMAGE_NUMBERS = "damageNumbers";
+  /** (fork mod, experimental) the first person camera. */
+  static final String FIRST_PERSON = "firstPerson";
   /** (fork mod) the speedrun panel's style (0 simple, 1 standard: as before, 2 detailed, 3 custom) and the custom
    *  lines (SpeedrunPanel.LINE_*). */
   static final String SPEEDRUN_STYLE = "speedrunStyle", SPEEDRUN_LINES = "speedrunLines";
@@ -489,6 +491,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private void sendBerserkerLevel() {
     final int level = Math.max(1, Math.min(3, getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(BERSERKER_LEVEL, 1)));
     CoreBridge.cheatAction(0x185000 + level);
+  }
+
+  /** (fork mod, experimental) the first person camera (GAME_PREFS FIRST_PERSON) to the core: cheat command 0x187000 + on. */
+  private void sendFirstPerson() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(FIRST_PERSON, false);
+    CoreBridge.cheatAction(0x187000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "first person camera on");
   }
 
   /** (fork mod) the damage numbers (GAME_PREFS DAMAGE_NUMBERS) to the core: cheat command 0x186000 + on. */
@@ -964,6 +973,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendRandomWeapon();  // (fork mod) the random start weapon's switch
       sendHealthNumbers();  // (fork mod) the numbers above the health bars
       sendDamageNumbers();  // (fork mod) the damage numbers
+      sendFirstPerson();  // (fork mod, experimental) the first person camera
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
       if (bloody) Log.i(TAG, "cheats: bloody mode on");
@@ -1472,6 +1482,9 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       // (fork mod) Berserker II and III: their own mark, no records either
       final int bsk = CoreBridge.cheatAction(52);
       if (bsk >= 2) mark.append(mark.length() > 0 ? " · " : "").append(bsk == 2 ? "BSK II" : "BSK III");
+      // (fork mod, experimental) the first person camera, shown as it is on
+      if (getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(FIRST_PERSON, false))
+        mark.append(mark.length() > 0 ? " · " : "").append("FPV");
       speedrunPanel.setText(SpeedrunPanel.text(mark.toString(), chapter, chapterTime, last, runSob, igt, rta, lrt,
           runLrtTiming, (runFlags & 4) != 0, panelLines(), runBpt, Math.max(0, rta - lrt), runPtas));
       speedrunPanel.setVisibility(View.VISIBLE);
@@ -2046,6 +2059,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void damageNumbersChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DAMAGE_NUMBERS, on).apply();
       sendDamageNumbers();
+    }
+
+    @Override public void firstPersonChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(FIRST_PERSON, on).apply();
+      sendFirstPerson();
     }
 
     @Override public void exportZip() {

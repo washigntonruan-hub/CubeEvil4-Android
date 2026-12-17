@@ -1,0 +1,160 @@
+// (fork mod, experimental) First person camera, off by default; the app menu turns it on (cheat command
+// 0x187000 + on, 55 reads it; core_api.cpp). CameraControl::Move calls re4_fpv_camera on the frame's final camera
+// (patch 0284, after the smoothing, before the camera matrix), so the game's own camera keeps running unchanged
+// underneath: its tables, the aim, the collision and the smoothing see nothing of this.
+//  - Only the game's default camera (CameraControl r0 0xA, the shoulder camera "quasi FPS" that RE4 uses for walking
+//    and aiming alike) is taken over. Fixed area cameras, motion and event cameras, the scope (r0 0x10), the boss
+//    cameras (m_pExtraCamera, applied after Move) and any event (STA_EVENT, the player's event bit) keep the normal view.
+//  - Player routines: idle, walk, back, run, weapon out / ready / fire / reload, the knife, crouch get first person;
+//    all others (damage, push, kick and suplex in the aux routine 0x40000, ladder, fall, death, unknown) the normal
+//    camera, which also hides the turns of the camera those make.
+//  - Where: the head (parts 4, as PlSetDamageSe uses it) plus 6 cm up, then 15 cm forward along the view, so the
+//    head is behind the camera (ZNEAR is 10 cm); the offset head - model is taken from one and the same parts pass and
+//    added to the current position, so a head computed in the frame before does not lag behind a running player.
+//    The vertical bob is halved. If the head is missing or implausible: 1.6 m above the feet.
+//  - Which way: the game camera's view. Not aiming, its downward tilt is mostly flattened (it looks down at Leon's
+//    back); aiming (weapon ready), the view is turned to the point the game camera looks at 5 m ahead, so the laser
+//    dot stays near the middle.
+//  - The field of view is widened by 10 degrees when not aiming. A wall between the head and the camera pulls it back.
+//  - In and out are blended over 8 frames.
+#include "types.h"
+#include "global.h"
+#include "main.h"
+#include "player.h"
+#include "em.h"
+#include "camera.h"
+#include "cam_ctrl.h"
+#include "pl_sub.h"
+#include "vec.h"
+
+#include <math.h>
+#include <atomic>
+
+extern GLOBAL_WK* pG;
+extern "C" void re4_log(const char* fmt, ...);
+
+namespace {
+
+std::atomic<bool> gOn{false};
+f32 gBlend;       // 0 normal camera .. 1 first person
+bool gHaveBob;
+f32 gBobY;        // the smoothed head height above the model
+
+const u32 kAllowed = 0x1 | 0x2 | 0x4 | 0x8 | 0x10 | 0x20 | 0x40 | 0x800 | 0x4000 | 0x8000;
+
+bool allowed(int r0)
+{
+    if (r0 != 0xA || !pG || !pPL) return false;
+    if (StaFlagChk(pG, STA_EVENT)) return false;
+    const u32 st = PlGetStatus();
+    if (st & ~kAllowed) return false;
+    return st != 0;
+}
+
+Vec eye()
+{
+    cPlayer* pl = pPL;
+    Vec e = pl->pos;
+    f32 up = 1600.0f;
+    cParts* head = pl->getPartsPtr(4);
+    if (head) {
+        const Vec h = head->world;
+        const Vec m = pl->world;
+        Vec o = {h.x - m.x, h.y - m.y, h.z - m.z};
+        const f32 mx = m.x - pl->pos.x, mz = m.z - pl->pos.z;
+        if (mx * mx + mz * mz > 1500.0f * 1500.0f) {  // the model's world not this frame's: use the head itself
+            o.x = h.x - pl->pos.x;
+            o.y = h.y - pl->pos.y;
+            o.z = h.z - pl->pos.z;
+        }
+        if (o.y > 500.0f && o.y < 2500.0f && o.x * o.x + o.z * o.z < 600.0f * 600.0f) {
+            e.x += o.x;
+            e.z += o.z;
+            up = o.y;
+        }
+    }
+    up += 60.0f;
+    if (!gHaveBob) {
+        gBobY = up;
+        gHaveBob = true;
+    }
+    gBobY = gBobY * 0.5f + up * 0.5f;
+    e.y += gBobY;
+    return e;
+}
+
+void normalize(Vec* v)
+{
+    const f32 l = sqrtf(v->x * v->x + v->y * v->y + v->z * v->z);
+    if (l > 1e-3f) {
+        v->x /= l;
+        v->y /= l;
+        v->z /= l;
+    } else {
+        v->x = 0.0f;
+        v->y = 0.0f;
+        v->z = 1.0f;
+    }
+}
+
+f32 lerp(f32 a, f32 b, f32 t) { return a + (b - a) * t; }
+
+}  // namespace
+
+extern "C" void re4_fpv_camera(CAMERA_POINT* p, int r0)
+{
+    const bool want = gOn.load(std::memory_order_relaxed) && allowed(r0);
+    if (want) {
+        gBlend = gBlend + 0.125f > 1.0f ? 1.0f : gBlend + 0.125f;
+    } else {
+        gBlend = gBlend - 0.125f < 0.0f ? 0.0f : gBlend - 0.125f;
+    }
+    if (gBlend <= 0.0f || !pPL || r0 != 0xA) {
+        if (gBlend <= 0.0f) gHaveBob = false;
+        if (r0 != 0xA) gBlend = 0.0f;  // another camera took over: no blend toward a stale eye
+        return;
+    }
+    const bool aiming = (PlGetStatus() & 0x20) != 0;
+    const Vec e = eye();
+    Vec d = {p->Target.x - p->Campos.x, p->Target.y - p->Campos.y, p->Target.z - p->Campos.z};
+    normalize(&d);
+    if (aiming) {
+        const Vec far = {p->Campos.x + d.x * 5000.0f, p->Campos.y + d.y * 5000.0f, p->Campos.z + d.z * 5000.0f};
+        d.x = far.x - e.x;
+        d.y = far.y - e.y;
+        d.z = far.z - e.z;
+    } else {
+        d.y *= 0.25f;
+    }
+    normalize(&d);
+    Vec c = {e.x + d.x * 150.0f, e.y + d.y * 150.0f, e.z + d.z * 150.0f};
+    Vec hit, nrm, from = e, to = c;
+    if (cameraHitCheck(&hit, &nrm, &from, &to)) {
+        c.x = lerp(e.x, hit.x, 0.6f);
+        c.y = lerp(e.y, hit.y, 0.6f);
+        c.z = lerp(e.z, hit.z, 0.6f);
+    }
+    const Vec t = {c.x + d.x * 1000.0f, c.y + d.y * 1000.0f, c.z + d.z * 1000.0f};
+    const f32 fov = aiming ? p->Fovy : p->Fovy + 10.0f;
+    const f32 b = gBlend;
+    p->Campos.x = lerp(p->Campos.x, c.x, b);
+    p->Campos.y = lerp(p->Campos.y, c.y, b);
+    p->Campos.z = lerp(p->Campos.z, c.z, b);
+    p->Target.x = lerp(p->Target.x, t.x, b);
+    p->Target.y = lerp(p->Target.y, t.y, b);
+    p->Target.z = lerp(p->Target.z, t.z, b);
+    p->Fovy = lerp(p->Fovy, fov, b);
+}
+
+extern "C" int re4_fpv_active(void) { return gOn.load(std::memory_order_relaxed) ? 1 : 0; }
+
+// 0x187000 + on sets it, 55 reads it (core_api.cpp), any thread
+extern "C" int re4_fpv_command(int what)
+{
+    if (what == 0x187000 || what == 0x187001) {
+        const bool on = what & 1;
+        if (gOn.exchange(on) != on) re4_log("first person: %s", on ? "on" : "off");
+        return 1;
+    }
+    return what == 55 ? (gOn.load() ? 1 : 0) : -1;
+}

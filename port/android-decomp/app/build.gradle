@@ -52,6 +52,8 @@ android {
     ndkVersion '28.2.13676358'
     defaultConfig {
         applicationId 'com.ast.re4decomp'
+        // (fork mod) the app's name in the launcher; a test copy (-Pre4.testCopy=fpv) gets its own, see the core flavour
+        manifestPlaceholders = [appLabel: '@string/app_label']
         minSdk 21
         targetSdk 35
         versionCode 148
@@ -138,6 +140,14 @@ android {
             dimension 'engine'
             applicationId 'com.ast.cubeevil4'
             versionNameSuffix '-core'
+            // (fork mod) a test copy that installs next to the normal app (own app id, saves and settings; the
+            // experimental branches' builds, e.g. -Pre4.testCopy=fpv: "com.ast.cubeevil4.fpv", "CubeEvil4 FPV")
+            if (project.hasProperty('re4.testCopy')) {
+                def copy = project.property('re4.testCopy').toString()
+                applicationIdSuffix '.' + copy
+                versionNameSuffix '-core-' + copy
+                manifestPlaceholders = [appLabel: 'CubeEvil4 ' + copy.toUpperCase()]
+            }
             // the core's libraries load each other from the APK by name
             // (the module libraries at run time): Android 6.0 and later; since 0.98.2 Android 7.0 and later
             // (decision of the project owner, 04.11.2026: Google Play's automatic protection asks for SDK 24)

@@ -639,6 +639,8 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Dégâts en chiffres</string>
     <string name="ingame_damage_numbers_help">Dégâts en chiffres : les dégâts de chaque coup montent un instant de la barre de l\'ennemi (les coups rapprochés s\'additionnent) ; un coup critique s\'affiche en doré avec un !. Il faut les barres de vie des ennemis activées.</string>
+    <string name="ingame_first_person">Vue subjective (expérimental)</string>
+    <string name="ingame_first_person_help">Vue subjective (expérimental) : la caméra aux yeux de Leon en marchant et en visant ; les cinématiques, les événements, les coups de pied et les autres actions repassent un instant à la caméra normale. Marqué FPV sur le panneau de speedrun.</string>
     <string name="ingame_records_export">Exporter les records</string>
     <string name="ingame_records_import">Importer les records</string>
     <string name="ingame_records_backup_help">Sauvegarde des records : Exporter les records met tes records, ceux des salles, les parties gardées (le rapport de campagne) et les points d\'entraînement dans un fichier ZIP. Importer les records ramène un tel fichier (il remplace ceux de cet appareil). La sauvegarde complète du joueur (carte mémoire) les contient aussi.</string>

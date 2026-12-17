@@ -652,6 +652,8 @@
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_damage_numbers">Damage as numbers</string>
     <string name="ingame_damage_numbers_help">Damage as numbers: each hit\'s damage rises from the enemy\'s bar for a moment (hits close together add up); a critical hit shows in gold with a !. Needs \"Enemy health bars\" on.</string>
+    <string name="ingame_first_person">First person (experimental)</string>
+    <string name="ingame_first_person_help">First person (experimental): the camera at Leon\'s eyes while walking and aiming; cutscenes, events, kicks and other moves switch back to the normal camera for a moment. Marked FPV on the speedrun panel.</string>
     <string name="ingame_records_export">Export records</string>
     <string name="ingame_records_import">Import records</string>
     <string name="ingame_records_backup_help">Records backup: Export records puts your personal bests, the rooms\' bests, the runs kept (the campaign report) and the practice points into one ZIP file. Import records brings such a file back (it replaces this device\'s). The whole player backup (memory card) holds them too.</string>

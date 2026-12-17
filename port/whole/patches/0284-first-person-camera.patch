@@ -1,0 +1,23 @@
+# Port patch, fork mod (16.12.2026, wish of the fork's owner, experimental: a first person camera): CameraControl::Move
+# hands the frame's final camera (after the smoothing, before the camera matrix) to runtime/first_person.cpp, which
+# leaves it as it is unless the first person camera is on. Nothing of the game changes; no line moves.
+--- a/src/game/cam_ctrl.cpp	2026-12-16 23:02:26.170630167 -0300
++++ b/src/game/cam_ctrl.cpp	2026-12-16 23:03:04.977077327 -0300
+@@ -1147,7 +1147,7 @@
+ 
+ // Per-frame camera computation: runs the r0 routine into `cur`, applies the cut interpolation and
+ // the smoothing, and rebuilds `camera`.
+-void CameraControl::Move()
++extern "C" void re4_fpv_camera(CAMERA_POINT* p, int r0); void CameraControl::Move() /* port (patch 0284, fork mod) */
+ {
+     static f32 gain = 2.0f;
+     f32 water_y;
+@@ -1247,7 +1247,7 @@
+         CamSmth.unsetFlag();
+     }
+     CamSmth.move(m_Inter.getCamPtr());
+-    camera.param = *CamSmth.getCamPtr();
++    camera.param = *CamSmth.getCamPtr(); re4_fpv_camera(&camera.param, r0); /* port (patch 0284): first person camera */
+     CameraSetOrientationRoll(&camera);
+     if (!DbgFlagChk(pG, DBG_DBG_CAM) && (m_state_flag & 4)) {
+         pG->Camera = CamCtrl.camera;
