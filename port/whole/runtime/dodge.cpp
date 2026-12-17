@@ -70,6 +70,7 @@ void load()
     DVDFileInfo fi;
     if (!DVDOpen((char*) kFile, &fi)) {
         re4_log("dodge: %s not readable", kFile);
+        gLoaded = -2;
         return;
     }
     static u8 head[0x400];
@@ -90,8 +91,10 @@ void load()
         count = be32At(head);
         rel = be32At(head + 4);
     }
+    // an enemy without a module (".das", as em2c) has no REL after its data: the part's end bounds the last entry
+    if (rel == 0 || rel > partSize) rel = partSize;
     const u32 tableSize = (0x10 + count * 8 + 0x1F) & ~0x1Fu;
-    bool ok = count > 0x85 && tableSize <= sizeof(table) && rel && rel <= partSize &&
+    bool ok = count > 0x85 && tableSize <= sizeof(table) && rel &&
               DVDReadPrio(&fi, table, (s32) tableSize, (s32) partOfs, 2) == (s32) tableSize;
     u32 pOfs[kEntries], pEnd[kEntries], pOwner[kEntries], pAt[kEntries];
     unsigned n = 0;
