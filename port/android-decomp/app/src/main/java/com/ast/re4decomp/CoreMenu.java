@@ -59,6 +59,8 @@ final class CoreMenu extends Dialog {
     default void damageNumbersChanged(boolean on) {}
     /** (fork mod, experimental) the first person camera (CoreActivity.FIRST_PERSON). */
     default void firstPersonChanged(boolean on) {}
+    /** (fork mod, experimental) its extra field of view (CoreActivity.FIRST_PERSON_FOV), 0..40 degrees. */
+    default void firstPersonFovChanged(int degrees) {}
     /** "Delete All Data" (the menu asked first, 0.99.15, PlayerWipe): the game restarts and the memory card and the
      *  instant save are deleted before the core opens them. */
     void wipePlayerData();
@@ -3253,6 +3255,11 @@ final class CoreMenu extends Dialog {
     // (fork mod, experimental) the first person camera, beside it
     toggle(blood, R.string.ingame_first_person, game.getBoolean(CoreActivity.FIRST_PERSON, false),
         on -> host.firstPersonChanged(on));
+    // its extra field of view in a row of its own under it (the fork owner, 17.12.2026: aiming showed no weapon)
+    MenuLayout.Buttons fpvFov = cheatRow(advanced);
+    sliderCell(fpvFov, R.string.ingame_first_person_fov, 40,
+        Math.max(0, Math.min(40, game.getInt(CoreActivity.FIRST_PERSON_FOV, 15))), v -> "+" + v + "°",
+        v -> host.firstPersonFovChanged(v));
     // "Neck break (HUNK)" beside it (1.2.2, GitHub issue 401, the project owner: "noch in 1.2.2"): Leon finishes a
     // staggered Ganado as HUNK does in The Mercenaries; off by default
     toggle(blood, R.string.ingame_cheat_neck_break, game.getBoolean(CoreActivity.NECK_BREAK, false),

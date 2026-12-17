@@ -632,6 +632,7 @@
     <string name="ingame_damage_numbers_help">Kerusakan dalam angka: kerusakan setiap tembakan naik sesaat dari bar musuh (tembakan beruntun dijumlah); tembakan kritis tampil emas dengan !. Perlu bar darah musuh menyala.</string>
     <string name="ingame_first_person">Orang pertama (eksperimental)</string>
     <string name="ingame_first_person_help">Orang pertama (eksperimental): kamera di mata Leon saat berjalan dan membidik; adegan, peristiwa, tendangan, dan gerakan lain kembali sebentar ke kamera biasa. Ditandai FPV di panel speedrun.</string>
+    <string name="ingame_first_person_fov">Orang pertama: bidang pandang</string>
     <string name="ingame_records_export">Ekspor rekor</string>
     <string name="ingame_records_import">Impor rekor</string>
     <string name="ingame_records_backup_help">Cadangan rekor: Ekspor rekor menyimpan rekormu, rekor ruangan, lari yang disimpan (laporan kampanye), dan titik latihan ke satu file ZIP. Impor rekor mengembalikan file seperti itu (menggantikan milik perangkat ini). Cadangan pemain lengkap (memory card) juga memuatnya.</string>

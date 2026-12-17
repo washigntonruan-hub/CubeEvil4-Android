@@ -16,7 +16,7 @@
 //  - Which way: the game camera's view. Not aiming, its downward tilt is mostly flattened (it looks down at Leon's
 //    back); aiming (weapon ready), the view is turned to the point the game camera looks at 5 m ahead, so the laser
 //    dot stays near the middle.
-//  - The field of view is widened by 10 degrees when not aiming. A wall between the head and the camera pulls it back.
+//  - The field of view: the app's extra degrees (0x187100 + 0..40, 15 by default) walking and aiming, 10 more walking. A wall between the head and the camera pulls it back.
 //  - Horizontally the view follows the player's facing (quick turns, turns), aiming the aim (see re4_fpv_camera).
 //  - Aiming with the laser on, the view goes straight at the laser's end: the dot in the middle of the screen.
 //  - In and out are blended over 8 frames.
@@ -40,6 +40,9 @@ extern "C" void re4_log(const char* fmt, ...);
 namespace {
 
 std::atomic<bool> gOn{false};
+// the app's extra field of view in degrees, walking and aiming alike (0..40, 15 by default; the fork owner's device
+// test, 17.12.2026: aiming, the game's narrow aiming view left the pistol and the shotgun out of the picture)
+std::atomic<int> gExtraFov{15};
 f32 gBlend;       // 0 normal camera .. 1 first person
 bool gHaveBob;
 f32 gBobY;        // the smoothed head height above the model
@@ -203,7 +206,8 @@ extern "C" void re4_fpv_camera(CAMERA_POINT* p, int r0)
         c.z = lerp(e.z, hit.z, 0.6f);
     }
     const Vec t = {c.x + d.x * 1000.0f, c.y + d.y * 1000.0f, c.z + d.z * 1000.0f};
-    const f32 fov = aiming ? p->Fovy : p->Fovy + 10.0f;
+    const f32 extra = (f32) gExtraFov.load(std::memory_order_relaxed);
+    const f32 fov = aiming ? p->Fovy + extra : p->Fovy + 10.0f + extra;
     const f32 b = gBlend;
     p->Campos.x = lerp(p->Campos.x, c.x, b);
     p->Campos.y = lerp(p->Campos.y, c.y, b);
@@ -216,12 +220,16 @@ extern "C" void re4_fpv_camera(CAMERA_POINT* p, int r0)
 
 extern "C" int re4_fpv_active(void) { return gOn.load(std::memory_order_relaxed) ? 1 : 0; }
 
-// 0x187000 + on sets it, 55 reads it (core_api.cpp), any thread
+// 0x187000 + on sets it, 0x187100 + degrees the extra field of view, 55 reads it (core_api.cpp), any thread
 extern "C" int re4_fpv_command(int what)
 {
     if (what == 0x187000 || what == 0x187001) {
         const bool on = what & 1;
         if (gOn.exchange(on) != on) re4_log("first person: %s", on ? "on" : "off");
+        return 1;
+    }
+    if (what >= 0x187100 && what <= 0x187100 + 40) {
+        gExtraFov.store(what - 0x187100);
         return 1;
     }
     return what == 55 ? (gOn.load() ? 1 : 0) : -1;

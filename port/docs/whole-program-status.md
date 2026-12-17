@@ -22582,6 +22582,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - Horizontally the view follows the player's facing (model matrix z axis): the shoulder camera swings round in a quick turn; aiming keeps the aim unless more than 20 degrees off the facing.
 - Aiming with the laser on, the view goes at the laser's end (`cObjWep::m_ShotPos`, 0.5 to 200 m, smoothed by half): the dot in the middle.
 - The routine is read directly (r_no_0 0, r_no_1 0..6/0xB/0x11): PlGetStatus gave raising the weapon (r_no_2 0) the unknown bit, so each aim showed the normal camera for a moment; a gap of up to 4 frames keeps first person.
+- Extra field of view (17.12.2026, the fork owner: aiming showed no weapon): a slider 0..40 degrees, 15 by default, walking and aiming (`0x187100`+degrees).
 - App: toggle "First person (experimental)" beside "Bloody mode" (11 languages), panel mark FPV.
 - The branch builds a test copy that installs next to the normal app: `-Pre4.testCopy=fpv` (app id
   `com.ast.cubeevil4.fpv`, "CubeEvil4 FPV", own saves and settings); manifest label through the placeholder `appLabel`.

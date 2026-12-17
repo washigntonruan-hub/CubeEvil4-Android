@@ -335,6 +335,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String DAMAGE_NUMBERS = "damageNumbers";
   /** (fork mod, experimental) the first person camera. */
   static final String FIRST_PERSON = "firstPerson";
+  /** (fork mod, experimental) the first person camera's extra field of view in degrees (0..40, 15). */
+  static final String FIRST_PERSON_FOV = "firstPersonFov";
   /** (fork mod) the speedrun panel's style (0 simple, 1 standard: as before, 2 detailed, 3 custom) and the custom
    *  lines (SpeedrunPanel.LINE_*). */
   static final String SPEEDRUN_STYLE = "speedrunStyle", SPEEDRUN_LINES = "speedrunLines";
@@ -497,6 +499,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   private void sendFirstPerson() {
     final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(FIRST_PERSON, false);
     CoreBridge.cheatAction(0x187000 + (on ? 1 : 0));
+    final int fov = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(FIRST_PERSON_FOV, 15);
+    CoreBridge.cheatAction(0x187100 + Math.max(0, Math.min(40, fov)));
     if (on) Log.i(TAG, "first person camera on");
   }
 
@@ -2059,6 +2063,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void damageNumbersChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DAMAGE_NUMBERS, on).apply();
       sendDamageNumbers();
+    }
+
+    @Override public void firstPersonFovChanged(int degrees) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(FIRST_PERSON_FOV, degrees).apply();
+      sendFirstPerson();
     }
 
     @Override public void firstPersonChanged(boolean on) {

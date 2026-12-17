@@ -636,6 +636,7 @@
     <string name="ingame_damage_numbers_help">Schaden als Zahl: Der Schaden jedes Treffers steigt kurz aus dem Balken des Gegners auf (dicht aufeinander folgende Treffer zählen zusammen); ein kritischer Treffer erscheint golden mit einem !. Braucht eingeschaltete Gegner-Lebensbalken.</string>
     <string name="ingame_first_person">Ego-Perspektive (experimentell)</string>
     <string name="ingame_first_person_help">Ego-Perspektive (experimentell): die Kamera auf Augenhöhe von Leon beim Gehen und Zielen; Zwischensequenzen, Ereignisse, Tritte und andere Aktionen wechseln kurz zur normalen Kamera. Im Speedrun-Panel als FPV markiert.</string>
+    <string name="ingame_first_person_fov">Ego-Perspektive: Sichtfeld</string>
     <string name="ingame_records_export">Rekorde exportieren</string>
     <string name="ingame_records_import">Rekorde importieren</string>
     <string name="ingame_records_backup_help">Rekord-Sicherung: Rekorde exportieren legt deine Bestzeiten, die der Räume, die gespeicherten Läufe (den Kampagnenbericht) und die Übungspunkte in eine ZIP-Datei. Rekorde importieren holt eine solche Datei zurück (sie ersetzt die dieses Geräts). Die ganze Spielersicherung (Memory Card) enthält sie auch.</string>
