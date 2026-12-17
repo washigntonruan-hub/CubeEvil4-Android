@@ -17,6 +17,7 @@
 //    dot stays near the middle.
 //  - The field of view is widened by 10 degrees when not aiming. A wall between the head and the camera pulls it back.
 //  - Horizontally the view follows the player's facing (quick turns, turns), aiming the aim (see re4_fpv_camera).
+//  - Aiming with the laser on, the view goes straight at the laser's end: the dot in the middle of the screen.
 //  - In and out are blended over 8 frames.
 #include "types.h"
 #include "global.h"
@@ -26,6 +27,7 @@
 #include "camera.h"
 #include "cam_ctrl.h"
 #include "pl_sub.h"
+#include "pl_wep.h"
 #include "vec.h"
 
 #include <math.h>
@@ -40,6 +42,8 @@ std::atomic<bool> gOn{false};
 f32 gBlend;       // 0 normal camera .. 1 first person
 bool gHaveBob;
 f32 gBobY;        // the smoothed head height above the model
+bool gHaveAim;
+Vec gAimDir;      // the smoothed view toward the laser's end, aiming
 
 const u32 kAllowed = 0x1 | 0x2 | 0x4 | 0x8 | 0x10 | 0x20 | 0x40 | 0x800 | 0x4000 | 0x8000;
 
@@ -147,6 +151,33 @@ extern "C" void re4_fpv_camera(CAMERA_POINT* p, int r0)
             }
         }
     }
+    // Aiming with the laser on: the view straight at the laser's end (cObjWep::m_ShotPos, its hit point or the end of
+    // its reach), so the dot sits in the middle of the screen as in the first person games (the fork owner, 16.12.2026:
+    // "a mira não seria melhor no meio?"). Smoothed by half each frame (the sway, the dot jumping between near and far
+    // things); a point nearer than 50 cm or further than 200 m is not taken.
+    bool onLaser = false;
+    if (aiming && pPL->Wep && pPL->Wep->m_pWep) {
+        cObjWep* w = pPL->Wep->m_pWep;
+        if (w->r_no_0 == cObjWep::S_READY || w->r_no_0 == cObjWep::S_FIRE) {
+            Vec a = {w->m_ShotPos.x - e.x, w->m_ShotPos.y - e.y, w->m_ShotPos.z - e.z};
+            const f32 l2 = a.x * a.x + a.y * a.y + a.z * a.z;
+            if (l2 > 500.0f * 500.0f && l2 < 200000.0f * 200000.0f) {
+                normalize(&a);
+                if (!gHaveAim || a.x * gAimDir.x + a.y * gAimDir.y + a.z * gAimDir.z < 0.5f) {
+                    gAimDir = a;
+                } else {
+                    gAimDir.x = gAimDir.x * 0.5f + a.x * 0.5f;
+                    gAimDir.y = gAimDir.y * 0.5f + a.y * 0.5f;
+                    gAimDir.z = gAimDir.z * 0.5f + a.z * 0.5f;
+                    normalize(&gAimDir);
+                }
+                gHaveAim = true;
+                onLaser = true;
+                d = gAimDir;
+            }
+        }
+    }
+    if (!onLaser) gHaveAim = false;
     Vec c = {e.x + d.x * 150.0f, e.y + d.y * 150.0f, e.z + d.z * 150.0f};
     Vec hit, nrm, from = e, to = c;
     if (cameraHitCheck(&hit, &nrm, &from, &to)) {
