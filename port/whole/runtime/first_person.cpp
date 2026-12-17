@@ -16,6 +16,7 @@
 //    back); aiming (weapon ready), the view is turned to the point the game camera looks at 5 m ahead, so the laser
 //    dot stays near the middle.
 //  - The field of view is widened by 10 degrees when not aiming. A wall between the head and the camera pulls it back.
+//  - Horizontally the view follows the player's facing (quick turns, turns), aiming the aim (see re4_fpv_camera).
 //  - In and out are blended over 8 frames.
 #include "types.h"
 #include "global.h"
@@ -127,6 +128,25 @@ extern "C" void re4_fpv_camera(CAMERA_POINT* p, int r0)
         d.y *= 0.25f;
     }
     normalize(&d);
+    // Which way horizontally: the player's own facing (the model matrix's z axis). Not aiming always: the shoulder
+    // camera swings round behind the player in a quick turn (pl_R1_Turn180's search frames, 30) and in turns, and its
+    // view then is not the player's (the fork owner's device test, 16.12.2026: "muda a câmera levemente pra
+    // original"). Aiming, the camera's view (the aim) unless it is still more than 20 degrees off the facing, as just
+    // after a quick turn.
+    {
+        Vec f = {pPL->mat[0][2], 0.0f, pPL->mat[2][2]};
+        const f32 fl = sqrtf(f.x * f.x + f.z * f.z);
+        const f32 h = sqrtf(d.x * d.x + d.z * d.z);
+        if (fl > 1e-3f && h > 1e-3f) {
+            f.x /= fl;
+            f.z /= fl;
+            const f32 cosOff = (d.x * f.x + d.z * f.z) / h;
+            if (!aiming || cosOff < 0.9397f) {  // cos 20 degrees
+                d.x = f.x * h;
+                d.z = f.z * h;
+            }
+        }
+    }
     Vec c = {e.x + d.x * 150.0f, e.y + d.y * 150.0f, e.z + d.z * 150.0f};
     Vec hit, nrm, from = e, to = c;
     if (cameraHitCheck(&hit, &nrm, &from, &to)) {

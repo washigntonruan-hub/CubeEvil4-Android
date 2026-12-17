@@ -22579,6 +22579,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   the shoulder camera) outside events and in the plain routines (walk, run, weapon, knife, crouch); the head (parts 4)
   plus 6 cm, 15 cm forward along the view, a wall pulls it back; aiming turns the view to the game camera's point 5 m
   ahead; +10 degrees of field of view when not aiming; 8 frames of blend. Command `0x187000`+on, 55 reads it.
+- Horizontally the view follows the player's facing (model matrix z axis): the shoulder camera swings round in a quick turn; aiming keeps the aim unless more than 20 degrees off the facing.
 - App: toggle "First person (experimental)" beside "Bloody mode" (11 languages), panel mark FPV.
 - The branch builds a test copy that installs next to the normal app: `-Pre4.testCopy=fpv` (app id
   `com.ast.cubeevil4.fpv`, "CubeEvil4 FPV", own saves and settings); manifest label through the placeholder `appLabel`.
