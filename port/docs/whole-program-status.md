@@ -22580,6 +22580,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   converted as a read archive (as cheats.cpp `loadStandInSet`). Command `0x189000`+k (1 flip, 2 duck, 3 aside), 57
   reads the load state; 30 frames after the menu closed, standing or walking, `SetPlDamage` with a routine as em2c's
   `plemBackjump` (the motion, 60 frames without damage, `EndPlDamage` at its end). No enemy and no window yet.
-- 18.12.2026, the fork owner's report: `em/em2c.das` is on disc 2 ("not on disc" in the village); `re4_dvd_open_any` (dvd.cpp) opens a file on either imported disc.
+- 18.12.2026, the fork owner's report: `em/em2c.das` is on disc 2 ("not on disc" in the village); `re4_dvd_open_any` (dvd.cpp) opens a file on either imported disc, reading the other disc's FST on demand (`loadDisc` only; the inserted disc stays).
 - App: three test buttons under "Bloody mode" (11 languages).
 - Checked: syntax of `dodge.cpp` without errors, translations ok. Not tested yet on the device.

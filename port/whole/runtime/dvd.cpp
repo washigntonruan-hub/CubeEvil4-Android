@@ -1122,6 +1122,9 @@ extern "C" int re4_dvd_open_any(const char* path, DVDFileInfo* fi)
     }
     if (gCurrent < 0) return 0;
     Disc& other = gDiscs[gCurrent ^ 1];
+    // the other disc's file table is read only when the game asks for that disc: read it now (loadDisc fills
+    // gDiscs only; the inserted disc, its FST in MEM1 and the disc id stay as they are)
+    if (!other.loaded && !loadDisc(gCurrent ^ 1)) return 0;
     if (!other.loaded) return 0;
     s32 entry = lookup(other, path);
     if (entry <= 0 || (u32) entry >= other.count || isDir(other, (u32) entry)) return 0;
