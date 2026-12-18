@@ -1110,6 +1110,30 @@ int DVDFastOpen(s32 entrynum, DVDFileInfo* fi)
     return 1;
 }
 
+// (fork mod) DVDOpen on the inserted disc, else on the other one (both imported): a mod's read of a file the
+// game keeps on the other disc (runtime/dodge.cpp: em/em2c.das is on disc 2, the village on disc 1; the fork
+// owner's report 18.12.2026). readFile finds a file opened on the other disc by its start (as after a disc change).
+extern "C" int re4_dvd_open_any(const char* path, DVDFileInfo* fi)
+{
+    Disc* d = current();
+    if (d) {
+        s32 entry = lookup(*d, path);
+        if (entry > 0 && DVDFastOpen(entry, fi)) return 1;
+    }
+    if (gCurrent < 0) return 0;
+    Disc& other = gDiscs[gCurrent ^ 1];
+    if (!other.loaded) return 0;
+    s32 entry = lookup(other, path);
+    if (entry <= 0 || (u32) entry >= other.count || isDir(other, (u32) entry)) return 0;
+    fi->startAddr = word(other, (u32) entry, 1);
+    fi->length = word(other, (u32) entry, 2);
+    fi->callback = 0;
+    fi->cb.state = kStateEnd;
+    fi->cb.transferredSize = 0;
+    re4_log("DVD: %s opened on the other disc (%d)", path, (gCurrent ^ 1) + 1);
+    return 1;
+}
+
 int DVDOpen(const char* path, DVDFileInfo* fi)
 {
     s32 entry = DVDConvertPathToEntrynum(path);

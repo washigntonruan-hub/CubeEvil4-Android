@@ -27,6 +27,7 @@
 extern "C" void re4_log(const char* fmt, ...);
 extern "C" void re4_formats_part_loaded(const char* name, int nest, int index, const void* part, unsigned addr);
 extern "C" void re4_add_frame_hook(void (*hook)(unsigned));  // runtime/pad.cpp
+extern "C" int re4_dvd_open_any(const char* path, DVDFileInfo* fi);  // runtime/dvd.cpp: either disc
 extern GLOBAL_WK* pG;
 extern cPlayer* pPL;
 
@@ -68,7 +69,7 @@ void load()
     gLoaded = -1;
     memset(gEntry, 0, sizeof(gEntry));
     DVDFileInfo fi;
-    if (!DVDOpen((char*) kFile, &fi)) {
+    if (!re4_dvd_open_any(kFile, &fi)) {  // em2c is on the second disc
         re4_log("dodge: %s not readable", kFile);
         gLoaded = -2;
         return;
