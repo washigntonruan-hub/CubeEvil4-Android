@@ -22581,6 +22581,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   with drawn levels, its magazine full and one base magazine more, the first armed); a weapon the case has no room
   for is left out (log line). Part of the level: no RANDOM mark, its own records. The switch "Random start weapon"
   works as before in the other modes.
+- 19.12.2026, the fork owner's device test (one weapon, RANDOM): `cItemMgr::gameInit` runs before `gameInit` marks the save, so the start set asks `re4_berserker_new_level` (the title's choice on a new game).
 - `runtime/speedrun.cpp`: `kDiffs` 7 (6: Berserker IV); room keys keep 3 bits for the difficulty.
 - App: the level selector has "Berserker IV (Nightmare)" (11 languages), the panel shows NIGHTMARE, the PB page its
   table (`InfoHud.PB_DIFFICULTIES` 7), the level's help text tells it.

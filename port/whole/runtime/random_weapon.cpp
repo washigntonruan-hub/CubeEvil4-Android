@@ -109,7 +109,7 @@ void tune(const Choice& c, cItem* p, bool exclusiveToo)
 
 extern "C" {
 
-int re4_berserker_level(void);  // runtime/berserker.cpp: 1..4, 0 none
+int re4_berserker_new_level(void);  // runtime/berserker.cpp: the starting game's level 1..4, 0 none
 
 // Patch 0282 (item.cpp cItemMgr::gameInit, a new game's start set for Leon, the handgun armed). (fork mod, 19.12.2026,
 // wish of the fork's owner) Berserker IV starts with three different weapons drawn from the list instead (each with
@@ -118,7 +118,7 @@ int re4_berserker_level(void);  // runtime/berserker.cpp: 1..4, 0 none
 void re4_random_weapon_start(void)
 {
     if (!pG) return;
-    const bool kit = re4_berserker_level() == 4;
+    const bool kit = re4_berserker_new_level() == 4;  // (the marker is not set yet on a new game)
     if (!gOn.load() && !kit) return;
     const int want = kit ? 3 : 1;
     int drawn[3] = {-1, -1, -1};

@@ -257,6 +257,18 @@ int re4_berserker_level(void)
     return re4_berserker_on() ? pG->pad_8355[0] - kMagic + 1 : 0;
 }
 
+// (fork mod, 19.12.2026) the level a game starting now has: the game's when Berserker plays, else on a new game
+// the title chose Berserker for (gChosen, before gameInit sets the marker) the app's choice, else 0. cItemMgr::gameInit
+// (the start set, random_weapon.cpp) runs before game.cpp gameInit marks the save (the fork owner's device test:
+// Berserker IV came with one weapon only, as "Random start weapon" gives it).
+int re4_berserker_new_level(void)
+{
+    if (re4_berserker_on()) return re4_berserker_level();
+    if (!pG || gChosen != 1 || extraGame()) return 0;
+    if (!SysFlagChk(pG, SYS_NEW_GAME) || SysFlagChk(pG, SYS_LOAD_GAME)) return 0;
+    return gWantLevel < 1 ? 1 : gWantLevel > 4 ? 4 : gWantLevel;
+}
+
 // (fork mod) "More enemies"' percent while Berserker plays (enemy_random.cpp), else 0
 int re4_berserker_more_percent(void)
 {
