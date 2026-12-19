@@ -646,7 +646,7 @@
     <string name="ingame_report_no_chapter">&#x200F;لم تُنهِ أي فصل في هذه الجولة بعد.</string>
     <string name="ingame_report_legend">&#x200F;★ أفضل مقطع في ذلك الفصل · ✓ فصل بلا ضرر · – غير معروف (فصل من قبل هذا الإصدار)</string>
     <string name="ingame_berserker_level">&#x200F;مستوى Berserker</string>
-    <string name="ingame_berserker_level_help">&#x200F;مستوى Berserker: للعبة جديدة في Berserker. Berserker: أعداء أكثر بنسبة 40 بالمئة في بداية الغرفة، وأقوى بمقدار 1.25. Berserker II: أكثر بنسبة 60 بالمئة، والغانادو 1.5. Berserker III: ضعف الأعداء، والغانادو 2. يبقى الزعماء على 1.25؛ وتأتي الموجات كما ترسلها اللعبة. يبقى المستوى في الحفظ (الحفظ الأقدم هو Berserker)؛ لكل مستوى أرقامه القياسية. Berserker IV (كابوس): أعداء أكثر بنسبة 150 بالمئة، والغانادوس أقوى 3 مرات، وثلاثة أسلحة بداية عشوائية بتحسينات عشوائية (السلاح الذي لا يتسع له الحقيبة يُترك).</string>
+    <string name="ingame_berserker_level_help">&#x200F;مستوى Berserker: للعبة جديدة في Berserker. Berserker: أعداء أكثر بنسبة 40 بالمئة في بداية الغرفة، وأقوى بمقدار 1.25. Berserker II: أكثر بنسبة 60 بالمئة، والغانادو 1.5. Berserker III: ضعف الأعداء، والغانادو 2. يبقى الزعماء على 1.25؛ وتأتي الموجات كما ترسلها اللعبة. يبقى المستوى في الحفظ (الحفظ الأقدم هو Berserker)؛ لكل مستوى أرقامه القياسية. Berserker IV (كابوس): أعداء أكثر بنسبة 150 بالمئة، والغانادوس أقوى 3 مرات، وثلاثة أسلحة بداية عشوائية بتحسينات عشوائية والحقيبة المتوسطة.</string>
     <string name="ingame_pb_berserker2">&#x200F;Berserker II</string>
     <string name="ingame_pb_berserker3">&#x200F;Berserker III</string>
     <string name="ingame_pb_berserker4">&#x200F;Berserker IV (كابوس)</string>

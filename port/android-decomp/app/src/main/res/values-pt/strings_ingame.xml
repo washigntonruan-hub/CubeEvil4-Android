@@ -633,7 +633,7 @@
     <string name="ingame_report_no_chapter">Nenhum capítulo terminado nesta run ainda.</string>
     <string name="ingame_report_legend">★ melhor segmento naquele capítulo · ✓ capítulo sem dano · – desconhecido (capítulo de antes desta versão)</string>
     <string name="ingame_berserker_level">Nível do Berserker</string>
-    <string name="ingame_berserker_level_help">Nível do Berserker: vale para um jogo novo no Berserker. Berserker: 40 por cento mais inimigos no começo de cada sala, inimigos 1,25× mais resistentes. Berserker II: 60 por cento mais, Ganados 1,5×. Berserker III: o dobro de inimigos, Ganados 2×. Os chefes ficam em 1,25×; as ondas vêm como o jogo manda. O nível fica gravado no save (um save de antes é Berserker); cada nível tem os próprios recordes. Berserker IV (Pesadelo): 150 por cento mais inimigos, Ganados 3×, e três armas iniciais sorteadas com melhorias aleatórias (a que não couber na maleta fica de fora).</string>
+    <string name="ingame_berserker_level_help">Nível do Berserker: vale para um jogo novo no Berserker. Berserker: 40 por cento mais inimigos no começo de cada sala, inimigos 1,25× mais resistentes. Berserker II: 60 por cento mais, Ganados 1,5×. Berserker III: o dobro de inimigos, Ganados 2×. Os chefes ficam em 1,25×; as ondas vêm como o jogo manda. O nível fica gravado no save (um save de antes é Berserker); cada nível tem os próprios recordes. Berserker IV (Pesadelo): 150 por cento mais inimigos, Ganados 3×, e três armas iniciais sorteadas com melhorias aleatórias e a maleta média.</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_pb_berserker4">Berserker IV (Pesadelo)</string>

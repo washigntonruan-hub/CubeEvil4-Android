@@ -73,7 +73,7 @@ int below(int n)
 
 // One drawn weapon's levels, magazine and ammo (one base magazine more; the handgun keeps its 20, the disposable rocket
 // launcher its one rocket)
-void tune(const Choice& c, cItem* p, bool exclusiveToo)
+void tune(const Choice& c, cItem* p, bool exclusiveToo, int caseSize)
 {
     int level[4];
     for (int s = 0; s < 4; s++) {
@@ -98,7 +98,7 @@ void tune(const Choice& c, cItem* p, bool exclusiveToo)
             spare = base;
             const int most = itemMaxNum(bullet);
             if (most > 0 && spare > most) spare = most;
-            if (PutInCase(bullet, (u16) spare, 0) != 1) spare = 0;
+            if (PutInCase(bullet, (u16) spare, caseSize) != 1) spare = 0;
         }
     }
     re4_log("random weapon: %s, levels %d/%d/%d/%d%s, %d rounds loaded, %d spare", c.name, level[0], level[1], level[2],
@@ -121,6 +121,15 @@ void re4_random_weapon_start(void)
     const bool kit = re4_berserker_new_level() == 4;  // (the marker is not set yet on a new game)
     if (!gOn.load() && !kit) return;
     const int want = kit ? 3 : 1;
+    // (fork mod, 19.12.2026, wish of the fork's owner) Berserker IV starts with the medium case (0x7D, the first the
+    // merchant sells; he then offers the large one next, merchant.cpp stockNum), so the three weapons fit: the small
+    // case's item out, the medium's in, as set_ada swaps them; SubScreenRoomInit sizes the board from it, and the
+    // start set's pieces keep their places (the medium board is the larger one)
+    const int caseSize = kit ? 1 : 0;
+    if (kit) {
+        ItemMgr.dump(0x7C);
+        ItemMgr.get(0x7D, 0);
+    }
     int drawn[3] = {-1, -1, -1};
     for (int k = 0; k < want; k++) {
         int i;
@@ -143,17 +152,17 @@ void re4_random_weapon_start(void)
         if (gun) ItemMgr.dumpAll(gun);
         if (ammo) ItemMgr.dumpAll(ammo);
         if (armed) ItemMgr.arm(0);
-        p = PutInCase(c.id, 1, 0) == 1 ? ItemMgr.search(c.id) : 0;
+        p = PutInCase(c.id, 1, caseSize) == 1 ? ItemMgr.search(c.id) : 0;
         if (!p) {  // no room (not with the start set): the handgun and its rounds as before
             re4_log("random weapon: %s does not fit, the handgun stays", c.name);
-            if (PutInCase(0x23, 1, 0) == 1) p = ItemMgr.search(0x23);
-            PutInCase(0x04, 20, 0);
+            if (PutInCase(0x23, 1, caseSize) == 1) p = ItemMgr.search(0x23);
+            PutInCase(0x04, 20, caseSize);
             if (p) ItemMgr.arm(p);
             return;
         }
     }
     if (!p) return;
-    tune(c, p, true);
+    tune(c, p, true, caseSize);
     ItemMgr.arm(p);
     pG->weapon_no = WeaponId2WeaponNo(ItemMgr.weaponId());
     pG->weapon_type = WeaponId2WeaponType(ItemMgr.weaponId());
@@ -162,19 +171,19 @@ void re4_random_weapon_start(void)
         cItem* q = 0;
         if (o.id == 0x23) {
             q = ItemMgr.search(0x23);
-            if (!q && PutInCase(0x23, 1, 0) == 1) q = ItemMgr.search(0x23);
-            if (q) PutInCase(0x04, 20, 0);
-        } else if (PutInCase(o.id, 1, 0) == 1) {
+            if (!q && PutInCase(0x23, 1, caseSize) == 1) q = ItemMgr.search(0x23);
+            if (q) PutInCase(0x04, 20, caseSize);
+        } else if (PutInCase(o.id, 1, caseSize) == 1) {
             q = ItemMgr.search(o.id);
         }
         if (!q) {
             re4_log("random weapon: %s does not fit, left out", o.name);
             continue;
         }
-        tune(o, q, true);
+        tune(o, q, true, caseSize);
     }
     if (gOn.load() && !kit) re4_speedrun_random();
-    if (kit) re4_log("random weapon: Berserker IV's three start weapons drawn");
+    if (kit) re4_log("random weapon: Berserker IV's three start weapons drawn, the medium case");
 }
 
 // The app's switch: 0x183000 + on sets it, 45 reads it (core_api.cpp)
