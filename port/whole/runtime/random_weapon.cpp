@@ -46,7 +46,9 @@ const Choice kChoices[] = {
     {0x94, "Riot Gun", 0, 7},          {0x2D, "Striker", 3, 7},   {0x2E, "Rifle", 0, 7},
     {0x2F, "Rifle (semi-auto)", -1, 0}, {0x29, "Broken Butterfly", 0, 7}, {0x2A, "Killer7", -1, 0},
     {0x36, "Mine Thrower", 0, 4},      {0x35, "Rocket Launcher", -1, 0},  {0x03, "Matilda", 3, 7},
-    {0x34, "Chicago Typewriter", 0, 7}, {0x37, "Handcannon", 0, 7},
+    {0x37, "Handcannon", 0, 7},
+    // not the Chicago Typewriter (0x34): no ammo for it drops or is sold (its endless ammo comes with buying it after
+    // a clear), so a drawn one was dead weight after its magazine (the fork owner's device test, 19.12.2026)
 };
 constexpr int kChoiceCount = sizeof(kChoices) / sizeof(kChoices[0]);
 
