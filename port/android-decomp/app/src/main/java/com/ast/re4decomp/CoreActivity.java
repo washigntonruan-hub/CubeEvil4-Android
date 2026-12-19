@@ -487,7 +487,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
 
   /** (fork mod) Berserker's level (GAME_PREFS BERSERKER_LEVEL) to the core: cheat command 0x185000 + level. */
   private void sendBerserkerLevel() {
-    final int level = Math.max(1, Math.min(3, getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(BERSERKER_LEVEL, 1)));
+    final int level = Math.max(1, Math.min(4, getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(BERSERKER_LEVEL, 1)));  // (fork mod) 4: Berserker IV
     CoreBridge.cheatAction(0x185000 + level);
   }
 
@@ -1471,7 +1471,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       if ((runFlags & 128) != 0) mark.append(mark.length() > 0 ? " · " : "").append("RANDOM");
       // (fork mod) Berserker II and III: their own mark, no records either
       final int bsk = CoreBridge.cheatAction(52);
-      if (bsk >= 2) mark.append(mark.length() > 0 ? " · " : "").append(bsk == 2 ? "BSK II" : "BSK III");
+      if (bsk >= 2) mark.append(mark.length() > 0 ? " · " : "").append(bsk == 2 ? "BSK II" : bsk == 3 ? "BSK III" : "NIGHTMARE");
       speedrunPanel.setText(SpeedrunPanel.text(mark.toString(), chapter, chapterTime, last, runSob, igt, rta, lrt,
           runLrtTiming, (runFlags & 4) != 0, panelLines(), runBpt, Math.max(0, rta - lrt), runPtas));
       speedrunPanel.setVisibility(View.VISIBLE);

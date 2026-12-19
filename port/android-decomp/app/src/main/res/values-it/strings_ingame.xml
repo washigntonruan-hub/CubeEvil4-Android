@@ -632,9 +632,10 @@
     <string name="ingame_report_no_chapter">Nessun capitolo finito in questa partita finora.</string>
     <string name="ingame_report_legend">★ miglior segmento in quel capitolo · ✓ capitolo senza danni · – sconosciuto (capitolo di prima di questa versione)</string>
     <string name="ingame_berserker_level">Livello Berserker</string>
-    <string name="ingame_berserker_level_help">Livello Berserker: vale per una nuova partita in Berserker. Berserker: 40 per cento di nemici in più all\'inizio di una stanza, nemici 1,25 volte più resistenti. Berserker II: 60 per cento in più, Ganados 1,5 volte. Berserker III: il doppio dei nemici, Ganados 2 volte. I boss restano a 1,25; le ondate arrivano come le manda il gioco. Il livello resta nel salvataggio (uno precedente è Berserker); ogni livello ha i suoi record.</string>
+    <string name="ingame_berserker_level_help">Livello Berserker: vale per una nuova partita in Berserker. Berserker: 40 per cento di nemici in più all\'inizio di una stanza, nemici 1,25 volte più resistenti. Berserker II: 60 per cento in più, Ganados 1,5 volte. Berserker III: il doppio dei nemici, Ganados 2 volte. I boss restano a 1,25; le ondate arrivano come le manda il gioco. Il livello resta nel salvataggio (uno precedente è Berserker); ogni livello ha i suoi record. Berserker IV (Incubo): 150 per cento di nemici in più, Ganados 3×, e tre armi iniziali casuali con potenziamenti casuali (quella che non entra nella valigetta resta fuori).</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_pb_berserker4">Berserker IV (Incubo)</string>
     <string name="ingame_damage_numbers">Danni in numeri</string>
     <string name="ingame_damage_numbers_help">Danni in numeri: il danno di ogni colpo sale per un attimo dalla barra del nemico (i colpi ravvicinati si sommano); un colpo critico appare dorato con un !. Servono le barre della vita dei nemici attive.</string>
     <string name="ingame_records_export">Esporta record</string>

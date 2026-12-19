@@ -629,9 +629,10 @@
     <string name="ingame_report_no_chapter">इस रन में अभी कोई अध्याय पूरा नहीं हुआ।</string>
     <string name="ingame_report_legend">★ उस अध्याय में सर्वश्रेष्ठ खंड · ✓ बिना चोट का अध्याय · – अज्ञात (इस संस्करण से पहले का अध्याय)</string>
     <string name="ingame_berserker_level">Berserker स्तर</string>
-    <string name="ingame_berserker_level_help">Berserker स्तर: Berserker में नए गेम के लिए। Berserker: कमरे की शुरुआत में 40 प्रतिशत अधिक दुश्मन, दुश्मन 1.25 गुना मज़बूत। Berserker II: 60 प्रतिशत अधिक, Ganado 1.5 गुना। Berserker III: दोगुने दुश्मन, Ganado 2 गुना। बॉस 1.25 पर रहते हैं; लहरें वैसे ही आती हैं जैसे खेल भेजता है। स्तर सेव में रहता है (पुराना सेव Berserker है); हर स्तर के अपने रिकॉर्ड।</string>
+    <string name="ingame_berserker_level_help">Berserker स्तर: Berserker में नए गेम के लिए। Berserker: कमरे की शुरुआत में 40 प्रतिशत अधिक दुश्मन, दुश्मन 1.25 गुना मज़बूत। Berserker II: 60 प्रतिशत अधिक, Ganado 1.5 गुना। Berserker III: दोगुने दुश्मन, Ganado 2 गुना। बॉस 1.25 पर रहते हैं; लहरें वैसे ही आती हैं जैसे खेल भेजता है। स्तर सेव में रहता है (पुराना सेव Berserker है); हर स्तर के अपने रिकॉर्ड। Berserker IV (दुःस्वप्न): 150 प्रतिशत ज़्यादा दुश्मन, Ganado 3×, और शुरुआत में तीन रैंडम हथियार रैंडम अपग्रेड के साथ (जो ब्रीफ़केस में न समाए, वह छूट जाता है)।</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_pb_berserker4">Berserker IV (दुःस्वप्न)</string>
     <string name="ingame_damage_numbers">नुकसान संख्या में</string>
     <string name="ingame_damage_numbers_help">नुकसान संख्या में: हर वार का नुकसान पल भर दुश्मन की पट्टी से ऊपर उठता है (पास-पास के वार जुड़ते हैं); क्रिटिकल वार ! के साथ सुनहरा दिखता है। दुश्मन की जीवन पट्टियाँ चालू होनी चाहिए।</string>
     <string name="ingame_records_export">रिकॉर्ड निर्यात करें</string>

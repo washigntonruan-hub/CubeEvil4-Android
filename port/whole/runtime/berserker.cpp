@@ -65,12 +65,14 @@ const u8 kMagic = 0xB5;
 // (fork mod, 15.12.2026, wish of the fork's owner: "Berserker II / III") the level in the marker: 0xB5 Berserker (as
 // every save before), 0xB6 Berserker II, 0xB7 Berserker III. A version without the levels takes II and III as
 // Professional. The app's choice for the next new game: cheat command 0x185000 + level (1..3), 52 reads the game's.
-const u8 kMagicTop = 0xB7;
+// (fork mod, 19.12.2026, wish of the fork's owner: a level above III, "Nightmare") 0xB8 Berserker IV.
+const u8 kMagicTop = 0xB8;
 int gWantLevel = 1;
 // the levels: more enemies in percent of a room's Ganados at its start; the damage an ordinary Ganado takes, as
 // numerator / denominator (1.25x, 1.5x, 2x the hits of Professional); bosses and the others stay at Berserker's 0.8
-const int kMorePercent[4] = {0, 40, 60, 100};
-const int kDamageNum[4] = {1, 4, 2, 1}, kDamageDen[4] = {1, 5, 3, 2};
+// (IV: 150 percent more, Ganados 3x; and three random start weapons, random_weapon.cpp)
+const int kMorePercent[5] = {0, 40, 60, 100, 150};
+const int kDamageNum[5] = {1, 4, 2, 1, 1}, kDamageDen[5] = {1, 5, 3, 2, 3};
 
 // The two pictures (berserker_word.inc): the menu's word BERSERKER and the save list's mark BSK. Their texels lie in
 // the cheats' place of MEM1 (re4_mem1_map.h; GX reads textures there like the game's own), each under a texture id
@@ -249,7 +251,7 @@ int re4_berserker_on(void)
         && !extraGame();
 }
 
-// (fork mod) the level of the Berserker game playing: 1..3, 0 none
+// (fork mod) the level of the Berserker game playing: 1..4, 0 none
 int re4_berserker_level(void)
 {
     return re4_berserker_on() ? pG->pad_8355[0] - kMagic + 1 : 0;
@@ -261,10 +263,10 @@ int re4_berserker_more_percent(void)
     return kMorePercent[re4_berserker_level()];
 }
 
-// (fork mod) the app's choice (0x185000 + level 1..3) and the game's level (52)
+// (fork mod) the app's choice (0x185000 + level 1..4) and the game's level (52)
 int re4_berserker_level_command(int what)
 {
-    if (what >= 0x185001 && what <= 0x185003) {
+    if (what >= 0x185001 && what <= 0x185004) {
         if (gWantLevel != what - 0x185000) re4_log("berserker: level %d for the next new game", what - 0x185000);
         gWantLevel = what - 0x185000;
         return 1;
@@ -446,7 +448,7 @@ void re4_berserker_game_init()
                 seed = (u32) rand() ^ (u32) pG->Frame_cnt * 0x9E3779B1u ^ (u32) (uintptr_t) &seed;
                 seed ^= seed >> 16;
             }
-            pG->pad_8355[0] = (u8) (kMagic + (gWantLevel < 1 ? 0 : gWantLevel > 3 ? 2 : gWantLevel - 1));
+            pG->pad_8355[0] = (u8) (kMagic + (gWantLevel < 1 ? 0 : gWantLevel > 4 ? 3 : gWantLevel - 1));
             pG->pad_8355[1] = (u8) (seed >> 8);
             pG->pad_8355[2] = (u8) seed;
         } else {

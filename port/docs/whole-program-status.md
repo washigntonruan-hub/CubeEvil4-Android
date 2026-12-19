@@ -22571,3 +22571,18 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `records/` im ZIP, eigene Ausfuhr auf der Rekordseite und in der ganzen Spielersicherung, Einfuhr über den
   normalen Import (ersetzt), danach liest der Kern neu (Befehl 54). Host-Test grün; nicht auf dem Gerät geprüft.
   Sicherung vorher: Branch `backup/master-2026-12-16`.
+
+### Fork mod (19.12.2026): Berserker IV, "Nightmare" (`mod/nightmare`)
+
+- Wish of the fork's owner: a level above III with many more enemies, tougher Ganados and random start weapons.
+- `runtime/berserker.cpp`: marker 0xB8 (level 4), `kMorePercent` 150, ordinary Ganados take 1/3 of the damage (3x);
+  bosses and the others stay at 1.25x. Command `0x185001..4` (core_api.cpp).
+- `runtime/random_weapon.cpp`: in Berserker IV the start set gets three different weapons drawn from the list (each
+  with drawn levels, its magazine full and one base magazine more, the first armed); a weapon the case has no room
+  for is left out (log line). Part of the level: no RANDOM mark, its own records. The switch "Random start weapon"
+  works as before in the other modes.
+- `runtime/speedrun.cpp`: `kDiffs` 7 (6: Berserker IV); room keys keep 3 bits for the difficulty.
+- App: the level selector has "Berserker IV (Nightmare)" (11 languages), the panel shows NIGHTMARE, the PB page its
+  table (`InfoHud.PB_DIFFICULTIES` 7), the level's help text tells it.
+- Checked: syntax of the changed runtime files without errors (core_api.cpp: the 4 host-only errors as before),
+  translations ok. Not tested yet on the device.

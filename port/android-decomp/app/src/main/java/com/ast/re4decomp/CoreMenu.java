@@ -1352,7 +1352,8 @@ final class CoreMenu extends Dialog {
 
   /** (fork mod) the personal bests' difficulties in the core's order (runtime/speedrun.cpp difficulty()). */
   static final int[] PB_DIFFICULTY_NAMES = {R.string.ingame_pb_easy, R.string.ingame_pb_normal, R.string.ingame_pb_pro,
-      R.string.ingame_pb_berserker, R.string.ingame_pb_berserker2, R.string.ingame_pb_berserker3};
+      R.string.ingame_pb_berserker, R.string.ingame_pb_berserker2, R.string.ingame_pb_berserker3,
+      R.string.ingame_pb_berserker4};
 
   /**
    * (fork mod, wish of the fork's owner, 13.12.2026: personal bests "like LiveSplit") The page of the speedrun mode's
@@ -3227,8 +3228,8 @@ final class CoreMenu extends Dialog {
         on -> host.randomWeaponChanged(on));
     // (fork mod) Berserker's level for the next new Berserker game
     MenuLayout.Buttons bskRow = cheatRow(randomOptions);
-    selector(bskRow, R.string.ingame_berserker_level, new String[] {"Berserker", "Berserker II", "Berserker III"},
-        Math.max(0, Math.min(2, game.getInt(CoreActivity.BERSERKER_LEVEL, 1) - 1)), 1,
+    selector(bskRow, R.string.ingame_berserker_level, new String[] {"Berserker", "Berserker II", "Berserker III", s(R.string.ingame_pb_berserker4)},
+        Math.max(0, Math.min(3, game.getInt(CoreActivity.BERSERKER_LEVEL, 1) - 1)), 1,
         i -> host.berserkerLevelChanged(i + 1));
     LinearLayout advanced = labelledOptions(R.string.ingame_side_advanced);
     MenuLayout.Buttons world = cheatRow(advanced);

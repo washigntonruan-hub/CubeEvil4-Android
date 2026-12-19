@@ -71,20 +71,74 @@ int below(int n)
     return n <= 1 ? 0 : (int) (next() % (unsigned) n);
 }
 
+// One drawn weapon's levels, magazine and ammo (one base magazine more; the handgun keeps its 20, the disposable rocket
+// launcher its one rocket)
+void tune(const Choice& c, cItem* p, bool exclusiveToo)
+{
+    int level[4];
+    for (int s = 0; s < 4; s++) {
+        int most = WeaponId2MaxLevel(c.id, s);
+        if (most < 1) most = 1;
+        level[s] = 1 + below(most);
+    }
+    const bool exclusive = exclusiveToo && c.exStat >= 0 && below(8) == 0;
+    if (exclusive) level[(int) c.exStat] = c.exLevel;
+    p->setPowerLevel(level[0] - 1);
+    p->setSpeedLevel(level[1] - 1);
+    p->setReloadLevel(level[2] - 1);
+    p->setBulletLevel(level[3] - 1);
+    // the magazine full (as the shop and the cheats fill it)
+    const u16 full = WeaponId2ChargeNum(c.id, p->getBulletLevel() + 1);
+    if (full != 0xFF) p->bullet = (u16) ((p->bullet & 0xE000) | (full & 0x1FFF));
+    int spare = 0;
+    if (c.id != 0x23 && c.id != 0x35) {
+        const u16 bullet = WeaponId2BulletId(c.id, 0);
+        const u16 base = WeaponId2ChargeNum(c.id, 1);
+        if (bullet != 0xFF && bullet != 0xFFFF && base != 0xFF && base != 0 && base < 0x1000) {
+            spare = base;
+            const int most = itemMaxNum(bullet);
+            if (most > 0 && spare > most) spare = most;
+            if (PutInCase(bullet, (u16) spare, 0) != 1) spare = 0;
+        }
+    }
+    re4_log("random weapon: %s, levels %d/%d/%d/%d%s, %d rounds loaded, %d spare", c.name, level[0], level[1], level[2],
+            level[3], exclusive ? " (exclusive)" : "", p->bullet & 0x1FFF, spare);
+}
+
 }  // namespace
 
 extern "C" {
 
-// Patch 0282 (item.cpp cItemMgr::gameInit, a new game's start set for Leon, the handgun armed)
+int re4_berserker_level(void);  // runtime/berserker.cpp: 1..4, 0 none
+
+// Patch 0282 (item.cpp cItemMgr::gameInit, a new game's start set for Leon, the handgun armed). (fork mod, 19.12.2026,
+// wish of the fork's owner) Berserker IV starts with three different weapons drawn from the list instead (each with
+// its own levels and ammo, the first armed): part of the level, so its run is no RANDOM one and keeps its records; a
+// weapon the case has no room for is left out.
 void re4_random_weapon_start(void)
 {
-    if (!gOn.load() || !pG) return;
-    const Choice& c = kChoices[below(kChoiceCount)];
+    if (!pG) return;
+    const bool kit = re4_berserker_level() == 4;
+    if (!gOn.load() && !kit) return;
+    const int want = kit ? 3 : 1;
+    int drawn[3] = {-1, -1, -1};
+    for (int k = 0; k < want; k++) {
+        int i;
+        bool again;
+        do {
+            i = below(kChoiceCount);
+            again = false;
+            for (int j = 0; j < k; j++) again = again || drawn[j] == i;
+        } while (again);
+        drawn[k] = i;
+    }
+    const Choice& c = kChoices[drawn[0]];
     cItem* gun = ItemMgr.search(0x23);
     cItem* ammo = ItemMgr.search(0x04);
     cItem* p = gun;
     if (c.id != 0x23) {
-        // the handgun and its rounds out, the drawn weapon into the case where there is room (as a found one)
+        // the handgun and its rounds out (the kit puts them back if it draws the handgun later), the drawn weapon
+        // into the case where there is room (as a found one)
         const bool armed = gun && ItemMgr.weapon() == gun;
         if (gun) ItemMgr.dumpAll(gun);
         if (ammo) ItemMgr.dumpAll(ammo);
@@ -99,40 +153,28 @@ void re4_random_weapon_start(void)
         }
     }
     if (!p) return;
-    // the levels: each stat from 1 to its highest (stored as level - 1), now and then the exclusive tune-up
-    int level[4];
-    for (int s = 0; s < 4; s++) {
-        int most = WeaponId2MaxLevel(c.id, s);
-        if (most < 1) most = 1;
-        level[s] = 1 + below(most);
-    }
-    const bool exclusive = c.exStat >= 0 && below(8) == 0;
-    if (exclusive) level[(int) c.exStat] = c.exLevel;
-    p->setPowerLevel(level[0] - 1);
-    p->setSpeedLevel(level[1] - 1);
-    p->setReloadLevel(level[2] - 1);
-    p->setBulletLevel(level[3] - 1);
-    // the magazine full (as the shop and the cheats fill it)
-    const u16 full = WeaponId2ChargeNum(c.id, p->getBulletLevel() + 1);
-    if (full != 0xFF) p->bullet = (u16) ((p->bullet & 0xE000) | (full & 0x1FFF));
-    // its ammo in place of the handgun's: one base magazine more (the handgun keeps its 20)
-    int spare = 0;
-    if (c.id != 0x23 && c.id != 0x35) {
-        const u16 bullet = WeaponId2BulletId(c.id, 0);
-        const u16 base = WeaponId2ChargeNum(c.id, 1);
-        if (bullet != 0xFF && bullet != 0xFFFF && base != 0xFF && base != 0 && base < 0x1000) {
-            spare = base;
-            const int most = itemMaxNum(bullet);
-            if (most > 0 && spare > most) spare = most;
-            if (PutInCase(bullet, (u16) spare, 0) != 1) spare = 0;
-        }
-    }
+    tune(c, p, true);
     ItemMgr.arm(p);
     pG->weapon_no = WeaponId2WeaponNo(ItemMgr.weaponId());
     pG->weapon_type = WeaponId2WeaponType(ItemMgr.weaponId());
-    re4_speedrun_random();
-    re4_log("random weapon: %s, levels %d/%d/%d/%d%s, %d rounds loaded, %d spare", c.name, level[0], level[1], level[2],
-            level[3], exclusive ? " (exclusive)" : "", p->bullet & 0x1FFF, spare);
+    for (int k = 1; k < want; k++) {
+        const Choice& o = kChoices[drawn[k]];
+        cItem* q = 0;
+        if (o.id == 0x23) {
+            q = ItemMgr.search(0x23);
+            if (!q && PutInCase(0x23, 1, 0) == 1) q = ItemMgr.search(0x23);
+            if (q) PutInCase(0x04, 20, 0);
+        } else if (PutInCase(o.id, 1, 0) == 1) {
+            q = ItemMgr.search(o.id);
+        }
+        if (!q) {
+            re4_log("random weapon: %s does not fit, left out", o.name);
+            continue;
+        }
+        tune(o, q, true);
+    }
+    if (gOn.load() && !kit) re4_speedrun_random();
+    if (kit) re4_log("random weapon: Berserker IV's three start weapons drawn");
 }
 
 // The app's switch: 0x183000 + on sets it, 45 reads it (core_api.cpp)

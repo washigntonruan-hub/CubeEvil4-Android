@@ -632,9 +632,10 @@
     <string name="ingame_report_no_chapter">Aún no has terminado ningún capítulo en esta partida.</string>
     <string name="ingame_report_legend">★ mejor segmento en ese capítulo · ✓ capítulo sin daño · – desconocido (capítulo de antes de esta versión)</string>
     <string name="ingame_berserker_level">Nivel de Berserker</string>
-    <string name="ingame_berserker_level_help">Nivel de Berserker: vale para una partida nueva en Berserker. Berserker: 40 por ciento más enemigos al empezar cada sala, enemigos 1,25 veces más duros. Berserker II: 60 por ciento más, Ganados 1,5 veces. Berserker III: el doble de enemigos, Ganados 2 veces. Los jefes siguen en 1,25; las oleadas llegan como el juego las manda. El nivel queda en la partida guardada (una de antes es Berserker); cada nivel tiene sus propios récords.</string>
+    <string name="ingame_berserker_level_help">Nivel de Berserker: vale para una partida nueva en Berserker. Berserker: 40 por ciento más enemigos al empezar cada sala, enemigos 1,25 veces más duros. Berserker II: 60 por ciento más, Ganados 1,5 veces. Berserker III: el doble de enemigos, Ganados 2 veces. Los jefes siguen en 1,25; las oleadas llegan como el juego las manda. El nivel queda en la partida guardada (una de antes es Berserker); cada nivel tiene sus propios récords. Berserker IV (Pesadilla): 150 por ciento más enemigos, Ganados 3×, y tres armas iniciales al azar con mejoras al azar (la que no quepa en el maletín se queda fuera).</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
+    <string name="ingame_pb_berserker4">Berserker IV (Pesadilla)</string>
     <string name="ingame_damage_numbers">Daño en número</string>
     <string name="ingame_damage_numbers_help">Daño en número: el daño de cada golpe sube un instante desde la barra del enemigo (los golpes seguidos se suman); el crítico aparece en dorado con un !. Necesita las barras de vida de los enemigos activadas.</string>
     <string name="ingame_records_export">Exportar récords</string>
