@@ -22587,3 +22587,20 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   table (`InfoHud.PB_DIFFICULTIES` 7), the level's help text tells it.
 - Checked: syntax of the changed runtime files without errors (core_api.cpp: the 4 host-only errors as before),
   translations ok. Not tested yet on the device.
+
+### Fork mod (21.12.2026): Berserker V, "Inferno", and the bosses by level (`mod/nightmare`)
+
+- Wish of the fork's owner. `runtime/berserker.cpp`: marker 0xB9 (level 5), `kMorePercent` 200, ordinary Ganados 3x
+  as IV; `kBossNum/kBossDen`: the bosses and the other non-Ganado enemies (not the animals) by the level, 1.25x on
+  I and II as before, 1.5x on III, 1.65x on IV, 2x on V (was 1.25x on every level). Command `0x185001..5`.
+- Patch `0285-berserker-v-ammo.patch` (sce_at.cpp `sceAtGetItem`, `sceAtGetItem_NoModel`, no line moves): a pick-up's
+  number goes through `re4_berserker_pickup`, which doubles every ammunition (item type 2) on Berserker V, at most a
+  stack's maximum, once a pick-up (the pick-ups doubled are kept per room, so a second try after a full case does not
+  double again). Pesetas, herbs and the rest as the game gives them.
+- `runtime/random_weapon.cpp`: the three start weapons and the medium case on IV and V.
+- `runtime/enemy_random.cpp`: `kMaxCopies` 30 (was 24); the free enemy works (the room's coming entries and 4 more
+  kept free) still bound the copies.
+- `runtime/speedrun.cpp`: `kDiffs` 8 (7: Berserker V). App: the selector, the PB page and its table (`PB_DIFFICULTIES`
+  8), the panel's INFERNO, the level help (bosses by level, V) in 11 languages.
+- Checked: syntax of the changed runtime files and the patched `sce_at.cpp` without errors, translations ok. Not tested
+  yet on the device.

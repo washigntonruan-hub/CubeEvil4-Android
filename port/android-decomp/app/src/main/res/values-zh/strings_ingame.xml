@@ -627,10 +627,11 @@
     <string name="ingame_report_no_chapter">本次游戏尚未完成任何章节。</string>
     <string name="ingame_report_legend">★ 该章节的最佳分段 · ✓ 无伤章节 · – 未知（此版本之前的章节）</string>
     <string name="ingame_berserker_level">Berserker 等级</string>
-    <string name="ingame_berserker_level_help">Berserker 等级：用于 Berserker 新游戏。Berserker：房间开始时敌人多 40 个百分点，敌人耐打 1.25 倍。Berserker II：多 60 个百分点，Ganado 1.5 倍。Berserker III：敌人翻倍，Ganado 2 倍。头目保持 1.25 倍；波次按游戏原样到来。等级随存档保存（旧存档为 Berserker）；每个等级有自己的纪录。 Berserker IV（噩梦）：敌人多 150%，Ganado 3 倍耐打，开局随机三把武器并随机强化，并使用中号手提箱。</string>
+    <string name="ingame_berserker_level_help">Berserker 等级：用于 Berserker 新游戏。Berserker：房间开始时敌人多 40 个百分点，敌人耐打 1.25 倍。Berserker II：多 60 个百分点，Ganado 1.5 倍。Berserker III：敌人翻倍，Ganado 2 倍。头目和其他敌人在 I、II 为 1.25 倍，III 为 1.5 倍，IV 为 1.65 倍，V 为 2 倍；波次按游戏原样到来。等级随存档保存（旧存档为 Berserker）；每个等级有自己的纪录。 Berserker IV（噩梦）：敌人多 150%，Ganado 3 倍耐打，开局随机三把武器并随机强化，并使用中号手提箱。 Berserker V（地狱）：与 IV 相同，但敌人多 200%，头目 2 倍，拾取的所有弹药翻倍。</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_pb_berserker4">Berserker IV（噩梦）</string>
+    <string name="ingame_pb_berserker5">Berserker V（地狱）</string>
     <string name="ingame_damage_numbers">伤害数值</string>
     <string name="ingame_damage_numbers_help">伤害数值：每次命中的伤害会从敌人血条上短暂升起（连续命中会累加）；暴击以金色并带 ! 显示。需要开启敌人血条。</string>
     <string name="ingame_records_export">导出纪录</string>

@@ -42,6 +42,7 @@
 #include "gx.h"
 #include "espgen.h"
 #include "em.h"
+#include "item.h"
 #include "re4_mem1_map.h"
 
 #include <stdint.h>
@@ -66,13 +67,18 @@ const u8 kMagic = 0xB5;
 // every save before), 0xB6 Berserker II, 0xB7 Berserker III. A version without the levels takes II and III as
 // Professional. The app's choice for the next new game: cheat command 0x185000 + level (1..3), 52 reads the game's.
 // (fork mod, 19.12.2026, wish of the fork's owner: a level above III, "Nightmare") 0xB8 Berserker IV.
-const u8 kMagicTop = 0xB8;
+// (fork mod, 21.12.2026, wish of the fork's owner: a fifth level, "Inferno") 0xB9 Berserker V.
+const u8 kMagicTop = 0xB9;
 int gWantLevel = 1;
 // the levels: more enemies in percent of a room's Ganados at its start; the damage an ordinary Ganado takes, as
 // numerator / denominator (1.25x, 1.5x, 2x the hits of Professional); bosses and the others stay at Berserker's 0.8
 // (IV: 150 percent more, Ganados 3x; and three random start weapons, random_weapon.cpp)
-const int kMorePercent[5] = {0, 40, 60, 100, 150};
-const int kDamageNum[5] = {1, 4, 2, 1, 1}, kDamageDen[5] = {1, 5, 3, 2, 3};
+// (V: 200 percent more, Ganados 3x as IV, every ammunition picked up doubled, re4_berserker_pickup)
+const int kMorePercent[6] = {0, 40, 60, 100, 150, 200};
+const int kDamageNum[6] = {1, 4, 2, 1, 1, 1}, kDamageDen[6] = {1, 5, 3, 2, 3, 3};
+// (fork mod, 21.12.2026, wish of the fork's owner) the bosses and the other enemies (not the ordinary Ganados, not the
+// animals) by the level: 1.25x on I and II as before, 1.5x on III, 1.65x on IV, 2x on V
+const int kBossNum[6] = {1, 4, 4, 2, 20, 1}, kBossDen[6] = {1, 5, 5, 3, 33, 2};
 
 // The two pictures (berserker_word.inc): the menu's word BERSERKER and the save list's mark BSK. Their texels lie in
 // the cheats' place of MEM1 (re4_mem1_map.h; GX reads textures there like the game's own), each under a texture id
@@ -266,7 +272,7 @@ int re4_berserker_new_level(void)
     if (re4_berserker_on()) return re4_berserker_level();
     if (!pG || gChosen != 1 || extraGame()) return 0;
     if (!SysFlagChk(pG, SYS_NEW_GAME) || SysFlagChk(pG, SYS_LOAD_GAME)) return 0;
-    return gWantLevel < 1 ? 1 : gWantLevel > 4 ? 4 : gWantLevel;
+    return gWantLevel < 1 ? 1 : gWantLevel > 5 ? 5 : gWantLevel;
 }
 
 // (fork mod) "More enemies"' percent while Berserker plays (enemy_random.cpp), else 0
@@ -278,7 +284,7 @@ int re4_berserker_more_percent(void)
 // (fork mod) the app's choice (0x185000 + level 1..4) and the game's level (52)
 int re4_berserker_level_command(int what)
 {
-    if (what >= 0x185001 && what <= 0x185004) {
+    if (what >= 0x185001 && what <= 0x185005) {
         if (gWantLevel != what - 0x185000) re4_log("berserker: level %d for the next new game", what - 0x185000);
         gWantLevel = what - 0x185000;
         return 1;
@@ -292,6 +298,33 @@ int re4_berserker_more_seed(void)
     return re4_berserker_on() ? (seedOf() << 4 | 0xB) & 0xFFFFF : 0;
 }
 
+// Patch 0285 (sce_at.cpp sceAtGetItem / sceAtGetItem_NoModel, a pick-up the player takes): Berserker V doubles every
+// ammunition picked up (item type 2: what enemies drop, what boxes and barrels give, what lies in a room), at most a
+// stack's maximum; once an item (the pick-up stays when the case had no room, and a second try does not double again:
+// the last items doubled, kept per room). The other items and the pesetas as the game gives them.
+int re4_berserker_pickup(const void* it, int id, int num)
+{
+    if (re4_berserker_level() != 5 || num <= 0) return num;
+    ITEM_INFO info;
+    itemInfo((ITEM_ID) id, &info);
+    if (info.type != 2) return num;
+    static const void* done[64];
+    static int doneN, doneRoom = -1;
+    const int room = pG ? (pG->stage_no << 8 | pG->room_no) : -1;
+    if (room != doneRoom) {
+        doneN = 0;
+        doneRoom = room;
+    }
+    for (int i = 0; i < doneN; i++) {
+        if (done[i] == it) return num;
+    }
+    if (doneN < 64) done[doneN++] = it;
+    int out = num * 2;
+    if (info.maxNum > 0 && out > info.maxNum) out = info.maxNum;
+    re4_log("berserker: ammunition 0x%02x picked up, %d -> %d", id, num, out);
+    return out;
+}
+
 // Patch 0255 (em_sub.cpp LifeDownSet2): the damage an enemy of `id` takes, after the game's rank factor; `hp` its life
 // before the hit, `em` the enemy (RE4_BERSERKER_LOG=1, the PC check: one line a hit)
 int re4_berserker_damage(int id, int dm_val, int hp, const void* em)
@@ -302,9 +335,12 @@ int re4_berserker_damage(int id, int dm_val, int hp, const void* em)
         case 0x21: case 0x23: case 0x24: case 0x26: case 0x28: case 0x29:  // the animals
             break;
         default: {
-            // (fork mod) the ordinary Ganados (0x10..0x20 but the trader 0x18) by the level, the others at 0.8
-            const int level = id >= 0x10 && id <= 0x20 && id != 0x18 ? re4_berserker_level() : 1;
-            const int num = kDamageNum[level], den = kDamageDen[level];
+            // (fork mod) the ordinary Ganados (0x10..0x20 but the trader 0x18) by the level, the others (bosses
+            // and the rest) by the level's boss factor
+            const int level = re4_berserker_level();
+            const bool ganado = id >= 0x10 && id <= 0x20 && id != 0x18;
+            const int num = ganado ? kDamageNum[level] : kBossNum[level];
+            const int den = ganado ? kDamageDen[level] : kBossDen[level];
             out = (dm_val * num + den - 1) / den;  // rounded up: a hit takes at least 1
             break;
         }
@@ -460,7 +496,7 @@ void re4_berserker_game_init()
                 seed = (u32) rand() ^ (u32) pG->Frame_cnt * 0x9E3779B1u ^ (u32) (uintptr_t) &seed;
                 seed ^= seed >> 16;
             }
-            pG->pad_8355[0] = (u8) (kMagic + (gWantLevel < 1 ? 0 : gWantLevel > 4 ? 3 : gWantLevel - 1));
+            pG->pad_8355[0] = (u8) (kMagic + (gWantLevel < 1 ? 0 : gWantLevel > 5 ? 4 : gWantLevel - 1));
             pG->pad_8355[1] = (u8) (seed >> 8);
             pG->pad_8355[2] = (u8) seed;
         } else {

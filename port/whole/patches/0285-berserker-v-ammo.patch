@@ -1,0 +1,32 @@
+# Port patch, fork mod (21.12.2026, wish of the fork's owner: Berserker V doubles every ammunition picked up): the two
+# pick-up sequences (sceAtGetItem, sceAtGetItem_NoModel) ask runtime/berserker.cpp re4_berserker_pickup for the item's
+# number before it goes into the case; it is the game's own number outside Berserker V. No line moves.
+--- a/src/game/sce_at.cpp	2026-12-21 15:58:05.199599485 -0300
++++ b/src/game/sce_at.cpp	2026-12-21 15:58:05.211004129 -0300
+@@ -1011,7 +1011,7 @@
+ 
+ // Scenario task of an item pick-up with a model (SceExec 5 from sceAtFunc_item): adds the item,
+ // shows the "got X" message with the item zoom, and opens the sub screen when the case is full.
+-void sceAtGetItem(SCE_AT_ITEM* w)
++extern "C" int re4_berserker_pickup(const void* it, int id, int num); void sceAtGetItem(SCE_AT_ITEM* w) /* port (patch 0285, fork mod) */
+ {
+     static int disp_flag_bak;
+     static int sub_screen_open;
+@@ -1183,7 +1183,7 @@
+ 
+             sel = res;
+             if (sel == 1) {
+-                put = PutInCase(it->item_id, it->item_num, (s8) SubScreenWk.board_size);
++                it->item_num = re4_berserker_pickup(it, it->item_id, it->item_num); put = PutInCase(it->item_id, it->item_num, (s8) SubScreenWk.board_size); /* port (patch 0285) */
+                 if (put != 1) {
+                     if (SubScreenOpen(SS_OPEN_PZZL, 0) == 0) {
+                         SceSleep(1);
+@@ -1419,7 +1419,7 @@
+ 
+             sel = res;
+             if (sel == 1) {
+-                put = PutInCase(it->item_id, it->item_num, (s8) SubScreenWk.board_size);
++                it->item_num = re4_berserker_pickup(it, it->item_id, it->item_num); put = PutInCase(it->item_id, it->item_num, (s8) SubScreenWk.board_size); /* port (patch 0285) */
+                 if (put != 1) {
+                     if (SubScreenOpen(SS_OPEN_PZZL, 0) == 0) {
+                         SceSleep(1);

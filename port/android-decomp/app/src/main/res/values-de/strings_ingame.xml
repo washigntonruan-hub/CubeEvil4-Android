@@ -629,10 +629,11 @@
     <string name="ingame_report_no_chapter">In diesem Lauf ist noch kein Kapitel beendet.</string>
     <string name="ingame_report_legend">★ neuer Bestabschnitt in diesem Kapitel · ✓ Kapitel ohne Schaden · – unbekannt (Kapitel von vor dieser Version)</string>
     <string name="ingame_berserker_level">Berserker-Stufe</string>
-    <string name="ingame_berserker_level_help">Berserker-Stufe: gilt für ein neues Spiel in Berserker. Berserker: 40 Prozent mehr Gegner zu Beginn eines Raums, Gegner 1,25-mal so zäh. Berserker II: 60 Prozent mehr, Ganados 1,5-mal. Berserker III: doppelt so viele Gegner, Ganados 2-mal. Bosse bleiben bei 1,25; die Wellen kommen, wie das Spiel sie schickt. Die Stufe bleibt im Spielstand (ein älterer Stand ist Berserker); jede Stufe hat eigene Rekorde. Berserker IV (Albtraum): 150 Prozent mehr Gegner, Ganados 3×, und drei zufällige Startwaffen mit zufälligen Verbesserungen und der mittlere Koffer.</string>
+    <string name="ingame_berserker_level_help">Berserker-Stufe: gilt für ein neues Spiel in Berserker. Berserker: 40 Prozent mehr Gegner zu Beginn eines Raums, Gegner 1,25-mal so zäh. Berserker II: 60 Prozent mehr, Ganados 1,5-mal. Berserker III: doppelt so viele Gegner, Ganados 2-mal. Bosse und die übrigen Gegner 1,25× bei I und II, 1,5× bei III, 1,65× bei IV, 2× bei V; die Wellen kommen, wie das Spiel sie schickt. Die Stufe bleibt im Spielstand (ein älterer Stand ist Berserker); jede Stufe hat eigene Rekorde. Berserker IV (Albtraum): 150 Prozent mehr Gegner, Ganados 3×, und drei zufällige Startwaffen mit zufälligen Verbesserungen und der mittlere Koffer. Berserker V (Inferno): wie IV mit 200 Prozent mehr Gegnern, Bossen 2× und doppelt so viel aufgehobener Munition.</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_pb_berserker4">Berserker IV (Albtraum)</string>
+    <string name="ingame_pb_berserker5">Berserker V (Inferno)</string>
     <string name="ingame_damage_numbers">Schaden als Zahl</string>
     <string name="ingame_damage_numbers_help">Schaden als Zahl: Der Schaden jedes Treffers steigt kurz aus dem Balken des Gegners auf (dicht aufeinander folgende Treffer zählen zusammen); ein kritischer Treffer erscheint golden mit einem !. Braucht eingeschaltete Gegner-Lebensbalken.</string>
     <string name="ingame_records_export">Rekorde exportieren</string>

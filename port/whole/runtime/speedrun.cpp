@@ -101,7 +101,7 @@ struct Split {
 
 // The personal bests: [timing][difficulty][split] (timing 0 RTA, 1 LRT; split = CHAPTER_NO 0..18, 19 the story's
 // end), tenths, -1 none
-constexpr int kDiffs = 7, kPbSplits = 20;  // (fork mod) 6: Berserker IV
+constexpr int kDiffs = 8, kPbSplits = 20;  // (fork mod) 6: Berserker IV, 7: Berserker V
   // 0 Easy (and Very easy), 1 Normal, 2 Professional, 3 Berserker,
                                            // (fork mod) 4 Berserker II, 5 Berserker III
 long long gBestTotal[2][kDiffs][kPbSplits], gBestSegment[2][kDiffs][kPbSplits];

@@ -190,7 +190,7 @@ struct Place {
     s16 rot[3];
 };
 
-constexpr int kMaxCopies = 24;  // +/- 2 of "Random enemies", 40 % of "More enemies" (fork mod: 24 for Berserker III)
+constexpr int kMaxCopies = 30;  // +/- 2 of "Random enemies", 40 % of "More enemies" (fork mod: 24 for Berserker III, 30 since 21.12.2026 for IV and V; the free enemy works still bound it, see the plan)
 
 struct Plan {
     bool on;

@@ -88,7 +88,7 @@ final class InfoHud {
   /** (fork mod) the personal bests' commands (runtime/speedrun.cpp): PB_BASE + difficulty << 6 + split << 1 + 0 the
    *  best total, + 1 the best segment (tenths, -1 none); PB_CLEAR + difficulty clears it (PB_DIFFICULTIES: all). A
    *  split's field 3: its delta << 3 | flags (bit 0 a best to compare with, 1 a new best segment, 2 a new best total). */
-  static final int PB_BASE = 0x30000, PB_CLEAR = 0x30200, PB_DIFFICULTIES = 7, PB_SPLITS = 20;  // (fork mod) 4, 5, 6: Berserker II, III, IV
+  static final int PB_BASE = 0x30000, PB_CLEAR = 0x30200, PB_DIFFICULTIES = 8, PB_SPLITS = 20;  // (fork mod) 4..7: Berserker II, III, IV, V
   /** (fork mod) the deltas' colours: ahead green, behind red, a new best segment gold (LiveSplit's). */
   static final int AHEAD = 0xff5ad75a, BEHIND = 0xffff5a5a, GOLD_SEGMENT = 0xffffc94a;
 
