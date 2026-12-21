@@ -300,15 +300,22 @@ int re4_berserker_more_seed(void)
 
 // Patch 0285 (sce_at.cpp sceAtGetItem / sceAtGetItem_NoModel, a pick-up the player takes): Berserker V doubles every
 // ammunition picked up (item type 2: what enemies drop, what boxes and barrels give, what lies in a room), at most a
-// stack's maximum; once an item (the pick-up stays when the case had no room, and a second try does not double again:
-// the last items doubled, kept per room). The other items and the pesetas as the game gives them.
+// stack's maximum; once a pick-up (the pick-up stays when the case had no room, and a second try does not double
+// again: the pick-ups doubled, kept per room by slot, item and number). The other items and the pesetas as the game gives them.
 int re4_berserker_pickup(const void* it, int id, int num)
 {
     if (re4_berserker_level() != 5 || num <= 0) return num;
     ITEM_INFO info;
     itemInfo((ITEM_ID) id, &info);
     if (info.type != 2) return num;
-    static const void* done[64];
+    // A pick-up already doubled is known by its slot, its item and the number it was given: an enemy's drop reuses
+    // a slot of the room's pick-ups, so a new drop in the same slot (its own, undoubled number) is doubled again
+    // (the fork owner's device test, 21.12.2026: the Ganados' handgun ammo came single, the rooms' fixed ammo double)
+    struct Done {
+        const void* it;
+        int id, num;
+    };
+    static Done done[64];
     static int doneN, doneRoom = -1;
     const int room = pG ? (pG->stage_no << 8 | pG->room_no) : -1;
     if (room != doneRoom) {
@@ -316,11 +323,19 @@ int re4_berserker_pickup(const void* it, int id, int num)
         doneRoom = room;
     }
     for (int i = 0; i < doneN; i++) {
-        if (done[i] == it) return num;
+        if (done[i].it == it && done[i].id == id && done[i].num == num) return num;
     }
-    if (doneN < 64) done[doneN++] = it;
     int out = num * 2;
     if (info.maxNum > 0 && out > info.maxNum) out = info.maxNum;
+    int at = -1;
+    for (int i = 0; i < doneN; i++) {
+        if (done[i].it == it) at = i;
+    }
+    if (at < 0 && doneN < 64) at = doneN++;
+    if (at < 0) at = 0;
+    done[at].it = it;
+    done[at].id = id;
+    done[at].num = out;
     re4_log("berserker: ammunition 0x%02x picked up, %d -> %d", id, num, out);
     return out;
 }
