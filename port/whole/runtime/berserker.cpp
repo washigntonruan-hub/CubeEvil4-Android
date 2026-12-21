@@ -306,10 +306,14 @@ int re4_berserker_more_seed(void)
 // again: the pick-ups doubled, kept per room by slot, item and number). The other items and the pesetas as the game gives them.
 int re4_berserker_pickup(const void* it, int id, int num)
 {
-    if (re4_berserker_level() != 5 || num <= 0) return num;
+    if (re4_berserker_level() != 5 || num < 0) return num;
     ITEM_INFO info;
     itemInfo((ITEM_ID) id, &info);
     if (info.type != 2) return num;
+    // an enemy's drop comes with number 0, "the item's own amount" (PutInCase takes info.defNum then; the fork owner's
+    // device test, 21.12.2026: the Ganados' handgun ammo still came with 10): that amount, doubled
+    if (num == 0) num = info.defNum;
+    if (num <= 0) return 0;
     // A pick-up already doubled is known by its slot, its item and the number it was given: an enemy's drop reuses
     // a slot of the room's pick-ups, so a new drop in the same slot (its own, undoubled number) is doubled again
     // (the fork owner's device test, 21.12.2026: the Ganados' handgun ammo came single, the rooms' fixed ammo double)
