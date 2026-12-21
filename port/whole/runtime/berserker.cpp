@@ -349,6 +349,30 @@ int re4_berserker_pickup(const void* it, int id, int num)
 // Patch 0286 (game.cpp gameRoomInit, after EmMgr.arrayAlloc): a measurement for the fork's owner (21.12.2026: may
 // Berserker V give a room twice its enemy works?): the room's works (the room data's CONS_R_NEM), their bytes, and the
 // current heap's free bytes (OSCheckHeap) left after them; one log line a room, nothing changed.
+// Patch 0286 (game.cpp gameRoomInit, before EmMgr.arrayAlloc): the number of enemy works the room gets. Berserker V
+// (the fork owner's wish, 21.12.2026, after the measurement: the village rooms keep about 22 MB of the heap free after
+// their 60..80 works of 0xDE0 bytes) gets twice the room data's number, as the development kit's DBG_APP_USE_DBMEM
+// gave it, so "More enemies" no longer stops at "the room's enemy works full" in the full rooms; only where the
+// current heap keeps 2 MB free after them, and at most 200 works (the list and its numbers stay below 256). Else, and
+// on every other level, the game's number.
+int re4_em_slots_more(int n)
+{
+    if (n <= 0 || re4_berserker_level() != 5) return n;
+    const int heap = MemGetCurrentHeap();
+    const s32 handle = heap >= 0 && heap < MEM_HEAP_NUM ? Heap[heap].handle : -1;
+    if (handle < 0) return n;
+    const long freeBytes = (long) OSCheckHeap(handle);
+    int twice = n * 2 > 200 ? (n > 200 ? n : 200) : n * 2;
+    const long need = (long) twice * (EM_WORK_SIZE + 0x20) + 0x200000;
+    if (freeBytes < need) {
+        re4_log("enemy works: r%03x keeps %d works (twice would leave less than 2 MB of %ld free)", pG ?
+                (pG->stage_no << 8 | pG->room_no) : 0, n, freeBytes);
+        return n;
+    }
+    re4_log("enemy works: r%03x %d -> %d works (Berserker V)", pG ? (pG->stage_no << 8 | pG->room_no) : 0, n, twice);
+    return twice;
+}
+
 void re4_em_slots_note(int n)
 {
     const int heap = MemGetCurrentHeap();

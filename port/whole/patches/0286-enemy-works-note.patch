@@ -1,14 +1,15 @@
-# Port patch, fork mod (21.12.2026, a measurement for the fork's owner: may Berserker V give a room twice its enemy
-# works?): gameRoomInit tells runtime/berserker.cpp the room's number of enemy works after EmMgr.arrayAlloc, which logs
-# it with the current heap's free bytes. Nothing of the game changes; no line moves.
---- a/src/game/game.cpp	2026-12-21 18:05:06.954219828 -0300
-+++ b/src/game/game.cpp	2026-12-21 18:05:06.957909586 -0300
+# Port patch, fork mod (21.12.2026, wish of the fork's owner): gameRoomInit asks runtime/berserker.cpp for the room's
+# number of enemy works before EmMgr.arrayAlloc (Berserker V: twice the room data's number where the heap keeps 2 MB
+# free after them, as the development kit's DBG_APP_USE_DBMEM doubles it; else the game's) and tells it the number
+# allocated, which it logs with the current heap's free bytes. No line moves.
+--- a/src/game/game.cpp	2026-12-21 19:14:52.526078085 -0300
++++ b/src/game/game.cpp	2026-12-21 19:14:52.534846614 -0300
 @@ -349,7 +349,7 @@
      pG->Rno0 = 2;
  }
  
 -// Rno0 == 2: room set-up after the room archive is loaded. Sizes every manager from the room "CNS"
-+extern "C" void re4_em_slots_note(int n); // (port, patch 0286) Rno0 == 2: room set-up after the room archive is loaded. Sizes every manager from the room "CNS"
++extern "C" void re4_em_slots_note(int n); extern "C" int re4_em_slots_more(int n); // (port, patch 0286) Rno0 == 2: room set-up after the room archive is loaded. Sizes every manager from the room "CNS"
  // counts, loads the room data blocks, then fades in and sets Rno0 = 3.
  void gameRoomInit()
  {
@@ -17,7 +18,7 @@
          n *= 2;
      }
 -    EmMgr.arrayAlloc(n);
-+    EmMgr.arrayAlloc(n); re4_em_slots_note(n); /* port (patch 0286): the enemy works and the heap left */
++    n = re4_em_slots_more(n); EmMgr.arrayAlloc(n); re4_em_slots_note(n); /* port (patch 0286): Berserker V twice the enemy works where the heap allows */
      ObjMgr.roomInit();
      n = ConsGetRoomValue(CONS_R_NOBJ) + SmdGetObjNum();
      if (DbgFlagChk(pG, DBG_APP_USE_DBMEM)) {

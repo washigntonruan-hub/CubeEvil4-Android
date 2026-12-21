@@ -22608,3 +22608,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `gameRoomInit`, no line moves) calls `re4_em_slots_note` after `EmMgr.arrayAlloc`; one log line a room ("enemy works:
   rXXX n works (bytes), heap h b bytes free after them; twice the works would fit / would NOT fit"). The game itself
   doubles the works under `DBG_APP_USE_DBMEM` (the development kit's extra memory). Nothing changes yet.
+- 21.12.2026 (the measurement: the village rooms keep about 22 MB of heap 4 free after their 60..80 works): patch 0286
+  now also asks `re4_em_slots_more` before `EmMgr.arrayAlloc`. Berserker V gets twice the room data's works (at most
+  200) where the current heap keeps 2 MB free after them (as `DBG_APP_USE_DBMEM` doubles them), else the game's; a
+  log line either way. The other levels keep the game's number. Not tested yet on the device.
