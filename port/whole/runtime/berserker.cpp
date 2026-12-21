@@ -43,6 +43,8 @@
 #include "espgen.h"
 #include "em.h"
 #include "item.h"
+#include "main_mem.h"
+#include <dolphin/os/OSAlloc.h>
 #include "re4_mem1_map.h"
 
 #include <stdint.h>
@@ -338,6 +340,20 @@ int re4_berserker_pickup(const void* it, int id, int num)
     done[at].num = out;
     re4_log("berserker: ammunition 0x%02x picked up, %d -> %d", id, num, out);
     return out;
+}
+
+// Patch 0286 (game.cpp gameRoomInit, after EmMgr.arrayAlloc): a measurement for the fork's owner (21.12.2026: may
+// Berserker V give a room twice its enemy works?): the room's works (the room data's CONS_R_NEM), their bytes, and the
+// current heap's free bytes (OSCheckHeap) left after them; one log line a room, nothing changed.
+void re4_em_slots_note(int n)
+{
+    const int heap = MemGetCurrentHeap();
+    const s32 handle = heap >= 0 && heap < MEM_HEAP_NUM ? Heap[heap].handle : -1;
+    const long freeBytes = handle >= 0 ? (long) OSCheckHeap(handle) : -1;
+    const long works = (long) n * EM_WORK_SIZE;
+    re4_log("enemy works: r%03x %d works (%ld bytes), heap %d %ld bytes free after them; twice the works %s", pG ?
+            (pG->stage_no << 8 | pG->room_no) : 0, n, works, heap, freeBytes,
+            freeBytes < 0 ? "unknown" : freeBytes > works + 0x40000 ? "would fit (256 KB kept)" : "would NOT fit");
 }
 
 // Patch 0255 (em_sub.cpp LifeDownSet2): the damage an enemy of `id` takes, after the game's rank factor; `hp` its life

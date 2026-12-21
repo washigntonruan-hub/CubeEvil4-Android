@@ -22604,3 +22604,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   8), the panel's INFERNO, the level help (bosses by level, V) in 11 languages.
 - Checked: syntax of the changed runtime files and the patched `sce_at.cpp` without errors, translations ok. Not tested
   yet on the device.
+- 21.12.2026, a measurement before giving Berserker V more enemy works: patch `0286-enemy-works-note.patch` (game.cpp
+  `gameRoomInit`, no line moves) calls `re4_em_slots_note` after `EmMgr.arrayAlloc`; one log line a room ("enemy works:
+  rXXX n works (bytes), heap h b bytes free after them; twice the works would fit / would NOT fit"). The game itself
+  doubles the works under `DBG_APP_USE_DBMEM` (the development kit's extra memory). Nothing changes yet.

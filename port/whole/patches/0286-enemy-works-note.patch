@@ -1,0 +1,23 @@
+# Port patch, fork mod (21.12.2026, a measurement for the fork's owner: may Berserker V give a room twice its enemy
+# works?): gameRoomInit tells runtime/berserker.cpp the room's number of enemy works after EmMgr.arrayAlloc, which logs
+# it with the current heap's free bytes. Nothing of the game changes; no line moves.
+--- a/src/game/game.cpp	2026-12-21 18:05:06.954219828 -0300
++++ b/src/game/game.cpp	2026-12-21 18:05:06.957909586 -0300
+@@ -349,7 +349,7 @@
+     pG->Rno0 = 2;
+ }
+ 
+-// Rno0 == 2: room set-up after the room archive is loaded. Sizes every manager from the room "CNS"
++extern "C" void re4_em_slots_note(int n); // (port, patch 0286) Rno0 == 2: room set-up after the room archive is loaded. Sizes every manager from the room "CNS"
+ // counts, loads the room data blocks, then fades in and sets Rno0 = 3.
+ void gameRoomInit()
+ {
+@@ -396,7 +396,7 @@
+     if (DbgFlagChk(pG, DBG_APP_USE_DBMEM)) {
+         n *= 2;
+     }
+-    EmMgr.arrayAlloc(n);
++    EmMgr.arrayAlloc(n); re4_em_slots_note(n); /* port (patch 0286): the enemy works and the heap left */
+     ObjMgr.roomInit();
+     n = ConsGetRoomValue(CONS_R_NOBJ) + SmdGetObjNum();
+     if (DbgFlagChk(pG, DBG_APP_USE_DBMEM)) {
