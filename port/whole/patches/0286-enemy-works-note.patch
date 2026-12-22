@@ -1,24 +1,62 @@
-# Port patch, fork mod (21.12.2026, wish of the fork's owner): gameRoomInit asks runtime/berserker.cpp for the room's
-# number of enemy works before EmMgr.arrayAlloc (Berserker V: twice the room data's number where the heap keeps 2 MB
-# free after them, as the development kit's DBG_APP_USE_DBMEM doubles it; else the game's) and tells it the number
-# allocated, which it logs with the current heap's free bytes. No line moves.
---- a/src/game/game.cpp	2026-12-21 19:14:52.526078085 -0300
-+++ b/src/game/game.cpp	2026-12-21 19:14:52.534846614 -0300
-@@ -349,7 +349,7 @@
+# Port patch, fork mod (21.12.2026, wish of the fork's owner; 22.12.2026 every pool): gameRoomInit asks
+# runtime/berserker.cpp (re4_room_pool_more) for the room's number of models, parts, enemy works, objects, effects,
+# effect generators and primitive words: grown together by the share of copies the game adds ("More enemies",
+# Berserker), where the heap keeps 3 MB free after them, as the development kit's DBG_APP_USE_DBMEM doubles some of
+# them; else the game's. The number of enemy works allocated is logged with the heap's free bytes. No line moves.
+--- a/src/game/game.cpp
++++ b/src/game/game.cpp
+@@ -368,7 +368,7 @@
      pG->Rno0 = 2;
  }
  
 -// Rno0 == 2: room set-up after the room archive is loaded. Sizes every manager from the room "CNS"
-+extern "C" void re4_em_slots_note(int n); extern "C" int re4_em_slots_more(int n); // (port, patch 0286) Rno0 == 2: room set-up after the room archive is loaded. Sizes every manager from the room "CNS"
++extern "C" void re4_em_slots_note(int n); extern "C" int re4_em_slots_more(int n); extern "C" int re4_room_pool_more(int kind, int n); // (port, patch 0286) Rno0 == 2: room set-up after the room archive is loaded. Sizes every manager from the room "CNS"
  // counts, loads the room data blocks, then fades in and sets Rno0 = 3.
- void gameRoomInit()
- {
-@@ -396,7 +396,7 @@
+ /* PORT (patch 0195): the story's player character of the cheat menu (runtime/cheats.cpp) */
+ extern "C" void re4_story_char_room(void);
+@@ -410,30 +410,30 @@
+     if (DbgFlagChk(pG, DBG_APP_USE_DBMEM)) {
+         n *= 2;
+     }
+-    ModInfoMgr.arrayAlloc(n);
++    n = re4_room_pool_more(0, n); ModInfoMgr.arrayAlloc(n); /* port (patch 0286): grown with the copies */
+     PartsMgr.roomInit();
+     n = ConsGetRoomValue(CONS_R_NPARTS) + SmdGetObjNum();
+     if (DbgFlagChk(pG, DBG_APP_USE_DBMEM)) {
+         n *= 2;
+     }
+-    PartsMgr.arrayAlloc(n);
++    n = re4_room_pool_more(1, n); PartsMgr.arrayAlloc(n); /* port (patch 0286) */
+     EmMgr.roomInit();
+     n = ConsGetRoomValue(CONS_R_NEM);
      if (DbgFlagChk(pG, DBG_APP_USE_DBMEM)) {
          n *= 2;
      }
 -    EmMgr.arrayAlloc(n);
-+    n = re4_em_slots_more(n); EmMgr.arrayAlloc(n); re4_em_slots_note(n); /* port (patch 0286): Berserker V twice the enemy works where the heap allows */
++    n = re4_em_slots_more(n); EmMgr.arrayAlloc(n); re4_em_slots_note(n); /* port (patch 0286): grown with the copies */
      ObjMgr.roomInit();
      n = ConsGetRoomValue(CONS_R_NOBJ) + SmdGetObjNum();
      if (DbgFlagChk(pG, DBG_APP_USE_DBMEM)) {
+         n *= 2;
+     }
+-    ObjMgr.arrayAlloc(n);
++    n = re4_room_pool_more(3, n); ObjMgr.arrayAlloc(n); /* port (patch 0286) */
+     EspRoomInit();
+-    EspArrayAlloc(ConsGetRoomValue(CONS_R_NESP));
++    EspArrayAlloc(re4_room_pool_more(4, ConsGetRoomValue(CONS_R_NESP))); /* port (patch 0286) */
+     RoomTexRoomInit();
+     EspgenRoomInit();
+-    EspgenArrayAlloc(ConsGetRoomValue(CONS_R_NESPGEN));
++    EspgenArrayAlloc(re4_room_pool_more(5, ConsGetRoomValue(CONS_R_NESPGEN))); /* port (patch 0286) */
+     CtrlMgr.roomInit();
+     CtrlMgr.arrayAlloc(ConsGetRoomValue(CONS_R_NCTRL));
+     LightMgr.roomInit((cLit*) CORE_ARC(CORE_LIGHT), (cLit*) GetDataExt(pG->pRoom, "LIT", 0),
+@@ -452,7 +452,7 @@
+     if (SysFlagChk(pG, SYS_DOORDEMO)) {
+         pG->nPrim = 0x8000;
+     } else {
+-        pG->nPrim = ConsGetRoomValue(CONS_R_NPRIM);
++        pG->nPrim = re4_room_pool_more(6, ConsGetRoomValue(CONS_R_NPRIM)); /* port (patch 0286) */
+     }
+     primInit();
+     {

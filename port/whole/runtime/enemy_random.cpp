@@ -112,6 +112,19 @@ int moreNow()
     return s ? s : gTestMore;
 }
 
+}  // namespace
+
+// (fork mod, 22.12.2026) the percent of copies this game adds ("More enemies" 40, Berserker's level 40..200), else 0:
+// runtime/berserker.cpp sizes the room's pools by it (re4_room_pool_more)
+extern "C" int re4_enemy_more_percent(void)
+{
+    if (!moreNow()) return 0;
+    const int b = re4_berserker_more_percent();
+    return b > 0 ? b : 40;
+}
+
+namespace {
+
 u32 mix(u32 x)
 {
     x ^= x >> 16;

@@ -44,6 +44,10 @@
 #include "em.h"
 #include "item.h"
 #include "main_mem.h"
+#include "model.h"
+#include "obj.h"
+#include "cons.h"
+#include "scroll.h"
 #include <dolphin/os/OSAlloc.h>
 #include "re4_mem1_map.h"
 
@@ -355,26 +359,76 @@ int re4_berserker_pickup(const void* it, int id, int num)
 // gave it, so "More enemies" no longer stops at "the room's enemy works full" in the full rooms; only where the
 // current heap keeps 2 MB free after them, and at most 200 works (the list and its numbers stay below 256). Else, and
 // on every other level, the game's number.
+// (fork mod, 22.12.2026, the fork owner's wish: as many copies as the game holds, without the garbled Leon and the
+// crash) gameRoomInit's pools for the room (patch 0286), each grown by the copies' share: the game sizes models, parts,
+// objects, effects and primitives for the room data's enemies, and a copy's model, weapon, effects and drawing need
+// them too (the device tests of 21. and 22.12.2026: SetWeapon / ESP_EFM ModelInit failed, cObjMauser::init failed,
+// GetPrimBuff OVERFLOW, Leon gone, then a SIGSEGV in cObjWep::getMarkerPos). The first pool (kind 0, the models)
+// decides for the whole room: every pool grows, or none (the heap keeps 3 MB free after them).
+extern "C" int re4_enemy_more_percent(void);  // runtime/enemy_random.cpp
+namespace {
+int gPoolNum = 1, gPoolDen = 1;
+long poolBytes(int kind, long n)
+{
+    switch (kind) {
+    case 0: return n * (long) ModInfoMgr.size;
+    case 1: return n * (long) PartsMgr.size;
+    case 2: return n * (long) (EM_WORK_SIZE + 0x20);
+    case 3: return n * (long) ObjMgr.size;
+    case 4: return n * 0x150;
+    case 5: return n * (long) sizeof(cEspgen);
+    default: return n * 2;
+    }
+}
+long roomCount(int kind)
+{
+    const long smd = SmdGetObjNum();
+    switch (kind) {
+    case 0: return ConsGetRoomValue(CONS_R_NMODELINFO) + smd;
+    case 1: return ConsGetRoomValue(CONS_R_NPARTS) + smd;
+    case 2: return ConsGetRoomValue(CONS_R_NEM);
+    case 3: return ConsGetRoomValue(CONS_R_NOBJ) + smd;
+    case 4: return ConsGetRoomValue(CONS_R_NESP);
+    case 5: return ConsGetRoomValue(CONS_R_NESPGEN);
+    default: return ConsGetRoomValue(CONS_R_NPRIM);
+    }
+}
+}  // namespace
+
+// kind 0 models, 1 parts, 2 enemy works, 3 objects, 4 effects, 5 effect generators, 6 primitive words; `n` the game's
+extern "C" int re4_room_pool_more(int kind, int n)
+{
+    const int room = pG ? (pG->stage_no << 8 | pG->room_no) : 0;
+    if (kind == 0) {
+        gPoolNum = gPoolDen = 1;
+        const int percent = re4_enemy_more_percent();
+        if (percent > 0) {
+            const int heap = MemGetCurrentHeap();
+            const s32 handle = heap >= 0 && heap < MEM_HEAP_NUM ? Heap[heap].handle : -1;
+            const long freeBytes = handle >= 0 ? (long) OSCheckHeap(handle) : -1;
+            long need = 0;
+            for (int k = 0; k <= 6; k++) {
+                const long c = k == 0 ? n : roomCount(k);
+                need += poolBytes(k, c * (100 + percent) / 100 + 4) - poolBytes(k, c);
+            }
+            if (freeBytes >= need + 0x300000) {
+                gPoolNum = 100 + percent;
+                gPoolDen = 100;
+            }
+            re4_log("room pools: r%03x copies +%d %%: pools x%d.%02d (%ld more bytes, %ld free)", room, percent,
+                    gPoolNum / gPoolDen, gPoolNum % gPoolDen, gPoolNum > 100 ? need : 0L, freeBytes);
+        }
+    }
+    if (gPoolNum == gPoolDen || n <= 0) return n;
+    const int out = n * gPoolNum / gPoolDen + 4;
+    if (kind != 6) re4_log("room pools: r%03x pool %d: %d -> %d", room, kind, n, out);
+    return out;
+}
+
 int re4_em_slots_more(int n)
 {
-    // Off since the fork owner's device test of 21.12.2026: with twice the works the village (r101) took 11 -> 33
-    // Ganados, and the game's other fixed pools ran out (SetWeapon / ESP_EFM ModelInit failed, cObjMauser::init failed,
-    // GetPrimBuff OVERFLOW, a garbled Leon), until the armed weapon's model had no parts and cObjWep::getMarkerPos read
-    // a null matrix (SIGSEGV). The room data's number of works keeps those pools in step: every level keeps it.
-    if (n > 0) return n;
-    const int heap = MemGetCurrentHeap();
-    const s32 handle = heap >= 0 && heap < MEM_HEAP_NUM ? Heap[heap].handle : -1;
-    if (handle < 0) return n;
-    const long freeBytes = (long) OSCheckHeap(handle);
-    int twice = n * 2 > 200 ? (n > 200 ? n : 200) : n * 2;
-    const long need = (long) twice * (EM_WORK_SIZE + 0x20) + 0x200000;
-    if (freeBytes < need) {
-        re4_log("enemy works: r%03x keeps %d works (twice would leave less than 2 MB of %ld free)", pG ?
-                (pG->stage_no << 8 | pG->room_no) : 0, n, freeBytes);
-        return n;
-    }
-    re4_log("enemy works: r%03x %d -> %d works (Berserker V)", pG ? (pG->stage_no << 8 | pG->room_no) : 0, n, twice);
-    return twice;
+    // 21.12.2026 twice the enemy works alone ran the other pools out (above); since 22.12.2026 they grow with them
+    return re4_room_pool_more(2, n);
 }
 
 void re4_em_slots_note(int n)

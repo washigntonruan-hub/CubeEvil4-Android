@@ -22617,3 +22617,13 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `GetPrimBuff() : OVERFLOW`, Leon drawn garbled) and `cObjWep::getMarkerPos` read the armed weapon's missing parts
   (null matrix, SIGSEGV in `C_MTXMultVec`). `re4_em_slots_more` keeps the room's number again on every level; the
   measurement line stays.
+- 22.12.2026, the fork owner's device test: with the room's works again the castle (Berserker V) still showed Leon gone
+  and the textures garbled, as before the crash: the copies, even in free works, need models, parts, objects, effects
+  and primitives the room data did not plan for. Patch 0286 now goes through `re4_room_pool_more` (runtime/berserker.cpp)
+  for every pool `gameRoomInit` sizes from the room: models (kind 0), parts (1), enemy works (2, `re4_em_slots_more`),
+  objects (3), effects (4), effect generators (5), primitive words (6). The first call decides for the room: where the
+  game adds copies (`re4_enemy_more_percent` in runtime/enemy_random.cpp: "More enemies" 40, Berserker 40..200 %) every
+  pool grows by that share plus 4 (Berserker V: three times), if the current heap keeps 3 MB free after all of them;
+  else none grows. A log line a room ("room pools: ...") and one a pool. The enemy works grow with the rest on every
+  level, so the copies' share is no longer cut by full works (the cap of 30 copies a room stays). Syntax-checked;
+  not tested yet on the device.
