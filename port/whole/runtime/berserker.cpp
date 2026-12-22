@@ -357,7 +357,11 @@ int re4_berserker_pickup(const void* it, int id, int num)
 // on every other level, the game's number.
 int re4_em_slots_more(int n)
 {
-    if (n <= 0 || re4_berserker_level() != 5) return n;
+    // Off since the fork owner's device test of 21.12.2026: with twice the works the village (r101) took 11 -> 33
+    // Ganados, and the game's other fixed pools ran out (SetWeapon / ESP_EFM ModelInit failed, cObjMauser::init failed,
+    // GetPrimBuff OVERFLOW, a garbled Leon), until the armed weapon's model had no parts and cObjWep::getMarkerPos read
+    // a null matrix (SIGSEGV). The room data's number of works keeps those pools in step: every level keeps it.
+    if (n > 0) return n;
     const int heap = MemGetCurrentHeap();
     const s32 handle = heap >= 0 && heap < MEM_HEAP_NUM ? Heap[heap].handle : -1;
     if (handle < 0) return n;

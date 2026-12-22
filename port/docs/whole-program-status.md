@@ -22612,3 +22612,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   now also asks `re4_em_slots_more` before `EmMgr.arrayAlloc`. Berserker V gets twice the room data's works (at most
   200) where the current heap keeps 2 MB free after them (as `DBG_APP_USE_DBMEM` doubles them), else the game's; a
   log line either way. The other levels keep the game's number. Not tested yet on the device.
+- 21.12.2026, the fork owner's crash report: with twice the works r101 took 11 -> 33 Ganados; the game's other fixed
+  pools ran out (`SetWeapon() ModelInit failed`, `ESP_EFM : ModelInit() failed`, `cObjMauser::init() failed`,
+  `GetPrimBuff() : OVERFLOW`, Leon drawn garbled) and `cObjWep::getMarkerPos` read the armed weapon's missing parts
+  (null matrix, SIGSEGV in `C_MTXMultVec`). `re4_em_slots_more` keeps the room's number again on every level; the
+  measurement line stays.
