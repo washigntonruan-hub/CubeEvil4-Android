@@ -93,7 +93,11 @@ jobs:
         working-directory: port/android-decomp
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon :app:assembleCoreDebug
+          # (fork mod) the first person and the kick branches build a test copy that installs next to the normal app
+          COPY=""
+          if [ "${GITHUB_REF_NAME}" = "mod/first-person" ]; then COPY="-Pre4.testCopy=fpv"; fi
+          if [ "${GITHUB_REF_NAME}" = "mod/kick-anytime" ]; then COPY="-Pre4.testCopy=kick"; fi
+          ./gradlew --no-daemon :app:assembleCoreDebug $COPY
           # the APK's own signature (the fixed key's fingerprint starts AB:67:66:2D)
           apk=$(find app/build/outputs/apk -name '*.apk' | head -1)
           signer=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner

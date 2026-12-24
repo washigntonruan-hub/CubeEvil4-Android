@@ -22589,3 +22589,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - App: the switch "Kick anytime" in the cheat menu beside "Neck break (HUNK)" (GAME_PREFS `kickAnytime`), its help;
   texts in the 11 languages (`check_translations.py` ok).
 - Syntax-checked (the patched em10.cpp, the runtime files, the app's Java); not tested yet on the device.
+- 23.12.2026: built as a test copy that installs next to the normal app (as the first person branch's): the workflow
+  passes `-Pre4.testCopy=kick` on `mod/kick-anytime` (app id `com.ast.cubeevil4.kick`, "CubeEvil4 KICK", its own saves
+  and settings); build.gradle and the manifest's `${appLabel}` as on `mod/first-person`.
