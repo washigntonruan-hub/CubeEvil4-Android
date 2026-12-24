@@ -756,7 +756,9 @@ int re4_core_cheat_action(int what)
     // 45, 0x183000 + on: the random start weapon's switch (fork mod, patch 0282), any thread
     if (what == 45 || what == 0x183000 || what == 0x183001) return re4_random_weapon_command(what);
     // 52, 0x185001..5: Berserker's level, the game's and the app's choice for the next new game (fork mod), any thread
-    if (what == 52 || (what >= 0x185001 && what <= 0x185005)) return re4_berserker_level_command(what);
+    // 59, 0x185010..2: Berserker V's ammunition, the game's and the app's choice (fork mod, 24.12.2026)
+    if (what == 52 || what == 59 || (what >= 0x185001 && what <= 0x185005) || (what >= 0x185010 && what <= 0x185012))
+        return re4_berserker_level_command(what);
     // 47, 0x184000 + on: the life left as a number above the health bars (fork mod, runtime/health_bars.cpp), any thread
     if (what == 47 || what == 0x184000 || what == 0x184001) return re4_health_numbers_command(what);
     // 53, 0x186000 + on: the damage numbers (fork mod, runtime/health_bars.cpp), any thread

@@ -645,12 +645,15 @@
     <string name="ingame_report_none">&#x200F;لا توجد جولة بعد: ابدأ لعبة جديدة أو حمّل حفظًا.</string>
     <string name="ingame_report_no_chapter">&#x200F;لم تُنهِ أي فصل في هذه الجولة بعد.</string>
     <string name="ingame_report_legend">&#x200F;★ أفضل مقطع في ذلك الفصل · ✓ فصل بلا ضرر · – غير معروف (فصل من قبل هذا الإصدار)</string>
+    <string name="ingame_berserker_ammo">ذخيرة الجحيم</string>
     <string name="ingame_berserker_level">&#x200F;مستوى Berserker</string>
-    <string name="ingame_berserker_level_help">&#x200F;مستوى Berserker: للعبة جديدة في Berserker. Berserker: أعداء أكثر بنسبة 40 بالمئة في بداية الغرفة، وأقوى بمقدار 1.25. Berserker II: أكثر بنسبة 60 بالمئة، والغانادو 1.5. Berserker III: ضعف الأعداء، والغانادو 2. الزعماء وبقية الأعداء 1.25 في I وII، و1.5 في III، و1.65 في IV، و2 في V؛ وتأتي الموجات كما ترسلها اللعبة. يبقى المستوى في الحفظ (الحفظ الأقدم هو Berserker)؛ لكل مستوى أرقامه القياسية. Berserker IV (كابوس): أعداء أكثر بنسبة 150 بالمئة، والغانادوس أقوى 3 مرات، وثلاثة أسلحة بداية عشوائية بتحسينات عشوائية والحقيبة المتوسطة. Berserker V (الجحيم): مثل IV مع أعداء أكثر بنسبة 200 بالمئة، وزعماء أقوى مرتين، وكل الذخيرة المجموعة مضاعفة.</string>
+    <string name="ingame_berserker_level_help">&#x200F;مستوى Berserker: للعبة جديدة في Berserker. Berserker: أعداء أكثر بنسبة 40 بالمئة في بداية الغرفة، وأقوى بمقدار 1.25. Berserker II: أكثر بنسبة 60 بالمئة، والغانادو 1.5. Berserker III: ضعف الأعداء، والغانادو 2. الزعماء وبقية الأعداء 1.25 في I وII، و1.5 في III، و1.65 في IV، و2 في V؛ وتأتي الموجات كما ترسلها اللعبة. يبقى المستوى في الحفظ (الحفظ الأقدم هو Berserker)؛ لكل مستوى أرقامه القياسية. Berserker IV (كابوس): أعداء أكثر بنسبة 150 بالمئة، والغانادوس أقوى 3 مرات، وثلاثة أسلحة بداية عشوائية بتحسينات عشوائية والحقيبة المتوسطة. Berserker V (الجحيم): مثل IV مع أعداء أكثر بنسبة 200 بالمئة، والغانادوس أقوى 4 مرات، وزعماء أقوى مرتين؛ والذخيرة المجموعة مضاعفة أو مرة ونصف أو كما هي (ذخيرة الجحيم، تُحفظ مع الحفظ، ولكل خيار أرقامه القياسية).</string>
     <string name="ingame_pb_berserker2">&#x200F;Berserker II</string>
     <string name="ingame_pb_berserker3">&#x200F;Berserker III</string>
     <string name="ingame_pb_berserker4">&#x200F;Berserker IV (كابوس)</string>
     <string name="ingame_pb_berserker5">&#x200F;Berserker V (الجحيم)</string>
+    <string name="ingame_pb_berserker5_ammo15">&#x200F;Berserker V (الجحيم) ذخيرة 1.5×</string>
+    <string name="ingame_pb_berserker5_ammo1">&#x200F;Berserker V (الجحيم) ذخيرة 1×</string>
     <string name="ingame_damage_numbers">&#x200F;الضرر بالأرقام</string>
     <string name="ingame_damage_numbers_help">&#x200F;الضرر بالأرقام: يرتفع ضرر كل إصابة لحظة من شريط العدو (الإصابات المتقاربة تُجمع)؛ والضربة الحرجة تظهر ذهبية مع !. يلزم تشغيل أشرطة صحة الأعداء.</string>
     <string name="ingame_records_export">&#x200F;تصدير الأرقام القياسية</string>

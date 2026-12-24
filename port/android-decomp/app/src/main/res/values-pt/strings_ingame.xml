@@ -632,12 +632,15 @@
     <string name="ingame_report_none">Ainda não há run: comece um jogo novo ou carregue um save.</string>
     <string name="ingame_report_no_chapter">Nenhum capítulo terminado nesta run ainda.</string>
     <string name="ingame_report_legend">★ melhor segmento naquele capítulo · ✓ capítulo sem dano · – desconhecido (capítulo de antes desta versão)</string>
+    <string name="ingame_berserker_ammo">Munição do Inferno</string>
     <string name="ingame_berserker_level">Nível do Berserker</string>
-    <string name="ingame_berserker_level_help">Nível do Berserker: vale para um jogo novo no Berserker. Berserker: 40 por cento mais inimigos no começo de cada sala, inimigos 1,25× mais resistentes. Berserker II: 60 por cento mais, Ganados 1,5×. Berserker III: o dobro de inimigos, Ganados 2×. Chefes e os outros inimigos 1,25× no I e no II, 1,5× no III, 1,65× no IV, 2× no V; as ondas vêm como o jogo manda. O nível fica gravado no save (um save de antes é Berserker); cada nível tem os próprios recordes. Berserker IV (Pesadelo): 150 por cento mais inimigos, Ganados 3×, e três armas iniciais sorteadas com melhorias aleatórias e a maleta média. Berserker V (Inferno): como o IV, com 200 por cento mais inimigos, chefes 2× e toda munição pegada em dobro.</string>
+    <string name="ingame_berserker_level_help">Nível do Berserker: vale para um jogo novo no Berserker. Berserker: 40 por cento mais inimigos no começo de cada sala, inimigos 1,25× mais resistentes. Berserker II: 60 por cento mais, Ganados 1,5×. Berserker III: o dobro de inimigos, Ganados 2×. Chefes e os outros inimigos 1,25× no I e no II, 1,5× no III, 1,65× no IV, 2× no V; as ondas vêm como o jogo manda. O nível fica gravado no save (um save de antes é Berserker); cada nível tem os próprios recordes. Berserker IV (Pesadelo): 150 por cento mais inimigos, Ganados 3×, e três armas iniciais sorteadas com melhorias aleatórias e a maleta média. Berserker V (Inferno): como o IV, com 200 por cento mais inimigos, Ganados 4× e chefes 2×; a munição pegada vem em dobro, 1,5× ou normal (Munição do Inferno, gravada no save, cada uma com os próprios recordes).</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_pb_berserker4">Berserker IV (Pesadelo)</string>
     <string name="ingame_pb_berserker5">Berserker V (Inferno)</string>
+    <string name="ingame_pb_berserker5_ammo15">Berserker V (Inferno) munição 1,5×</string>
+    <string name="ingame_pb_berserker5_ammo1">Berserker V (Inferno) munição 1×</string>
     <string name="ingame_damage_numbers">Dano em número</string>
     <string name="ingame_damage_numbers_help">Dano em número: o dano de cada tiro sobe da barra do inimigo por um instante (tiros seguidos se somam); o crítico aparece em dourado com um !. Precisa de \"Barras de vida dos inimigos\" ligada.</string>
     <string name="ingame_records_export">Exportar recordes</string>

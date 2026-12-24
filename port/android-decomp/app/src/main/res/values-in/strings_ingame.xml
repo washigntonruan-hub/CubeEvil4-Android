@@ -624,12 +624,15 @@
     <string name="ingame_report_none">Belum ada lari: mulai permainan baru atau muat save.</string>
     <string name="ingame_report_no_chapter">Belum ada bab yang selesai di lari ini.</string>
     <string name="ingame_report_legend">★ segmen terbaik di bab itu · ✓ bab tanpa kena · – tidak diketahui (bab dari sebelum versi ini)</string>
+    <string name="ingame_berserker_ammo">Amunisi Neraka</string>
     <string name="ingame_berserker_level">Tingkat Berserker</string>
-    <string name="ingame_berserker_level_help">Tingkat Berserker: berlaku untuk permainan baru di Berserker. Berserker: 40 persen musuh lebih banyak di awal ruangan, musuh 1,25 kali lebih kuat. Berserker II: 60 persen lebih, Ganado 1,5 kali. Berserker III: musuh dua kali lipat, Ganado 2 kali. Bos dan musuh lain 1,25× di I dan II, 1,5× di III, 1,65× di IV, 2× di V; gelombang datang seperti yang dikirim permainan. Tingkatnya tersimpan di save (save lama adalah Berserker); setiap tingkat punya rekornya sendiri. Berserker IV (Mimpi Buruk): musuh 150 persen lebih banyak, Ganado 3×, dan tiga senjata awal acak dengan peningkatan acak dan koper sedang. Berserker V (Neraka): seperti IV dengan musuh 200 persen lebih banyak, bos 2×, dan semua amunisi yang diambil jadi dua kali lipat.</string>
+    <string name="ingame_berserker_level_help">Tingkat Berserker: berlaku untuk permainan baru di Berserker. Berserker: 40 persen musuh lebih banyak di awal ruangan, musuh 1,25 kali lebih kuat. Berserker II: 60 persen lebih, Ganado 1,5 kali. Berserker III: musuh dua kali lipat, Ganado 2 kali. Bos dan musuh lain 1,25× di I dan II, 1,5× di III, 1,65× di IV, 2× di V; gelombang datang seperti yang dikirim permainan. Tingkatnya tersimpan di save (save lama adalah Berserker); setiap tingkat punya rekornya sendiri. Berserker IV (Mimpi Buruk): musuh 150 persen lebih banyak, Ganado 3×, dan tiga senjata awal acak dengan peningkatan acak dan koper sedang. Berserker V (Neraka): seperti IV dengan musuh 200 persen lebih banyak, Ganado 4×, dan bos 2×; amunisi yang diambil dua kali lipat, 1,5× atau apa adanya (amunisi Neraka, tersimpan di save, masing-masing punya rekornya sendiri).</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_pb_berserker4">Berserker IV (Mimpi Buruk)</string>
     <string name="ingame_pb_berserker5">Berserker V (Neraka)</string>
+    <string name="ingame_pb_berserker5_ammo15">Berserker V (Neraka) amunisi 1,5×</string>
+    <string name="ingame_pb_berserker5_ammo1">Berserker V (Neraka) amunisi 1×</string>
     <string name="ingame_damage_numbers">Kerusakan dalam angka</string>
     <string name="ingame_damage_numbers_help">Kerusakan dalam angka: kerusakan setiap tembakan naik sesaat dari bar musuh (tembakan beruntun dijumlah); tembakan kritis tampil emas dengan !. Perlu bar darah musuh menyala.</string>
     <string name="ingame_records_export">Ekspor rekor</string>

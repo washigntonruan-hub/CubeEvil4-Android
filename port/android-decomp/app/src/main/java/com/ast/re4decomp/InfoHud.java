@@ -88,7 +88,21 @@ final class InfoHud {
   /** (fork mod) the personal bests' commands (runtime/speedrun.cpp): PB_BASE + difficulty << 6 + split << 1 + 0 the
    *  best total, + 1 the best segment (tenths, -1 none); PB_CLEAR + difficulty clears it (PB_DIFFICULTIES: all). A
    *  split's field 3: its delta << 3 | flags (bit 0 a best to compare with, 1 a new best segment, 2 a new best total). */
-  static final int PB_BASE = 0x30000, PB_CLEAR = 0x30200, PB_DIFFICULTIES = 8, PB_SPLITS = 20;  // (fork mod) 4..7: Berserker II, III, IV, V
+  static final int PB_BASE = 0x30000, PB_CLEAR = 0x30200, PB_DIFFICULTIES = 10, PB_SPLITS = 20;  // (fork mod) 4..7: Berserker II, III, IV, V; 8, 9: V with 1.5x and 1x ammo
+
+  /** (fork mod, 24.12.2026) a personal best's command: difficulties 0..7 at PB_BASE + d << 6, 8 and 9 (Berserker V
+   *  with 1.5x and 1x ammunition) at 0x30400 / the LRT's 0x30500 + (d - 8) << 6; + split << 1 + 0 total, 1 segment. */
+  static int pbCommand(boolean lrt, int d, int split, int segment) {
+    final int base = d < 8 ? PB_BASE + (lrt ? PB_LRT : 0) + (d << 6) : (lrt ? 0x30500 : 0x30400) + ((d - 8) << 6);
+    return base + (split << 1) + segment;
+  }
+
+  /** (fork mod, 24.12.2026) a room best's command: difficulties 0..7 at PB_ROOM + d << 16, 8 and 9 at 0x1C0000 + the
+   *  LRT << 17 + (d - 8) << 16; + index << 2 + field. */
+  static int roomCommand(boolean lrt, int d, int index) {
+    final int base = d < 8 ? PB_ROOM + (lrt ? PB_ROOM_LRT : 0) + (d << 16) : 0x1C0000 + (lrt ? 1 << 17 : 0) + ((d - 8) << 16);
+    return base + (index << 2);
+  }
   /** (fork mod) the deltas' colours: ahead green, behind red, a new best segment gold (LiveSplit's). */
   static final int AHEAD = 0xff5ad75a, BEHIND = 0xffff5a5a, GOLD_SEGMENT = 0xffffc94a;
 

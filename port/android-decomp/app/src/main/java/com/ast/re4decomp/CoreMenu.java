@@ -210,6 +210,8 @@ final class CoreMenu extends Dialog {
     default void healthNumbersChanged(boolean on) {}
     /** (fork mod) Berserker's level for the next new game (CoreActivity.BERSERKER_LEVEL). */
     default void berserkerLevelChanged(int level) {}
+    /** (fork mod, 24.12.2026) Berserker V's ammunition for the next new game: 0 2x, 1 1.5x, 2 1x. */
+    default void berserkerAmmoChanged(int ammo) {}
     default void damageCounterChanged(boolean on) {}
     /** (fork mod) the random start weapon (CoreActivity.RANDOM_WEAPON). */
     default void randomWeaponChanged(boolean on) {}
@@ -1353,7 +1355,8 @@ final class CoreMenu extends Dialog {
   /** (fork mod) the personal bests' difficulties in the core's order (runtime/speedrun.cpp difficulty()). */
   static final int[] PB_DIFFICULTY_NAMES = {R.string.ingame_pb_easy, R.string.ingame_pb_normal, R.string.ingame_pb_pro,
       R.string.ingame_pb_berserker, R.string.ingame_pb_berserker2, R.string.ingame_pb_berserker3,
-      R.string.ingame_pb_berserker4, R.string.ingame_pb_berserker5};
+      R.string.ingame_pb_berserker4, R.string.ingame_pb_berserker5, R.string.ingame_pb_berserker5_ammo15,
+      R.string.ingame_pb_berserker5_ammo1};
 
   /**
    * (fork mod, wish of the fork's owner, 13.12.2026: personal bests "like LiveSplit") The page of the speedrun mode's
@@ -1383,8 +1386,8 @@ final class CoreMenu extends Dialog {
       heading(PB_DIFFICULTY_NAMES[d]);
       final StringBuilder lines = new StringBuilder();
       for (int i = 0; i < InfoHud.PB_SPLITS; i++) {
-        final int total = CoreBridge.cheatAction(pbBase + (d << 6) + (i << 1));
-        final int segment = CoreBridge.cheatAction(pbBase + (d << 6) + (i << 1) + 1);
+        final int total = CoreBridge.cheatAction(InfoHud.pbCommand(byLrt, d, i, 0));
+        final int segment = CoreBridge.cheatAction(InfoHud.pbCommand(byLrt, d, i, 1));
         if (total < 0 && segment < 0) continue;
         if (lines.length() > 0) lines.append('\n');
         lines.append(String.format(Locale.ROOT, "%-6s %s   %s", InfoHud.pbSplitName(i),
@@ -1409,7 +1412,7 @@ final class CoreMenu extends Dialog {
       if (rooms > 0) {
         final StringBuilder roomLines = new StringBuilder();
         for (int i = 0; i < rooms; i++) {
-          final int base = roomBase + (d << 16) + (i << 2), code = CoreBridge.cheatAction(base);
+          final int base = InfoHud.roomCommand(byLrt, d, i), code = CoreBridge.cheatAction(base);
           if (code < 0) break;
           final int total = CoreBridge.cheatAction(base + 1), inRoom = CoreBridge.cheatAction(base + 2);
           if (roomLines.length() > 0) roomLines.append('\n');
@@ -3232,6 +3235,10 @@ final class CoreMenu extends Dialog {
             s(R.string.ingame_pb_berserker5)},
         Math.max(0, Math.min(4, game.getInt(CoreActivity.BERSERKER_LEVEL, 1) - 1)), 1,
         i -> host.berserkerLevelChanged(i + 1));
+    // (fork mod, 24.12.2026) Berserker V's ammunition for the next new Inferno game (CoreActivity.BERSERKER_AMMO)
+    selector(bskRow, R.string.ingame_berserker_ammo, new String[] {"2×", "1.5×", "1×"},
+        Math.max(0, Math.min(2, game.getInt(CoreActivity.BERSERKER_AMMO, 0))), 1,
+        i -> host.berserkerAmmoChanged(i));
     LinearLayout advanced = labelledOptions(R.string.ingame_side_advanced);
     MenuLayout.Buttons world = cheatRow(advanced);
     toggle(world, R.string.ingame_health_bars, game.getBoolean(CoreActivity.HEALTH_BARS, false),

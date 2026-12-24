@@ -74,14 +74,19 @@ const u8 kMagic = 0xB5;
 // Professional. The app's choice for the next new game: cheat command 0x185000 + level (1..3), 52 reads the game's.
 // (fork mod, 19.12.2026, wish of the fork's owner: a level above III, "Nightmare") 0xB8 Berserker IV.
 // (fork mod, 21.12.2026, wish of the fork's owner: a fifth level, "Inferno") 0xB9 Berserker V.
-const u8 kMagicTop = 0xB9;
+// (fork mod, 24.12.2026, wish of the fork's owner after his Inferno run: "4x and 1x, 1.5x, 2x") Berserker V's
+// ammunition in the marker too: 0xB9 twice (as every Inferno save before), 0xBA one and a half times, 0xBB as given.
+// The app's choice for the next new game: cheat command 0x185010 + 0 (2x), 1 (1.5x), 2 (1x); 59 reads the game's.
+const u8 kMagicTop = 0xBB;
 int gWantLevel = 1;
+int gWantAmmo = 0;  // 0 twice, 1 one and a half times, 2 as given (Berserker V's ammunition, the next new game's)
 // the levels: more enemies in percent of a room's Ganados at its start; the damage an ordinary Ganado takes, as
 // numerator / denominator (1.25x, 1.5x, 2x the hits of Professional); bosses and the others stay at Berserker's 0.8
 // (IV: 150 percent more, Ganados 3x; and three random start weapons, random_weapon.cpp)
 // (V: 200 percent more, Ganados 3x as IV, every ammunition picked up doubled, re4_berserker_pickup)
 const int kMorePercent[6] = {0, 40, 60, 100, 150, 200};
-const int kDamageNum[6] = {1, 4, 2, 1, 1, 1}, kDamageDen[6] = {1, 5, 3, 2, 3, 3};
+// (24.12.2026, the fork owner's wish after his Inferno run: V's Ganados 4x, away from IV's 3x)
+const int kDamageNum[6] = {1, 4, 2, 1, 1, 1}, kDamageDen[6] = {1, 5, 3, 2, 3, 4};
 // (fork mod, 21.12.2026, wish of the fork's owner) the bosses and the other enemies (not the ordinary Ganados, not the
 // animals) by the level: 1.25x on I and II as before, 1.5x on III, 1.65x on IV, 2x on V
 const int kBossNum[6] = {1, 4, 4, 2, 20, 1}, kBossDen[6] = {1, 5, 5, 3, 33, 2};
@@ -266,7 +271,16 @@ int re4_berserker_on(void)
 // (fork mod) the level of the Berserker game playing: 1..4, 0 none
 int re4_berserker_level(void)
 {
-    return re4_berserker_on() ? pG->pad_8355[0] - kMagic + 1 : 0;
+    if (!re4_berserker_on()) return 0;
+    const int level = pG->pad_8355[0] - kMagic + 1;
+    return level > 5 ? 5 : level;
+}
+
+// (fork mod, 24.12.2026) Berserker V's ammunition: 0 twice, 1 one and a half times, 2 as given; -1 not Berserker V
+int re4_berserker_ammo(void)
+{
+    if (re4_berserker_level() != 5) return -1;
+    return pG->pad_8355[0] - (kMagic + 4);
 }
 
 // (fork mod, 19.12.2026) the level a game starting now has: the game's when Berserker plays, else on a new game
@@ -295,6 +309,13 @@ int re4_berserker_level_command(int what)
         gWantLevel = what - 0x185000;
         return 1;
     }
+    if (what >= 0x185010 && what <= 0x185012) {
+        if (gWantAmmo != what - 0x185010) re4_log("berserker: Inferno's ammunition %s for the next new game",
+                                                   what == 0x185010 ? "2x" : what == 0x185011 ? "1.5x" : "1x");
+        gWantAmmo = what - 0x185010;
+        return 1;
+    }
+    if (what == 59) return re4_berserker_ammo();
     return what == 52 ? re4_berserker_level() : -1;
 }
 
@@ -310,7 +331,8 @@ int re4_berserker_more_seed(void)
 // again: the pick-ups doubled, kept per room by slot, item and number). The other items and the pesetas as the game gives them.
 int re4_berserker_pickup(const void* it, int id, int num)
 {
-    if (re4_berserker_level() != 5 || num < 0) return num;
+    // (24.12.2026) Berserker V with the ammunition "1x" (re4_berserker_ammo 2): as the game gives it
+    if (re4_berserker_level() != 5 || num < 0 || re4_berserker_ammo() == 2) return num;
     ITEM_INFO info;
     itemInfo((ITEM_ID) id, &info);
     if (info.type != 2) return num;
@@ -335,7 +357,7 @@ int re4_berserker_pickup(const void* it, int id, int num)
     for (int i = 0; i < doneN; i++) {
         if (done[i].it == it && done[i].id == id && done[i].num == num) return num;
     }
-    int out = num * 2;
+    int out = re4_berserker_ammo() == 1 ? (num * 3 + 1) / 2 : num * 2;  // 1.5x rounded up, else 2x
     if (info.maxNum > 0 && out > info.maxNum) out = info.maxNum;
     int at = -1;
     for (int i = 0; i < doneN; i++) {
@@ -614,6 +636,7 @@ void re4_berserker_game_init()
                 seed ^= seed >> 16;
             }
             pG->pad_8355[0] = (u8) (kMagic + (gWantLevel < 1 ? 0 : gWantLevel > 5 ? 4 : gWantLevel - 1));
+            if (gWantLevel >= 5) pG->pad_8355[0] = (u8) (kMagic + 4 + (gWantAmmo < 0 || gWantAmmo > 2 ? 0 : gWantAmmo));
             pG->pad_8355[1] = (u8) (seed >> 8);
             pG->pad_8355[2] = (u8) seed;
         } else {

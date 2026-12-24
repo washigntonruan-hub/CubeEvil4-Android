@@ -634,12 +634,15 @@
     <string name="ingame_report_none">Забега пока нет: начните новую игру или загрузите сохранение.</string>
     <string name="ingame_report_no_chapter">В этом забеге ещё нет пройденных глав.</string>
     <string name="ingame_report_legend">★ лучший отрезок в этой главе · ✓ глава без урона · – неизвестно (глава до этой версии)</string>
+    <string name="ingame_berserker_ammo">Патроны Ада</string>
     <string name="ingame_berserker_level">Уровень Berserker</string>
-    <string name="ingame_berserker_level_help">Уровень Berserker: для новой игры в Berserker. Berserker: на 40 процентов больше врагов в начале комнаты, враги в 1,25 раза крепче. Berserker II: на 60 процентов больше, Ганадо в 1,5 раза. Berserker III: вдвое больше врагов, Ганадо в 2 раза. Боссы и прочие враги 1,25× на I и II, 1,5× на III, 1,65× на IV, 2× на V; волны идут, как задумала игра. Уровень хранится в сохранении (старое сохранение — Berserker); у каждого уровня свои рекорды. Berserker IV (Кошмар): на 150 процентов больше врагов, Ганадо 3×, и три случайных стартовых оружия со случайными улучшениями и средний кейс. Berserker V (Ад): как IV, но на 200 процентов больше врагов, боссы 2× и вдвое больше подобранных патронов.</string>
+    <string name="ingame_berserker_level_help">Уровень Berserker: для новой игры в Berserker. Berserker: на 40 процентов больше врагов в начале комнаты, враги в 1,25 раза крепче. Berserker II: на 60 процентов больше, Ганадо в 1,5 раза. Berserker III: вдвое больше врагов, Ганадо в 2 раза. Боссы и прочие враги 1,25× на I и II, 1,5× на III, 1,65× на IV, 2× на V; волны идут, как задумала игра. Уровень хранится в сохранении (старое сохранение — Berserker); у каждого уровня свои рекорды. Berserker IV (Кошмар): на 150 процентов больше врагов, Ганадо 3×, и три случайных стартовых оружия со случайными улучшениями и средний кейс. Berserker V (Ад): как IV, но на 200 процентов больше врагов, Ганадо 4× и боссы 2×; подобранные патроны вдвое, в полтора раза или как есть (патроны Ада, в сохранении, у каждого варианта свои рекорды).</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_pb_berserker4">Berserker IV (Кошмар)</string>
     <string name="ingame_pb_berserker5">Berserker V (Ад)</string>
+    <string name="ingame_pb_berserker5_ammo15">Berserker V (Ад) патроны 1,5×</string>
+    <string name="ingame_pb_berserker5_ammo1">Berserker V (Ад) патроны 1×</string>
     <string name="ingame_damage_numbers">Урон числом</string>
     <string name="ingame_damage_numbers_help">Урон числом: урон каждого попадания на миг поднимается над полоской врага (близкие попадания складываются); критическое попадание — золотым с !. Нужны включённые полоски здоровья врагов.</string>
     <string name="ingame_records_export">Экспорт рекордов</string>
