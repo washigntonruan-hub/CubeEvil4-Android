@@ -208,6 +208,8 @@ final class CoreMenu extends Dialog {
     default void deathCounterChanged(boolean on) {}
     /** (fork mod) the numbers above the health bars (CoreActivity.HEALTH_NUMBERS), the hits counter (DAMAGE_COUNTER). */
     default void healthNumbersChanged(boolean on) {}
+    /** (fork mod, patch 0287) the cheat "Kick anytime" (CoreActivity.KICK_ANYTIME). */
+    default void kickAnytimeChanged(boolean on) {}
     /** (fork mod) Berserker's level for the next new game (CoreActivity.BERSERKER_LEVEL). */
     default void berserkerLevelChanged(int level) {}
     /** (fork mod, 24.12.2026) Berserker V's ammunition for the next new game: 0 2x, 1 1.5x, 2 1x. */
@@ -3261,6 +3263,9 @@ final class CoreMenu extends Dialog {
     // staggered Ganado as HUNK does in The Mercenaries; off by default
     toggle(blood, R.string.ingame_cheat_neck_break, game.getBoolean(CoreActivity.NECK_BREAK, false),
         on -> host.neckBreakChanged(on));
+    // (fork mod, patch 0287) "Kick anytime" beside them: Leon's kick and suplex without the stagger
+    toggle(blood, R.string.ingame_cheat_kick_anytime, game.getBoolean(CoreActivity.KICK_ANYTIME, false),
+        on -> host.kickAnytimeChanged(on));
     // the difficulty counter (fork mod) in a row of its own under them: the rank and the chapter's kills on the screen
     MenuLayout.Buttons counter = cheatRow(advanced);
     toggle(counter, R.string.ingame_da_counter, game.getBoolean(CoreActivity.DA_COUNTER, false),
@@ -3351,6 +3356,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_more_enemies_help);
     help(R.string.ingame_cheat_bloody_help);
     help(R.string.ingame_cheat_neck_break_help);
+    help(R.string.ingame_cheat_kick_anytime_help);
     help(R.string.ingame_da_counter_help);
     // (fork mod) the rank graph's page
     MenuLayout.Buttons graph = new MenuLayout.Buttons(getContext(), 1);

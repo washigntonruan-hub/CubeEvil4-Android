@@ -22629,3 +22629,43 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   fork owner's device (22.12.2026): the village 36/36 Ganados at the start, the castle's red carpet hall 33 enemies
   (where Leon had gone and the textures garbled before): Leon and the textures fine, 30 fps, no crash, the run went on
   through chapter 5.
+
+### Fork mod (23.12.2026): "Kick anytime", Leon's melee without the stagger (`mod/kick-anytime`)
+
+- Wish of the fork's owner (as a PC mod does): Leon kicks or suplexes a Ganado whenever he wants, without stunning it
+  first; only Leon's own moves (the game's animations), no new move.
+- Patch `0287-kick-anytime.patch` (em10/em10.cpp `cEm10::move`, no line moves): with the cheat on
+  (`runtime/kick_anytime.cpp`, `re4_kick_anytime`) a Ganado in its normal routine (R0 1, alive) offers the game's own
+  melee prompt every frame, as the stagger routines do: facing the player `em10ActEvtSetKick` (the kick), from the
+  side or behind `em10ActEvtSetFS` (the suplex, where the game gives it: `Ganado` set) or the kneeling kick (the
+  village Ganados, `Be_flg` 0x40000000 for the call). The prompt's own checks stay (distance, the player's facing,
+  the armoured and special types 2, 10, 13, 0x16, the line); not on a ladder or fence (`Be_flg` 0x230000), with the
+  truck or drill, with the chainsaw (`Wep_type` 4), while Leon is out of his normal routine (`r_no_0` != 0) or caught.
+  The kick, its damage and the Ganado's reaction are the game's.
+- Cheat command 58 asks it, 0x18A000 + on sets it (core_api.cpp). `runtime/speedrun.cpp` marks a run it is on in as
+  modified (no records, as a changed speed); the app's panel shows "KICKS".
+- App: the switch "Kick anytime" in the cheat menu beside "Neck break (HUNK)" (GAME_PREFS `kickAnytime`), its help;
+  texts in the 11 languages (`check_translations.py` ok).
+- Syntax-checked (the patched em10.cpp, the runtime files, the app's Java); not tested yet on the device.
+- 23.12.2026: built as a test copy that installs next to the normal app (as the first person branch's): the workflow
+  passes `-Pre4.testCopy=kick` on `mod/kick-anytime` (app id `com.ast.cubeevil4.kick`, "CubeEvil4 KICK", its own saves
+  and settings); build.gradle and the manifest's `${appLabel}` as on `mod/first-person`.
+
+### Fork mod (24.12.2026): Berserker V with Ganados 4x and the Inferno's ammunition 2x / 1.5x / 1x (`mod/nightmare`)
+
+- Wish of the fork's owner after his first Inferno run (10:09 IGT, 1274 kills, one death; easy for his style): V's
+  ordinary Ganados take a quarter of the damage (`kDamageDen[5]` 4, IV keeps 3x), bosses stay 2x.
+- The Inferno's ammunition, chosen for a new game and kept with the save in the marker: 0xB9 twice (as every Inferno
+  save before), 0xBA one and a half times (rounded up), 0xBB as the game gives it (`re4_berserker_ammo` 0, 1, 2;
+  `re4_berserker_level` takes 0xB9..0xBB as level 5; `re4_berserker_pickup`). Cheat command 0x185010 + choice sets
+  the next new game's, 59 reads the game's (core_api.cpp).
+- Records (runtime/speedrun.cpp): ten difficulties, 7 Inferno 2x, 8 Inferno 1.5x, 9 Inferno 1x. The room keys keep the
+  difficulty in 4 bits (the LRT at bit 28, the files' text unchanged); difficulties 8 and 9 have their own commands
+  past 0x30200's: the bests 0x30400 / the LRT's 0x30500 + (d - 8) << 6 + split << 1, the room bests 0x1C0000 +
+  LRT << 17 + (d - 8) << 16 + index << 2. The sum of best read the difficulty with & 3 (Berserker II..V's sums were
+  Easy's..Professional's): now & 15.
+- App: the selector "Inferno ammo" (2x, 1.5x, 1x) beside "Berserker level" (GAME_PREFS `berserkerAmmo`, sent with the
+  level), the panel's mark "INFERNO 1.5×" / "INFERNO 1×", the records page's two Inferno tables (`InfoHud.pbCommand`,
+  `roomCommand`), the level help; texts in the 11 languages.
+- Merged `mod/kick-anytime` (the cheat "Kick anytime", patch 0287) in, as the owner wished: one APK with all of it.
+- Syntax-checked (the runtime files, the app's Java); not tested yet on the device.

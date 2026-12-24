@@ -1,0 +1,28 @@
+# Port patch, fork mod (23.12.2026, wish of the fork's owner: Leon's melee whenever he wants, as a PC mod does):
+# with the cheat "Kick anytime" on (runtime/kick_anytime.cpp, re4_kick_anytime) cEm10::move offers the game's own
+# melee prompt every frame on a Ganado in its normal routine (R0 1), as the stagger routines do: facing the
+# player the kick (em10ActEvtSetKick), from the side or behind the suplex (em10ActEvtSetFS, the Ganados the game
+# gives it to) or the kneeling kick (the village Ganados). The prompt keeps the game's own checks (distance, the
+# player's facing, the armoured and special types, the line); not on a ladder or fence, with the truck or drill,
+# with the chainsaw (Wep_type 4), while Leon is not in his normal routine or is caught. The kick and its damage are
+# the game's. Not a bug of the prototype: a port feature (a cheat, no records). No line moves.
+--- a/src/em10/em10.cpp
++++ b/src/em10/em10.cpp
+@@ -2438,7 +2438,7 @@
+ }
+ 
+ // Per-frame Ganado update: the damage and route checks, the work timers and the R0 routine table,
+-// then the model post processing, collision, SEs, the lit dynamite countdown and the hit boxes.
++extern "C" int re4_kick_anytime(void); // (port, patch 0287) then the model post processing, collision, SEs, the lit dynamite countdown and the hit boxes.
+ void cEm10::move()
+ {
+     FREE_EM10* w = EM10_WK(this);
+@@ -2458,7 +2458,7 @@
+     if ((w->Be_flg & 0x80) && w->pCore == 0 && w->pParasite == 0) {
+         hitInfo.flag &= ~1;
+     }
+-    em10RouteCk(this);
++    em10RouteCk(this); if (re4_kick_anytime() && r_no_0 == 1 && hp > 0 && !(w->Be_flg & 0x230000) && !w->pTruck && !w->pDrill && w->Wep_type != 4 && pPL->r_no_0 == 0 && !StaFlagChk(pG, STA_PL_CATCHED)) { if (fabsf(Muku(&pos, &pPL->pos, ang.y, 3.1415927f)) < 1.0471976f) { em10ActEvtSetKick(this); } else if (w->Ganado) { em10ActEvtSetFS(this); } else { w->Be_flg |= 0x40000000; em10ActEvtSetKick(this); w->Be_flg &= ~0x40000000; } } /* port (patch 0287, fork mod): Leon's kick / suplex without the stagger */
+     {
+         u32 lost = w->Be_flg & 0x800000;
+         w->Be_flg &= ~0x04000004;
