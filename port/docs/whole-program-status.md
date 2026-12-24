@@ -22625,5 +22625,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   game adds copies (`re4_enemy_more_percent` in runtime/enemy_random.cpp: "More enemies" 40, Berserker 40..200 %) every
   pool grows by that share plus 4 (Berserker V: three times), if the current heap keeps 3 MB free after all of them;
   else none grows. A log line a room ("room pools: ...") and one a pool. The enemy works grow with the rest on every
-  level, so the copies' share is no longer cut by full works (the cap of 30 copies a room stays). Syntax-checked;
-  not tested yet on the device.
+  level, so the copies' share is no longer cut by full works (the cap of 30 copies a room stays). Tested on the
+  fork owner's device (22.12.2026): the village 36/36 Ganados at the start, the castle's red carpet hall 33 enemies
+  (where Leon had gone and the textures garbled before): Leon and the textures fine, 30 fps, no crash, the run went on
+  through chapter 5.
