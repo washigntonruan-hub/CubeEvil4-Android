@@ -582,6 +582,8 @@
     <string name="ingame_health_bars_help">Barres de vie des ennemis : une petite barre au-dessus de chaque ennemi montre sa santé (verte, jaune sous un quart, rouge sous un dixième) ; pas dans les cinématiques ni les menus.</string>
     <string name="ingame_more_enemies">Plus d’ennemis</string>
     <string name="ingame_more_enemies_help">Plus d’ennemis : environ 40 pour cent de Ganados ordinaires en plus dans une salle, à des endroits aléatoires, quelle que soit la difficulté ; dès la salle suivante. Les boss, les ennemis spéciaux et les vagues restent inchangés ; seulement dans l’histoire. La difficulté Berserker les a toujours.</string>
+    <string name="ingame_cheat_kick_anytime">Coup de pied à volonté</string>
+    <string name="ingame_cheat_kick_anytime_help">Coup de pied à volonté : Leon peut frapper ou faire un suplex à un Ganado sans l\'étourdir avant. De face, le bouton d\'action donne un coup de pied ; de côté ou de dos, un suplex (là où le jeu le permet) ou un coup de genou. Les boss, les Ganados en armure et ceux à la tronçonneuse ne changent pas. C\'est une triche : le panneau affiche KICKS et la partie n\'enregistre aucun record.</string>
     <string name="ingame_cheat_bloody">Mode sanglant</string>
     <string name="ingame_cheat_bloody_help">Mode sanglant\u00A0: les flaques de sang des impacts et des ennemis tombés restent au sol jusqu’à ce que vous quittiez la salle, au lieu de s’effacer après quelques secondes. Jusqu’à 160 flaques à la fois (moins avec les effets réduits du mode Potato)\u00A0; les plus anciennes partent en premier, pour que les autres effets ne manquent jamais de place.</string>
     <string name="ingame_cheat_neck_break">Brise-nuque (HUNK)</string>

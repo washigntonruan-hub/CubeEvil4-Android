@@ -81,6 +81,8 @@ const char* re4_data_dir(void);
 int re4_instant_clock_paused(void);  // runtime/instant_game.cpp: the app's menu folded the game's clock
 }
 
+extern "C" int re4_kick_anytime(void);  // runtime/kick_anytime.cpp (fork mod)
+
 namespace {
 
 constexpr int kMaxSplits = 24;     // 19 chapters and the end, with room
@@ -814,6 +816,7 @@ void re4_speedrun_tick(void)
     gLoadMs += load;
     gWasLoading = loading;
     if (gSpeedPercent.load(std::memory_order_relaxed) != 100) gModified = true;
+    if (re4_kick_anytime()) gModified = true;  // (fork mod) the cheat "Kick anytime": no records either
 }
 
 // runtime/random_weapon.cpp: the new game now being set up got a random start weapon (its event 11 comes next)

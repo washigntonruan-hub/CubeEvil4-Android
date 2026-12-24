@@ -316,6 +316,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   }
   /** The cheat "Neck break (HUNK)" (1.2.2, GAME_PREFS; CoreBridge.setNeckBreak, patch 0271): off by default. */
   static final String NECK_BREAK = "neckBreak";
+  /** (fork mod, patch 0287) the cheat "Kick anytime": Leon's melee without the stagger. */
+  static final String KICK_ANYTIME = "kickAnytime";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
   static final String DA_COUNTER = "daCounter";
   /** (fork mod) the enemy counter (GAME_PREFS; updateDaCounter, runtime/health_bars.cpp): off by default. */
@@ -496,6 +498,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DAMAGE_NUMBERS, false);
     CoreBridge.cheatAction(0x186000 + (on ? 1 : 0));
     if (on) Log.i(TAG, "damage numbers on");
+  }
+
+  /** (fork mod, patch 0287) "Kick anytime" (GAME_PREFS KICK_ANYTIME) to the core: cheat command 0x18A000 + on. */
+  private void sendKickAnytime() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(KICK_ANYTIME, false);
+    CoreBridge.cheatAction(0x18A000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "cheats: kick anytime on");
   }
 
   /** (fork mod) the numbers above the health bars (GAME_PREFS HEALTH_NUMBERS) to the core: cheat command 0x184000 + on. */
@@ -963,6 +972,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendPlayerSpeed();  // (fork mod) the character's speed
       sendRandomWeapon();  // (fork mod) the random start weapon's switch
       sendHealthNumbers();  // (fork mod) the numbers above the health bars
+      sendKickAnytime();  // (fork mod) "Kick anytime"
       sendDamageNumbers();  // (fork mod) the damage numbers
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
@@ -1469,6 +1479,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       else if ((runFlags & 64) != 0 && (runFlags & 32) == 0) mark.append("NO RECORDS");
       // (fork mod) a run that began with a random start weapon: its own mark, no records either
       if ((runFlags & 128) != 0) mark.append(mark.length() > 0 ? " · " : "").append("RANDOM");
+      // (fork mod, patch 0287) "Kick anytime": its own mark, no records either
+      if (CoreBridge.cheatAction(58) == 1) mark.append(mark.length() > 0 ? " · " : "").append("KICKS");
       // (fork mod) Berserker II and III: their own mark, no records either
       final int bsk = CoreBridge.cheatAction(52);
       if (bsk >= 2) mark.append(mark.length() > 0 ? " · " : "").append(bsk == 2 ? "BSK II" : "BSK III");
@@ -2424,6 +2436,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void berserkerLevelChanged(int level) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(BERSERKER_LEVEL, level).apply();
       sendBerserkerLevel();
+    }
+
+    @Override public void kickAnytimeChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(KICK_ANYTIME, on).apply();
+      sendKickAnytime();
     }
 
     @Override public void healthNumbersChanged(boolean on) {

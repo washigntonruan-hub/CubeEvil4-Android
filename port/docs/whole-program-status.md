@@ -22571,3 +22571,21 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `records/` im ZIP, eigene Ausfuhr auf der Rekordseite und in der ganzen Spielersicherung, Einfuhr über den
   normalen Import (ersetzt), danach liest der Kern neu (Befehl 54). Host-Test grün; nicht auf dem Gerät geprüft.
   Sicherung vorher: Branch `backup/master-2026-12-16`.
+
+### Fork mod (23.12.2026): "Kick anytime", Leon's melee without the stagger (`mod/kick-anytime`)
+
+- Wish of the fork's owner (as a PC mod does): Leon kicks or suplexes a Ganado whenever he wants, without stunning it
+  first; only Leon's own moves (the game's animations), no new move.
+- Patch `0287-kick-anytime.patch` (em10/em10.cpp `cEm10::move`, no line moves): with the cheat on
+  (`runtime/kick_anytime.cpp`, `re4_kick_anytime`) a Ganado in its normal routine (R0 1, alive) offers the game's own
+  melee prompt every frame, as the stagger routines do: facing the player `em10ActEvtSetKick` (the kick), from the
+  side or behind `em10ActEvtSetFS` (the suplex, where the game gives it: `Ganado` set) or the kneeling kick (the
+  village Ganados, `Be_flg` 0x40000000 for the call). The prompt's own checks stay (distance, the player's facing,
+  the armoured and special types 2, 10, 13, 0x16, the line); not on a ladder or fence (`Be_flg` 0x230000), with the
+  truck or drill, with the chainsaw (`Wep_type` 4), while Leon is out of his normal routine (`r_no_0` != 0) or caught.
+  The kick, its damage and the Ganado's reaction are the game's.
+- Cheat command 58 asks it, 0x18A000 + on sets it (core_api.cpp). `runtime/speedrun.cpp` marks a run it is on in as
+  modified (no records, as a changed speed); the app's panel shows "KICKS".
+- App: the switch "Kick anytime" in the cheat menu beside "Neck break (HUNK)" (GAME_PREFS `kickAnytime`), its help;
+  texts in the 11 languages (`check_translations.py` ok).
+- Syntax-checked (the patched em10.cpp, the runtime files, the app's Java); not tested yet on the device.
