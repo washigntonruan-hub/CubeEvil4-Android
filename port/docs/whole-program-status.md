@@ -22685,4 +22685,5 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - Cheat command 60 asks it, 0x18B000 + on sets it (core_api.cpp); the app's switch "Santa hat" in the cheat menu
   beside "Kick anytime" (GAME_PREFS `santaHat`), its help; texts in the 11 languages. No records are touched.
 - Tested on the owner's device (24.12.2026): the hat shows on Leon's head, turns with him, 30 fps; it sat behind the
-  head and a little high (11 cm up, 1.5 cm back): now 8 cm up and 6 cm forward (not tested yet).
+  head and a little high (11 cm up, 1.5 cm back): 8 cm up and 6 cm forward sat on the head, but the hair came
+  through the brim at the back (the second test): now 10 cm up, scale 1.1 (not tested yet).
