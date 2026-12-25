@@ -22695,4 +22695,5 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   corner (the fixed light) and `santa_hat_tex.inc`, the texture as 512x512 GX_TF_RGB565 (4x4 tiles, big-endian
   texels, 512 KB); `santa_hat.cpp` copies it to the cheats' place of MEM1 (+0x140000..+0x1C0000, between Leon's
   archive for a stand-in and Krauser's weapon buffer; re4_mem1_map.h) in each room and draws with the texture times
-  the grey (GX_MODULATE). Not tested yet.
+  the grey (GX_MODULATE). Tested on the owner's device (25.12.2026, with the HD texture pack): the velvet folds and
+  the fur show, the hat stays on the head walking and with the knife; the films and events not tested yet.
