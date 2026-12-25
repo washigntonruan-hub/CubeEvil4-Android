@@ -22688,4 +22688,11 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   head and a little high (11 cm up, 1.5 cm back): 8 cm up and 6 cm forward sat on the head, but the hair came
   through the brim at the back (the second test): 10 cm up, scale 1.1 fit, a little of the nape's hair through it
   and the hat over the aim, the camera farther than 45 cm (the third test): now 4.5 cm forward, hidden with the
-  camera within 90 cm (not tested yet).
+  camera within 90 cm: tested (25.12.2026), the hat on the head, the hair no longer through the brim, hidden while
+  aiming.
+- 25.12.2026, the owner's wish (with the HD texture pack the hat looked flat): Curuchico's 1024x1024 texture
+  (`gorro-noel-1024.png`: red velvet folds, white fur) drawn on it. `santa_hat_mesh.py` writes the UVs and a grey per
+  corner (the fixed light) and `santa_hat_tex.inc`, the texture as 512x512 GX_TF_RGB565 (4x4 tiles, big-endian
+  texels, 512 KB); `santa_hat.cpp` copies it to the cheats' place of MEM1 (+0x140000..+0x1C0000, between Leon's
+  archive for a stand-in and Krauser's weapon buffer; re4_mem1_map.h) in each room and draws with the texture times
+  the grey (GX_MODULATE). Not tested yet.
