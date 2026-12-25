@@ -1,0 +1,7 @@
+newmtl vermelho
+Kd 1 1 1
+map_Kd gorro-noel.png
+
+newmtl branco
+Kd 1 1 1
+map_Kd gorro-noel.png

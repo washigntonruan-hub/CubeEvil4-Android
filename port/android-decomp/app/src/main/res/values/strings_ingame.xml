@@ -595,6 +595,8 @@
     <string name="ingame_health_bars_help">Enemy health bars: a small bar above each enemy shows its health (green, yellow below a quarter, red below a tenth); not in cutscenes and menus.</string>
     <string name="ingame_more_enemies">More enemies</string>
     <string name="ingame_more_enemies_help">More enemies: about 40 percent more of a room\'s ordinary Ganados, at random places, on every difficulty; from the next room. Bosses, special enemies and waves stay as they are; only in the story. The difficulty Berserker always has them.</string>
+    <string name="ingame_cheat_santa_hat">Santa hat</string>
+    <string name="ingame_cheat_santa_hat_help">Santa hat: the player wears a Santa hat, just for fun. Hidden in scenes where the game draws its own figures and while aiming over the shoulder. Records are not affected.</string>
     <string name="ingame_cheat_kick_anytime">Kick anytime</string>
     <string name="ingame_cheat_kick_anytime_help">Kick anytime: Leon can kick or suplex a Ganado without stunning it first. Facing it, the action button kicks; from the side or behind, it suplexes (where the game allows) or knee-kicks. Bosses, armoured and chainsaw Ganados stay as they are. A cheat: the panel shows KICKS and the run sets no records.</string>
     <string name="ingame_cheat_bloody">Bloody mode</string>

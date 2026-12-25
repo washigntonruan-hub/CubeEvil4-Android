@@ -575,6 +575,8 @@
     <string name="ingame_health_bars_help">敌人血条：每个敌人头上的小条显示其生命值（绿色，低于四分之一为黄色，低于十分之一为红色）；过场动画和菜单中不显示。</string>
     <string name="ingame_more_enemies">更多敌人</string>
     <string name="ingame_more_enemies_help">更多敌人：房间里的普通 Ganado 增加约四成，位置随机，任何难度均有效；从下一个房间开始。头目、特殊敌人和敌人波次保持不变；仅限主线剧情。难度 Berserker 始终包含此效果。</string>
+    <string name="ingame_cheat_santa_hat">圣诞帽</string>
+    <string name="ingame_cheat_santa_hat_help">圣诞帽：角色戴上圣诞帽，纯属娱乐。在游戏使用自身人物的场景和越肩瞄准时隐藏。不影响纪录。</string>
     <string name="ingame_cheat_kick_anytime">随时踢击</string>
     <string name="ingame_cheat_kick_anytime_help">随时踢击：里昂无需先击晕敌人，就能对 Ganado 使用踢击或背摔。正面时动作键为踢击；侧面或背后时为背摔（游戏允许时）或膝击。首领、装甲和持电锯的 Ganado 不受影响。这是作弊：面板显示 KICKS，本次游戏不记录纪录。</string>
     <string name="ingame_cheat_bloody">血腥模式</string>

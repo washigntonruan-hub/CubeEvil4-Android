@@ -581,6 +581,8 @@
     <string name="ingame_health_bars_help">Barras de vida dos inimigos: uma pequena barra acima de cada inimigo mostra a vida dele (verde, amarela abaixo de um quarto, vermelha abaixo de um décimo); não em cenas e menus.</string>
     <string name="ingame_more_enemies">Mais inimigos</string>
     <string name="ingame_more_enemies_help">Mais inimigos: cerca de 40 por cento a mais dos Ganados comuns de uma sala, em lugares aleatórios, em qualquer dificuldade; a partir da próxima sala. Chefes, inimigos especiais e ondas ficam como estão; só na história. A dificuldade Berserker sempre os tem.</string>
+    <string name="ingame_cheat_santa_hat">Gorro de Natal</string>
+    <string name="ingame_cheat_santa_hat_help">Gorro de Natal: o personagem usa um gorro de Papai Noel, só por diversão. Some nas cenas em que o jogo desenha figuras próprias e ao mirar por cima do ombro. Não afeta os recordes.</string>
     <string name="ingame_cheat_kick_anytime">Chute a qualquer hora</string>
     <string name="ingame_cheat_kick_anytime_help">Chute a qualquer hora: o Leon pode chutar ou dar suplex num Ganado sem atordoá-lo antes. De frente, o botão de ação chuta; de lado ou por trás, dá o suplex (onde o jogo permite) ou a joelhada. Chefes, Ganados com armadura e com motosserra ficam como estão. É um cheat: o painel mostra KICKS e a run não grava recordes.</string>
     <string name="ingame_cheat_bloody">Modo sangrento</string>

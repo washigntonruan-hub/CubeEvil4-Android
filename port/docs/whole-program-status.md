@@ -22669,3 +22669,20 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `roomCommand`), the level help; texts in the 11 languages.
 - Merged `mod/kick-anytime` (the cheat "Kick anytime", patch 0287) in, as the owner wished: one APK with all of it.
 - Syntax-checked (the runtime files, the app's Java); not tested yet on the device.
+
+### Fork mod (24.12.2026): the Santa hat (`mod/nightmare`)
+
+- Wish of the fork's owner: Leon with a Santa hat, for fun. The model is the fork's own (made for it by Curuchico, the
+  other assistant): `port/assets/santa-hat/` (OBJ, MTL, a 256x256 texture, a preview; 762 triangles, the base's
+  centre at 0, y up, the front +z, metres). `port/tools/santa_hat_mesh.py` turns it into
+  `runtime/santa_hat_mesh.inc`: a corner a line, millimetres, the texture's colour at its UV lit once by a fixed
+  light.
+- `runtime/santa_hat.cpp`: once a game frame from `re4_health_bars_call` it queues one entry in the effects' table
+  (OT_TYPE_EFFECT): the camera's projection and look-at matrix, the hat on the head (parts 4) 11 cm up and 1.5 cm
+  back, turned with the player's facing and upright, scale 0.95; vertex colours, depth test and write, no fog, no
+  culling. Not without the player drawn (`isTrans`), on the title, with the head far from the model, the camera
+  within 45 cm of the head (the over-the-shoulder aim), in the recording mode. A log line at its first frame.
+- Cheat command 60 asks it, 0x18B000 + on sets it (core_api.cpp); the app's switch "Santa hat" in the cheat menu
+  beside "Kick anytime" (GAME_PREFS `santaHat`), its help; texts in the 11 languages. No records are touched.
+- Syntax-checked; not tested yet on the device (the place on the head, the light and the hiding are guesses until
+  the owner's screenshots).

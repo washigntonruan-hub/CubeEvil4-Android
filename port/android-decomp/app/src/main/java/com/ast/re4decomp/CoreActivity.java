@@ -318,6 +318,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String NECK_BREAK = "neckBreak";
   /** (fork mod, patch 0287) the cheat "Kick anytime": Leon's melee without the stagger. */
   static final String KICK_ANYTIME = "kickAnytime";
+  /** (fork mod, 24.12.2026) the cheat "Santa hat" (runtime/santa_hat.cpp). */
+  static final String SANTA_HAT = "santaHat";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
   static final String DA_COUNTER = "daCounter";
   /** (fork mod) the enemy counter (GAME_PREFS; updateDaCounter, runtime/health_bars.cpp): off by default. */
@@ -508,6 +510,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DAMAGE_NUMBERS, false);
     CoreBridge.cheatAction(0x186000 + (on ? 1 : 0));
     if (on) Log.i(TAG, "damage numbers on");
+  }
+
+  /** (fork mod, 24.12.2026) the Santa hat (GAME_PREFS SANTA_HAT) to the core: cheat command 0x18B000 + on. */
+  private void sendSantaHat() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(SANTA_HAT, false);
+    CoreBridge.cheatAction(0x18B000 + (on ? 1 : 0));
   }
 
   /** (fork mod, patch 0287) "Kick anytime" (GAME_PREFS KICK_ANYTIME) to the core: cheat command 0x18A000 + on. */
@@ -983,6 +991,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendRandomWeapon();  // (fork mod) the random start weapon's switch
       sendHealthNumbers();  // (fork mod) the numbers above the health bars
       sendKickAnytime();  // (fork mod) "Kick anytime"
+      sendSantaHat();  // (fork mod) the Santa hat
       sendDamageNumbers();  // (fork mod) the damage numbers
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
       boolean bloody = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(BLOODY, false);
@@ -2451,6 +2460,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void berserkerLevelChanged(int level) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putInt(BERSERKER_LEVEL, level).apply();
       sendBerserkerLevel();
+    }
+
+    @Override public void santaHatChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(SANTA_HAT, on).apply();
+      sendSantaHat();
     }
 
     @Override public void kickAnytimeChanged(boolean on) {

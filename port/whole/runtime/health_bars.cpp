@@ -1150,6 +1150,7 @@ bool re4_hb_enemy(const cEm* e)
 extern "C" void re4_aim_sight_frame(void);  // runtime/laser_colour.cpp (1.2.3)
 extern "C" void re4_rank_graph_frame(void);  // runtime/da_counter.cpp (fork mod)
 extern "C" void re4_player_speed_frame(void);  // runtime/speedrun.cpp (fork mod)
+extern "C" void re4_santa_hat_frame(void);  // runtime/santa_hat.cpp (fork mod)
 
 // (fork mod, 14.12.2026, wish of the fork's owner) The enemy counter for the app's text ("ENEMIES 4/7"): the enemies
 // alive in the room now (the health bars' enemies: listed ids, alive, hp above 0, not the merchant's figure) and how
@@ -1202,4 +1203,5 @@ void re4_health_bars_call()
     enemyCountFrame();  // (fork mod) the enemy counter
     re4_rank_graph_frame();  // (fork mod) the rank graph's samples (runtime/da_counter.cpp)
     re4_player_speed_frame();  // (fork mod) the player's speed (runtime/speedrun.cpp)
+    re4_santa_hat_frame();  // (fork mod) the Santa hat (runtime/santa_hat.cpp)
 }

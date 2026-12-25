@@ -577,6 +577,8 @@
     <string name="ingame_health_bars_help">Lebensbalken bei Gegnern: Ein kleiner Balken über jedem Gegner zeigt seine Gesundheit (grün, unter einem Viertel gelb, unter einem Zehntel rot); nicht in Zwischensequenzen und Menüs.</string>
     <string name="ingame_more_enemies">Mehr Gegner</string>
     <string name="ingame_more_enemies_help">Mehr Gegner: Etwa 40 Prozent mehr der gewöhnlichen Ganados eines Raums, an zufälligen Stellen, auf jeder Schwierigkeitsstufe; ab dem nächsten Raum. Bosse, besondere Gegner und Wellen bleiben, wie sie sind; nur in der Geschichte. Die Schwierigkeitsstufe Berserker hat sie immer.</string>
+    <string name="ingame_cheat_santa_hat">Weihnachtsmütze</string>
+    <string name="ingame_cheat_santa_hat_help">Weihnachtsmütze: Die Spielfigur trägt eine Weihnachtsmütze, nur zum Spaß. Ausgeblendet in Szenen mit eigenen Figuren des Spiels und beim Zielen über die Schulter. Rekorde bleiben unberührt.</string>
     <string name="ingame_cheat_kick_anytime">Tritt jederzeit</string>
     <string name="ingame_cheat_kick_anytime_help">Tritt jederzeit: Leon kann einen Ganado treten oder mit einem Suplex werfen, ohne ihn vorher zu betäuben. Von vorn tritt die Aktionstaste; von der Seite oder von hinten folgt der Suplex (wo das Spiel ihn erlaubt) oder der Kniestoß. Bosse, gepanzerte Ganados und solche mit Kettensäge bleiben, wie sie sind. Ein Cheat: Die Anzeige zeigt KICKS, der Lauf setzt keine Rekorde.</string>
     <string name="ingame_cheat_bloody">Blutiger-Modus</string>

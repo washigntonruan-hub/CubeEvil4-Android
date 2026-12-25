@@ -580,6 +580,8 @@
     <string name="ingame_health_bars_help">Barre della vita dei nemici: una piccola barra sopra ogni nemico mostra la sua salute (verde, gialla sotto un quarto, rossa sotto un decimo); non nelle scene e nei menu.</string>
     <string name="ingame_more_enemies">Più nemici</string>
     <string name="ingame_more_enemies_help">Più nemici: circa il 40 per cento in più dei Ganados normali di una stanza, in punti casuali, a ogni difficoltà; dalla stanza successiva. Boss, nemici speciali e ondate restano come sono; solo nella storia. La difficoltà Berserker li ha sempre.</string>
+    <string name="ingame_cheat_santa_hat">Cappello di Natale</string>
+    <string name="ingame_cheat_santa_hat_help">Cappello di Natale: il personaggio indossa un cappello da Babbo Natale, solo per divertimento. Nascosto nelle scene con figure proprie del gioco e mirando sopra la spalla. I record non cambiano.</string>
     <string name="ingame_cheat_kick_anytime">Calcio quando vuoi</string>
     <string name="ingame_cheat_kick_anytime_help">Calcio quando vuoi: Leon può dare un calcio o una suplex a un Ganado senza stordirlo prima. Di fronte, il tasto azione dà il calcio; di lato o da dietro, la suplex (dove il gioco la permette) o la ginocchiata. I boss, i Ganados corazzati e con la motosega restano come sono. È un trucco: il pannello mostra KICKS e la partita non salva record.</string>
     <string name="ingame_cheat_bloody">Modalità sanguinosa</string>
