@@ -22684,5 +22684,5 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   within 45 cm of the head (the over-the-shoulder aim), in the recording mode. A log line at its first frame.
 - Cheat command 60 asks it, 0x18B000 + on sets it (core_api.cpp); the app's switch "Santa hat" in the cheat menu
   beside "Kick anytime" (GAME_PREFS `santaHat`), its help; texts in the 11 languages. No records are touched.
-- Syntax-checked; not tested yet on the device (the place on the head, the light and the hiding are guesses until
-  the owner's screenshots).
+- Tested on the owner's device (24.12.2026): the hat shows on Leon's head, turns with him, 30 fps; it sat behind the
+  head and a little high (11 cm up, 1.5 cm back): now 8 cm up and 6 cm forward (not tested yet).

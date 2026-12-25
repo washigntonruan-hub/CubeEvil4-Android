@@ -6,7 +6,8 @@
 //  - When: queued once a game frame from the health bars' hook (re4_health_bars_call, while the frame's ordering
 //    tables are filled), into the effects' table (OT_TYPE_EFFECT): drawn with the world's depth, so walls and Leon's
 //    own head hide what is behind them, before the picture filters and the HUD.
-//  - Where: on the head (parts 4, as the first person mod and PlSetDamageSe use it) plus kUp up and kBack back, turned
+//  - Where: on the head (parts 4, as the first person mod and PlSetDamageSe use it) plus kUp up and kBack back (8 cm up,
+//    6 cm forward since the first test), turned
 //    with the player's facing (pPL->mat's column 2), kept upright (no tilt with the head).
 //  - Not: without the player drawn (cModel::isTrans: events with their own figures, a door scene), on the title, with
 //    the head missing or far from the model, while the camera is within kNearCam of the head (the over-the-shoulder
@@ -42,8 +43,10 @@ struct HatCorner {
 #include "santa_hat_mesh.inc"
 
 constexpr int kCorners = (int) (sizeof(kHat) / sizeof(kHat[0]));
-constexpr f32 kUp = 110.0f;       // the hat's base above the head part, mm
-constexpr f32 kBack = 15.0f;      // and back from it
+// (the owner's first test, 24.12.2026: 11 cm up and 1.5 cm back sat behind the head and a little high: the head
+// part is nearer the nape than the crown)
+constexpr f32 kUp = 80.0f;        // the hat's base above the head part, mm
+constexpr f32 kBack = -60.0f;     // and back from it (negative: forward)
 constexpr f32 kScale = 0.95f;     // the model's 22 cm base on Leon's head
 constexpr f32 kNearCam = 450.0f;  // no hat with the camera this close to the head
 
