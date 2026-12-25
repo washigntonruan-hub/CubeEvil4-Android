@@ -7,10 +7,10 @@
 //    tables are filled), into the effects' table (OT_TYPE_EFFECT): drawn with the world's depth, so walls and Leon's
 //    own head hide what is behind them, before the picture filters and the HUD.
 //  - Where: on the head (parts 4, as the first person mod and PlSetDamageSe use it) plus kUp up and kBack back (10 cm up,
-//    6 cm forward, scale 1.1 since the second test), turned
+//    4.5 cm forward, scale 1.1 since the third test), turned
 //    with the player's facing (pPL->mat's column 2), kept upright (no tilt with the head).
 //  - Not: without the player drawn (cModel::isTrans: events with their own figures, a door scene), on the title, with
-//    the head missing or far from the model, while the camera is within kNearCam of the head (the over-the-shoulder
+//    the head missing or far from the model, while the camera is within kNearCam (90 cm) of the head (the over-the-shoulder
 //    aim: the hat would cover the view), in the app's recording mode.
 //  - Drawn by the game's GX (as the bars): the camera's projection and look-at matrix, vertex colours (the texture's
 //    colour, lit once by the converter), depth test and write, no fog, no culling.
@@ -48,9 +48,9 @@ constexpr int kCorners = (int) (sizeof(kHat) / sizeof(kHat[0]));
 // (the second test: 8 cm up and 6 cm forward sat on the head, but the hair came through the brim at the back: 2 cm
 // higher and 15 % larger since)
 constexpr f32 kUp = 100.0f;       // the hat's base above the head part, mm
-constexpr f32 kBack = -60.0f;     // and back from it (negative: forward)
+constexpr f32 kBack = -45.0f;     // and back from it (negative: forward; -6 cm let the nape's hair through, the third test)
 constexpr f32 kScale = 1.1f;      // the model's 22 cm base on Leon's head
-constexpr f32 kNearCam = 450.0f;  // no hat with the camera this close to the head
+constexpr f32 kNearCam = 900.0f;  // no hat with the camera this close to the head (45 cm left it over the aim, the third test)
 
 std::atomic<bool> gOn{false};
 bool gLogged;

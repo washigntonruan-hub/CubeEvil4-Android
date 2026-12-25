@@ -22686,4 +22686,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   beside "Kick anytime" (GAME_PREFS `santaHat`), its help; texts in the 11 languages. No records are touched.
 - Tested on the owner's device (24.12.2026): the hat shows on Leon's head, turns with him, 30 fps; it sat behind the
   head and a little high (11 cm up, 1.5 cm back): 8 cm up and 6 cm forward sat on the head, but the hair came
-  through the brim at the back (the second test): now 10 cm up, scale 1.1 (not tested yet).
+  through the brim at the back (the second test): 10 cm up, scale 1.1 fit, a little of the nape's hair through it
+  and the hat over the aim, the camera farther than 45 cm (the third test): now 4.5 cm forward, hidden with the
+  camera within 90 cm (not tested yet).
