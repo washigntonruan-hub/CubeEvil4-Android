@@ -22711,3 +22711,15 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Blacktail 3.2 at max and 4.5 with exclusive (as Dolphin); the debug disc (FPV test app) still shows 3.0 / 3.4 for
   the Blacktail.
 - Worth sending upstream (a port bug, every retail disc user sees it).
+
+### Fork mod (26.12.2026): Berserker V tune-up levels (patch 0289, `mod/nightmare`)
+
+- The fork owner's wish (after the Resident Evil 4 remake's Professional, where every weapon goes to its top level at
+  once): in Berserker V the merchant offers every weapon's normal tune-up levels up to `WeaponId2MaxLevel` as soon as
+  he sells the weapon; the weapons still appear at their usual time (Broken Butterfly 3-1, Killer7 the island), the
+  money stays the limit, the exclusive (a level above the normal max) still comes at its usual time. A rule of the
+  mode, not a cheat: the records stay.
+- Patch `0289-berserker-tune-levels.patch`: `Merchant::levelMax` (merchant.cpp) returns the normal max when
+  `re4_berserker_level() == 5` and the merchant's level is below it; `stockSpecial` / `specialTunable` still see the
+  merchant's own exclusive level. No line moves. Help text of the Berserker level (11 languages) says so.
+- Syntax-checked, the patch applies (whole_prepare); not tested yet on the device.

@@ -1,0 +1,23 @@
+# Port patch (fork mod, 26.12.2026, the fork owner's wish, after the Resident Evil 4 remake's Professional): in
+# Berserker V (runtime/berserker.cpp, re4_berserker_level 5) the merchant offers every weapon's normal tune-up levels
+# at once (WeaponId2MaxLevel), as soon as he sells the weapon; the money stays the limit. The exclusive tune-up (a
+# level above the normal max) still comes at its usual time in the story. Levels I-IV and every other mode unchanged.
+# No line moves.
+--- a/src/game/merchant.cpp
++++ b/src/game/merchant.cpp
+@@ -1973,13 +1973,13 @@
+     return 0;
+ }
+ 
+-// Max tune level currently offered for weapon `id` and stat `type` (1 when not offered).
++extern "C" int re4_berserker_level(void); /* PORT (patch 0289) */ // Max tune level currently offered for weapon `id` and stat `type` (1 when not offered).
+ s8 Merchant::levelMax(u16 id, int type)
+ {
+     LevelEntry* l = levelPtr(id);
+ 
+     if (l != 0) {
+-        return l->lv[type];
++        return (re4_berserker_level() == 5 && l->lv[type] < WeaponId2MaxLevel(id, type)) ? (s8) WeaponId2MaxLevel(id, type) : l->lv[type]; /* PORT (patch 0289, fork mod): Berserker V offers every normal tune-up level at once, the exclusive at its usual time */
+     }
+     return 1;
+ }

@@ -632,7 +632,7 @@
     <string name="ingame_report_legend">★ 该章节的最佳分段 · ✓ 无伤章节 · – 未知（此版本之前的章节）</string>
     <string name="ingame_berserker_ammo">地狱弹药</string>
     <string name="ingame_berserker_level">Berserker 等级</string>
-    <string name="ingame_berserker_level_help">Berserker 等级：用于 Berserker 新游戏。Berserker：房间开始时敌人多 40 个百分点，敌人耐打 1.25 倍。Berserker II：多 60 个百分点，Ganado 1.5 倍。Berserker III：敌人翻倍，Ganado 2 倍。头目和其他敌人在 I、II 为 1.25 倍，III 为 1.5 倍，IV 为 1.65 倍，V 为 2 倍；波次按游戏原样到来。等级随存档保存（旧存档为 Berserker）；每个等级有自己的纪录。 Berserker IV（噩梦）：敌人多 150%，Ganado 3 倍耐打，开局随机三把武器并随机强化，并使用中号手提箱。 Berserker V（地狱）：与 IV 相同，但敌人多 200%，Ganado 4 倍耐打，头目 2 倍；拾取的弹药为 2 倍、1.5 倍或原样（地狱弹药，随存档保存，各有自己的纪录）。</string>
+    <string name="ingame_berserker_level_help">Berserker 等级：用于 Berserker 新游戏。Berserker：房间开始时敌人多 40 个百分点，敌人耐打 1.25 倍。Berserker II：多 60 个百分点，Ganado 1.5 倍。Berserker III：敌人翻倍，Ganado 2 倍。头目和其他敌人在 I、II 为 1.25 倍，III 为 1.5 倍，IV 为 1.65 倍，V 为 2 倍；波次按游戏原样到来。等级随存档保存（旧存档为 Berserker）；每个等级有自己的纪录。 Berserker IV（噩梦）：敌人多 150%，Ganado 3 倍耐打，开局随机三把武器并随机强化，并使用中号手提箱。 Berserker V（地狱）：与 IV 相同，但敌人多 200%，Ganado 4 倍耐打，头目 2 倍；拾取的弹药为 2 倍、1.5 倍或原样（地狱弹药，随存档保存，各有自己的纪录）。商人处每把武器的普通改造可立即升到最高级（专属改造仍在原来的时机出现）。</string>
     <string name="ingame_pb_berserker2">Berserker II</string>
     <string name="ingame_pb_berserker3">Berserker III</string>
     <string name="ingame_pb_berserker4">Berserker IV（噩梦）</string>
