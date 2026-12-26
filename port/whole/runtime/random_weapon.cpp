@@ -177,21 +177,38 @@ void re4_random_weapon_start(void)
     ItemMgr.arm(p);
     pG->weapon_no = WeaponId2WeaponNo(ItemMgr.weaponId());
     pG->weapon_type = WeaponId2WeaponType(ItemMgr.weaponId());
+    // (fork mod, 26.12.2026, the fork owner's report: a start game came with two weapons, the third did not fit the
+    // case) a drawn weapon without room is drawn anew from those not tried yet, until one fits or none is left
+    bool tried[kChoiceCount] = {};
+    for (int k = 0; k < want; k++) tried[drawn[k]] = true;
     for (int k = 1; k < want; k++) {
-        const Choice& o = kChoices[drawn[k]];
         cItem* q = 0;
-        if (o.id == 0x23) {
-            q = ItemMgr.search(0x23);
-            if (!q && PutInCase(0x23, 1, caseSize) == 1) q = ItemMgr.search(0x23);
-            if (q) PutInCase(0x04, 20, caseSize);
-        } else if (PutInCase(o.id, 1, caseSize) == 1) {
-            q = ItemMgr.search(o.id);
+        for (;;) {
+            const Choice& o = kChoices[drawn[k]];
+            if (o.id == 0x23) {
+                q = ItemMgr.search(0x23);
+                if (!q && PutInCase(0x23, 1, caseSize) == 1) q = ItemMgr.search(0x23);
+                if (q) PutInCase(0x04, 20, caseSize);
+            } else if (PutInCase(o.id, 1, caseSize) == 1) {
+                q = ItemMgr.search(o.id);
+            }
+            if (q) break;
+            int free = 0;
+            for (int i = 0; i < kChoiceCount; i++) free += tried[i] ? 0 : 1;
+            re4_log("random weapon: %s does not fit, %s", o.name, free ? "another drawn" : "left out");
+            if (!free) break;
+            int pickNo = below(free);
+            for (int i = 0; i < kChoiceCount; i++) {
+                if (tried[i]) continue;
+                if (pickNo-- == 0) {
+                    drawn[k] = i;
+                    break;
+                }
+            }
+            tried[drawn[k]] = true;
         }
-        if (!q) {
-            re4_log("random weapon: %s does not fit, left out", o.name);
-            continue;
-        }
-        tune(o, q, true, caseSize);
+        if (!q) continue;
+        tune(kChoices[drawn[k]], q, true, caseSize);
     }
     if (gOn.load() && !kit) re4_speedrun_random();
     if (kit) re4_log("random weapon: Berserker IV's three start weapons drawn, the medium case");

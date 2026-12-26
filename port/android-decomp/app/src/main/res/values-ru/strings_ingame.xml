@@ -460,6 +460,11 @@
     <string name="ingame_side_health">Здоровье</string>
     <string name="ingame_item_first_aid_spray">Спрей первой помощи</string>
     <string name="ingame_cheat_pick_herb">Трава</string>
+    <string name="ingame_cheat_pick_ammo">Патроны</string>
+    <string name="ingame_cheat_pick_amount">Количество</string>
+    <string name="ingame_cheat_ammo_handcannon">Патроны Handcannon</string>
+    <string name="ingame_cheat_ammo_mine">Дротики миномёта</string>
+    <string name="ingame_cheat_ammo_chicago">Патроны Chicago Typewriter</string>
     <string name="ingame_item_green_herb">Зелёная трава</string>
     <string name="ingame_item_red_herb">Красная трава</string>
     <string name="ingame_item_yellow_herb">Жёлтая трава</string>

@@ -779,7 +779,8 @@ int re4_core_cheat_action(int what)
         return re4_speedrun_command(what);  // and the personal bests (0x30000..)
     }
     // (10: "Refill ammo", 1.1.0; 0x100 + an item: "Into the case", 1.2.3, runtime/cheats.cpp)
-    if ((what < 1 || what > 10) && (what < 0x100 || what > 0x1FF)) return 0;
+    // (0x2000 + amount << 8 + an ammo item: "Ammo" into the case, fork mod, runtime/cheats.cpp putAmmo)
+    if ((what < 1 || what > 10) && (what < 0x100 || what > 0x1FF) && (what < 0x2000 || what >= 0x2500)) return 0;
     pthread_mutex_lock(&gPauseLock);
     if (!gPaused || !gPauseWanted || gInstantBusy || gCheatPending) {
         pthread_mutex_unlock(&gPauseLock);

@@ -450,6 +450,11 @@
     <string name="ingame_side_health">Kesehatan</string>
     <string name="ingame_item_first_aid_spray">Semprotan P3K</string>
     <string name="ingame_cheat_pick_herb">Herbal</string>
+    <string name="ingame_cheat_pick_ammo">Amunisi</string>
+    <string name="ingame_cheat_pick_amount">Jumlah</string>
+    <string name="ingame_cheat_ammo_handcannon">Amunisi Handcannon</string>
+    <string name="ingame_cheat_ammo_mine">Panah Mine Thrower</string>
+    <string name="ingame_cheat_ammo_chicago">Amunisi Chicago Typewriter</string>
     <string name="ingame_item_green_herb">Herbal hijau</string>
     <string name="ingame_item_red_herb">Herbal merah</string>
     <string name="ingame_item_yellow_herb">Herbal kuning</string>

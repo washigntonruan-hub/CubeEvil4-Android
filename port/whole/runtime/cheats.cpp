@@ -226,6 +226,9 @@ const char* actionName(int what)
     case 10:
         return "refill ammo";
     }
+    if (what >= 0x2000 && what < 0x2500) {
+        return "ammo into the case";
+    }
     return "?";
 }
 
@@ -1491,6 +1494,36 @@ static int putPick(const Pick* k)
     return result;
 }
 
+// ---- "Ammo" into the case (fork mod, 26.12.2026, the fork owner's wish) ---------------------------------------------
+// The app's action 0x2000 + amount << 8 + an ammo item (CoreMenu PICK_AMMO / AMMO_AMOUNTS): that many rounds into the
+// case, split into stacks of the item's own maximum (itemMaxNum, as the game's found ammo; 100 handgun rounds of 50 a
+// stack are two), each put in as a found one (putIn: its kind's slots first, then a free place). No ammo of it needed
+// before. What finds no room stays out (logged); a cheat like the others (the records off).
+const u16 kAmmoPicks[] = {0x04, 0x18, 0x07, 0x20, 0x00, 0x1A, 0x46, 0x6A};
+const int kAmmoAmounts[] = {10, 50, 100, 500, 1000};
+
+static int putAmmo(int what)
+{
+    const u16 id = (u16) (what & 0xFF);
+    const int a = (what >> 8) & 0xF;
+    bool known = false;
+    for (u16 k : kAmmoPicks) known = known || k == id;
+    if (!known || a >= (int) (sizeof(kAmmoAmounts) / sizeof(kAmmoAmounts[0]))) return 0;
+    int most = itemMaxNum((ITEM_ID) id);
+    if (most < 1) most = 1;
+    int left = kAmmoAmounts[a];
+    int put = 0;
+    while (left > 0) {
+        const int n = left < most ? left : most;
+        if (!putIn(id, (u16) n)) break;
+        put += n;
+        left -= n;
+    }
+    re4_log("cheat: ammo 0x%02x: %d of %d rounds into the case (%d a stack)%s", id, put, kAmmoAmounts[a], most,
+            left > 0 ? ", no room for the rest" : "");
+    return put > 0 ? 1 : -1;
+}
+
 static int cheatPerformNow(int what)
 {
     // the extra games: the system flags only, at any time (the title, Ada's and HUNK's games too)
@@ -1512,6 +1545,9 @@ static int cheatPerformNow(int what)
     }
     if (const Pick* k = pick(what)) {
         return putPick(k);  // (1.2.3) "Into the case"
+    }
+    if (what >= 0x2000 && what < 0x2500) {
+        return putAmmo(what);  // (fork mod) "Ammo" into the case
     }
     int result = 1;
     switch (what) {

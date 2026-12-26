@@ -452,6 +452,11 @@
     <string name="ingame_side_health">生命</string>
     <string name="ingame_item_first_aid_spray">急救喷雾</string>
     <string name="ingame_cheat_pick_herb">草药</string>
+    <string name="ingame_cheat_pick_ammo">弹药</string>
+    <string name="ingame_cheat_pick_amount">数量</string>
+    <string name="ingame_cheat_ammo_handcannon">Handcannon 弹药</string>
+    <string name="ingame_cheat_ammo_mine">地雷枪飞镖</string>
+    <string name="ingame_cheat_ammo_chicago">Chicago Typewriter 弹药</string>
     <string name="ingame_item_green_herb">绿色草药</string>
     <string name="ingame_item_red_herb">红色草药</string>
     <string name="ingame_item_yellow_herb">黄色草药</string>

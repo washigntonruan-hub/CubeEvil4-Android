@@ -458,6 +458,11 @@
     <string name="ingame_side_health">Saúde</string>
     <string name="ingame_item_first_aid_spray">Spray de primeiros socorros</string>
     <string name="ingame_cheat_pick_herb">Erva</string>
+    <string name="ingame_cheat_pick_ammo">Munição</string>
+    <string name="ingame_cheat_pick_amount">Quantidade</string>
+    <string name="ingame_cheat_ammo_handcannon">Munição da Handcannon</string>
+    <string name="ingame_cheat_ammo_mine">Dardos do Mine Thrower</string>
+    <string name="ingame_cheat_ammo_chicago">Munição da Chicago Typewriter</string>
     <string name="ingame_item_green_herb">Erva verde</string>
     <string name="ingame_item_red_herb">Erva vermelha</string>
     <string name="ingame_item_yellow_herb">Erva amarela</string>

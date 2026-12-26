@@ -454,6 +454,11 @@
     <string name="ingame_side_health">स्वास्थ्य</string>
     <string name="ingame_item_first_aid_spray">फ़र्स्ट एड स्प्रे</string>
     <string name="ingame_cheat_pick_herb">जड़ी-बूटी</string>
+    <string name="ingame_cheat_pick_ammo">गोला-बारूद</string>
+    <string name="ingame_cheat_pick_amount">मात्रा</string>
+    <string name="ingame_cheat_ammo_handcannon">Handcannon गोला-बारूद</string>
+    <string name="ingame_cheat_ammo_mine">माइन थ्रोअर डार्ट</string>
+    <string name="ingame_cheat_ammo_chicago">Chicago Typewriter गोला-बारूद</string>
     <string name="ingame_item_green_herb">हरी जड़ी-बूटी</string>
     <string name="ingame_item_red_herb">लाल जड़ी-बूटी</string>
     <string name="ingame_item_yellow_herb">पीली जड़ी-बूटी</string>

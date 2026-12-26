@@ -459,6 +459,11 @@
     <string name="ingame_side_health">Santé</string>
     <string name="ingame_item_first_aid_spray">Spray de premiers soins</string>
     <string name="ingame_cheat_pick_herb">Herbe</string>
+    <string name="ingame_cheat_pick_ammo">Munitions</string>
+    <string name="ingame_cheat_pick_amount">Quantité</string>
+    <string name="ingame_cheat_ammo_handcannon">Munitions du Handcannon</string>
+    <string name="ingame_cheat_ammo_mine">Fléchettes du lance-mines</string>
+    <string name="ingame_cheat_ammo_chicago">Munitions de la Chicago Typewriter</string>
     <string name="ingame_item_green_herb">Herbe verte</string>
     <string name="ingame_item_red_herb">Herbe rouge</string>
     <string name="ingame_item_yellow_herb">Herbe jaune</string>

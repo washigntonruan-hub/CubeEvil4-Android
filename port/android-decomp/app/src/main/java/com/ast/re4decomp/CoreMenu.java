@@ -3057,6 +3057,15 @@ final class CoreMenu extends Dialog {
   static final int[] PICK_GRENADES = {0x0E, 0x02, 0x01};
   static final int[] PICK_GRENADE_NAMES = {R.string.ingame_item_flash_grenade, R.string.ingame_item_incendiary,
       R.string.ingame_item_hand_grenade};
+  /** (fork mod, 26.12.2026, the fork owner's wish) "Ammo": that many rounds into the case, split into stacks of the
+   *  game's own size (runtime/cheats.cpp putAmmo: the core's action 0x2000 + amount << 8 + the ammo item); no ammo of
+   *  it needed before. Handgun, shotgun, rifle, TMP, magnum, Handcannon, Mine Thrower darts, Chicago Typewriter. */
+  static final int AMMO_PUT = 0x2000;
+  static final int[] PICK_AMMO = {0x04, 0x18, 0x07, 0x20, 0x00, 0x1A, 0x46, 0x6A};
+  static final int[] PICK_AMMO_NAMES = {R.string.ingame_stack_kind_handgun, R.string.ingame_stack_kind_shotgun,
+      R.string.ingame_stack_kind_rifle, R.string.ingame_stack_kind_tmp, R.string.ingame_stack_kind_magnum,
+      R.string.ingame_cheat_ammo_handcannon, R.string.ingame_cheat_ammo_mine, R.string.ingame_cheat_ammo_chicago};
+  static final String[] AMMO_AMOUNTS = {"10", "50", "100", "500", "1000"};
   /** (1.2.4) "Health": the First Aid Spray (item 0x05) and the herbs green, red, yellow (0x06, 0x19, 0x1C), one each press. */
   static final int FIRST_AID_SPRAY = 0x05;
   static final int[] PICK_HERBS = {0x06, 0x19, 0x1C};
@@ -3168,6 +3177,18 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons picks2 = cheatRow(intoCase);
     cheatPicker(picks2, R.string.ingame_cheat_pick_upgrade, PICK_UPGRADES, PICK_UPGRADE_NAMES);
     cheatPicker(picks2, R.string.ingame_cheat_pick_grenade, PICK_GRENADES, PICK_GRENADE_NAMES);
+    // (fork mod, 26.12.2026) "Ammo" and "Amount": ‹ / › choose, the middle of "Ammo" puts that many rounds in
+    MenuLayout.Buttons picks3 = cheatRow(intoCase);
+    ArrowSelector amount = new ArrowSelector(getContext(), s(R.string.ingame_cheat_pick_amount), AMMO_AMOUNTS, 2, 2);
+    style(amount); amount.finishLook();
+    ArrowSelector ammo = new ArrowSelector(getContext(), s(R.string.ingame_cheat_pick_ammo), texts(PICK_AMMO_NAMES), 0, 0);
+    style(ammo); ammo.finishLook();
+    ammo.setAction(i -> {
+      ammo.flash(true); main.postDelayed(() -> ammo.flash(false), CHEAT_FLASH_MS);
+      cheatAction(AMMO_PUT + (amount.index() << 8) + PICK_AMMO[i], AMMO_AMOUNTS[amount.index()] + " " + s(PICK_AMMO_NAMES[i]), false);
+    });
+    picks3.addButton(ammo);
+    picks3.addButton(amount);
     // the switch "Automatic QTEs" and the button "Unlock extra games" (Assignment Ada, The Mercenaries), half the
     // row each (wish of the project owner, 29.10.2026)
     heading(R.string.ingame_cheat_section_game);

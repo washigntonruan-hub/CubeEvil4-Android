@@ -22748,3 +22748,15 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   1 in 813, both 20 times (1 in a million). Tested on the fork owner's phone (26.12.2026, EU disc, Berserker V 2x,
   village 1-1): a drawn Chicago, a Ganado dropped "Chicago Typewriter Ammo (28)" (14 doubled), its purple .45 box
   shows. Open: other rooms; one start game drew only two weapons (the third did not fit the case, left out).
+
+### Fork mod (26.12.2026): "Ammo" into the case; a drawn weapon without room drawn anew (`mod/nightmare`)
+
+- The fork owner's wish: the cheat page's "Into the case" has a third row, "Ammo" (handgun, shotgun, rifle, TMP,
+  magnum, Handcannon, Mine Thrower darts, Chicago Typewriter) and "Amount" (10, 50, 100, 500, 1000); the middle of
+  "Ammo" sends 0x2000 + amount << 8 + the item (core_api routes 0x2000..0x24FF to the game frame as the other cheat
+  actions); `cheats.cpp putAmmo` puts the rounds in as found ammo, split into stacks of the item's own maximum
+  (`itemMaxNum`); no ammo of it needed before; what finds no room stays out (logged). A cheat as the others (records
+  off). Texts in 11 languages.
+- The fork owner's report (a Berserker V start with two weapons): `random_weapon.cpp` draws a start weapon without
+  room in the case anew from those not tried yet, until one fits or none is left (logged).
+- Syntax-checked (core); the app's build runs in CI; not tested yet on the device.

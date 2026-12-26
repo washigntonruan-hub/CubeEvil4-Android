@@ -471,6 +471,11 @@
     <string name="ingame_side_health">الصحة</string>
     <string name="ingame_item_first_aid_spray">بخاخ الإسعافات الأولية</string>
     <string name="ingame_cheat_pick_herb">عشبة</string>
+    <string name="ingame_cheat_pick_ammo">ذخيرة</string>
+    <string name="ingame_cheat_pick_amount">الكمية</string>
+    <string name="ingame_cheat_ammo_handcannon">ذخيرة Handcannon</string>
+    <string name="ingame_cheat_ammo_mine">سهام قاذف الألغام</string>
+    <string name="ingame_cheat_ammo_chicago">ذخيرة Chicago Typewriter</string>
     <string name="ingame_item_green_herb">عشبة خضراء</string>
     <string name="ingame_item_red_herb">عشبة حمراء</string>
     <string name="ingame_item_yellow_herb">عشبة صفراء</string>

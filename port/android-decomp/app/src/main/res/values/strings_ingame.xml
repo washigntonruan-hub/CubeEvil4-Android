@@ -472,6 +472,11 @@
     <string name="ingame_side_health">Health</string>
     <string name="ingame_item_first_aid_spray">First Aid Spray</string>
     <string name="ingame_cheat_pick_herb">Herb</string>
+    <string name="ingame_cheat_pick_ammo">Ammo</string>
+    <string name="ingame_cheat_pick_amount">Amount</string>
+    <string name="ingame_cheat_ammo_handcannon">Handcannon ammo</string>
+    <string name="ingame_cheat_ammo_mine">Mine Thrower darts</string>
+    <string name="ingame_cheat_ammo_chicago">Chicago Typewriter ammo</string>
     <string name="ingame_item_green_herb">Green Herb</string>
     <string name="ingame_item_red_herb">Red Herb</string>
     <string name="ingame_item_yellow_herb">Yellow Herb</string>
