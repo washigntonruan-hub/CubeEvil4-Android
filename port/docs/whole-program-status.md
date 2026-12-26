@@ -22722,4 +22722,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - Patch `0289-berserker-tune-levels.patch`: `Merchant::levelMax` (merchant.cpp) returns the normal max when
   `re4_berserker_level() == 5` and the merchant's level is below it; `stockSpecial` / `specialTunable` still see the
   merchant's own exclusive level. No line moves. Help text of the Berserker level (11 languages) says so.
+- Second step (the fork owner's device test: a random start Handgun with its exclusive could not be tuned):
+  `levelupPrice` checks the offered max (`levelMax`), not the merchant's raw row (else the new levels cost 0);
+  `tunable` keeps a weapon with its exclusive tunable while another stat is below its offered max (only a random
+  start weapon of Berserker IV / V gets there).
 - Syntax-checked, the patch applies (whole_prepare); not tested yet on the device.

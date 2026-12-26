@@ -1,8 +1,11 @@
 # Port patch (fork mod, 26.12.2026, the fork owner's wish, after the Resident Evil 4 remake's Professional): in
 # Berserker V (runtime/berserker.cpp, re4_berserker_level 5) the merchant offers every weapon's normal tune-up levels
 # at once (WeaponId2MaxLevel), as soon as he sells the weapon; the money stays the limit. The exclusive tune-up (a
-# level above the normal max) still comes at its usual time in the story. Levels I-IV and every other mode unchanged.
-# No line moves.
+# level above the normal max) still comes at its usual time in the story. levelupPrice reads the same offered max
+# (levelMax), so those levels have their prices. Also (the fork owner's device test): a random start weapon
+# (Berserker IV / V, random_weapon.cpp) can come with its exclusive while other stats are below their max; tunable
+# locked such a weapon once the merchant sold its exclusive (the game assumes the exclusive comes last); the other
+# stats now stay tunable up to the offered max. Levels I-III and the normal game unchanged. No line moves.
 --- a/src/game/merchant.cpp
 +++ b/src/game/merchant.cpp
 @@ -1973,13 +1973,13 @@
@@ -21,3 +24,21 @@
      }
      return 1;
  }
+@@ -2027,7 +2027,7 @@
+             return 0;
+         }
+     } else {
+-        if (specialTuned(p_item) == 1) {
++        if (specialTuned(p_item) == 1 && !((p_item->getPowerLevel() + 1 < levelMax(p_item->id, 0) && p_item->getPowerLevel() + 1 < WeaponId2MaxLevel(p_item->id, 0)) || (p_item->getSpeedLevel() + 1 < levelMax(p_item->id, 1) && p_item->getSpeedLevel() + 1 < WeaponId2MaxLevel(p_item->id, 1)) || (p_item->getReloadLevel() + 1 < levelMax(p_item->id, 2) && p_item->getReloadLevel() + 1 < WeaponId2MaxLevel(p_item->id, 2)) || (p_item->getBulletLevel() + 1 < levelMax(p_item->id, 3) && p_item->getBulletLevel() + 1 < WeaponId2MaxLevel(p_item->id, 3)))) { /* PORT (patch 0289, fork mod): a random start weapon (Berserker IV / V) can come with the exclusive and other stats below their max: those stay tunable */
+             return 0;
+         }
+     }
+@@ -2526,7 +2526,7 @@
+     LEVEL_PRICE* p = levelupItemPrice(id);
+     int price = 0;
+ 
+-    if (l && lv <= l->lv[type] && p) {
++    if (l && lv <= levelMax(id, type) && p) { /* PORT (patch 0289): the offered max (Berserker V: the normal max) */
+         switch (type) {
+         case 0:
+             price = p->power[lv - 2];
