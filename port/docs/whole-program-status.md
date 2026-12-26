@@ -22726,4 +22726,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `levelupPrice` checks the offered max (`levelMax`), not the merchant's raw row (else the new levels cost 0);
   `tunable` keeps a weapon with its exclusive tunable while another stat is below its offered max (only a random
   start weapon of Berserker IV / V gets there).
-- Syntax-checked, the patch applies (whole_prepare); not tested yet on the device.
+- Syntax-checked, the patch applies (whole_prepare). Tested on the fork owner's phone (26.12.2026, EU disc, Berserker V
+  in 1-2): the random start Handgun with its exclusive offers firing speed Lv 3 and capacity Lv 6 at 12000 each (the
+  first build sold them for 0, fixed); the Shotgun's levels charge as before. The merchant cheat (every tab) left on
+  hid the new levels in an earlier test.
