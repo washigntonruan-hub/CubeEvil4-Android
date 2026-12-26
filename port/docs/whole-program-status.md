@@ -22697,3 +22697,14 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   archive for a stand-in and Krauser's weapon buffer; re4_mem1_map.h) in each room and draws with the texture times
   the grey (GX_MODULATE). Tested on the owner's device (25.12.2026, with the HD texture pack): the velvet folds and
   the fur show, the hat stays on the head walking and with the knife; the films and events not tested yet.
+
+### Fork fix (26.12.2026): the retail discs' firepower shown (patch 0288, `mod/nightmare`)
+
+- The fork owner's report: with his EU disc the bolt-action rifle with its exclusive tune-up read firepower 18.0 in
+  the case and at the merchant, Dolphin with the same disc 30.0. Patch 0187 had given the damage (GetWepDmVal) the
+  retail rows (`retailLevelRow`: EU / JP the Red9, the Blacktail, the bolt-action rifle, the Matilda; every retail
+  disc row 0x2C), but `getPowerRatio` (item.cpp, the examine and merchant bars) read the debug build's
+  `WeaponLevelTbl`: the damage was the retail one, the number shown not.
+- Patch `0288-retail-firepower-shown.patch`: `retailLevelRow` no longer static (em_dm_val.cpp), `getPowerRatio`
+  reads the same row; the debug discs keep their table. No line moves. Syntax-checked; not tested yet on the device.
+- Worth sending upstream (a port bug, every retail disc user sees it).

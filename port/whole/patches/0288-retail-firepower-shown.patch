@@ -1,0 +1,29 @@
+# Port patch (fork, 26.12.2026, the fork owner's report: with his EU disc the bolt-action rifle's exclusive tune-up
+# read firepower 18.0 in the case and at the merchant, Dolphin with the same disc 30.0). Patch 0187 gives the damage
+# (GetWepDmVal) the retail discs' firepower rows (retailLevelRow: EU / JP the Red9, the Blacktail, the bolt-action
+# rifle and the Matilda, every retail disc row 0x2C), but getPowerRatio (item.cpp, the examine and merchant bars)
+# still read the debug build's WeaponLevelTbl: the damage was the retail one, the number shown not. getPowerRatio now
+# reads the same row (retailLevelRow no longer static); the debug build's discs keep their table (retailLevelRow 0).
+# A port bug, not one of the prototype. No line moves.
+--- a/src/game/em_dm_val.cpp
++++ b/src/game/em_dm_val.cpp
+@@ -232,7 +232,7 @@
+ }
+ 
+ // The retail firepower multipliers of weapon `wep_no`, 0 where they are the debug build's.
+-static const f32* retailLevelRow(u32 wep_no)
++const f32* retailLevelRow(u32 wep_no) /* PORT (patch 0288): not static, item.cpp getPowerRatio shows the same rows */
+ {
+     if (!re4_disc_retail()) {
+         return 0;
+--- a/src/game/item.cpp
++++ b/src/game/item.cpp
+@@ -222,7 +222,7 @@
+         }
+         return ret;
+     }
+-    return WeaponLevelTbl[WeaponId2WeaponNo(id)][level - 1] / WeaponLevelTbl[2][0];
++    extern const f32* retailLevelRow(u32 wep_no); const f32* r = retailLevelRow(WeaponId2WeaponNo(id)); return (r ? r[level - 1] : WeaponLevelTbl[WeaponId2WeaponNo(id)][level - 1]) / WeaponLevelTbl[2][0]; /* PORT (patch 0288): the retail discs' rows, as the damage (patch 0187) */
+ }
+ 
+ // Merchant display: firing speed of the weapon at the level in seconds (shot frames / 30).
