@@ -22743,5 +22743,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   endless ammo (`re4_chicago_finite`); `re4_chicago_slot` turns the slot's drop into 5 to 15 Chicago rounds (0x6A),
   half the time when a TMP is carried too. An endless Chicago gets none. Berserker V's ammo choice doubles / halves a
   pick-up as for every ammo. No line moves.
-- Syntax-checked, the patch applies (whole_prepare); not tested yet on the device (open: that the dropped 0x6A box
-  shows in every room, the drop counts, the endless draw).
+- Syntax-checked, the patch applies (whole_prepare). The draw's odds checked in the cloud (a copy of the rule, 20
+  million games of three weapons from 17): endless Handcannon 1 in 143 when drawn / 1 in 812 games, Chicago 1 in 144 /
+  1 in 813, both 20 times (1 in a million). Tested on the fork owner's phone (26.12.2026, EU disc, Berserker V 2x,
+  village 1-1): a drawn Chicago, a Ganado dropped "Chicago Typewriter Ammo (28)" (14 doubled), its purple .45 box
+  shows. Open: other rooms; one start game drew only two weapons (the third did not fit the case, left out).
