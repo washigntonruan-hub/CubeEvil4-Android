@@ -3179,16 +3179,16 @@ final class CoreMenu extends Dialog {
     cheatPicker(picks2, R.string.ingame_cheat_pick_grenade, PICK_GRENADES, PICK_GRENADE_NAMES);
     // (fork mod, 26.12.2026) "Ammo" and "Amount": ‹ / › choose, the middle of "Ammo" puts that many rounds in
     MenuLayout.Buttons picks3 = cheatRow(intoCase);
-    ArrowSelector amount = new ArrowSelector(getContext(), s(R.string.ingame_cheat_pick_amount), AMMO_AMOUNTS, 2, 2);
-    style(amount); amount.finishLook();
-    ArrowSelector ammo = new ArrowSelector(getContext(), s(R.string.ingame_cheat_pick_ammo), texts(PICK_AMMO_NAMES), 0, 0);
-    style(ammo); ammo.finishLook();
-    ammo.setAction(i -> {
-      ammo.flash(true); main.postDelayed(() -> ammo.flash(false), CHEAT_FLASH_MS);
-      cheatAction(AMMO_PUT + (amount.index() << 8) + PICK_AMMO[i], AMMO_AMOUNTS[amount.index()] + " " + s(PICK_AMMO_NAMES[i]), false);
+    ArrowSelector ammoAmount = new ArrowSelector(getContext(), s(R.string.ingame_cheat_pick_amount), AMMO_AMOUNTS, 2, 2);
+    style(ammoAmount); ammoAmount.finishLook();
+    ArrowSelector ammoPick = new ArrowSelector(getContext(), s(R.string.ingame_cheat_pick_ammo), texts(PICK_AMMO_NAMES), 0, 0);
+    style(ammoPick); ammoPick.finishLook();
+    ammoPick.setAction(i -> {
+      ammoPick.flash(true); main.postDelayed(() -> ammoPick.flash(false), CHEAT_FLASH_MS);
+      cheatAction(AMMO_PUT + (ammoAmount.index() << 8) + PICK_AMMO[i], AMMO_AMOUNTS[ammoAmount.index()] + " " + s(PICK_AMMO_NAMES[i]), false);
     });
-    picks3.addButton(ammo);
-    picks3.addButton(amount);
+    picks3.addButton(ammoPick);
+    picks3.addButton(ammoAmount);
     // the switch "Automatic QTEs" and the button "Unlock extra games" (Assignment Ada, The Mercenaries), half the
     // row each (wish of the project owner, 29.10.2026)
     heading(R.string.ingame_cheat_section_game);
