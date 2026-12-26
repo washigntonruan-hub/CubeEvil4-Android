@@ -22706,5 +22706,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   disc row 0x2C), but `getPowerRatio` (item.cpp, the examine and merchant bars) read the debug build's
   `WeaponLevelTbl`: the damage was the retail one, the number shown not.
 - Patch `0288-retail-firepower-shown.patch`: `retailLevelRow` no longer static (em_dm_val.cpp), `getPowerRatio`
-  reads the same row; the debug discs keep their table. No line moves. Syntax-checked; not tested yet on the device.
+  reads the same row; the debug discs keep their table. No line moves. Syntax-checked. Tested on the fork owner's
+  phone with his EU disc (26.12.2026): tune-up screen shows the rifle with exclusive 30.0, the Red9 at max 6.5, the
+  Blacktail 3.2 at max and 4.5 with exclusive (as Dolphin); the debug disc (FPV test app) still shows 3.0 / 3.4 for
+  the Blacktail.
 - Worth sending upstream (a port bug, every retail disc user sees it).
