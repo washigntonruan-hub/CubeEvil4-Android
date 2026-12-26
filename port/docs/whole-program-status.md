@@ -22730,3 +22730,18 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   in 1-2): the random start Handgun with its exclusive offers firing speed Lv 3 and capacity Lv 6 at 12000 each (the
   first build sold them for 0, fixed); the Shotgun's levels charge as before. The merchant cheat (every tab) left on
   hid the new levels in an earlier test.
+
+### Fork mod (26.12.2026): the Chicago Typewriter back in the random draw, its ammo drops, endless exclusive (patch 0290, `mod/nightmare`)
+
+- The fork owner's wish, after his device test (a drawn Handcannon with its exclusive read 99.9 but was not endless):
+  `random_weapon.cpp` drew the exclusive as one stat only (`exStat`), but the merchant's exclusive of the Handcannon
+  and the Chicago Typewriter (`level_ext_normal` / `level_ext_tompson`) is two: the top firepower and capacity level 7
+  (0x8000, endless). Now both, rare: 1 in 144 when one of the two is drawn (about 1 in 800 games of Berserker IV / V
+  each); the other weapons' exclusive stays 1 in 8. An endless one gets no spare ammo.
+- The Chicago Typewriter (0x34) is back in the draw (left out on 19.12.2026: no ammo for it dropped).
+- Patch `0290-chicago-ammo-drop.patch` (em_sub.cpp `GetDropBullet`): both TMP slots also open for a Chicago without
+  endless ammo (`re4_chicago_finite`); `re4_chicago_slot` turns the slot's drop into 5 to 15 Chicago rounds (0x6A),
+  half the time when a TMP is carried too. An endless Chicago gets none. Berserker V's ammo choice doubles / halves a
+  pick-up as for every ammo. No line moves.
+- Syntax-checked, the patch applies (whole_prepare); not tested yet on the device (open: that the dropped 0x6A box
+  shows in every room, the drop counts, the endless draw).

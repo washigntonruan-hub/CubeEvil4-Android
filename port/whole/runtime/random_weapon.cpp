@@ -47,8 +47,10 @@ const Choice kChoices[] = {
     {0x2F, "Rifle (semi-auto)", -1, 0}, {0x29, "Broken Butterfly", 0, 7}, {0x2A, "Killer7", -1, 0},
     {0x36, "Mine Thrower", 0, 4},      {0x35, "Rocket Launcher", -1, 0},  {0x03, "Matilda", 3, 7},
     {0x37, "Handcannon", 0, 7},
-    // not the Chicago Typewriter (0x34): no ammo for it drops or is sold (its endless ammo comes with buying it after
-    // a clear), so a drawn one was dead weight after its magazine (the fork owner's device test, 19.12.2026)
+    // (fork mod, 26.12.2026, the fork owner's wish) the Chicago Typewriter again: left out on 19.12.2026 (no ammo for
+    // it dropped, a drawn one was dead weight after its magazine); its ammo now drops in the TMP's slot (patch 0290,
+    // re4_chicago_slot below)
+    {0x34, "Chicago Typewriter", 0, 7},
 };
 constexpr int kChoiceCount = sizeof(kChoices) / sizeof(kChoices[0]);
 
@@ -83,8 +85,15 @@ void tune(const Choice& c, cItem* p, bool exclusiveToo, int caseSize)
         if (most < 1) most = 1;
         level[s] = 1 + below(most);
     }
-    const bool exclusive = exclusiveToo && c.exStat >= 0 && below(8) == 0;
+    // (fork mod, 26.12.2026, the fork owner's report: a drawn Handcannon with its exclusive read 99.9 but was not
+    // endless) the Handcannon's and the Chicago Typewriter's exclusive is two things at the merchant (level_ext_normal /
+    // level_ext_tompson): the top firepower and capacity level 7, endless ammo (0x8000). Both now, and rare: 1 in 144
+    // when one of them is drawn (about 1 in 800 games of Berserker IV / V each, both about 1 in a million); the
+    // other weapons' exclusive stays 1 in 8
+    const bool endless = c.id == 0x37 || c.id == 0x34;
+    const bool exclusive = exclusiveToo && c.exStat >= 0 && below(endless ? 144 : 8) == 0;
     if (exclusive) level[(int) c.exStat] = c.exLevel;
+    if (exclusive && endless) level[3] = 7;
     p->setPowerLevel(level[0] - 1);
     p->setSpeedLevel(level[1] - 1);
     p->setReloadLevel(level[2] - 1);
@@ -93,7 +102,7 @@ void tune(const Choice& c, cItem* p, bool exclusiveToo, int caseSize)
     const u16 full = WeaponId2ChargeNum(c.id, p->getBulletLevel() + 1);
     if (full != 0xFF) p->bullet = (u16) ((p->bullet & 0xE000) | (full & 0x1FFF));
     int spare = 0;
-    if (c.id != 0x23 && c.id != 0x35) {
+    if (c.id != 0x23 && c.id != 0x35 && !(endless && exclusive)) {  // (an endless one needs no spare ammo)
         const u16 bullet = WeaponId2BulletId(c.id, 0);
         const u16 base = WeaponId2ChargeNum(c.id, 1);
         if (bullet != 0xFF && bullet != 0xFFFF && base != 0xFF && base != 0 && base < 0x1000) {
@@ -186,6 +195,25 @@ void re4_random_weapon_start(void)
     }
     if (gOn.load() && !kit) re4_speedrun_random();
     if (kit) re4_log("random weapon: Berserker IV's three start weapons drawn, the medium case");
+}
+
+// Patch 0290 (em_sub.cpp GetDropBullet, the TMP's slot of the random ammo drop; fork mod, 26.12.2026, the fork owner's
+// wish): the Chicago Typewriter's ammo (0x6A) drops there while Leon carries a Chicago without endless ammo (a drawn
+// one, random_weapon above): with a TMP too half of the slot's drops, without all of them; 5 to 15 rounds (Berserker V
+// doubles a pick-up as for every ammo). An endless Chicago (bought after a clear) gets none, so its drops stay the TMP's.
+int re4_chicago_finite(void)
+{
+    cItem* c = ItemMgr.search(0x34);
+    return c && WeaponId2ChargeNum(0x34, c->getBulletLevel() + 1) != 0x8000;
+}
+
+void re4_chicago_slot(int* id, int* num)
+{
+    if (!re4_chicago_finite()) return;
+    const bool tmp = ItemMgr.num(0x30) || ItemMgr.num(0x31) || ItemMgr.num(0x32) || ItemMgr.num(0x33) || ItemMgr.num(0x3E);
+    if (tmp && below(2)) return;
+    *id = 0x6A;
+    *num = 5 + below(11);
 }
 
 // The app's switch: 0x183000 + on sets it, 45 reads it (core_api.cpp)

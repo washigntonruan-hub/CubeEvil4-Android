@@ -1,0 +1,50 @@
+# Port patch (fork mod, 26.12.2026, the fork owner's wish): the Chicago Typewriter's ammo (0x6A) drops. The prototype's
+# GetDropBullet never gives it (the Chicago was the endless one bought after a clear); a Chicago drawn as a start
+# weapon (runtime/random_weapon.cpp, Berserker IV / V, back in the draw) was dead weight after its magazine. Both TMP
+# slots of the drop now also open for a Chicago without endless ammo (re4_chicago_finite), and re4_chicago_slot turns
+# the slot's TMP ammo into 5 to 15 Chicago rounds (half the time when a TMP is carried too). An endless Chicago gets
+# none. No line moves.
+--- a/src/game/em_sub.cpp
++++ b/src/game/em_sub.cpp
+@@ -2624,7 +2624,7 @@
+     return pt + 5;
+ }
+ 
+-// Random ammunition drop by the weapons carried (item id / count), for the current character.
++extern "C" int re4_chicago_finite(void); extern "C" void re4_chicago_slot(int* id, int* num); /* PORT (patch 0290) */ // Random ammunition drop by the weapons carried (item id / count), for the current character.
+ void GetDropBullet(int* ret_id, int* ret_num)
+ {
+     int i = 4;
+@@ -2850,13 +2850,13 @@
+         }
+         if ((u32) (r - 0x28) <= 0x13) {
+             if (ItemMgr.num(0x30) || ItemMgr.num(0x31) || ItemMgr.num(0x32) || ItemMgr.num(0x32) || ItemMgr.num(0x33) ||
+-                ItemMgr.num(0x3E)) {
++                ItemMgr.num(0x3E) || re4_chicago_finite()) { /* PORT (patch 0290, fork mod): the Chicago Typewriter shares the TMP's slot */
+                 i = 0x20;
+                 n = 25;
+                 if (Rnd() % 10 > 5) {
+                     n = 0;
+                 }
+-                *ret_id = i;
++                re4_chicago_slot(&i, &n); *ret_id = i;
+                 *ret_num = n;
+                 return;
+             }
+@@ -2926,14 +2926,14 @@
+             }
+         }
+         if (ItemMgr.num(0x30) || ItemMgr.num(0x31) || ItemMgr.num(0x32) || ItemMgr.num(0x32) || ItemMgr.num(0x33) ||
+-            ItemMgr.num(0x3E)) {
++            ItemMgr.num(0x3E) || re4_chicago_finite()) { /* PORT (patch 0290, fork mod): the Chicago Typewriter shares the TMP's slot */
+             if (Rnd() % 10 > 4) {
+                 i = 0x20;
+                 n = 25;
+                 if (Rnd() % 10 > 5) {
+                     n = 0;
+                 }
+-                *ret_id = i;
++                re4_chicago_slot(&i, &n); *ret_id = i;
+                 *ret_num = n;
+                 return;
+             }
