@@ -44,7 +44,7 @@ const Choice kChoices[] = {
     {0x23, "Handgun", 0, 7},           {0x21, "Punisher", 0, 7},  {0x25, "Red9", 0, 7},
     {0x27, "Blacktail", 0, 7},         {0x30, "TMP", 0, 7},       {0x2C, "Shotgun", 0, 7},
     {0x94, "Riot Gun", 0, 7},          {0x2D, "Striker", 3, 7},   {0x2E, "Rifle", 0, 7},
-    {0x2F, "Rifle (semi-auto)", -1, 0}, {0x29, "Broken Butterfly", 0, 7}, {0x2A, "Killer7", -1, 0},
+    {0x2F, "Rifle (semi-auto)", -1, 0}, {0x29, "Broken Butterfly", 0, 7}, {0x2A, "Killer7", 0, 4} /* (fork mod, patch 0291) its new exclusive */,
     {0x36, "Mine Thrower", 0, 4},      {0x35, "Rocket Launcher", -1, 0},  {0x03, "Matilda", 3, 7},
     {0x37, "Handcannon", 0, 7},
     // (fork mod, 26.12.2026, the fork owner's wish) the Chicago Typewriter again: left out on 19.12.2026 (no ammo for

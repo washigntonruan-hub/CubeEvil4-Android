@@ -22760,3 +22760,13 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - The fork owner's report (a Berserker V start with two weapons): `random_weapon.cpp` draws a start weapon without
   room in the case anew from those not tried yet, until one fits or none is left (logged).
 - Syntax-checked (core); the app's build runs in CI; not tested yet on the device.
+
+### Fork mod (28.12.2026): the Killer7's exclusive (patch 0291, `mod/nightmare`)
+
+- The fork owner's wish (the Killer7 the one weapon of the story without an exclusive; the best magnum in the
+  remake): firepower level 4, 60.0 (above the Broken Butterfly's 50.0, as the Handcannon's normal top), for 200000,
+  from the island merchant that offers the Broken Butterfly's exclusive (`level_r31d`), the one after the Killer7's
+  top normal level (`level_r31a`). Patch `0291-killer7-exclusive.patch` (em_dm_val.cpp `WeaponLevelTbl` row 6 level
+  4; merchant.cpp the price row and `level_r31d`); the debug and retail discs share the row (no retail row for weapon
+  6). `random_weapon.cpp` draws it as the other exclusives (1 in 8). No line moves.
+- Syntax-checked, the patch applies (whole_prepare); not tested yet on the device.
