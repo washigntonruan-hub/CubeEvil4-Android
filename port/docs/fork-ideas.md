@@ -11,7 +11,8 @@ reload or a death. Never keys, files, maps, weapons, parts, the enemies' drops, 
 The Mercenaries. Groups: ammo 36, recovery 26, pesetas 14, grenades 12, treasures 12 (of 100), only items whose
 model the room already loaded.
 
-Kept for later (all five approved by the fork owner on 28.12.2026, not built yet; the shares of item 1 to be decided
+Built on 28.12.2026 (items 1 to 4 and the panel's mark of item 5, see whole-program-status.md; the records of
+their own still open). Approved by the fork owner on 28.12.2026; the shares of item 1 to be decided
 together, e.g. Easy ammo 32 / recovery 20 / pesetas 20 / grenades 10 / treasures 18, Normal as today, Professional
 and Berserker ammo 40 / recovery 30 / pesetas 10 / grenades 12 / treasures 8; the Handcannon's and the Chicago's ammo
 must be in the pool):

@@ -1498,6 +1498,9 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       else if ((runFlags & 64) != 0 && (runFlags & 32) == 0) mark.append("NO RECORDS");
       // (fork mod) a run that began with a random start weapon: its own mark, no records either
       if ((runFlags & 128) != 0) mark.append(mark.length() > 0 ? " · " : "").append("RANDOM");
+      // (fork mod, 28.12.2026) the cheat "Random items" on: its own mark (port/docs/fork-ideas.md)
+      if ((getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(CHEATS, 0) & CoreMenu.RANDOM_ITEMS_BIT) != 0)
+        mark.append(mark.length() > 0 ? " · " : "").append("RANDOM ITEMS");
       // (fork mod, patch 0287) "Kick anytime": its own mark, no records either
       if (CoreBridge.cheatAction(58) == 1) mark.append(mark.length() > 0 ? " · " : "").append("KICKS");
       // (fork mod) Berserker II and III: their own mark, no records either

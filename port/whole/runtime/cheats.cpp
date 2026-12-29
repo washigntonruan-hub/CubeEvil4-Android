@@ -1237,7 +1237,27 @@ const u8 kGrenadeIds[] = {0x01, 0x02, 0x0E};
 const u8 kHealIds[] = {0x06, 0x19, 0x1C, 0x05, 0x08, 0x09, 0x0A, 0x12, 0x13, 0x14, 0x15, 0x16, 0xA8, 0x95, 0x97};
 const u8 kMoneyIds[] = {0x78, 0x79, 0x71};
 enum { kGroupAmmo, kGroupHeal, kGroupMoney, kGroupGrenade, kGroupTreasure, kGroups };
-const u8 kShare[kGroups] = {36, 26, 14, 12, 12};
+// (fork mod, 28.12.2026, the fork owner's wish, port/docs/fork-ideas.md) the shares by the difficulty: more ammo and
+// recovery in Professional and Berserker, more pesetas and treasures in Easy; the ammo never below Normal's in the
+// hard modes (a room with grenades only and no rounds would be lost by bad luck, the fork owner)
+const u8 kShareEasy[kGroups] = {32, 20, 20, 10, 18};
+const u8 kShareNormal[kGroups] = {36, 26, 14, 12, 12};
+const u8 kShareHard[kGroups] = {40, 30, 10, 12, 8};
+extern "C" int re4_berserker_on(void);
+const u8* shares()
+{
+    if (re4_berserker_on() || pG->game_mode == 6) return kShareHard;
+    return pG->game_mode == 5 ? kShareNormal : kShareEasy;
+}
+// (fork mod) the Handcannon's (0x1A) and the Chicago Typewriter's (0x6A, patch 0290) ammo join the ammo group while
+// Leon carries the weapon without endless ammo; a rare golden item: 1 in 200 dealt items become a First Aid Spray
+const u32 kRare = 200;
+extern "C" int re4_chicago_finite(void);
+bool handcannonFinite()
+{
+    cItem* c = ItemMgr.search(0x37);
+    return c && WeaponId2ChargeNum(0x37, c->getBulletLevel() + 1) != 0x8000;
+}
 const char* const kGroupName[kGroups] = {"ammo", "recovery", "pesetas", "grenade", "treasure"};
 
 bool treasureId(unsigned id)
@@ -1262,7 +1282,7 @@ template <size_t N> bool inList(const u8 (&list)[N], unsigned id)
 // The pool's group of item `id`, -1 when it is not in the pool.
 int itemGroup(unsigned id)
 {
-    if (inList(kAmmoIds, id)) {
+    if (inList(kAmmoIds, id) || id == 0x1A || id == 0x6A) {
         return kGroupAmmo;
     }
     if (inList(kHealIds, id)) {
@@ -1296,6 +1316,8 @@ int groupCandidates(int g, u8* out)
     switch (g) {
     case kGroupAmmo:
         for (u8 id : kAmmoIds) take(id);
+        if (handcannonFinite()) take(0x1A);
+        if (re4_chicago_finite()) take(0x6A);
         break;
     case kGroupHeal:
         for (u8 id : kHealIds) take(id);
@@ -1327,6 +1349,7 @@ u16 itemCount(unsigned id, u32 h)
     case 0x07: return 5;
     case 0x20: return kTmp[h % 2];
     case 0x00: return kMagnum[h % 2];
+    case 0x6A: return (u16) (5 + h % 11);  // (fork mod) as the Chicago's drop (patch 0290)
     case 0x78: return kSmallBag[h % 3];
     case 0x79: return kBag[h % 2];
     case 0x71: return 1;
@@ -1361,7 +1384,9 @@ void dealRoom(SCE_AT_DATA* work, int num)
         }
         r->pad2[0] = kMark;
         SCE_AT_DATA_ITEM& it = r->item;
-        if (!on || r->id != SCEAT_ID_ITEM || r->waiting_type != 0 || it.ctrl_flag != 0) {
+        // (fork mod, 28.12.2026) barrels and boxes too (waiting_type != 0): an item the record names is dealt as a
+        // free one; the game's random drops (ids 0x1000..) are not in the pool and stay
+        if (!on || r->id != SCEAT_ID_ITEM || it.ctrl_flag != 0) {
             continue;
         }
         const unsigned old = it.item_id;
@@ -1372,6 +1397,7 @@ void dealRoom(SCE_AT_DATA* work, int num)
         pool++;
         u32 h = mix(seed * 0x9E3779B1u ^ mix((u32) pG->room_id << 16 | (u32) i << 8 | old));
         // the group by its share, then the first group from there with a model in the room
+        const u8* kShare = shares();
         int pick = (int) (h % 100), g = 0;
         while (g < kGroups - 1 && pick >= kShare[g]) {
             pick -= kShare[g];
@@ -1389,7 +1415,12 @@ void dealRoom(SCE_AT_DATA* work, int num)
             continue;
         }
         h = mix(h);
-        const unsigned id = cand[h % (u32) n];
+        unsigned id = cand[h % (u32) n];
+        bool rare = false;
+        if (mix(h ^ 0x52415245u) % kRare == 0 && roomModel(0x05)) {  // (fork mod) the rare golden item
+            id = 0x05;
+            rare = true;
+        }
         if (id == old) {
             continue;  // drawn as it was: its count stays
         }
@@ -1398,7 +1429,7 @@ void dealRoom(SCE_AT_DATA* work, int num)
         if (len < (int) sizeof(list) - 40) {
             len += snprintf(list + len, sizeof(list) - len, "%s area 0x%02x 0x%02x x%u -> 0x%02x x%u (%s)",
                             changed > 1 ? "," : ":", (unsigned) r->no, old, (unsigned) it.item_num, id,
-                            (unsigned) count, kGroupName[g]);
+                            (unsigned) count, rare ? "rare" : kGroupName[g]);
         }
         it.item_id = (u16) id;
         it.item_num = count;
@@ -1408,7 +1439,7 @@ void dealRoom(SCE_AT_DATA* work, int num)
         // Retroid screenshot 08.11.2026). Only within kRestAbove: farther down is a floor under furniture without
         // collision, where the item stays as the record has it
         const f32 floor = EatMgr.getFloor(&it.item_pos, 0, 0.0f, 100000.0f, 0);
-        if (floor <= it.item_pos.y && it.item_pos.y - floor <= kRestAbove) {
+        if (r->waiting_type == 0 && floor <= it.item_pos.y && it.item_pos.y - floor <= kRestAbove) {
             down += it.item_pos.y > floor ? 1 : 0;
             it.item_pos.y = floor;
         }

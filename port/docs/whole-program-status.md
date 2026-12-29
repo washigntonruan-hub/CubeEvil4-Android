@@ -22770,3 +22770,16 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   4; merchant.cpp the price row and `level_r31d`); the debug and retail discs share the row (no retail row for weapon
   6). `random_weapon.cpp` draws it as the other exclusives (1 in 8). No line moves.
 - Syntax-checked, the patch applies (whole_prepare); not tested yet on the device.
+
+### Fork mod (28.12.2026): "Random items" improved (`mod/nightmare`, port/docs/fork-ideas.md)
+
+- The fork owner's ideas, approved 28.12.2026 (`runtime/cheats.cpp` dealRoom): the group shares follow the
+  difficulty (Easy ammo 32 / recovery 20 / pesetas 20 / grenades 10 / treasures 18, Normal as before 36/26/14/12/12,
+  Professional and Berserker 40/30/10/12/8: the ammo never below Normal's in the hard modes); the Handcannon's (0x1A)
+  and the Chicago Typewriter's (0x6A, 5 to 15 rounds) ammo join the ammo group while Leon carries the weapon without
+  endless ammo; a rare golden item, 1 in 200 dealt items a First Aid Spray (where the room has its model); barrels
+  and boxes dealt too (waiting_type != 0: an item the record names; the game's random drops 0x1000.. stay; such an
+  item is not put down onto the floor). The panel shows "RANDOM ITEMS" while the cheat is on. Help text in 11
+  languages.
+- Syntax-checked (core); the app's build runs in CI; not tested yet on the device. Open: records of their own for a
+  run with random items (the record keys hold 16 difficulties, 10 used).
