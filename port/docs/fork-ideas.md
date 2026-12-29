@@ -20,7 +20,7 @@ Ideas of the fork owner (29.12.2026), not built yet:
    player sees which one; a better drop when it dies. Liked.
 3. **More Plagas** (the head bursting): a little higher with random enemies or with the Berserker level. "A bit
    annoying, but it can be" — only a small rise.
-4. **More dynamite Ganados.** Undecided.
+4. **More dynamite Ganados.** Approved (29.12.2026); a shot at the dynamite blows up the group, so it cuts both ways.
 5. **Ganados awake at different times:** some start asleep or distracted until they hear a shot or see Leon (goes
    with the stealth mode idea). Liked.
 6. **The run marked ("RANDOM ENEMIES") with records of its own**, as for random items. Liked.
