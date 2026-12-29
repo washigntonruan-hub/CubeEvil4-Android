@@ -3,6 +3,20 @@
 Ideas the fork owner liked, collected so none gets lost. Nothing here is built yet; each one is decided with the
 fork owner before it is made (and then moves to `whole-program-status.md`). Newest topics at the top.
 
+## Panel and HUD (29.12.2026), ideas of the fork owner, to be built
+
+1. **Drop indicator** (optional, off at first): the game's own ammo points (em_sub.cpp `GetBulletPoint`: handgun 1
+   a round in the village and half from the castle on, shotgun 2 a shell, TMP and Chicago 1 in 5, +5) read every
+   half second, e.g. "DROP 132 / 150", green below 150 (ammo can drop), red above (none drops); "HG" in yellow while
+   the handgun has 59 rounds or fewer (the drop forces handgun ammo). Only reads, changes nothing.
+2. **Live hit ratio** (optional): the game's own shots and hits, e.g. "ACC 78% · CH 81%", the same count as the end of
+   chapter screen (shots only, a shotgun shot one).
+3. **Reserve ammo on the HUD** as in the remake: "22 / 837" by the ammo gauge, the rounds of the weapon held in the
+   case (handgun and Red9 share them); "∞" for an endless weapon, nothing for one without reserve (rocket launcher),
+   hidden for Ashley, while aiming and in cutscenes.
+4. **Enemies on the minimap** (from the Wii recomp's minimap): red dots for the room's living enemies, a bigger gold
+   one for a group leader, orange for a Plaga; optional, off at first. Open: does it mark the run (records)?
+
 ## Random enemies (the cheats "Random enemies" and "More enemies", `runtime/enemy_random.cpp`) — 29.12.2026
 
 What it does today: in a story room the ordinary Ganados swap places and spread along the room's route (safe floor,
