@@ -16,7 +16,7 @@ aim, for a scope). The merchant shows `PlReloadSpeedTbl` frames / 30 (the reload
 | Handcannon | 3 (max) | 1.83 s | 2.10 s | +0.27 s |
 | Killer7 | 1 | 1.83 s | 1.97 s | +0.14 s |
 | Killer7 | 2 | 1.53 s | 1.80 s | +0.27 s |
-| Killer7 | 3 (max) | 0.93 s | 1.47 s | +0.54 s |
+| Killer7 | 3 (max) | 0.93 s | 0.97 s | +0.04 s (1 frame; a first try of 1.47 s was a slow re-aim) |
 
 Notes:
 - The Handgun's 2 frames: the way back to the aim and the laser drawn (the timer sees it one frame later).
@@ -27,7 +27,7 @@ Notes:
   Butterfly's level 1 (3.67 s) it is half a second faster for real; at its max (2.10 s) a second faster than the
   Broken Butterfly's max (3.10 s).
 - The Killer7 at level 1 (1.97 s) reloads faster for real than the Handcannon at its max (2.10 s), with the same
-  merchant number (1.83 s); its max (1.47 s) loses the most to the merchant's number (0.54 s), so the real gain of its
-  reload tune-ups is 0.50 s (merchant 0.90 s). One measurement each: the level 3 one to repeat.
+  merchant number (1.83 s); its max (0.97 s) is the merchant's number plus 1 frame, a real gain of 1.00 s over its level 1
+  (merchant 0.90 s).
 - Still to measure: the Striker's level.
 - One measurement each; the report's log lines ("reload timer: ...") give the reload move's frames too.
