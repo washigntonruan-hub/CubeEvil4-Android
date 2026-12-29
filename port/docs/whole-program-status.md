@@ -22819,3 +22819,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   from the player's reload state (r_no_0 0, r_no_1 6, r_no_2 4; the first build waited on the weapon object's S_RELOAD and stuck at "...") to the first frame the laser is drawn again (`F_ON_LASER_SIGHT_D`), in game frames;
   a reload not aimed after within 5 s is not counted; each one logged ("reload timer: weapon 0x.. level N: ..").
   App: "Reload timer" (Cheats & Mods), `RELOAD 1.83s` on the counter's line. Built in CI; not yet tested on the device.
+- (29.12.2026) The frame hooks of `pad.cpp` from 32 to 64: with all the fork mods on, the minimap's enemies and the reload
+  timer stayed empty on the device ("pad: no room for another frame hook", a guess from the count of 66 calls; the
+  owner's report to confirm).

@@ -287,7 +287,7 @@ static void noteRumble()
 // state trace (runtime/state_trace.cpp, re4_set_frame_hook replaces it) and
 // the core bridge (runtime/core_api.cpp, re4_add_frame_hook).
 static void (*g_frameHook)(unsigned);
-static void (*g_moreHooks[32])(unsigned);  // (8 until 29.10.2026: with the automatic QTEs nearly full; 16 until 1.1.5)
+static void (*g_moreHooks[64])(unsigned);  // (8 until 29.10.2026: with the automatic QTEs nearly full; 16 until 1.1.5; 32 until 29.12.2026, fork mod: the minimap's enemies and the reload timer found no room)
 
 void re4_set_frame_hook(void (*hook)(unsigned))
 {
