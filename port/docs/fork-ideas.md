@@ -3,6 +3,30 @@
 Ideas the fork owner liked, collected so none gets lost. Nothing here is built yet; each one is decided with the
 fork owner before it is made (and then moves to `whole-program-status.md`). Newest topics at the top.
 
+## Random enemies (the cheats "Random enemies" and "More enemies", `runtime/enemy_random.cpp`) — 29.12.2026
+
+What it does today: in a story room the ordinary Ganados swap places and spread along the room's route (safe floor,
+no wall between, away from doors, ladders, items, typewriters, 10 m from Leon at the start), a room of 10 or more
+gets -1..+1 of them (20 or more -2..+2); "More enemies" adds about 40 % copies (Berserker: 40/60/100/150/200 %). Never
+bosses, r100, Ashley's part, the extra games, waves and reinforcements, special enemies (chainsaw, Garrador, trader,
+gatling) or the entries a room script drives; rooms that count their enemies keep the number. Same seed, same room:
+the same places.
+
+Ideas of the fork owner (29.12.2026), not built yet:
+
+1. **Random weapon of each Ganado** (pitchfork, sickle, axe, knife, torch, dynamite), only among those the room
+   already uses (the models). Liked.
+2. **A "group leader" Ganado:** about 1 in 20 to 30 with 2x life and a health bar of its own colour (gold), so the
+   player sees which one; a better drop when it dies. Liked.
+3. **More Plagas** (the head bursting): a little higher with random enemies or with the Berserker level. "A bit
+   annoying, but it can be" — only a small rise.
+4. **More dynamite Ganados.** Undecided.
+5. **Ganados awake at different times:** some start asleep or distracted until they hear a shot or see Leon (goes
+   with the stealth mode idea). Liked.
+6. **The run marked ("RANDOM ENEMIES") with records of its own**, as for random items. Liked.
+
+Left out: other kinds of enemy from other areas (a castle Zealot in the village): the room lacks the model.
+
 ## Random items (the cheat "Random items", `runtime/cheats.cpp`, patch 0218) — 28.12.2026
 
 What it does today: the items lying free in a room (not in barrels or boxes, not carried by an enemy, not hanging or
