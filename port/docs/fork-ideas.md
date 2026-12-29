@@ -1,0 +1,45 @@
+# Ideas of the fork (washigntonruan-hub/CubeEvil4-Android)
+
+Ideas the fork owner liked, collected so none gets lost. Nothing here is built yet; each one is decided with the
+fork owner before it is made (and then moves to `whole-program-status.md`). Newest topics at the top.
+
+## Random items (the cheat "Random items", `runtime/cheats.cpp`, patch 0218) — 28.12.2026
+
+What it does today: the items lying free in a room (not in barrels or boxes, not carried by an enemy, not hanging or
+falling) are dealt anew from a pool when the room loads; a fixed seed, so a room deals the same items after a
+reload or a death. Never keys, files, maps, weapons, parts, the enemies' drops, Ashley's part, Assignment Ada or
+The Mercenaries. Groups: ammo 36, recovery 26, pesetas 14, grenades 12, treasures 12 (of 100), only items whose
+model the room already loaded.
+
+Kept for later:
+
+1. **Shares by difficulty:** more recovery and ammo in the hard modes (Professional, Berserker), more treasures and
+   pesetas in Easy; ammo is never cut.
+2. **The new ammo in the pool:** the Handcannon's and the Chicago Typewriter's (patch 0290), for the weapon carried.
+3. **A rare golden item:** a small chance (about 1 in 200) of something special in place of a dealt item (a First
+   Aid Spray, a valuable treasure), a small "jackpot".
+4. **Barrels and boxes dealt too** ("mixed world"); riskier, the game fills some of them itself.
+5. **The run marked** ("RANDOM ITEMS" in the panel) **with records of its own**, instead of counting as a cheat.
+
+Discarded: fewer ammo and more grenades in Berserker IV / V (the fork owner, 28.12.2026: ammo matters more than
+grenades; a full room with grenades only and no rounds would be lost by bad luck, not by play — difficulty stays
+fair).
+
+## Other ideas talked about (December 2026)
+
+- **Speedrun panel:** keep the attempt with the save, so a new app installed over the old one and a load do not
+  start a new attempt (the 2-2 of the EU Inferno run, 26.12.2026).
+- **"JACKPOT!" message** when the random draw gives an endless Handcannon or Chicago ("DOUBLE JACKPOT!" for both),
+  in our own words, in the 11 languages.
+- **Reserve ammo in the HUD** (as in the remake: "22 / 837").
+- **Stealth mode.**
+- **Kick combos** (roundhouse, spin, suplex) for "Kick anytime".
+- **The Santa hat** tilting with the head; hidden in cutscenes (offered, not wanted for now).
+- **Ashley:** accessories, a whole outfit of our own.
+- **Achievements** (more of them).
+- **More than 30 copies per room** (Berserker).
+- **Free camera** (also in first person: the right stick).
+- **Krauser attacking without the QTE prompt** (as seen in the US run).
+- **Chainsaw enemies and "Kick anytime".**
+- **Practice records** for runs with cheats.
+- **First person and Berserker in one app** (the Inferno in FPV).
