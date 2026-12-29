@@ -62,7 +62,7 @@
 
 extern GLOBAL_WK* pG;
 
-extern "C" int re4_enemy_leader(int no);  // runtime/enemy_random.cpp (fork mod)
+extern "C" int re4_enemy_leader(const void* em);  // runtime/enemy_random.cpp (fork mod)
 extern "C" void re4_log(const char* fmt, ...);
 extern "C" int re4_movie_playing(void);  // runtime/movie_status.cpp
 extern "C" int re4_recording_mode(void);  // runtime/photo_mode.cpp (1.2.9)
@@ -1044,7 +1044,7 @@ void re4_health_bars(void)
             b.frac = b.w > 0.0f ? 1.0f / b.w : 0.0f;
         }
         b.plaga = plagaPhase(e) ? 1 : 0;
-        b.leader = re4_enemy_leader(e->emset_no) ? 1 : 0;
+        b.leader = re4_enemy_leader(e) ? 1 : 0;
         b.alpha = (u8) (fade * 255.0f + 0.5f);
         b.hp = e->hp < 0 ? 0 : e->hp;
         // (fork mod) the damage of its hits: a fall of its life since the frame before (a new enemy in the slot or a

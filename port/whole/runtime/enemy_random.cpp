@@ -800,7 +800,19 @@ static const u32 kWeaponBits = 0x80000000u | 0x40000000u | 0x20000000u | 0x10000
 static const u32 kSpareBit = 0x2000u, kParasiteBit = 0x100000u, kDynamiteBit = 0x20000u;
 static u32 gRoomWeapons;      // the weapon bits of the room's ordinary Ganados that come now
 static bool gRoomParasite;    // some of them carry a Plaga
-static u8 gLeader[32];        // a bit an entry: a group leader
+// The leaders: chosen at creation (dress), found as works after it (leaderWatch: by the entry number, or for a copy
+// without one, 0xFF, as watchCopies finds them: its kind at its place; the fork owner's device test of 29.12.2026, a
+// whole 1-1 without a leader: nearly all its Ganados were such copies)
+struct LeaderPend {
+    int no;        // the entry, 0xFF a copy without one
+    u8 id;
+    s16 pos[3];
+};
+static LeaderPend gPend[64];
+static int gPendN;
+static cEm* gLeaders[64];
+static bool gLeaderGiven[64];
+static int gLeadersN;
 static int gLeaderRoom = -1;  // the room the leaders belong to
 
 static void dress(EM_LIST& e, int no)
@@ -825,10 +837,13 @@ static void dress(EM_LIST& e, int no)
         e.flag |= kParasiteBit;
     }
     // the group leader
-    if (no >= 0 && no < 255 && (h >> 16) % 25 == 0) {
+    if (no >= 0 && no <= 255 && (h >> 16) % 25 == 0 && gPendN < 64) {
         const u32 hp = e.hp * 2u;
         e.hp = (u16) (hp > 32767 ? 32767 : hp);
-        gLeader[no >> 3] |= (u8) (1 << (no & 7));
+        gPend[gPendN].no = no;
+        gPend[gPendN].id = e.id;
+        memcpy(gPend[gPendN].pos, e.pos, sizeof(e.pos));
+        gPendN++;
         gLeaderRoom = p.room;
     }
 }
@@ -839,12 +854,28 @@ extern "C" int re4_room_item_model(unsigned id);  // runtime/cheats.cpp
 static void leaderDrops(unsigned)
 {
     if (!pG || gLeaderRoom != (pG->stage_no << 8 | pG->room_no)) return;
-    for (u32 i = 0; i < EmMgr.getArrayNum(); i++) {
-        cEm* e = EmMgr.fastAt(i);
-        if (!e || !e->isAlive() || e->hp <= 0 || e->id < 0x10 || e->id > 0x20) continue;
-        const int no = e->emset_no;
-        if (no >= 255 || !(gLeader[no >> 3] & (1 << (no & 7))) || e->Item_id != 0) continue;
-        const u32 h = mix((u32) no * 0x9E3779B1u ^ (u32) gLeaderRoom);
+    // the works of the leaders chosen, once they exist
+    for (int k = 0; k < gPendN; k++) {
+        const LeaderPend& c = gPend[k];
+        for (u32 i = 0; i < EmMgr.getArrayNum() && gLeadersN < 64; i++) {
+            cEm* e = EmMgr.fastAt(i);
+            if (!e || !e->isAlive() || e->id != c.id || e->emset_no != (u8) c.no) continue;
+            if (!nearBy(e->pos.x, c.pos[0] * 10.0f) || !nearBy(e->pos.z, c.pos[2] * 10.0f)) continue;
+            bool taken = false;
+            for (int j = 0; j < gLeadersN; j++) taken |= gLeaders[j] == e;
+            if (taken) continue;
+            gLeaderGiven[gLeadersN] = false;
+            gLeaders[gLeadersN++] = e;
+            re4_log("enemies: group leader in r%03x (entry %d, life %d)", gLeaderRoom, c.no, (int) e->hp);
+            gPend[k--] = gPend[--gPendN];
+            break;
+        }
+    }
+    for (int k = 0; k < gLeadersN; k++) {
+        cEm* e = gLeaders[k];
+        if (gLeaderGiven[k] || !e->isAlive() || e->hp <= 0 || e->Item_id != 0) continue;
+        gLeaderGiven[k] = true;
+        const u32 h = mix((u32) k * 0x9E3779B1u ^ (u32) gLeaderRoom);
         if (h % 4 == 0 && re4_room_item_model(0x05)) {
             e->setItem(0x05, 1, 0, 0, 0);
         } else if (re4_room_item_model(0x71)) {
@@ -852,18 +883,19 @@ static void leaderDrops(unsigned)
         } else if (re4_room_item_model(0x79)) {
             e->setItem(0x79, (u16) (80 + (h >> 4) % 41), 0, 0, 0);  // the same in hundreds
         } else {
-            e->setItem(0xFFFF, 0, 0, 0, 0);  // none fits: none (the mark: no second try)
-            e->Item_id = 0;
-            continue;
+            continue;  // none fits: its own random roll
         }
-        re4_log("enemies: group leader of entry %d drops item 0x%02x", no, e->Item_id);
+        re4_log("enemies: group leader drops item 0x%02x x%u", e->Item_id, (unsigned) e->Item_num);
     }
 }
 
-extern "C" int re4_enemy_leader(int no)
+extern "C" int re4_enemy_leader(const void* em)
 {
-    return pG && gLeaderRoom == (pG->stage_no << 8 | pG->room_no) && no >= 0 && no < 255 &&
-           (gLeader[no >> 3] & (1 << (no & 7)));
+    if (!pG || gLeaderRoom != (pG->stage_no << 8 | pG->room_no)) return 0;
+    for (int k = 0; k < gLeadersN; k++) {
+        if (gLeaders[k] == em) return 1;
+    }
+    return 0;
 }
 
 extern "C" void re4_enemy_random_room(void)
@@ -872,7 +904,7 @@ extern "C" void re4_enemy_random_room(void)
     memset(&p, 0, sizeof(p));
     gRoomWeapons = 0;
     gRoomParasite = false;
-    memset(gLeader, 0, sizeof(gLeader));
+    gPendN = gLeadersN = 0;
     gLeaderRoom = -1;
     static bool leaderHooked = false;
     const int seed = seedNow(), moreSeed = moreNow();
