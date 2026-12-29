@@ -11,11 +11,17 @@ aim, for a scope). The merchant shows `PlReloadSpeedTbl` frames / 30 (the reload
 | Broken Butterfly | 1 | 3.67 s | 4.73 s | +1.06 s |
 | Broken Butterfly | 2 | 3.00 s | 4.17 s | +1.17 s |
 | Broken Butterfly | 3 (max) | 2.33 s | 3.10 s | +0.77 s |
+| Handcannon | 1 | 3.67 s | 4.20 s | +0.53 s |
+| Handcannon | 2 | 2.87 s | 3.10 s | +0.23 s |
+| Handcannon | 3 (max) | 1.83 s | 2.10 s | +0.27 s |
 
 Notes:
 - The Handgun's 2 frames: the way back to the aim and the laser drawn (the timer sees it one frame later).
 - The Broken Butterfly keeps 0.8 to 1.2 s beyond the merchant's number at every level: a part of the revolver's
   reload (the cylinder, the heavy gun raised again) the table does not hold. Real gain level 1 -> 2: 0.56 s
   (merchant 0.67), level 2 -> 3: 1.07 s (merchant 0.67), level 1 -> 3: 1.63 s (merchant 1.34).
-- Still to measure: Killer7 (merchant 1.83 / 1.53 / 0.93), Handcannon (3.67 / 2.87 / 1.83), the Striker's level.
+- The Handcannon keeps only 0.2 to 0.5 s beyond the merchant's number: at the same merchant time as the Broken
+  Butterfly's level 1 (3.67 s) it is half a second faster for real; at its max (2.10 s) a second faster than the
+  Broken Butterfly's max (3.10 s).
+- Still to measure: Killer7 (merchant 1.83 / 1.53 / 0.93), the Striker's level.
 - One measurement each; the report's log lines ("reload timer: ...") give the reload move's frames too.
