@@ -623,6 +623,14 @@
     <string name="ingame_health_numbers_help">Vita in numeri: con le barre della vita dei nemici attive, la vita che resta a un nemico appare come numero sopra la sua barra.</string>
     <string name="ingame_damage_counter">Contatore colpi</string>
     <string name="ingame_damage_counter_help">Contatore colpi: HITS 3 (CH 1), quante volte il tuo personaggio ha perso vita nella partita e nel capitolo (un colpo che toglie vita in più parti conta una volta). Il conteggio del capitolo riparte alla sua fine; resta con i tuoi salvataggi.</string>
+    <string name="ingame_hit_ratio">Precisione</string>
+    <string name="ingame_hit_ratio_help">Precisione: ACC 78% (CH 81%), i tuoi colpi a segno per sparo in questa partita e in questo capitolo, dal vivo, arrotondati come nella schermata dei risultati. Riprova la riporta al valore del checkpoint.</string>
+    <string name="ingame_reserve_ammo">Munizioni di riserva</string>
+    <string name="ingame_reserve_ammo_help">Munizioni di riserva: AMMO 22 / 837, i colpi nell\'arma impugnata e il resto delle sue munizioni nella valigetta (∞ per un\'arma infinita). Nascosto per armi senza munizioni, nella parte di Ashley e nelle scene.</string>
+    <string name="ingame_drop_indicator">Indicatore di drop</string>
+    <string name="ingame_drop_indicator_help">Indicatore di drop: DROP 64/150, i punti munizioni del gioco (colpi di pistola, a metà dal castello in poi; cartucce del fucile a pompa x2; colpi di TMP e Chicago 1 su 5; +5). Da 150 in su non cadono munizioni (NONE); HG: hai 59 colpi di pistola o meno, quindi vengono prima le munizioni per pistola. Fucile, magnum, Handcannon, mine e granate non contano.</string>
+    <string name="ingame_minimap_enemies">Nemici</string>
+    <string name="ingame_minimap_enemies_help">Nemici sulla minimappa: i nemici vivi come punti rossi, un capogruppo dorato, una Plaga arancione. Solo con la minimappa attiva.</string>
     <string name="ingame_speedrun_style">Stile del pannello</string>
     <string name="ingame_speedrun_style_simple">Semplice</string>
     <string name="ingame_speedrun_style_standard">Standard</string>

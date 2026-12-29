@@ -616,6 +616,14 @@
     <string name="ingame_health_numbers_help">Darah dalam angka: dengan bar darah musuh menyala, sisa darah musuh tampil sebagai angka di atas barnya.</string>
     <string name="ingame_damage_counter">Penghitung kena</string>
     <string name="ingame_damage_counter_help">Penghitung kena: HITS 3 (CH 1), berapa kali karaktermu kehilangan darah dalam lari ini dan di bab ini (pukulan yang mengurangi darah dalam beberapa bagian dihitung sekali). Hitungan bab mulai lagi di akhir bab; disimpan bersama save-mu.</string>
+    <string name="ingame_hit_ratio">Akurasi</string>
+    <string name="ingame_hit_ratio_help">Akurasi: ACC 78% (CH 81%), tembakan kena per tembakan di permainan dan bab ini, langsung, dibulatkan seperti layar hasil. Retry mengembalikannya ke nilai checkpoint.</string>
+    <string name="ingame_reserve_ammo">Amunisi cadangan</string>
+    <string name="ingame_reserve_ammo_help">Amunisi cadangan: AMMO 22 / 837, peluru di senjata yang dipegang dan sisa amunisinya di koper (∞ untuk senjata tak terbatas). Disembunyikan untuk senjata tanpa amunisi, di bagian Ashley dan dalam adegan.</string>
+    <string name="ingame_drop_indicator">Indikator drop</string>
+    <string name="ingame_drop_indicator_help">Indikator drop: DROP 64/150, poin amunisi permainan (peluru pistol, setengah mulai dari kastil; peluru shotgun x2; peluru TMP dan Chicago 1 per 5; +5). Pada 150 atau lebih tidak ada amunisi yang jatuh (NONE); HG: kamu punya 59 peluru pistol atau kurang, jadi amunisi pistol datang lebih dulu. Rifle, magnum, Handcannon, ranjau dan granat tidak dihitung.</string>
+    <string name="ingame_minimap_enemies">Musuh</string>
+    <string name="ingame_minimap_enemies_help">Musuh di minimap: musuh yang hidup sebagai titik merah, pemimpin kelompok emas, Plaga oranye. Hanya saat minimap menyala.</string>
     <string name="ingame_speedrun_style">Gaya panel</string>
     <string name="ingame_speedrun_style_simple">Sederhana</string>
     <string name="ingame_speedrun_style_standard">Standar</string>

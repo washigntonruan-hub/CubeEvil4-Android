@@ -85,6 +85,40 @@ inline void Project(const float *edges, int n, const Pose &p, float radius, std:
 // 1.3.4 (a user's report: the rings of the hidden ones were hard to see on a phone while walking, lines of size/160
 // pixels, 1 pixel on GPUs without wide lines; the project owner chose the crate of four proposals): a hidden one is a
 // wood-coloured square with a soft dark rim and a dot of its content's colour, all triangles (the same on every GPU).
+// (fork mod, 29.12.2026, the fork owner's idea from the Wii version) The room's living enemies as red dots (a group
+// leader gold and bigger, a Plaga orange), each a filled dot on a soft dark rim; picks as runtime/hud_extra.cpp's
+// re4_core_room_enemies gives them (x, z, y, kind 1 an enemy, 2 a leader, 3 a Plaga). A storey up or down fades as
+// the items do; more than 5 m away in height they are left out.
+inline void EnemyDots(const float *foes, int n, const Pose &p, float radius, std::vector<float> &tris) {
+  const float rx = -p.fz, rz = p.fx;
+  const float inv = 1.0f / radius;
+  const int kSides = 10;
+  static const float red[3] = {0.92f, 0.16f, 0.12f}, gold[3] = {1.0f, 0.80f, 0.18f}, orange[3] = {1.0f, 0.50f, 0.08f};
+  for (int i = 0; i < n; i++) {
+    const float *e = foes + i * 4;
+    const int kind = static_cast<int>(e[3]);
+    const float x = ((e[0] - p.x) * rx + (e[1] - p.z) * rz) * inv, y = ((e[0] - p.x) * p.fx + (e[1] - p.z) * p.fz) * inv;
+    const float r = kind == 2 ? 0.06f : 0.042f;
+    if (x * x + y * y > (0.97f - r) * (0.97f - r))
+      continue;
+    const float dh = std::fabs(e[2] - p.y);
+    if (dh > 5000.0f)
+      continue;
+    const float alpha = dh <= 600.0f ? 1.0f : std::fmax(0.3f, 1.0f - (dh - 600.0f) / 3200.0f);
+    const float *c = kind == 2 ? gold : kind == 3 ? orange : red;
+    for (int k = 0; k < kSides; k++) {
+      const float a0 = 6.2831853f * k / kSides, a1 = 6.2831853f * (k + 1) / kSides;
+      const float rim = r * 1.4f;
+      tris.insert(tris.end(), {x, y, 0.0f, 0.0f, 0.0f, 0.6f * alpha});
+      tris.insert(tris.end(), {x + std::cos(a0) * rim, y + std::sin(a0) * rim, 0.0f, 0.0f, 0.0f, 0.0f});
+      tris.insert(tris.end(), {x + std::cos(a1) * rim, y + std::sin(a1) * rim, 0.0f, 0.0f, 0.0f, 0.0f});
+      tris.insert(tris.end(), {x, y, c[0], c[1], c[2], alpha});
+      tris.insert(tris.end(), {x + std::cos(a0) * r, y + std::sin(a0) * r, c[0], c[1], c[2], alpha});
+      tris.insert(tris.end(), {x + std::cos(a1) * r, y + std::sin(a1) * r, c[0], c[1], c[2], alpha});
+    }
+  }
+}
+
 inline void PickupDots(const float *picks, int n, const Pose &p, float radius, int mode, std::vector<float> &tris,
                        std::vector<float> &lines) {
   if (mode <= 0)

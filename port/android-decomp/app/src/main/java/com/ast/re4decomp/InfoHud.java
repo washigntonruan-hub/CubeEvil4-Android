@@ -143,6 +143,29 @@ final class InfoHud {
     return String.format(Locale.ROOT, "HITS %d (CH %d)", status & 0x7FFF, (status >> 16) & 0x7FFF);
   }
 
+  /** (fork mod, runtime/hud_extra.cpp) the drop indicator: "DROP 64/150" (+ " HG" while handgun ammo comes first). */
+  static final int DROP_INDICATOR_COMMAND = 61, HIT_RATIO_COMMAND = 62, RESERVE_AMMO_COMMAND = 63;
+  static String dropIndicator(int status) {
+    if (status < 0) return "";
+    final int points = status & 0x7FFF;
+    return "DROP " + (points < 150 ? points + "/150" : "NONE") + ((status & 0x10000) != 0 && points < 150 ? " HG" : "");
+  }
+
+  /** The live hit ratio as the result screen rounds it: "ACC 78% (CH 81%)", "--" before the first shot. */
+  static String hitRatio(int status) {
+    if (status < 0) return "";
+    final String game = (status & 0x10000) != 0 ? (status & 0xFF) + "%" : "--";
+    final String chapter = (status & 0x20000) != 0 ? ((status >> 8) & 0xFF) + "%" : "--";
+    return "ACC " + game + " (CH " + chapter + ")";
+  }
+
+  /** The held weapon's magazine and the rest of its ammo in the case: "AMMO 22 / 837", "AMMO \u221e" when endless. */
+  static String reserveAmmo(int status) {
+    if (status < 0) return "";
+    if ((status & (1 << 30)) != 0) return "AMMO \u221e";
+    return "AMMO " + (status & 0xFFF) + " / " + ((status >> 12) & 0x3FFFF);
+  }
+
   static String deaths(int status) {
     if (status < 0) return "";
     return String.format(Locale.ROOT, "DEATHS %d (CH %d)", status & 0x7FFF, (status >> 16) & 0x7FFF);

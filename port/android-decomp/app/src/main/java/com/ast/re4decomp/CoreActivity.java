@@ -324,6 +324,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String DA_COUNTER = "daCounter";
   /** (fork mod) the enemy counter (GAME_PREFS; updateDaCounter, runtime/health_bars.cpp): off by default. */
   static final String ENEMY_COUNTER = "enemyCounter";
+  /** (fork mod, 29.12.2026) the live hit ratio, the reserve ammo and the drop indicator on the counter's line. */
+  static final String HIT_RATIO = "hitRatio", RESERVE_AMMO = "reserveAmmo", DROP_INDICATOR = "dropIndicator";
   /** (fork mod) the death counter, the input display (with its size and place) and the practice shortcut
    *  (SELECT + L1 saves, SELECT + R1 goes to the practice point PRACTICE_SLOT) in GAME_PREFS. */
   static final String DEATH_COUNTER = "deathCounter", INPUT_DISPLAY = "inputDisplay",
@@ -938,6 +940,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       CoreBridge.setViewDistance(CoreBridge.VIEW_PERCENT[CoreBridge.viewDistance(g)]);
       CoreBridge.setMinimap(g.getBoolean("minimap", false));
       CoreBridge.setMinimapPickups(g.getInt(CoreMenu.MINIMAP_PICKUPS, 0));
+      CoreBridge.setMinimapEnemies(g.getBoolean(CoreMenu.MINIMAP_ENEMIES, false) ? 1 : 0);
       CoreBridge.setMinimapPlace(CoreMenu.minimapPlace(g), CoreMenu.minimapSize(g));
       CoreBridge.setLaserColour(laserSight(getSharedPreferences(INPUT_PREFS, MODE_PRIVATE)));
       CoreBridge.setMerge(g.getBoolean("mergeDraws", false));
@@ -1290,6 +1293,20 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final String hits = g.getBoolean(DAMAGE_COUNTER, false) && base
         ? InfoHud.hits(CoreBridge.cheatAction(InfoHud.HITS_COMMAND)) : "";
     if (!hits.isEmpty()) now = now.isEmpty() ? hits : now + InfoHud.GAP + hits;
+    // (fork mod, 29.12.2026) the live hit ratio "ACC 78% (CH 81%)", the reserve ammo "AMMO 22 / 837" and the drop
+    // indicator "DROP 64/150 HG" after them (runtime/hud_extra.cpp, commands 62, 63, 61)
+    if (g.getBoolean(HIT_RATIO, false) && base) {
+      final String acc = InfoHud.hitRatio(CoreBridge.cheatAction(InfoHud.HIT_RATIO_COMMAND));
+      if (!acc.isEmpty()) now = now.isEmpty() ? acc : now + InfoHud.GAP + acc;
+    }
+    if (g.getBoolean(RESERVE_AMMO, false) && base) {
+      final String ammo = InfoHud.reserveAmmo(CoreBridge.cheatAction(InfoHud.RESERVE_AMMO_COMMAND));
+      if (!ammo.isEmpty()) now = now.isEmpty() ? ammo : now + InfoHud.GAP + ammo;
+    }
+    if (g.getBoolean(DROP_INDICATOR, false) && base) {
+      final String drop = InfoHud.dropIndicator(CoreBridge.cheatAction(InfoHud.DROP_INDICATOR_COMMAND));
+      if (!drop.isEmpty()) now = now.isEmpty() ? drop : now + InfoHud.GAP + drop;
+    }
     // (fork mod) the character's speed is never hidden: "SPD 104%" while it is not 100 %, whatever else is on
     final int speed = g.getInt(PLAYER_SPEED, 100);
     if (speed != 100 && menuSupported && resumed && menu == null && !recording) {
@@ -2481,6 +2498,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void healthNumbersChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(HEALTH_NUMBERS, on).apply();
       sendHealthNumbers();
+    }
+
+    @Override public void hudExtraChanged(String key, boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(key, on).apply();
+      updateDaCounter();
     }
 
     @Override public void damageCounterChanged(boolean on) {

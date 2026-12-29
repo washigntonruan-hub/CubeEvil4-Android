@@ -43,6 +43,7 @@ import java.util.Locale;
 final class CoreMenu extends Dialog {
   /** The minimap's "Treasures and items" (1.1.6, graphics settings): 0 off, 1 on, 2 with the hidden ones. */
   static final String MINIMAP_PICKUPS = "minimapPickups";
+  static final String MINIMAP_ENEMIES = "minimapEnemies";  // (fork mod) the minimap's enemy dots
   // (1.3.0) the minimap's place (0 bottom left, 1 top left, 2 top right) and size (0 small, 1 medium, 2 large)
   static final String MINIMAP_PLACE = "minimapPlace", MINIMAP_SIZE = "minimapSize";
   interface Host {
@@ -217,6 +218,8 @@ final class CoreMenu extends Dialog {
     /** (fork mod, 24.12.2026) Berserker V's ammunition for the next new game: 0 2x, 1 1.5x, 2 1x. */
     default void berserkerAmmoChanged(int ammo) {}
     default void damageCounterChanged(boolean on) {}
+    /** (fork mod) the drop indicator, the live hit ratio and the reserve ammo (CoreActivity.DROP_INDICATOR ...). */
+    default void hudExtraChanged(String key, boolean on) {}
     /** (fork mod) the random start weapon (CoreActivity.RANDOM_WEAPON). */
     default void randomWeaponChanged(boolean on) {}
     /** (fork mod) the input display and its size, 50..150 % (CoreActivity.INPUT_DISPLAY / _SIZE). */
@@ -1990,6 +1993,12 @@ final class CoreMenu extends Dialog {
           CoreBridge.setMinimapPlace(minimapPlace(graphics), size);
         });
     for (ArrowSelector a : pickups) a.setEnabled(graphics.getBoolean("minimap", false));
+    // (fork mod, the fork owner's idea from the Wii version) the enemies on the minimap: red dots, a group leader gold, a
+    // Plaga orange; a row of its own under place and size (shown while the minimap is on)
+    MenuLayout.Buttons foeMapRow = buttonsRow(features);
+    toggle(foeMapRow, R.string.ingame_minimap_enemies, graphics.getBoolean(MINIMAP_ENEMIES, false), on -> {
+      graphics.edit().putBoolean(MINIMAP_ENEMIES, on).apply(); CoreBridge.setMinimapEnemies(on ? 1 : 0);
+    });
     // "Photo mode" (1.1.0, wish of the project owner, 19.11.2026): L3, the keyboard's P or this menu's button freeze the
     // game and free the camera (PhotoMode); since 1.1.6 the wide button under the minimap's row
     MenuLayout.Buttons photoRow = buttonsRow(features);
@@ -2035,6 +2044,7 @@ final class CoreMenu extends Dialog {
     parts.setVisibility(fpsNow != 0 ? View.VISIBLE : View.GONE);
     hudHelp.setVisibility(fpsNow != 0 ? View.VISIBLE : View.GONE);
     help(R.string.ingame_minimap_pickups_help);
+    help(R.string.ingame_minimap_enemies_help);
     help(R.string.ingame_minimap_place_help);
     help(R.string.ingame_skip_intro_help);
     help(R.string.ingame_photo_mode_help);
@@ -3311,6 +3321,15 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons hitsRow = cheatRow(advanced);
     toggle(hitsRow, R.string.ingame_damage_counter, game.getBoolean(CoreActivity.DAMAGE_COUNTER, false),
         on -> host.damageCounterChanged(on));
+    // (fork mod, the fork owner's ideas 29.12.2026) the live hit ratio beside it, the reserve ammo and the drop
+    // indicator in a row under them; none of them marks a run
+    toggle(hitsRow, R.string.ingame_hit_ratio, game.getBoolean(CoreActivity.HIT_RATIO, false),
+        on -> host.hudExtraChanged(CoreActivity.HIT_RATIO, on));
+    MenuLayout.Buttons ammoHudRow = cheatRow(advanced);
+    toggle(ammoHudRow, R.string.ingame_reserve_ammo, game.getBoolean(CoreActivity.RESERVE_AMMO, false),
+        on -> host.hudExtraChanged(CoreActivity.RESERVE_AMMO, on));
+    toggle(ammoHudRow, R.string.ingame_drop_indicator, game.getBoolean(CoreActivity.DROP_INDICATOR, false),
+        on -> host.hudExtraChanged(CoreActivity.DROP_INDICATOR, on));
     // (fork mod) the input display and its size
     final boolean[] inputOn = {game.getBoolean(CoreActivity.INPUT_DISPLAY, false)};
     final int[] inputSize = {game.getInt(CoreActivity.INPUT_DISPLAY_SIZE, 100)};
@@ -3392,6 +3411,9 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_enemy_counter_help);
     help(R.string.ingame_death_counter_help);
     help(R.string.ingame_damage_counter_help);
+    help(R.string.ingame_hit_ratio_help);
+    help(R.string.ingame_reserve_ammo_help);
+    help(R.string.ingame_drop_indicator_help);
     help(R.string.ingame_input_display_help);
     help(R.string.ingame_speedrun_help);
     help(R.string.ingame_speedrun_panel_help);

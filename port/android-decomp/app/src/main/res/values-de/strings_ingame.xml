@@ -620,6 +620,14 @@
     <string name="ingame_health_numbers_help">Leben als Zahl: Mit eingeschalteten Gegner-Lebensbalken steht das verbleibende Leben eines Gegners als Zahl über seinem Balken.</string>
     <string name="ingame_damage_counter">Trefferzähler</string>
     <string name="ingame_damage_counter_help">Trefferzähler: HITS 3 (CH 1), wie oft deine Figur in diesem Lauf und in diesem Kapitel Leben verlor (ein Schlag, der in mehreren Teilen Leben nimmt, zählt einmal). Die Zahl des Kapitels beginnt an dessen Ende neu; sie bleibt mit deinen Spielständen erhalten.</string>
+    <string name="ingame_hit_ratio">Trefferquote</string>
+    <string name="ingame_hit_ratio_help">Trefferquote: ACC 78% (CH 81%), deine Treffer pro Schuss in diesem Spiel und Kapitel, live, gerundet wie im Ergebnisbildschirm. Retry setzt sie auf den Stand des Kontrollpunkts zurück.</string>
+    <string name="ingame_reserve_ammo">Reservemunition</string>
+    <string name="ingame_reserve_ammo_help">Reservemunition: AMMO 22 / 837, die Schuss in der gehaltenen Waffe und der Rest ihrer Munition im Koffer (∞ bei einer endlosen Waffe). Ausgeblendet bei Waffen ohne Munition, in Ashleys Teil und in Szenen.</string>
+    <string name="ingame_drop_indicator">Drop-Anzeige</string>
+    <string name="ingame_drop_indicator_help">Drop-Anzeige: DROP 64/150, die Munitionspunkte des Spiels (Pistolenschuss, ab der Burg zur Hälfte; Schrotpatronen x2; TMP- und Chicago-Schuss 1 zu 5; +5). Ab 150 fällt keine Munition (NONE); HG: du hast 59 Pistolenschuss oder weniger, dann kommt zuerst Pistolenmunition. Gewehr, Magnum, Handcannon, Minen und Granaten zählen nicht.</string>
+    <string name="ingame_minimap_enemies">Gegner</string>
+    <string name="ingame_minimap_enemies_help">Gegner auf der Minikarte: lebende Gegner als rote Punkte, ein Gruppenanführer golden, eine Plaga orange. Nur mit eingeschalteter Minikarte.</string>
     <string name="ingame_speedrun_style">Feldstil</string>
     <string name="ingame_speedrun_style_simple">Einfach</string>
     <string name="ingame_speedrun_style_standard">Standard</string>

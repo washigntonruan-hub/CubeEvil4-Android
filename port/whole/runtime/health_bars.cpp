@@ -1147,6 +1147,12 @@ bool re4_hb_enemy_id(int id)
     return listed(id);
 }
 
+// (fork mod) the minimap's orange dots (runtime/hud_extra.cpp)
+bool re4_hb_plaga(cEm* e)
+{
+    return plagaPhase(e);
+}
+
 // ... and with the merchant's Ganado form left out
 bool re4_hb_enemy(const cEm* e)
 {

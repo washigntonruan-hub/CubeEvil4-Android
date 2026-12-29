@@ -623,6 +623,14 @@
     <string name="ingame_health_numbers_help">Vida en número: con las barras de vida de los enemigos activadas, la vida que le queda a un enemigo aparece como número sobre su barra.</string>
     <string name="ingame_damage_counter">Contador de golpes</string>
     <string name="ingame_damage_counter_help">Contador de golpes: HITS 3 (CH 1), cuántas veces tu personaje perdió vida en la partida y en el capítulo (un golpe que quita vida en varias partes cuenta una vez). La cuenta del capítulo empieza de nuevo al terminarlo; se guarda con tus partidas.</string>
+    <string name="ingame_hit_ratio">Precisión</string>
+    <string name="ingame_hit_ratio_help">Precisión: ACC 78% (CH 81%), tus aciertos por disparo en esta partida y en este capítulo, en vivo, redondeados como en la pantalla de resultados. Reintentar la devuelve al valor del punto de control.</string>
+    <string name="ingame_reserve_ammo">Munición de reserva</string>
+    <string name="ingame_reserve_ammo_help">Munición de reserva: AMMO 22 / 837, las balas en el arma que llevas y el resto de su munición en el maletín (∞ en un arma infinita). Oculta con armas sin munición, en la parte de Ashley y en escenas.</string>
+    <string name="ingame_drop_indicator">Indicador de drops</string>
+    <string name="ingame_drop_indicator_help">Indicador de drops: DROP 64/150, los puntos de munición del juego (balas de pistola, a la mitad desde el castillo; cartuchos de escopeta x2; balas de TMP y Chicago 1 de cada 5; +5). Con 150 o más no cae munición (NONE); HG: tienes 59 balas de pistola o menos, así que primero sale munición de pistola. Rifle, mágnum, Handcannon, minas y granadas no cuentan.</string>
+    <string name="ingame_minimap_enemies">Enemigos</string>
+    <string name="ingame_minimap_enemies_help">Enemigos en el minimapa: los enemigos vivos como puntos rojos, un líder de grupo dorado, una Plaga naranja. Solo con el minimapa activado.</string>
     <string name="ingame_speedrun_style">Estilo del panel</string>
     <string name="ingame_speedrun_style_simple">Simple</string>
     <string name="ingame_speedrun_style_standard">Estándar</string>

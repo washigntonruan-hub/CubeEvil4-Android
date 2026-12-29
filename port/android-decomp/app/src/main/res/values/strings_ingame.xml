@@ -638,6 +638,14 @@
     <string name="ingame_health_numbers_help">Health as numbers: with \"Enemy health bars\" on, the life an enemy has left shows as a number above its bar.</string>
     <string name="ingame_damage_counter">Hit counter</string>
     <string name="ingame_damage_counter_help">Hit counter: HITS 3 (CH 1), how often your character lost life in this run and in this chapter (a blow that takes life in several parts counts once). The chapter\'s count starts again at the chapter\'s end; kept with your saves.</string>
+    <string name="ingame_hit_ratio">Hit ratio</string>
+    <string name="ingame_hit_ratio_help">Hit ratio: ACC 78% (CH 81%), your hits per shot in this game and in this chapter, live, rounded as the results screen does. Retry puts it back to where the checkpoint was.</string>
+    <string name="ingame_reserve_ammo">Reserve ammo</string>
+    <string name="ingame_reserve_ammo_help">Reserve ammo: AMMO 22 / 837, the rounds in the weapon you hold and the rest of its ammo in your case (∞ for an endless weapon). Hidden for weapons without ammo, in Ashley\'s part and in scenes.</string>
+    <string name="ingame_drop_indicator">Drop indicator</string>
+    <string name="ingame_drop_indicator_help">Drop indicator: DROP 64/150, the game\'s ammo points (handgun rounds, from the castle on at half; shotgun shells x2; TMP and Chicago rounds 1 in 5; +5). At 150 or more no ammo drops (NONE); HG: you have 59 handgun rounds or fewer, so handgun ammo comes first. Rifle, magnum, Handcannon, mines and grenades don\'t count.</string>
+    <string name="ingame_minimap_enemies">Enemies</string>
+    <string name="ingame_minimap_enemies_help">Enemies on the minimap: the living enemies as red dots, a group leader gold, a Plaga orange. Only with the minimap on.</string>
     <string name="ingame_speedrun_style">Panel style</string>
     <string name="ingame_speedrun_style_simple">Simple</string>
     <string name="ingame_speedrun_style_standard">Standard</string>

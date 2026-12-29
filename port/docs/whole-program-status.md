@@ -22802,3 +22802,16 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - The speedrun attempt is kept with the saves already (speedrun.txt by play time, since 13.12.2026); why the EU
   Inferno run's 2-2 started a new one after an update needs the log of such a load (open).
 - Syntax-checked; the app's build runs in CI; not tested yet on the device.
+
+### Fork mod: four HUD readings (29.12.2026, the fork owner's ideas)
+
+- `runtime/hud_extra.cpp` (new, in CMakeLists): `re4_hud_extra_command` (core_api.cpp routes 61..63, read-only, any
+  thread): 61 the drop indicator (the game's `GetBulletPoint`, | 1 << 16 at 59 handgun rounds or fewer), 62 the live
+  hit ratio (pG `g_/c_hit_cnt` over `g_/c_shot_cnt`, rounded as the results screen), 63 the reserve ammo of the held
+  weapon (magazine | case rounds << 12, 1 << 30 endless; -1 without ammo, in Ashley's part, in an event).
+- `re4_core_room_enemies` (x, z, y, kind: 1 enemy, 2 group leader, 3 Plaga), a snapshot every 5th frame once asked;
+  IPC `kRoomEnemies = 60` (coreproc.cpp, core_ipc_client.cpp). `health_bars.cpp` exports `re4_hb_plaga`.
+- App: "Hit ratio", "Reserve ammo", "Drop indicator" (Cheats & Mods, under the hit counter; on the counter's line as
+  `ACC 78% (CH 81%)`, `AMMO 22 / 837`, `DROP 64/150 HG`), the minimap's "Enemies" (Display; `re4mm::EnemyDots`, red,
+  gold bigger, orange). All off at first, texts in 11 languages, no record mark. Built in CI; not yet tested on the
+  device.

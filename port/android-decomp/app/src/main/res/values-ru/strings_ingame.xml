@@ -626,6 +626,14 @@
     <string name="ingame_health_numbers_help">Здоровье числом: при включённых полосках здоровья врагов оставшееся здоровье врага показывается числом над полоской.</string>
     <string name="ingame_damage_counter">Счётчик попаданий</string>
     <string name="ingame_damage_counter_help">Счётчик попаданий: HITS 3 (CH 1), сколько раз ваш персонаж терял здоровье в забеге и в главе (удар, отнимающий здоровье по частям, считается один раз). Счёт главы начинается заново в её конце; хранится вместе с сохранениями.</string>
+    <string name="ingame_hit_ratio">Точность</string>
+    <string name="ingame_hit_ratio_help">Точность: ACC 78% (CH 81%), попадания на выстрел в этой игре и в этой главе, в реальном времени, с округлением как на экране результатов. «Повтор» возвращает значение контрольной точки.</string>
+    <string name="ingame_reserve_ammo">Запас патронов</string>
+    <string name="ingame_reserve_ammo_help">Запас патронов: AMMO 22 / 837, патроны в оружии в руках и остаток его патронов в кейсе (∞ для бесконечного оружия). Скрыт для оружия без патронов, в части Эшли и в сценах.</string>
+    <string name="ingame_drop_indicator">Индикатор дропа</string>
+    <string name="ingame_drop_indicator_help">Индикатор дропа: DROP 64/150, очки патронов игры (патроны пистолета, с замка наполовину; патроны дробовика x2; патроны TMP и Chicago 1 из 5; +5). От 150 патроны не выпадают (NONE); HG: у тебя 59 патронов пистолета или меньше, поэтому сначала выпадают патроны пистолета. Винтовка, магнум, Handcannon, мины и гранаты не считаются.</string>
+    <string name="ingame_minimap_enemies">Враги</string>
+    <string name="ingame_minimap_enemies_help">Враги на мини-карте: живые враги красными точками, лидер группы золотым, Плага оранжевым. Только при включённой мини-карте.</string>
     <string name="ingame_speedrun_style">Стиль панели</string>
     <string name="ingame_speedrun_style_simple">Простой</string>
     <string name="ingame_speedrun_style_standard">Обычный</string>

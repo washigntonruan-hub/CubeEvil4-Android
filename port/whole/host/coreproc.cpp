@@ -117,6 +117,7 @@ struct Core {
     int (*cheatAction)(int);
     int (*roomOutline)(float*, int, unsigned*);
     int (*roomPickups)(float*, int, unsigned*);
+    int (*roomEnemies)(float*, int, unsigned*);  // (fork mod) runtime/hud_extra.cpp
     int (*quickWeapon)(int, char*, int, int*);  // 1.1.7
     int (*achievements)(int, int, char*, int);  // 1.3.0
     void (*setLaserColour)(int);
@@ -809,6 +810,7 @@ bool loadCore(std::string& problem)
     bind(core.cheatAction, "re4_core_cheat_action");
     bind(core.roomOutline, "re4_core_room_outline", false);
     bind(core.roomPickups, "re4_core_room_pickups", false);
+    bind(core.roomEnemies, "re4_core_room_enemies", false);
     bind(core.quickWeapon, "re4_core_quick_weapon", false);
     bind(core.achievements, "re4_core_achievements", false);
     bind(core.setLaserColour, "re4_core_set_laser_colour", false);
@@ -991,6 +993,13 @@ void serve()
             const int max = h.a > 0 && h.a <= 1000 ? (int) h.a : 0;
             std::vector<unsigned char> data(8 + (size_t) max * 16);
             const int n = core.roomPickups ? core.roomPickups((float*) (data.data() + 8), max, (unsigned*) data.data()) : 0;
+            reply(h.id, n, "", data.data(), 8 + (size_t) (n > 0 ? n : 0) * 16);
+            break;
+        }
+        case kRoomEnemies: {
+            const int max = h.a > 0 && h.a <= 1000 ? (int) h.a : 0;
+            std::vector<unsigned char> data(8 + (size_t) max * 16);
+            const int n = core.roomEnemies ? core.roomEnemies((float*) (data.data() + 8), max, (unsigned*) data.data()) : 0;
             reply(h.id, n, "", data.data(), 8 + (size_t) (n > 0 ? n : 0) * 16);
             break;
         }

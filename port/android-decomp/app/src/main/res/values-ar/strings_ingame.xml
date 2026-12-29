@@ -637,6 +637,14 @@
     <string name="ingame_health_numbers_help">&#x200F;الصحة بالأرقام: مع تشغيل أشرطة صحة الأعداء، تظهر الصحة المتبقية للعدو رقمًا فوق شريطه.</string>
     <string name="ingame_damage_counter">&#x200F;عداد الإصابات</string>
     <string name="ingame_damage_counter_help">&#x200F;عداد الإصابات: HITS 3 (CH 1)، كم مرة فقدت شخصيتك صحة في هذه الجولة وفي هذا الفصل (الضربة التي تأخذ الصحة على أجزاء تُحسب مرة واحدة). يبدأ عدّ الفصل من جديد في نهايته؛ ويُحفظ مع حفظاتك.</string>
+    <string name="ingame_hit_ratio">دقة الإصابة</string>
+    <string name="ingame_hit_ratio_help">دقة الإصابة: ACC 78% (CH 81%)، إصاباتك لكل طلقة في هذه اللعبة وفي هذا الفصل، مباشرة، مقرّبة كما في شاشة النتائج. إعادة المحاولة تعيدها إلى قيمة نقطة الحفظ.</string>
+    <string name="ingame_reserve_ammo">الذخيرة الاحتياطية</string>
+    <string name="ingame_reserve_ammo_help">الذخيرة الاحتياطية: AMMO 22 / 837، الطلقات في السلاح الذي تحمله وبقية ذخيرته في الحقيبة (∞ لسلاح لا ينفد). مخفية للأسلحة بلا ذخيرة وفي جزء Ashley وفي المشاهد.</string>
+    <string name="ingame_drop_indicator">مؤشر السقوط</string>
+    <string name="ingame_drop_indicator_help">مؤشر السقوط: DROP 64/150، نقاط الذخيرة في اللعبة (طلقات المسدس، بالنصف من القلعة فصاعدًا؛ خراطيش البندقية x2؛ طلقات TMP وChicago واحدة لكل 5؛ +5). عند 150 أو أكثر لا تسقط ذخيرة (NONE)؛ HG: معك 59 طلقة مسدس أو أقل، فتأتي ذخيرة المسدس أولًا. البندقية والماغنوم وHandcannon والألغام والقنابل لا تُحسب.</string>
+    <string name="ingame_minimap_enemies">الأعداء</string>
+    <string name="ingame_minimap_enemies_help">الأعداء على الخريطة المصغرة: الأعداء الأحياء نقاط حمراء، قائد المجموعة ذهبي، والـ Plaga برتقالية. فقط مع تشغيل الخريطة المصغرة.</string>
     <string name="ingame_speedrun_style">نمط اللوحة</string>
     <string name="ingame_speedrun_style_simple">بسيط</string>
     <string name="ingame_speedrun_style_standard">قياسي</string>

@@ -618,6 +618,14 @@
     <string name="ingame_health_numbers_help">生命数值：开启敌人血条时，敌人剩余的生命以数字显示在血条上方。</string>
     <string name="ingame_damage_counter">受伤计数</string>
     <string name="ingame_damage_counter_help">受伤计数：HITS 3 (CH 1)，你的角色在本次游戏和本章中失去生命的次数（分几次扣血的一击只算一次）。本章计数在章节结束时重新开始；随存档保存。</string>
+    <string name="ingame_hit_ratio">命中率</string>
+    <string name="ingame_hit_ratio_help">命中率：ACC 78% (CH 81%)，本局和本章每次射击的命中，实时显示，按结算画面的方式取整。重试会恢复到检查点时的数值。</string>
+    <string name="ingame_reserve_ammo">备用弹药</string>
+    <string name="ingame_reserve_ammo_help">备用弹药：AMMO 22 / 837，手中武器里的子弹和手提箱中该武器剩余的弹药（无限武器显示 ∞）。没有弹药的武器、Ashley 的部分和过场中不显示。</string>
+    <string name="ingame_drop_indicator">掉落指示</string>
+    <string name="ingame_drop_indicator_help">掉落指示：DROP 64/150，游戏的弹药点数（手枪子弹，从城堡起按一半算；霰弹枪子弹 x2；TMP 和 Chicago 子弹每 5 发算 1；+5）。达到 150 或以上不掉弹药（NONE）；HG：手枪子弹 59 发或更少时优先掉手枪弹药。步枪、马格南、Handcannon、地雷和手雷不计算。</string>
+    <string name="ingame_minimap_enemies">敌人</string>
+    <string name="ingame_minimap_enemies_help">小地图上的敌人：活着的敌人显示为红点，小队首领为金色，Plaga 为橙色。仅在小地图开启时显示。</string>
     <string name="ingame_speedrun_style">面板样式</string>
     <string name="ingame_speedrun_style_simple">简单</string>
     <string name="ingame_speedrun_style_standard">标准</string>

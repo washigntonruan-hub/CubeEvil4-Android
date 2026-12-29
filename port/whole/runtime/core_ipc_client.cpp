@@ -1035,6 +1035,17 @@ int re4ipc_room_pickups(float* out, int max, unsigned* info)
     return n;
 }
 
+int re4ipc_room_enemies(float* out, int max, unsigned* info)
+{
+    Reply r;
+    if (!call(kRoomEnemies, max, 0, 0, nullptr, 0, 2000, &r)) return 0;
+    const int n = r.header.a;
+    if (n < 0 || n > max || r.dataBytes() != 8 + (size_t) n * 16) return 0;
+    if (info) memcpy(info, r.data(), 8);
+    if (out && n > 0) memcpy(out, (const char*) r.data() + 8, (size_t) n * 16);
+    return n;
+}
+
 int re4ipc_quick_weapon(int how, char* name, int size, int* info)
 {
     Reply r;

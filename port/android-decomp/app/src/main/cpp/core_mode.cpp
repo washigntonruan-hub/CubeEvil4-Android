@@ -116,6 +116,7 @@ struct CoreApi {
   int (*cheatAction)(int){};     // optional (cores since 27.10.2026): a cheat menu button
   int (*roomOutline)(float *, int, unsigned *){};  // optional (cores since 04.11.2026): the minimap's room outline
   int (*roomPickups)(float *, int, unsigned *){};  // optional (cores since 1.1.6): the minimap's items and treasures
+  int (*roomEnemies)(float *, int, unsigned *){};  // optional (fork mod): the minimap's enemies
   void (*setLaserColour)(int){};  // optional (cores since 04.11.2026, patch 0198): the laser sight's colour
   void (*setViewDistance)(int){};  // optional (cores since 09.11.2026, patch 0223): the view distance in percent
   void (*setCpuSkip)(int){};       // optional (cores since 10.11.2026, patch 0227): "Aggressive frame skip"
@@ -484,6 +485,7 @@ void loadCore(JNIEnv *env) {
   api.cheatAction = reinterpret_cast<int (*)(int)>(dlsym(api.main, "re4_core_cheat_action"));
   api.roomOutline = reinterpret_cast<int (*)(float *, int, unsigned *)>(dlsym(api.main, "re4_core_room_outline"));
   api.roomPickups = reinterpret_cast<int (*)(float *, int, unsigned *)>(dlsym(api.main, "re4_core_room_pickups"));
+  api.roomEnemies = reinterpret_cast<int (*)(float *, int, unsigned *)>(dlsym(api.main, "re4_core_room_enemies"));
   api.setLaserColour = reinterpret_cast<void (*)(int)>(dlsym(api.main, "re4_core_set_laser_colour"));
   api.setViewDistance = reinterpret_cast<void (*)(int)>(dlsym(api.main, "re4_core_set_view_distance"));
   api.setCpuSkip = reinterpret_cast<void (*)(int)>(dlsym(api.main, "re4_core_set_cpu_skip"));
@@ -758,6 +760,8 @@ std::atomic<int> optMinimap{0};   // the menu's minimap (CoreBridge.setMinimap)
 std::atomic<int> optRecording{0};
 // 1.1.6: the minimap's "Treasures and items" (CoreBridge.setMinimapPickups): 0 off, 1 shown, 2 hidden ones too
 std::atomic<int> optMinimapPickups{0};
+// (fork mod) the minimap's enemies (CoreBridge.setMinimapEnemies): 0 off, 1 shown
+std::atomic<int> optMinimapEnemies{0};
 // (1.3.0) the minimap's place and size (CoreBridge.setMinimapPlace, re4mm::Place): bottom left and medium as always
 std::atomic<int> optMinimapPlace{re4mm::kPlaceBottomLeft}, optMinimapSize{re4mm::kSizeMedium};
 // (1.3.0) the Information HUD's box on the screen while it shows (CoreBridge.setMinimapAvoid): its edges as parts of
@@ -1901,6 +1905,9 @@ struct MinimapState {
   std::vector<float> picks;
   unsigned pickRoom = 0xFFFF;
   std::chrono::steady_clock::time_point pickAsked;
+  std::vector<float> foes;  // (fork mod) the enemies, asked five times a second
+  unsigned foeRoom = 0xFFFF;
+  std::chrono::steady_clock::time_point foeAsked;
   bool logged = false;
   long long placeLogged = -1;  // the place last logged (minimapDraw)
 } minimap;
@@ -2033,6 +2040,19 @@ bool minimapBuild(int format, unsigned xh, bool wide, re4gx::GxOverlay *out) {
     if (minimap.pickRoom == frame.room)
       re4mm::PickupDots(minimap.picks.data(), static_cast<int>(minimap.picks.size() / 4), pose, minimap.radius,
                         pickMode, dotTris, dotLines);
+  }
+  // (fork mod) the enemies over the items: red, a group leader gold, a Plaga orange
+  if (optMinimapEnemies.load() > 0 && api.roomEnemies) {
+    if (now - minimap.foeAsked > std::chrono::milliseconds(200) || minimap.foeRoom != frame.room) {
+      minimap.foeAsked = now;
+      static std::vector<float> got(64 * 4);
+      unsigned info[2] = {0, 0xFFFF};
+      const int n = api.roomEnemies(got.data(), 64, info);
+      minimap.foes.assign(got.begin(), got.begin() + std::max(0, n) * 4);
+      minimap.foeRoom = info[1];
+    }
+    if (minimap.foeRoom == frame.room)
+      re4mm::EnemyDots(minimap.foes.data(), static_cast<int>(minimap.foes.size() / 4), pose, minimap.radius, dotTris);
   }
   for (size_t i = 0; i + 4 < minimap.lines.size(); i += 5) {
     const float a = 0.85f * minimap.lines[i + 4];
@@ -3842,6 +3862,7 @@ void useCoreProcess(const std::string &why) {
   api.cheatAction = re4ipc_cheat_action;
   api.roomOutline = re4ipc_room_outline;
   api.roomPickups = re4ipc_room_pickups;
+  api.roomEnemies = re4ipc_room_enemies;
   api.setLaserColour = re4ipc_set_laser_colour;
   api.setViewDistance = re4ipc_set_view_distance;
   api.setCpuSkip = re4ipc_set_cpu_skip;
@@ -4519,6 +4540,12 @@ extern "C" JNIEXPORT void JNICALL Java_com_ast_re4decomp_CoreBridge_setMinimapPi
   const int want = mode < 0 || mode > 2 ? 0 : static_cast<int>(mode);
   if (optMinimapPickups.exchange(want) != want)
     LOG("minimap: treasures and items %s (the menu)", want == 0 ? "off" : want == 1 ? "shown" : "shown, hidden ones too");
+}
+
+// (fork mod) the minimap's enemies (Display, beside "Treasures and items"): 0 off, 1 shown (re4mm::EnemyDots).
+extern "C" JNIEXPORT void JNICALL Java_com_ast_re4decomp_CoreBridge_setMinimapEnemies(JNIEnv *, jclass, jint mode) {
+  const int want = mode == 1 ? 1 : 0;
+  if (optMinimapEnemies.exchange(want) != want) LOG("minimap: enemies %s (the menu)", want ? "shown" : "off");
 }
 
 // "Rapid fire" (1.1.6, Controls): drawGx tells the core (bit 30 of the aim bits, patch 0263); since 1.1.8 a mode: bit 0

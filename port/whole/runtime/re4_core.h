@@ -351,6 +351,9 @@ int re4_core_room_outline(float* out, int maxEdges, unsigned* info);
  * | 8 hidden in a closed chest, a crate or (| 16) an enemy); info[0] rises with every new list (every 5th frame),
  * info[1] is its room. Returns the count. The first call makes the game list them. */
 int re4_core_room_pickups(float* out, int max, unsigned* info);
+// (fork mod, runtime/hud_extra.cpp) the room's living enemies for the minimap: x, z, y, kind (1 an enemy, 2 a group
+// leader, 3 a Plaga) each; info as re4_core_room_pickups. Any thread.
+int re4_core_room_enemies(float* out, int max, unsigned* info);
 /* "Quick weapon switch" (cores since 1.1.7, runtime/quick_weapon.cpp): how 0x40000000 | on | grenades << 1 the menu's
  * switches (| 4 without the D-pad, | 8 without the life gauge, 1.2.1; | 16 the grenades on the D-pad's up and down,
  * 1.2.8); +1 / -1 the next / previous weapon of the case, 101..109 its 1st..9th, +2 / -2 the next / previous of the

@@ -620,6 +620,14 @@
     <string name="ingame_health_numbers_help">जीवन संख्या में: दुश्मन की जीवन पट्टियाँ चालू होने पर, दुश्मन का बचा हुआ जीवन उसकी पट्टी के ऊपर संख्या में दिखता है।</string>
     <string name="ingame_damage_counter">चोट गिनती</string>
     <string name="ingame_damage_counter_help">चोट गिनती: HITS 3 (CH 1), इस रन और इस अध्याय में आपके पात्र ने कितनी बार जीवन खोया (कई हिस्सों में जीवन लेने वाला एक वार एक बार गिना जाता है)। अध्याय की गिनती उसके अंत में फिर शुरू होती है; आपके सेव के साथ रहती है।</string>
+    <string name="ingame_hit_ratio">सटीकता</string>
+    <string name="ingame_hit_ratio_help">सटीकता: ACC 78% (CH 81%), इस गेम और इस अध्याय में प्रति गोली आपके निशाने, लाइव, परिणाम स्क्रीन की तरह गोल किए हुए। Retry इसे चेकपॉइंट के मान पर लौटा देता है।</string>
+    <string name="ingame_reserve_ammo">रिज़र्व गोला-बारूद</string>
+    <string name="ingame_reserve_ammo_help">रिज़र्व गोला-बारूद: AMMO 22 / 837, हाथ के हथियार में गोलियाँ और केस में उसका बाकी गोला-बारूद (अनंत हथियार के लिए ∞)। बिना गोला-बारूद वाले हथियारों, Ashley के हिस्से और दृश्यों में छिपा रहता है।</string>
+    <string name="ingame_drop_indicator">ड्रॉप संकेतक</string>
+    <string name="ingame_drop_indicator_help">ड्रॉप संकेतक: DROP 64/150, गेम के गोला-बारूद अंक (हैंडगन की गोलियाँ, महल से आधी; शॉटगन कारतूस x2; TMP और Chicago की गोलियाँ 5 में 1; +5)। 150 या अधिक पर गोला-बारूद नहीं गिरता (NONE); HG: आपके पास 59 या कम हैंडगन गोलियाँ हैं, इसलिए पहले हैंडगन गोला-बारूद आता है। राइफल, मैग्नम, Handcannon, माइन और ग्रेनेड नहीं गिने जाते।</string>
+    <string name="ingame_minimap_enemies">दुश्मन</string>
+    <string name="ingame_minimap_enemies_help">मिनीमैप पर दुश्मन: ज़िंदा दुश्मन लाल बिंदु, समूह का नेता सुनहरा, Plaga नारंगी। केवल मिनीमैप चालू होने पर।</string>
     <string name="ingame_speedrun_style">पैनल शैली</string>
     <string name="ingame_speedrun_style_simple">सरल</string>
     <string name="ingame_speedrun_style_standard">मानक</string>

@@ -1,0 +1,142 @@
+// (fork mod, 29.12.2026, the fork owner's ideas, port/docs/fork-ideas.md "Panel and HUD") Four readings for the
+// app, all optional there and none of them changing the game or marking a run:
+//  61: the drop indicator: the game's own ammo points (em_sub.cpp GetBulletPoint: handgun 1 a round in the village,
+//      half from the castle on; shotgun 2 a shell; TMP and Chicago 1 in 5; +5; above 150 no ammo drops) | 1 << 16
+//      while the handgun has 59 rounds or fewer (GetDropBullet then mostly gives handgun ammo); -1 outside a game;
+//  62: the live hit ratio: the game's own counters (global.h c_/g_hit_cnt, c_/g_shot_cnt, as option.cpp's result
+//      screens round them): the game's percent | the chapter's << 8 | 1 << 16 when the game has shots | 1 << 17 when
+//      the chapter has; -1 outside a game;
+//  63: the reserve ammo of the weapon held (the remake's "22 / 837"): the magazine (12 bits) | the rounds of its ammo
+//      in the case << 12, 1 << 30 an endless weapon; -1 with none to show (no weapon, one without ammo, Ashley's
+//      part, an event).
+// And re4_core_room_enemies for the minimap's red dots (a group leader gold, a Plaga orange), as minimap.cpp's
+// pickups: a snapshot the game thread takes every 5th frame once the app asked. All readings any thread.
+#include "types.h"
+#include "global.h"
+#include "item.h"
+#include "em.h"
+#include "em_sub.h"
+
+#include <pthread.h>
+#include <string.h>
+
+extern "C" void re4_add_frame_hook(void (*fn)(unsigned frame));
+extern "C" int re4_enemy_leader(const void* em);  // runtime/enemy_random.cpp
+bool re4_hb_enemy(const cEm* e);                  // runtime/health_bars.cpp
+bool re4_hb_plaga(cEm* e);                        // runtime/health_bars.cpp
+
+namespace {
+
+bool inGame()
+{
+    return pG && pPL && !StaFlagChk(pG, STA_TITLE);
+}
+
+int dropReading()
+{
+    if (!inGame()) return -1;
+    const int points = GetBulletPoint();
+    const int handgun = (int) ItemMgr.bulletNumTotal(4);
+    return (points < 0 ? 0 : points > 0x7FFF ? 0x7FFF : points) | (handgun <= 59 ? 1 << 16 : 0);
+}
+
+int percent(u32 hit, u32 shot)
+{
+    return shot ? (int) ((f32) hit * 100.0f / (f32) shot + 0.5f) : 0;
+}
+
+int accuracyReading()
+{
+    if (!inGame()) return -1;
+    const int game = percent(pG->g_hit_cnt, pG->g_shot_cnt), chapter = percent(pG->c_hit_cnt, pG->c_shot_cnt);
+    return (game & 0xFF) | (chapter & 0xFF) << 8 | (pG->g_shot_cnt ? 1 << 16 : 0) | (pG->c_shot_cnt ? 1 << 17 : 0);
+}
+
+int reserveReading()
+{
+    if (!inGame() || pG->pl_type == 1) return -1;  // Ashley's part: no gun
+    if (StaFlagChk(pG, STA_EVENT)) return -1;
+    const u16 id = ItemMgr.weaponId();
+    cItem* w = ItemMgr.weapon();
+    if (!w || id == 0 || id == 0xFFFF) return -1;
+    const u16 ammo = WeaponId2BulletId((ITEM_ID) id, 0);
+    if (ammo == 0xFFFF || ammo == 0xFF || ammo == 0 && id != 0x29 && id != 0x2A && id != 0x2B) return -1;  // 0xFF: knife, grenades, Rocket Launcher; 0 the magnums' ammo
+    if (WeaponId2ChargeNum((ITEM_ID) id, w->getBulletLevel() + 1) == 0x8000) return 1 << 30;
+    int mag = (int) ItemMgr.bulletNum();
+    int reserve = (int) ItemMgr.bulletNumTotal(ammo);
+    if (mag > 0xFFF) mag = 0xFFF;
+    if (reserve > 0x3FFFF) reserve = 0x3FFFF;
+    return mag | reserve << 12;
+}
+
+// The enemies for the minimap: x, z, y, kind (1 an enemy, 2 a group leader, 3 a Plaga) each
+const int kMaxFoes = 64;
+pthread_mutex_t gLock = PTHREAD_MUTEX_INITIALIZER;
+float gFoes[kMaxFoes * 4];
+int gFoeCount;
+unsigned gFoeRoom = 0xFFFF;
+bool gWanted, gHooked;
+
+void hook(unsigned frame)
+{
+    if (frame % 5 != 0) return;
+    float got[kMaxFoes * 4];
+    int n = 0;
+    unsigned room = 0xFFFF;
+    if (inGame()) {
+        room = pG->room_id;
+        for (u32 i = 0; i < EmMgr.getArrayNum() && n < kMaxFoes; i++) {
+            cEm* e = EmMgr.fastAt(i);
+            if (!e || !e->isAlive() || e->hp <= 0 || !re4_hb_enemy(e)) continue;
+            if ((cEm*) e == (cEm*) pPL || e == pSUB) continue;
+            got[n * 4 + 0] = e->pos.x;
+            got[n * 4 + 1] = e->pos.z;
+            got[n * 4 + 2] = e->pos.y;
+            got[n * 4 + 3] = re4_enemy_leader(e) ? 2.0f : re4_hb_plaga(e) ? 3.0f : 1.0f;
+            n++;
+        }
+    }
+    pthread_mutex_lock(&gLock);
+    memcpy(gFoes, got, (size_t) n * 4 * sizeof(float));
+    gFoeCount = n;
+    gFoeRoom = room;
+    pthread_mutex_unlock(&gLock);
+}
+
+}  // namespace
+
+extern "C" {
+
+int re4_hud_extra_command(int what)
+{
+    switch (what) {
+    case 61: return dropReading();
+    case 62: return accuracyReading();
+    case 63: return reserveReading();
+    }
+    return 0;
+}
+
+// The room's living enemies for the minimap: up to `max` into `out` (x, z, y, kind each, world units), info[0] 0,
+// info[1] = the room; returns the count. The first call starts the snapshots (game thread, every 5th frame).
+int re4_core_room_enemies(float* out, int max, unsigned* info)
+{
+    pthread_mutex_lock(&gLock);
+    if (!gWanted) {
+        gWanted = true;
+        if (!gHooked) {
+            gHooked = true;
+            re4_add_frame_hook(hook);
+        }
+    }
+    const int n = gFoeCount < max ? gFoeCount : max;
+    if (out && n > 0) memcpy(out, gFoes, (size_t) n * 4 * sizeof(float));
+    if (info) {
+        info[0] = 0;
+        info[1] = gFoeRoom;
+    }
+    pthread_mutex_unlock(&gLock);
+    return n;
+}
+
+}  // extern "C"

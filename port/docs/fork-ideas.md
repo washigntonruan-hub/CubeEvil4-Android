@@ -3,7 +3,7 @@
 Ideas the fork owner liked, collected so none gets lost. Nothing here is built yet; each one is decided with the
 fork owner before it is made (and then moves to `whole-program-status.md`). Newest topics at the top.
 
-## Panel and HUD (29.12.2026), ideas of the fork owner, to be built
+## Panel and HUD (29.12.2026), ideas of the fork owner, built 29.12.2026 (runtime/hud_extra.cpp, commands 61 drops, 62 hit ratio, 63 reserve; re4_core_room_enemies for the minimap; none of them marks a run; device test pending)
 
 1. **Drop indicator** (optional, off at first): the game's own ammo points (em_sub.cpp `GetBulletPoint`: handgun 1
    a round in the village and half from the castle on, shotgun 2 a shell, TMP and Chicago 1 in 5, +5) read every
