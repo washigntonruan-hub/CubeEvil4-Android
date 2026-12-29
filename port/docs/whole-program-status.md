@@ -22792,7 +22792,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   twice as likely, the spare (0x2000) dropped; a Plaga (0x100000) for 1 in 8 of the others where some carry one (the
   game's limit of two at a time stays); 1 in 25 a group leader with twice the life, a gold frame on its health bar
   (`health_bars.cpp`, `re4_enemy_leader` by cEm::emset_no) and a better drop (a frame hook: an enemy with Item_id 0
-  gets setItem: a First Aid Spray 1 in 4, else the biggest peseta bag whose model the room has, cheats.cpp
+  gets setItem: a First Aid Spray 1 in 4, else 4000 to 6000 pesetas in the biggest bag whose model the room has, cheats.cpp
   `re4_room_item_model`).
 - Records of their own: a run with random items or random enemies keeps its bests in `speedrun_pb_random.txt` and
   `speedrun_pb_rooms_random.txt` (`speedrun.cpp` pbVariantNow; the bests in memory are read again when that changes

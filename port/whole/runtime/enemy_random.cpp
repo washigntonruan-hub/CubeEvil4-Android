@@ -791,8 +791,9 @@ extern "C" void re4_core_set_more_enemies(int seed)
 //  - a little more often a Plaga: where some of them carry one (0x100000), 1 in 8 of the others too (the game still
 //    lets only two grow at a time, CTRL12_ID_CNT_PARASITE);
 //  - 1 in 25 a "group leader": twice the life, a gold frame on its health bar (health_bars.cpp re4_enemy_leader),
-//    a better drop (a First Aid Spray 1 in 4, else the biggest peseta bag the room has; only an enemy without an
-//    item of its own: Item_id 0, a random roll).
+//    a better drop (a First Aid Spray 1 in 4, else 4000 to 6000 pesetas, the fork owner's choice of 29.12.2026: about
+//    50 leaders in a Berserker V run of 1274 kills, about 190000 in all; only an enemy without an item of its own:
+//    Item_id 0, a random roll).
 static const u32 kWeaponBits = 0x80000000u | 0x40000000u | 0x20000000u | 0x10000000u | 0x08000000u | 0x04000000u | 0x800u |
                         0x4000u | 0x8000u | 0x20000u;
 static const u32 kSpareBit = 0x2000u, kParasiteBit = 0x100000u, kDynamiteBit = 0x20000u;
@@ -846,9 +847,9 @@ static void leaderDrops(unsigned)
         if (h % 4 == 0 && re4_room_item_model(0x05)) {
             e->setItem(0x05, 1, 0, 0, 0);
         } else if (re4_room_item_model(0x71)) {
-            e->setItem(0x71, 2, 0, 0, 0);
+            e->setItem(0x71, (u16) (4 + (h >> 4) % 3), 0, 0, 0);  // 4000 to 6000 (the bag counts thousands)
         } else if (re4_room_item_model(0x79)) {
-            e->setItem(0x79, 10, 0, 0, 0);
+            e->setItem(0x79, (u16) (40 + (h >> 4) % 21), 0, 0, 0);  // the same in hundreds
         } else {
             e->setItem(0xFFFF, 0, 0, 0, 0);  // none fits: none (the mark: no second try)
             e->Item_id = 0;
