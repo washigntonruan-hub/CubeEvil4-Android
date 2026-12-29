@@ -145,6 +145,14 @@ final class InfoHud {
 
   /** (fork mod, runtime/hud_extra.cpp) the drop indicator: "DROP 64/150" (+ " HG" while handgun ammo comes first). */
   static final int DROP_INDICATOR_COMMAND = 61, HIT_RATIO_COMMAND = 62, RESERVE_AMMO_COMMAND = 63;
+  static final int RELOAD_TIMER_COMMAND = 64;
+
+  /** The reload timer: the last reload in seconds (game frames / 30), "RELOAD 1.83s", "RELOAD ..." while timing one. */
+  static String reloadTimer(int status) {
+    if (status < 0) return "";
+    if ((status & (1 << 30)) != 0) return "RELOAD ...";
+    return String.format(Locale.ROOT, "RELOAD %.2fs", (status & 0xFFFF) / 30.0f);
+  }
   static String dropIndicator(int status) {
     if (status < 0) return "";
     final int points = status & 0x7FFF;

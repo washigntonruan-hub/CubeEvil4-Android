@@ -631,6 +631,8 @@
     <string name="ingame_reserve_ammo_help">Munitions de réserve : AMMO 22 / 837, les balles dans l\'arme en main et le reste de ses munitions dans la mallette (∞ pour une arme infinie). Masqué pour les armes sans munitions, dans la partie d\'Ashley et pendant les scènes.</string>
     <string name="ingame_drop_indicator">Indicateur de drops</string>
     <string name="ingame_drop_indicator_help">Indicateur de drops : DROP 64/150, les points de munitions du jeu (balles de pistolet, à moitié dès le château ; cartouches de fusil à pompe x2 ; balles de TMP et Chicago 1 sur 5 ; +5). À 150 ou plus, aucune munition ne tombe (NONE) ; HG : tu as 59 balles de pistolet ou moins, donc les munitions de pistolet passent en premier. Fusil, magnum, Handcannon, mines et grenades ne comptent pas.</string>
+    <string name="ingame_reload_timer">Chrono de rechargement</string>
+    <string name="ingame_reload_timer_help">Chrono de rechargement : RELOAD 1.83s, le dernier rechargement mesuré par le jeu lui-même : vise, appuie sur recharger, il s\'arrête quand le rechargement est fini et que le laser revient (au 1/30 de seconde). Un rechargement sans viser ensuite ne compte pas. Chacun est aussi écrit dans le journal d\'erreurs.</string>
     <string name="ingame_minimap_enemies">Ennemis</string>
     <string name="ingame_minimap_enemies_help">Ennemis sur la mini-carte : les ennemis vivants en points rouges, un chef de groupe en or, une Plaga en orange. Seulement avec la mini-carte activée.</string>
     <string name="ingame_speedrun_style">Style du panneau</string>

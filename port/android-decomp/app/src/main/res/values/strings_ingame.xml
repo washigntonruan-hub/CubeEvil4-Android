@@ -644,6 +644,8 @@
     <string name="ingame_reserve_ammo_help">Reserve ammo: AMMO 22 / 837, the rounds in the weapon you hold and the rest of its ammo in your case (∞ for an endless weapon). Hidden for weapons without ammo, in Ashley\'s part and in scenes.</string>
     <string name="ingame_drop_indicator">Drop indicator</string>
     <string name="ingame_drop_indicator_help">Drop indicator: DROP 64/150, the game\'s ammo points (handgun rounds, from the castle on at half; shotgun shells x2; TMP and Chicago rounds 1 in 5; +5). At 150 or more no ammo drops (NONE); HG: you have 59 handgun rounds or fewer, so handgun ammo comes first. Rifle, magnum, Handcannon, mines and grenades don\'t count.</string>
+    <string name="ingame_reload_timer">Reload timer</string>
+    <string name="ingame_reload_timer_help">Reload timer: RELOAD 1.83s, the last reload timed by the game itself: aim, press reload, and it stops when the reload is over and the laser is back (to 1/30 of a second). A reload without aiming afterwards isn\'t counted. Each one is also written to the error log.</string>
     <string name="ingame_minimap_enemies">Enemies</string>
     <string name="ingame_minimap_enemies_help">Enemies on the minimap: the living enemies as red dots, a group leader gold, a Plaga orange. Only with the minimap on.</string>
     <string name="ingame_speedrun_style">Panel style</string>

@@ -22815,3 +22815,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   `ACC 78% (CH 81%)`, `AMMO 22 / 837`, `DROP 64/150 HG`), the minimap's "Enemies" (Display; `re4mm::EnemyDots`, red,
   gold bigger, orange). All off at first, texts in 11 languages, no record mark. Built in CI; not yet tested on the
   device.
+- Reload timer (29.12.2026, the fork owner's way of timing): command 64 in `hud_extra.cpp`, a frame hook once asked:
+  from the weapon move's `S_RELOAD` to the first frame the laser is drawn again (`F_ON_LASER_SIGHT_D`), in game frames;
+  a reload not aimed after within 5 s is not counted; each one logged ("reload timer: weapon 0x.. level N: ..").
+  App: "Reload timer" (Cheats & Mods), `RELOAD 1.83s` on the counter's line. Built in CI; not yet tested on the device.

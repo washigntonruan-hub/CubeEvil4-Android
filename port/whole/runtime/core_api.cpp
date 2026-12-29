@@ -764,7 +764,7 @@ int re4_core_cheat_action(int what)
         return re4_berserker_level_command(what);
     // 47, 0x184000 + on: the life left as a number above the health bars (fork mod, runtime/health_bars.cpp), any thread
     if (what == 47 || what == 0x184000 || what == 0x184001) return re4_health_numbers_command(what);
-    if (what >= 61 && what <= 63) return re4_hud_extra_command(what);  // read-only, any thread (fork mod)
+    if (what >= 61 && what <= 64) return re4_hud_extra_command(what);  // read-only, any thread (fork mod)
     // 53, 0x186000 + on: the damage numbers (fork mod, runtime/health_bars.cpp), any thread
     if (what == 53 || what == 0x186000 || what == 0x186001) return re4_damage_numbers_command(what);
     // 58, 0x18A000 + on: "Kick anytime", Leon's melee without the stagger (fork mod, patch 0287), any thread

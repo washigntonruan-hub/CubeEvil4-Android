@@ -622,6 +622,8 @@
     <string name="ingame_reserve_ammo_help">Amunisi cadangan: AMMO 22 / 837, peluru di senjata yang dipegang dan sisa amunisinya di koper (∞ untuk senjata tak terbatas). Disembunyikan untuk senjata tanpa amunisi, di bagian Ashley dan dalam adegan.</string>
     <string name="ingame_drop_indicator">Indikator drop</string>
     <string name="ingame_drop_indicator_help">Indikator drop: DROP 64/150, poin amunisi permainan (peluru pistol, setengah mulai dari kastil; peluru shotgun x2; peluru TMP dan Chicago 1 per 5; +5). Pada 150 atau lebih tidak ada amunisi yang jatuh (NONE); HG: kamu punya 59 peluru pistol atau kurang, jadi amunisi pistol datang lebih dulu. Rifle, magnum, Handcannon, ranjau dan granat tidak dihitung.</string>
+    <string name="ingame_reload_timer">Pengukur waktu isi ulang</string>
+    <string name="ingame_reload_timer_help">Pengukur waktu isi ulang: RELOAD 1.83s, isi ulang terakhir yang diukur oleh game sendiri: bidik, tekan isi ulang, dan berhenti saat isi ulang selesai dan laser kembali (hingga 1/30 detik). Isi ulang tanpa membidik setelahnya tidak dihitung. Setiap pengukuran juga ditulis ke log kesalahan.</string>
     <string name="ingame_minimap_enemies">Musuh</string>
     <string name="ingame_minimap_enemies_help">Musuh di minimap: musuh yang hidup sebagai titik merah, pemimpin kelompok emas, Plaga oranye. Hanya saat minimap menyala.</string>
     <string name="ingame_speedrun_style">Gaya panel</string>

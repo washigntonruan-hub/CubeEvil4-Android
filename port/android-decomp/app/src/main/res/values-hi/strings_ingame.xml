@@ -626,6 +626,8 @@
     <string name="ingame_reserve_ammo_help">रिज़र्व गोला-बारूद: AMMO 22 / 837, हाथ के हथियार में गोलियाँ और केस में उसका बाकी गोला-बारूद (अनंत हथियार के लिए ∞)। बिना गोला-बारूद वाले हथियारों, Ashley के हिस्से और दृश्यों में छिपा रहता है।</string>
     <string name="ingame_drop_indicator">ड्रॉप संकेतक</string>
     <string name="ingame_drop_indicator_help">ड्रॉप संकेतक: DROP 64/150, गेम के गोला-बारूद अंक (हैंडगन की गोलियाँ, महल से आधी; शॉटगन कारतूस x2; TMP और Chicago की गोलियाँ 5 में 1; +5)। 150 या अधिक पर गोला-बारूद नहीं गिरता (NONE); HG: आपके पास 59 या कम हैंडगन गोलियाँ हैं, इसलिए पहले हैंडगन गोला-बारूद आता है। राइफल, मैग्नम, Handcannon, माइन और ग्रेनेड नहीं गिने जाते।</string>
+    <string name="ingame_reload_timer">रीलोड टाइमर</string>
+    <string name="ingame_reload_timer_help">रीलोड टाइमर: RELOAD 1.83s, गेम द्वारा खुद मापा गया पिछला रीलोड: निशाना लगाएँ, रीलोड दबाएँ, और यह तब रुकता है जब रीलोड खत्म होकर लेज़र वापस आता है (1/30 सेकंड तक सटीक)। बाद में निशाना न लगाने वाला रीलोड नहीं गिना जाता। हर एक त्रुटि लॉग में भी लिखा जाता है।</string>
     <string name="ingame_minimap_enemies">दुश्मन</string>
     <string name="ingame_minimap_enemies_help">मिनीमैप पर दुश्मन: ज़िंदा दुश्मन लाल बिंदु, समूह का नेता सुनहरा, Plaga नारंगी। केवल मिनीमैप चालू होने पर।</string>
     <string name="ingame_speedrun_style">पैनल शैली</string>

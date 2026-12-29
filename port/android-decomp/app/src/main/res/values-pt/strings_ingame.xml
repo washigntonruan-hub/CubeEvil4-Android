@@ -630,6 +630,8 @@
     <string name="ingame_reserve_ammo_help">Munição de reserva: AMMO 22 / 837, as balas na arma em mãos e o resto da munição dela na maleta (∞ numa arma infinita). Some com armas sem munição, na parte da Ashley e nas cenas.</string>
     <string name="ingame_drop_indicator">Indicador de drops</string>
     <string name="ingame_drop_indicator_help">Indicador de drops: DROP 64/150, os pontos de munição do jogo (balas de pistola, pela metade a partir do castelo; cartuchos de escopeta x2; balas de TMP e Chicago 1 a cada 5; +5). Com 150 ou mais não cai munição (NONE); HG: você tem 59 balas de pistola ou menos, então vem munição de pistola primeiro. Rifle, magnum, Handcannon, minas e granadas não contam.</string>
+    <string name="ingame_reload_timer">Cronômetro de recarga</string>
+    <string name="ingame_reload_timer_help">Cronômetro de recarga: RELOAD 1.83s, a última recarga medida pelo próprio jogo: mire, aperte recarregar, e ele para quando a recarga acaba e o laser volta (com precisão de 1/30 de segundo). Uma recarga sem mirar depois não conta. Cada uma também vai pro registro de erros.</string>
     <string name="ingame_minimap_enemies">Inimigos</string>
     <string name="ingame_minimap_enemies_help">Inimigos no minimapa: os inimigos vivos como pontos vermelhos, o líder do grupo dourado, uma Plaga laranja. Só com o minimapa ligado.</string>
     <string name="ingame_speedrun_style">Estilo do painel</string>

@@ -326,6 +326,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String ENEMY_COUNTER = "enemyCounter";
   /** (fork mod, 29.12.2026) the live hit ratio, the reserve ammo and the drop indicator on the counter's line. */
   static final String HIT_RATIO = "hitRatio", RESERVE_AMMO = "reserveAmmo", DROP_INDICATOR = "dropIndicator";
+  /** (fork mod) the reload timer: the last reload, from the button to the laser back, "RELOAD 1.83s". */
+  static final String RELOAD_TIMER = "reloadTimer";
   /** (fork mod) the death counter, the input display (with its size and place) and the practice shortcut
    *  (SELECT + L1 saves, SELECT + R1 goes to the practice point PRACTICE_SLOT) in GAME_PREFS. */
   static final String DEATH_COUNTER = "deathCounter", INPUT_DISPLAY = "inputDisplay",
@@ -1302,6 +1304,10 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     if (g.getBoolean(RESERVE_AMMO, false) && base) {
       final String ammo = InfoHud.reserveAmmo(CoreBridge.cheatAction(InfoHud.RESERVE_AMMO_COMMAND));
       if (!ammo.isEmpty()) now = now.isEmpty() ? ammo : now + InfoHud.GAP + ammo;
+    }
+    if (g.getBoolean(RELOAD_TIMER, false) && base) {
+      final String rel = InfoHud.reloadTimer(CoreBridge.cheatAction(InfoHud.RELOAD_TIMER_COMMAND));
+      if (!rel.isEmpty()) now = now.isEmpty() ? rel : now + InfoHud.GAP + rel;
     }
     if (g.getBoolean(DROP_INDICATOR, false) && base) {
       final String drop = InfoHud.dropIndicator(CoreBridge.cheatAction(InfoHud.DROP_INDICATOR_COMMAND));

@@ -3330,6 +3330,10 @@ final class CoreMenu extends Dialog {
         on -> host.hudExtraChanged(CoreActivity.RESERVE_AMMO, on));
     toggle(ammoHudRow, R.string.ingame_drop_indicator, game.getBoolean(CoreActivity.DROP_INDICATOR, false),
         on -> host.hudExtraChanged(CoreActivity.DROP_INDICATOR, on));
+    // (fork mod) the reload timer in a row under them
+    MenuLayout.Buttons reloadRow = cheatRow(advanced);
+    toggle(reloadRow, R.string.ingame_reload_timer, game.getBoolean(CoreActivity.RELOAD_TIMER, false),
+        on -> host.hudExtraChanged(CoreActivity.RELOAD_TIMER, on));
     // (fork mod) the input display and its size
     final boolean[] inputOn = {game.getBoolean(CoreActivity.INPUT_DISPLAY, false)};
     final int[] inputSize = {game.getInt(CoreActivity.INPUT_DISPLAY_SIZE, 100)};
@@ -3414,6 +3418,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_hit_ratio_help);
     help(R.string.ingame_reserve_ammo_help);
     help(R.string.ingame_drop_indicator_help);
+    help(R.string.ingame_reload_timer_help);
     help(R.string.ingame_input_display_help);
     help(R.string.ingame_speedrun_help);
     help(R.string.ingame_speedrun_panel_help);

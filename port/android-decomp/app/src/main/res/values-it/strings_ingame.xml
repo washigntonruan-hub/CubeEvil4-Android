@@ -629,6 +629,8 @@
     <string name="ingame_reserve_ammo_help">Munizioni di riserva: AMMO 22 / 837, i colpi nell\'arma impugnata e il resto delle sue munizioni nella valigetta (∞ per un\'arma infinita). Nascosto per armi senza munizioni, nella parte di Ashley e nelle scene.</string>
     <string name="ingame_drop_indicator">Indicatore di drop</string>
     <string name="ingame_drop_indicator_help">Indicatore di drop: DROP 64/150, i punti munizioni del gioco (colpi di pistola, a metà dal castello in poi; cartucce del fucile a pompa x2; colpi di TMP e Chicago 1 su 5; +5). Da 150 in su non cadono munizioni (NONE); HG: hai 59 colpi di pistola o meno, quindi vengono prima le munizioni per pistola. Fucile, magnum, Handcannon, mine e granate non contano.</string>
+    <string name="ingame_reload_timer">Cronometro di ricarica</string>
+    <string name="ingame_reload_timer_help">Cronometro di ricarica: RELOAD 1.83s, l\'ultima ricarica misurata dal gioco stesso: mira, premi ricarica, e si ferma quando la ricarica è finita e il laser torna (con precisione di 1/30 di secondo). Una ricarica senza mirare dopo non conta. Ognuna viene scritta anche nel registro errori.</string>
     <string name="ingame_minimap_enemies">Nemici</string>
     <string name="ingame_minimap_enemies_help">Nemici sulla minimappa: i nemici vivi come punti rossi, un capogruppo dorato, una Plaga arancione. Solo con la minimappa attiva.</string>
     <string name="ingame_speedrun_style">Stile del pannello</string>

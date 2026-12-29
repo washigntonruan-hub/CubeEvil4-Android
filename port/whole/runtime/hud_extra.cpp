@@ -9,6 +9,9 @@
 //  63: the reserve ammo of the weapon held (the remake's "22 / 837"): the magazine (12 bits) | the rounds of its ammo
 //      in the case << 12, 1 << 30 an endless weapon; -1 with none to show (no weapon, one without ammo, Ashley's
 //      part, an event).
+//  64: the reload timer (the fork owner's way of timing it, 29.12.2026: aim, press reload, stop when the reload is over
+//      and the laser is back): the frames of the last reload measured | the weapon's item id << 16 | its reload
+//      level (0..2) << 28; | 1 << 30 while one is being timed; -1 before the first. Each one is logged too.
 // And re4_core_room_enemies for the minimap's red dots (a group leader gold, a Plaga orange), as minimap.cpp's
 // pickups: a snapshot the game thread takes every 5th frame once the app asked. All readings any thread.
 #include "types.h"
@@ -16,11 +19,14 @@
 #include "item.h"
 #include "em.h"
 #include "em_sub.h"
+#include "player.h"
+#include "pl_wep.h"
 
 #include <pthread.h>
 #include <string.h>
 
 extern "C" void re4_add_frame_hook(void (*fn)(unsigned frame));
+extern "C" void re4_log(const char* fmt, ...);
 extern "C" int re4_enemy_leader(const void* em);  // runtime/enemy_random.cpp
 bool re4_hb_enemy(const cEm* e);                  // runtime/health_bars.cpp
 bool re4_hb_plaga(cEm* e);                        // runtime/health_bars.cpp
@@ -69,6 +75,58 @@ int reserveReading()
     return mag | reserve << 12;
 }
 
+// The reload timer: from the frame the weapon's move goes to S_RELOAD to the first frame after it the laser is drawn
+// again (cObjWep::F_ON_LASER_SIGHT_D). A reload left without aiming (the laser not back within 5 seconds) is not
+// counted. Game frames: 30 a second.
+int gReloadLast = -1;
+bool gReloadTiming, gReloadHooked;
+unsigned gReloadStart, gReloadEnd;
+u16 gReloadWep;
+int gReloadLevel;
+
+void reloadHook(unsigned frame)
+{
+    cObjWep* w = inGame() && pPL->Wep ? pPL->Wep->m_pWep : nullptr;
+    if (!w) {
+        gReloadTiming = false;
+        return;
+    }
+    const bool reloading = w->r_no_0 == cObjWep::S_RELOAD;
+    if (!gReloadTiming) {
+        if (reloading) {
+            gReloadTiming = true;
+            gReloadStart = frame;
+            gReloadEnd = 0;
+            gReloadWep = ItemMgr.weaponId();
+            cItem* it = ItemMgr.weapon();
+            gReloadLevel = it ? (it->lv >> 4) & 0xF : 0;
+        }
+        return;
+    }
+    if (reloading) return;
+    if (!gReloadEnd) gReloadEnd = frame;
+    if (w->flag.check(cObjWep::F_ON_LASER_SIGHT_D)) {
+        const unsigned n = frame - gReloadStart;
+        gReloadTiming = false;
+        gReloadLast = (int) (n > 0xFFFF ? 0xFFFF : n);
+        re4_log("reload timer: weapon 0x%02x level %d: %u frames to the laser (%.2f s; the reload move %u frames)",
+                (unsigned) gReloadWep, gReloadLevel + 1, n, n / 30.0f, gReloadEnd - gReloadStart);
+    } else if (frame - gReloadEnd > 150) {
+        gReloadTiming = false;  // not aiming after it: not counted
+    }
+}
+
+int reloadReading()
+{
+    if (!gReloadHooked) {
+        gReloadHooked = true;
+        re4_add_frame_hook(reloadHook);
+    }
+    if (gReloadLast < 0 && !gReloadTiming) return -1;
+    return (gReloadLast < 0 ? 0 : gReloadLast) | (int) (gReloadWep & 0xFFF) << 16 | (gReloadLevel & 3) << 28 |
+           (gReloadTiming ? 1 << 30 : 0);
+}
+
 // The enemies for the minimap: x, z, y, kind (1 an enemy, 2 a group leader, 3 a Plaga) each
 const int kMaxFoes = 64;
 pthread_mutex_t gLock = PTHREAD_MUTEX_INITIALIZER;
@@ -113,6 +171,7 @@ int re4_hud_extra_command(int what)
     case 61: return dropReading();
     case 62: return accuracyReading();
     case 63: return reserveReading();
+    case 64: return reloadReading();
     }
     return 0;
 }

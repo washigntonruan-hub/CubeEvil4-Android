@@ -626,6 +626,8 @@
     <string name="ingame_reserve_ammo_help">Reservemunition: AMMO 22 / 837, die Schuss in der gehaltenen Waffe und der Rest ihrer Munition im Koffer (∞ bei einer endlosen Waffe). Ausgeblendet bei Waffen ohne Munition, in Ashleys Teil und in Szenen.</string>
     <string name="ingame_drop_indicator">Drop-Anzeige</string>
     <string name="ingame_drop_indicator_help">Drop-Anzeige: DROP 64/150, die Munitionspunkte des Spiels (Pistolenschuss, ab der Burg zur Hälfte; Schrotpatronen x2; TMP- und Chicago-Schuss 1 zu 5; +5). Ab 150 fällt keine Munition (NONE); HG: du hast 59 Pistolenschuss oder weniger, dann kommt zuerst Pistolenmunition. Gewehr, Magnum, Handcannon, Minen und Granaten zählen nicht.</string>
+    <string name="ingame_reload_timer">Nachlade-Stoppuhr</string>
+    <string name="ingame_reload_timer_help">Nachlade-Stoppuhr: RELOAD 1.83s, das letzte Nachladen, vom Spiel selbst gemessen: zielen, Nachladen drücken, sie hält an, wenn das Nachladen vorbei und der Laser zurück ist (auf 1/30 Sekunde genau). Nachladen ohne danach zu zielen zählt nicht. Jedes steht auch im Fehlerprotokoll.</string>
     <string name="ingame_minimap_enemies">Gegner</string>
     <string name="ingame_minimap_enemies_help">Gegner auf der Minikarte: lebende Gegner als rote Punkte, ein Gruppenanführer golden, eine Plaga orange. Nur mit eingeschalteter Minikarte.</string>
     <string name="ingame_speedrun_style">Feldstil</string>
