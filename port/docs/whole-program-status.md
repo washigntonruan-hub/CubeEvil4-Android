@@ -22783,3 +22783,20 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   languages.
 - Syntax-checked (core); the app's build runs in CI; not tested yet on the device. Open: records of their own for a
   run with random items (the record keys hold 16 difficulties, 10 used).
+
+### Fork mod (29.12.2026): random enemies and records of the random runs (`mod/nightmare`, port/docs/fork-ideas.md)
+
+- The fork owner's ideas, approved 29.12.2026, with "Random enemies" on (`runtime/enemy_random.cpp` dress, for each
+  ordinary Ganado placed anew or copied, from the seed and its entry): a weapon of its own among those the room's
+  ordinary Ganados carry (cEm::flag bits read by em10WeaponInit; models and motions are there), dynamite (0x20000)
+  twice as likely, the spare (0x2000) dropped; a Plaga (0x100000) for 1 in 8 of the others where some carry one (the
+  game's limit of two at a time stays); 1 in 25 a group leader with twice the life, a gold frame on its health bar
+  (`health_bars.cpp`, `re4_enemy_leader` by cEm::emset_no) and a better drop (a frame hook: an enemy with Item_id 0
+  gets setItem: a First Aid Spray 1 in 4, else the biggest peseta bag whose model the room has, cheats.cpp
+  `re4_room_item_model`).
+- Records of their own: a run with random items or random enemies keeps its bests in `speedrun_pb_random.txt` and
+  `speedrun_pb_rooms_random.txt` (`speedrun.cpp` pbVariantNow; the bests in memory are read again when that changes
+  and written back to the files they came from). The panel shows "RANDOM ENEMIES" while the cheat is on.
+- The speedrun attempt is kept with the saves already (speedrun.txt by play time, since 13.12.2026); why the EU
+  Inferno run's 2-2 started a new one after an update needs the log of such a load (open).
+- Syntax-checked; the app's build runs in CI; not tested yet on the device.

@@ -1833,6 +1833,18 @@ Re4StackCase::~Re4StackCase()
     gStackCase = 0;
 }
 
+// (fork mod, 29.12.2026) for enemy_random.cpp: the group leaders' drop only with a model the room has
+extern "C" int re4_room_item_model(unsigned id)
+{
+    return roomModel(id) ? 1 : 0;
+}
+
+// (fork mod, 29.12.2026) for speedrun.cpp: a run with random items keeps records of its own
+extern "C" int re4_item_random_on(void)
+{
+    return (wantedBits() & kItemRandom) != 0;
+}
+
 extern "C" {
 
 // Patch 0254 (cItemMgr::combine): `a` (still more than one after the combine took one) was mixed into `item`, the new

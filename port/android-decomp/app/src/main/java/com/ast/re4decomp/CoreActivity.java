@@ -1501,6 +1501,9 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       // (fork mod, 28.12.2026) the cheat "Random items" on: its own mark (port/docs/fork-ideas.md)
       if ((getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(CHEATS, 0) & CoreMenu.RANDOM_ITEMS_BIT) != 0)
         mark.append(mark.length() > 0 ? " · " : "").append("RANDOM ITEMS");
+      // (fork mod, 29.12.2026) the cheat "Random enemies" on: its own mark
+      if (getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getInt(ENEMY_SEED, 0) != 0)
+        mark.append(mark.length() > 0 ? " · " : "").append("RANDOM ENEMIES");
       // (fork mod, patch 0287) "Kick anytime": its own mark, no records either
       if (CoreBridge.cheatAction(58) == 1) mark.append(mark.length() > 0 ? " · " : "").append("KICKS");
       // (fork mod) Berserker II and III: their own mark, no records either

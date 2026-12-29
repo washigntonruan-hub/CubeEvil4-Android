@@ -12,7 +12,8 @@ bosses, r100, Ashley's part, the extra games, waves and reinforcements, special 
 gatling) or the entries a room script drives; rooms that count their enemies keep the number. Same seed, same room:
 the same places.
 
-Ideas of the fork owner (29.12.2026), not built yet:
+Ideas of the fork owner (29.12.2026); items 1, 2, 3, 4 and 6 built on 29.12.2026 (see whole-program-status.md),
+item 5 (asleep or distracted Ganados) still open, with the stealth mode:
 
 1. **Random weapon of each Ganado** (pitchfork, sickle, axe, knife, torch, dynamite), only among those the room
    already uses (the models). Liked.

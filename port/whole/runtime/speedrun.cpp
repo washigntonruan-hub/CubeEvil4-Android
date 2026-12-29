@@ -436,16 +436,30 @@ int pbIndex(int chapter)
     return chapter == kEnd ? kPbSplits - 1 : chapter >= 0 && chapter < kPbSplits - 1 ? chapter : -1;
 }
 
+// (fork mod, 29.12.2026, the fork owner's wish, port/docs/fork-ideas.md) a run with random items or random enemies
+// keeps records of its own, in speedrun_pb_random.txt and speedrun_pb_rooms_random.txt (every difficulty there as
+// here): the bests in memory are read again when that changes, and written back to the files they came from
+extern "C" int re4_item_random_on(void);
+extern "C" int re4_enemy_random_on(void);
+int pbVariantNow()
+{
+    return re4_item_random_on() || re4_enemy_random_on() ? 1 : 0;
+}
+int gPbVar, gRoomPbVar;  // the variant of the bests in memory
+
 void pbPath(char* out, size_t size, const char* suffix)
 {
-    snprintf(out, size, "%s/speedrun_pb.txt%s", re4_data_dir(), suffix);
+    snprintf(out, size, "%s/speedrun_pb%s.txt%s", re4_data_dir(), gPbVar ? "_random" : "", suffix);
 }
 
 // speedrun_pb.txt: one best a line, "<difficulty> <split> <best total> <best segment>" (tenths, -1 none) for RTA,
 // "L <difficulty> ..." for LRT
 void readPb()
 {
-    if (gPbRead) return;
+    const int variant = pbVariantNow();
+    if (gPbRead && variant == gPbVar) return;
+    if (gPbRead) re4_log("speedrun: %s records", variant ? "the random runs'" : "the ordinary");
+    gPbVar = variant;
     gPbRead = true;
     for (int t = 0; t < 2; t++) {
         for (int d = 0; d < kDiffs; d++) {
@@ -553,14 +567,17 @@ void comparePb(Split& s)
 
 void roomPbPath(char* out, size_t size, const char* suffix)
 {
-    snprintf(out, size, "%s/speedrun_pb_rooms.txt%s", re4_data_dir(), suffix);
+    snprintf(out, size, "%s/speedrun_pb_rooms%s.txt%s", re4_data_dir(), gRoomPbVar ? "_random" : "", suffix);
 }
 
 // speedrun_pb_rooms.txt: "<difficulty> <room_id> <visit> <best total> <best time in the room>" a line (tenths, -1 none)
 // for RTA, "L <difficulty> ..." for LRT
 void readRoomPb()
 {
-    if (gRoomPbRead) return;
+    const int variant = pbVariantNow();
+    if (gRoomPbRead && variant == gRoomPbVar) return;
+    gRoomPbVar = variant;
+    gRoomBests = 0;
     gRoomPbRead = true;
     char file[512];
     roomPbPath(file, sizeof(file), "");

@@ -757,6 +757,12 @@ void logLine(const char* fmt, const char* a, const char* b)
 }  // namespace
 
 // The app (CoreBridge.setEnemyRandom): the switch's seed, 0 off; from the next room on. Any thread.
+// (fork mod, 29.12.2026) for speedrun.cpp: a run with random enemies keeps records of its own
+extern "C" int re4_enemy_random_on(void)
+{
+    return __atomic_load_n(&gSeed, __ATOMIC_RELAXED) != 0;
+}
+
 extern "C" void re4_core_set_enemy_random(int seed)
 {
     seed &= 0xFFFFF;
@@ -778,11 +784,100 @@ extern "C" void re4_core_set_more_enemies(int seed)
 }
 
 // Patch 0231, EmSetFromList's start: the room's plan.
+// ---- (fork mod, 29.12.2026, the fork owner's ideas, port/docs/fork-ideas.md) with "Random enemies" on ----------
+// Each ordinary Ganado placed anew or copied gets, from the seed and its entry:
+//  - a weapon of its own: one of the weapons the room's ordinary Ganados carry (their models and motions are there;
+//    em10WeaponInit makes it from cEm::flag), dynamite (0x20000) twice as likely; the spare (0x2000) dropped;
+//  - a little more often a Plaga: where some of them carry one (0x100000), 1 in 8 of the others too (the game still
+//    lets only two grow at a time, CTRL12_ID_CNT_PARASITE);
+//  - 1 in 25 a "group leader": twice the life, a gold frame on its health bar (health_bars.cpp re4_enemy_leader),
+//    a better drop (a First Aid Spray 1 in 4, else the biggest peseta bag the room has; only an enemy without an
+//    item of its own: Item_id 0, a random roll).
+static const u32 kWeaponBits = 0x80000000u | 0x40000000u | 0x20000000u | 0x10000000u | 0x08000000u | 0x04000000u | 0x800u |
+                        0x4000u | 0x8000u | 0x20000u;
+static const u32 kSpareBit = 0x2000u, kParasiteBit = 0x100000u, kDynamiteBit = 0x20000u;
+static u32 gRoomWeapons;      // the weapon bits of the room's ordinary Ganados that come now
+static bool gRoomParasite;    // some of them carry a Plaga
+static u8 gLeader[32];        // a bit an entry: a group leader
+static int gLeaderRoom = -1;  // the room the leaders belong to
+
+static void dress(EM_LIST& e, int no)
+{
+    const Plan& p = gPlan;
+    if (!p.randomOn) return;
+    const u32 h = hashOf(p.seed, (u32) p.list, (u32) p.room, 0x4E0000u + (u32) no);
+    // the weapon
+    u32 bits[16];
+    int n = 0;
+    for (int b = 0; b < 32; b++) {
+        const u32 bit = 1u << b;
+        if (!(kWeaponBits & bit) || !(gRoomWeapons & bit)) continue;
+        bits[n++] = bit;
+        if (bit == kDynamiteBit && n < 16) bits[n++] = bit;  // twice the share
+    }
+    if (n >= 2) {
+        e.flag = (e.flag & ~(kWeaponBits | kSpareBit)) | bits[h % (u32) n];
+    }
+    // a Plaga a little more often
+    if (gRoomParasite && !(e.flag & kParasiteBit) && !(e.flag & kDynamiteBit) && (h >> 8) % 8 == 0) {
+        e.flag |= kParasiteBit;
+    }
+    // the group leader
+    if (no >= 0 && no < 255 && (h >> 16) % 25 == 0) {
+        const u32 hp = e.hp * 2u;
+        e.hp = (u16) (hp > 32767 ? 32767 : hp);
+        gLeader[no >> 3] |= (u8) (1 << (no & 7));
+        gLeaderRoom = p.room;
+    }
+}
+
+extern "C" int re4_room_item_model(unsigned id);  // runtime/cheats.cpp
+
+// The leaders' drop, each frame: a leader of this room alive without an item of its own gets the better one once
+static void leaderDrops(unsigned)
+{
+    if (!pG || gLeaderRoom != (pG->stage_no << 8 | pG->room_no)) return;
+    for (u32 i = 0; i < EmMgr.getArrayNum(); i++) {
+        cEm* e = EmMgr.fastAt(i);
+        if (!e || !e->isAlive() || e->hp <= 0 || e->id < 0x10 || e->id > 0x20) continue;
+        const int no = e->emset_no;
+        if (no >= 255 || !(gLeader[no >> 3] & (1 << (no & 7))) || e->Item_id != 0) continue;
+        const u32 h = mix((u32) no * 0x9E3779B1u ^ (u32) gLeaderRoom);
+        if (h % 4 == 0 && re4_room_item_model(0x05)) {
+            e->setItem(0x05, 1, 0, 0, 0);
+        } else if (re4_room_item_model(0x71)) {
+            e->setItem(0x71, 2, 0, 0, 0);
+        } else if (re4_room_item_model(0x79)) {
+            e->setItem(0x79, 10, 0, 0, 0);
+        } else {
+            e->setItem(0xFFFF, 0, 0, 0, 0);  // none fits: none (the mark: no second try)
+            e->Item_id = 0;
+            continue;
+        }
+        re4_log("enemies: group leader of entry %d drops item 0x%02x", no, e->Item_id);
+    }
+}
+
+extern "C" int re4_enemy_leader(int no)
+{
+    return pG && gLeaderRoom == (pG->stage_no << 8 | pG->room_no) && no >= 0 && no < 255 &&
+           (gLeader[no >> 3] & (1 << (no & 7)));
+}
+
 extern "C" void re4_enemy_random_room(void)
 {
     Plan& p = gPlan;
     memset(&p, 0, sizeof(p));
+    gRoomWeapons = 0;
+    gRoomParasite = false;
+    memset(gLeader, 0, sizeof(gLeader));
+    gLeaderRoom = -1;
+    static bool leaderHooked = false;
     const int seed = seedNow(), moreSeed = moreNow();
+    if (seed && !leaderHooked) {
+        leaderHooked = true;
+        re4_add_frame_hook(leaderDrops);
+    }
     if ((!seed && !moreSeed) || !pG) {
         return;
     }
@@ -836,6 +931,8 @@ extern "C" void re4_enemy_random_room(void)
         }
         if (ordinary(e) && comesNow(e, i)) {
             src[nsrc++] = i;
+            gRoomWeapons |= e.flag & kWeaponBits;
+            gRoomParasite = gRoomParasite || (e.flag & kParasiteBit) != 0;
         }
         const bool protect = namedIn(row, i) || waited[i];
         if (protect && ganadoSpot(e)) {
@@ -1080,6 +1177,7 @@ extern "C" int re4_enemy_random_entry(int no, EM_LIST* out)
     *out = pG->Em_list[no];
     memcpy(out->pos, p.place[no].pos, sizeof(out->pos));
     memcpy(out->rot, p.place[no].rot, sizeof(out->rot));
+    dress(*out, no);  // (fork mod)
     return 1;
 }
 
@@ -1152,6 +1250,7 @@ extern "C" int re4_enemy_random_extra(EM_LIST* out)
     memcpy(out->pos, cp.at.pos, sizeof(out->pos));
     memcpy(out->rot, cp.at.rot, sizeof(out->rot));
     out->be_flag = 1;
+    dress(*out, cp.entry);  // (fork mod)
     if (cp.entry == 0xFF) {
         // watched for its death (watchCopies finds its work after the creation)
         if (gLiveRoom != p.room || gLiveList != p.list) {

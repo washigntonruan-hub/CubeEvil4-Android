@@ -62,6 +62,7 @@
 
 extern GLOBAL_WK* pG;
 
+extern "C" int re4_enemy_leader(int no);  // runtime/enemy_random.cpp (fork mod)
 extern "C" void re4_log(const char* fmt, ...);
 extern "C" int re4_movie_playing(void);  // runtime/movie_status.cpp
 extern "C" int re4_recording_mode(void);  // runtime/photo_mode.cpp (1.2.9)
@@ -96,6 +97,7 @@ struct Bar {
     f32 x, y, w, h;  // the bar's box in the viewport's units (its centre at x, its top at y)
     f32 frac;        // health 0..1
     u8 plaga;        // the Plaga phase: orange
+    u8 leader;       // (fork mod, 29.12.2026) a group leader of "Random enemies": a gold frame
     u8 alpha;        // the fade (255: whole)
     s16 hp;          // (fork mod) the life left, for the number above the bar
     s32 dmg;         // (fork mod) the damage of the last hits (summed while they come close together), 0 none
@@ -587,6 +589,9 @@ void draw(void* data)
         const f32 x0 = b.x - b.w * 0.5f, x1 = b.x + b.w * 0.5f, y0 = b.y, y1 = b.y + b.h;
         const f32 e = 1.0f;  // the frame
         const u8 frameA = (u8) (200 * b.alpha / 255), barA = (u8) (235 * b.alpha / 255);  // the fade
+        if (b.leader) {
+            quad(x0 - e * 3, y0 - e * 3, x1 + e * 3, y1 + e * 3, 240, 185, 40, frameA);  // (fork mod) gold
+        }
         quad(x0 - e, y0 - e, x1 + e, y1 + e, 0, 0, 0, frameA);
         const f32 split = x0 + b.w * b.frac;
         quad(split, y0, x1, y1, 60, 60, 60, frameA);
@@ -1039,6 +1044,7 @@ void re4_health_bars(void)
             b.frac = b.w > 0.0f ? 1.0f / b.w : 0.0f;
         }
         b.plaga = plagaPhase(e) ? 1 : 0;
+        b.leader = re4_enemy_leader(e->emset_no) ? 1 : 0;
         b.alpha = (u8) (fade * 255.0f + 0.5f);
         b.hp = e->hp < 0 ? 0 : e->hp;
         // (fork mod) the damage of its hits: a fall of its life since the frame before (a new enemy in the slot or a
