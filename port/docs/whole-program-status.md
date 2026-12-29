@@ -22822,3 +22822,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (29.12.2026) The frame hooks of `pad.cpp` from 32 to 64: with all the fork mods on, the minimap's enemies and the reload
   timer stayed empty on the device ("pad: no room for another frame hook", a guess from the count of 66 calls; the
   owner's report to confirm).
+- (29.12.2026, the fork owner: "eu não vejo esses caras") Group leaders: every ordinary Ganado of a random room takes
+  part in the draw (1 in 25), not only the moved ones and the copies (`re4_enemy_random_entry` returns an unmoved
+  entry as it is with the leader's life when drawn; nothing else of it changes); in r101 stage 2 only 1 of 11 had a
+  chance. Their gold bar shows with the health bars switched off too and from 30 m (`re4_enemy_leaders_here`). Built in
+  CI; not yet tested on the device.

@@ -815,6 +815,21 @@ static bool gLeaderGiven[64];
 static int gLeadersN;
 static int gLeaderRoom = -1;  // the room the leaders belong to
 
+// The group leader (1 in 25 of the Ganados drawn): twice the life, noted for its drop and its gold bar. `h` the
+// entry's hash (dress); returns whether it became one.
+static bool leaderDraw(EM_LIST& e, int no, u32 h)
+{
+    if (no < 0 || no > 255 || (h >> 16) % 25 != 0 || gPendN >= 64) return false;
+    const u32 hp = e.hp * 2u;
+    e.hp = (u16) (hp > 32767 ? 32767 : hp);
+    gPend[gPendN].no = no;
+    gPend[gPendN].id = e.id;
+    memcpy(gPend[gPendN].pos, e.pos, sizeof(e.pos));
+    gPendN++;
+    gLeaderRoom = gPlan.room;
+    return true;
+}
+
 static void dress(EM_LIST& e, int no)
 {
     const Plan& p = gPlan;
@@ -836,16 +851,7 @@ static void dress(EM_LIST& e, int no)
     if (gRoomParasite && !(e.flag & kParasiteBit) && !(e.flag & kDynamiteBit) && (h >> 8) % 8 == 0) {
         e.flag |= kParasiteBit;
     }
-    // the group leader
-    if (no >= 0 && no <= 255 && (h >> 16) % 25 == 0 && gPendN < 64) {
-        const u32 hp = e.hp * 2u;
-        e.hp = (u16) (hp > 32767 ? 32767 : hp);
-        gPend[gPendN].no = no;
-        gPend[gPendN].id = e.id;
-        memcpy(gPend[gPendN].pos, e.pos, sizeof(e.pos));
-        gPendN++;
-        gLeaderRoom = p.room;
-    }
+    leaderDraw(e, no, h);
 }
 
 extern "C" int re4_room_item_model(unsigned id);  // runtime/cheats.cpp
@@ -887,6 +893,12 @@ static void leaderDrops(unsigned)
         }
         re4_log("enemies: group leader drops item 0x%02x x%u", e->Item_id, (unsigned) e->Item_num);
     }
+}
+
+// (fork mod) whether this room has group leaders (health_bars.cpp: their bars show with the bars switched off)
+extern "C" int re4_enemy_leaders_here(void)
+{
+    return pG && gLeaderRoom == (pG->stage_no << 8 | pG->room_no) && gLeadersN > 0;
 }
 
 extern "C" int re4_enemy_leader(const void* em)
@@ -1206,7 +1218,14 @@ extern "C" int re4_enemy_random_entry(int no, EM_LIST* out)
         return -1;
     }
     if (!p.moved[no]) {
-        return 0;
+        // (fork mod, the fork owner 29.12.2026: "eu não vejo esses caras") the Ganados left where they stand take part
+        // in the leader's draw too (before, only the moved ones and the copies did: one leader in many rooms);
+        // nothing else of theirs changes
+        if (!p.randomOn || !ordinary(pG->Em_list[no])) return 0;
+        EM_LIST e = pG->Em_list[no];
+        if (!leaderDraw(e, no, hashOf(p.seed, (u32) p.list, (u32) p.room, 0x4E0000u + (u32) no))) return 0;
+        *out = e;
+        return 1;
     }
     *out = pG->Em_list[no];
     memcpy(out->pos, p.place[no].pos, sizeof(out->pos));

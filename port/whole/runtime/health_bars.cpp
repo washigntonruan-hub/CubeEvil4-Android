@@ -63,6 +63,7 @@
 extern GLOBAL_WK* pG;
 
 extern "C" int re4_enemy_leader(const void* em);  // runtime/enemy_random.cpp (fork mod)
+extern "C" int re4_enemy_leaders_here(void);      // runtime/enemy_random.cpp (fork mod)
 extern "C" void re4_log(const char* fmt, ...);
 extern "C" int re4_movie_playing(void);  // runtime/movie_status.cpp
 extern "C" int re4_recording_mode(void);  // runtime/photo_mode.cpp (1.2.9)
@@ -939,7 +940,10 @@ extern "C" int re4_hud_off_now(void)
 void re4_health_bars(void)
 {
     // (1.2.9) not in the app's recording mode (runtime/photo_mode.cpp)
-    if (!gOn.load(std::memory_order_relaxed) || !pPL || re4_hud_off_now() || re4_recording_mode()) {
+    // (fork mod, the fork owner 29.12.2026) a group leader's gold bar shows with the bars switched off too, and from
+    // 30 m: its life and the frame mark it at once (before, only with the bars on, like any other)
+    const bool leadersOnly = !gOn.load(std::memory_order_relaxed);
+    if ((leadersOnly && !re4_enemy_leaders_here()) || !pPL || re4_hud_off_now() || re4_recording_mode()) {
         return;
     }
     testHp();
@@ -963,6 +967,10 @@ void re4_health_bars(void)
             !e->isTrans()) {
             continue;
         }
+        const bool leader = re4_enemy_leader(e) != 0;
+        if (leadersOnly && !leader) {
+            continue;
+        }
         // a dying enemy (no life left) only fades its bar out
         bool want = e->hp > 0;
         if (!want && !fading(i, e)) {
@@ -984,7 +992,7 @@ void re4_health_bars(void)
             dropFade(i);
             continue;
         }
-        if (dist > (noFade() ? kFar : kShow)) {
+        if (dist > (noFade() || leader ? kFar : kShow)) {
             gCount.far += want ? 1 : 0;
             want = false;
             if (!fading(i, e)) {
