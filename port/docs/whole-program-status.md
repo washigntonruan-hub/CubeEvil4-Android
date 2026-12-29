@@ -22827,3 +22827,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   entry as it is with the leader's life when drawn; nothing else of it changes); in r101 stage 2 only 1 of 11 had a
   chance. Their gold bar shows with the health bars switched off too and from 30 m (`re4_enemy_leaders_here`). Built in
   CI; not yet tested on the device.
+- (29.12.2026, build 3 of the reload timer; the owner's device: still "RELOAD ..." with the rifle) It also ends on the
+  aim's set state (r_no_2 1; a rifle's scope has no laser), and logs the start, the end and a reload not counted (with
+  the player's states), plus "reload timer: on (... build 3)" once, so a report shows which build runs.

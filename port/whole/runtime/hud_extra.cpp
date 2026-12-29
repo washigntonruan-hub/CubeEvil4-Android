@@ -88,12 +88,14 @@ void reloadHook(unsigned frame)
 {
     cObjWep* w = inGame() && pPL->Wep ? pPL->Wep->m_pWep : nullptr;
     if (!w) {
+        if (gReloadTiming) re4_log("reload timer: no weapon any more, not counted");
         gReloadTiming = false;
         return;
     }
     // the player's weapon routine (r_no_0 0, r_no_1 6) in its reload state (r_no_2 4: pl_handgun, pl_rifle,
     // pl_shotgun, pl_machine); the weapon object's own S_RELOAD is not what the guns use (the first build waited on it)
-    const bool reloading = pPL->r_no_0 == 0 && pPL->r_no_1 == 6 && pPL->r_no_2 == 4;
+    const bool routine = pPL->r_no_0 == 0 && pPL->r_no_1 == 6;
+    const bool reloading = routine && pPL->r_no_2 == 4;
     if (!gReloadTiming) {
         if (reloading) {
             gReloadTiming = true;
@@ -102,19 +104,26 @@ void reloadHook(unsigned frame)
             gReloadWep = ItemMgr.weaponId();
             cItem* it = ItemMgr.weapon();
             gReloadLevel = it ? (it->lv >> 4) & 0xF : 0;
+            re4_log("reload timer: weapon 0x%02x level %d: reload started", (unsigned) gReloadWep, gReloadLevel + 1);
         }
         return;
     }
     if (reloading) return;
     if (!gReloadEnd) gReloadEnd = frame;
-    if (w->flag.check(cObjWep::F_ON_LASER_SIGHT_D)) {
+    // ready to shoot again: the laser drawn, or (a rifle's scope has no laser) the aim held in the set state
+    // (r_no_2 1: pl_handgun "set", pl_rifle looking through the scope)
+    const bool laser = w->flag.check(cObjWep::F_ON_LASER_SIGHT_D);
+    if (laser || (routine && pPL->r_no_2 == 1)) {
         const unsigned n = frame - gReloadStart;
         gReloadTiming = false;
         gReloadLast = (int) (n > 0xFFFF ? 0xFFFF : n);
-        re4_log("reload timer: weapon 0x%02x level %d: %u frames to the laser (%.2f s; the reload move %u frames)",
-                (unsigned) gReloadWep, gReloadLevel + 1, n, n / 30.0f, gReloadEnd - gReloadStart);
+        re4_log("reload timer: weapon 0x%02x level %d: %u frames to %s (%.2f s; the reload move %u frames)",
+                (unsigned) gReloadWep, gReloadLevel + 1, n, laser ? "the laser" : "the aim", n / 30.0f,
+                gReloadEnd - gReloadStart);
     } else if (frame - gReloadEnd > 150) {
         gReloadTiming = false;  // not aiming after it: not counted
+        re4_log("reload timer: weapon 0x%02x: no aim within 5 s after the reload (state %u/%u/%u), not counted",
+                (unsigned) gReloadWep, (unsigned) pPL->r_no_0, (unsigned) pPL->r_no_1, (unsigned) pPL->r_no_2);
     }
 }
 
@@ -123,6 +132,7 @@ int reloadReading()
     if (!gReloadHooked) {
         gReloadHooked = true;
         re4_add_frame_hook(reloadHook);
+        re4_log("reload timer: on (the player's reload state, the laser or the aim; 29.12.2026 build 3)");
     }
     if (gReloadLast < 0 && !gReloadTiming) return -1;
     return (gReloadLast < 0 ? 0 : gReloadLast) | (int) (gReloadWep & 0xFFF) << 16 | (gReloadLevel & 3) << 28 |
