@@ -75,7 +75,7 @@ int reserveReading()
     return mag | reserve << 12;
 }
 
-// The reload timer: from the frame the weapon's move goes to S_RELOAD to the first frame after it the laser is drawn
+// The reload timer: from the frame the player's weapon routine enters its reload state to the first frame after it the laser is drawn
 // again (cObjWep::F_ON_LASER_SIGHT_D). A reload left without aiming (the laser not back within 5 seconds) is not
 // counted. Game frames: 30 a second.
 int gReloadLast = -1;
@@ -91,7 +91,9 @@ void reloadHook(unsigned frame)
         gReloadTiming = false;
         return;
     }
-    const bool reloading = w->r_no_0 == cObjWep::S_RELOAD;
+    // the player's weapon routine (r_no_0 0, r_no_1 6) in its reload state (r_no_2 4: pl_handgun, pl_rifle,
+    // pl_shotgun, pl_machine); the weapon object's own S_RELOAD is not what the guns use (the first build waited on it)
+    const bool reloading = pPL->r_no_0 == 0 && pPL->r_no_1 == 6 && pPL->r_no_2 == 4;
     if (!gReloadTiming) {
         if (reloading) {
             gReloadTiming = true;

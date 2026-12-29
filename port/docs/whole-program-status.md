@@ -22816,6 +22816,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   gold bigger, orange). All off at first, texts in 11 languages, no record mark. Built in CI; not yet tested on the
   device.
 - Reload timer (29.12.2026, the fork owner's way of timing): command 64 in `hud_extra.cpp`, a frame hook once asked:
-  from the weapon move's `S_RELOAD` to the first frame the laser is drawn again (`F_ON_LASER_SIGHT_D`), in game frames;
+  from the player's reload state (r_no_0 0, r_no_1 6, r_no_2 4; the first build waited on the weapon object's S_RELOAD and stuck at "...") to the first frame the laser is drawn again (`F_ON_LASER_SIGHT_D`), in game frames;
   a reload not aimed after within 5 s is not counted; each one logged ("reload timer: weapon 0x.. level N: ..").
   App: "Reload timer" (Cheats & Mods), `RELOAD 1.83s` on the counter's line. Built in CI; not yet tested on the device.
