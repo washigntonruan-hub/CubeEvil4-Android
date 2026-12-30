@@ -22839,3 +22839,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   (`re4_enemy_special`: the giant, bosses, insects, armours 0x2B and up, and the chainsaw, Garrador and gatling forms
   on their list entries; kind 4 of `re4_core_room_enemies`), and the panel's "Leader notice" (`LEADER x2`, command 65,
   `re4_enemy_leaders_alive`; Cheats & Mods, off at first). Built in CI; not yet tested on the device.
+- (30.12.2026, the owner's r11a leader dropping 1200 pesetas) A leader with an item of its own from the room (its
+  `Item_id` not 0) was left out of the leader's drop: now its own pesetas (0x78, 0x79, 0x71) and no item (0xFFFF) give
+  way to the leader's drop; any other own item (a key, a treasure) stays, logged ("keeps its own item").

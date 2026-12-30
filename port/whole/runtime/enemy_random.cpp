@@ -879,7 +879,17 @@ static void leaderDrops(unsigned)
     }
     for (int k = 0; k < gLeadersN; k++) {
         cEm* e = gLeaders[k];
-        if (gLeaderGiven[k] || !e->isAlive() || e->hp <= 0 || e->Item_id != 0) continue;
+        if (gLeaderGiven[k] || !e->isAlive() || e->hp <= 0) continue;
+        // (30.12.2026, the fork owner's r11a: a leader dropped the room's own 1200 pesetas) a leader carrying the room's
+        // own pesetas gets the leader's drop in their place; any other item of its own (a key, a treasure, a weapon
+        // part ...) it keeps
+        const u16 own = e->Item_id;
+        if (own != 0 && own != 0xFFFF && own != 0x78 && own != 0x79 && own != 0x71) {  // 0xFFFF: none (setNoItem)
+            gLeaderGiven[k] = true;
+            re4_log("enemies: group leader in r%03x keeps its own item 0x%02x x%u", gLeaderRoom, (unsigned) own,
+                    (unsigned) e->Item_num);
+            continue;
+        }
         gLeaderGiven[k] = true;
         const u32 h = mix((u32) k * 0x9E3779B1u ^ (u32) gLeaderRoom);
         if (h % 4 == 0 && re4_room_item_model(0x05)) {
