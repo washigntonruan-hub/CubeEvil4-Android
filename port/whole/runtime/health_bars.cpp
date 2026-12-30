@@ -582,6 +582,8 @@ void draw(void* data)
     const bool numbers = gNumbers.load(std::memory_order_relaxed);
     const bool damages = gDamage.load(std::memory_order_relaxed);
     int quads = f->n * 3;
+    for (int i = 0; i < f->n; i++) quads += f->bar[i].leader ? 1 : 0;  // (fork mod) the leader's gold frame: counted
+                                                                     // (29.12.2026: uncounted, the GX stream lost its place)
     for (int i = 0; numbers && i < f->n; i++) quads += numberQuads(f->bar[i]);
     for (int i = 0; damages && i < f->n; i++) quads += f->bar[i].dmg > 0 ? damageQuads(f->bar[i]) : 0;
     re4_hud_quads_begin(f->vw, f->vh, quads);

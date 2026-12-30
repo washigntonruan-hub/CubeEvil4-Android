@@ -22830,3 +22830,6 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (29.12.2026, build 3 of the reload timer; the owner's device: still "RELOAD ..." with the rifle) It also ends on the
   aim's set state (r_no_2 1; a rifle's scope has no laser), and logs the start, the end and a reload not counted (with
   the player's states), plus "reload timer: on (... build 3)" once, so a report shows which build runs.
+- (29.12.2026, the owner's freeze in r101, the first leader bar drawn) The leader's gold frame is one more quad than
+  `draw` counted for `re4_hud_quads_begin`: the GX stream lost its place ("unknown command 0x43") and the game stood.
+  Counted now.
