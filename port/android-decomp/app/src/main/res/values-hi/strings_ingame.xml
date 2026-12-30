@@ -874,6 +874,7 @@
     <string name="ingame_act_next_grenade">अगला ग्रेनेड</string>
     <string name="ingame_act_prev_grenade">पिछला ग्रेनेड</string>
     <string name="ingame_act_recording_mode">रिकॉर्डिंग मोड चालू/बंद</string>
+    <string name="ingame_act_dodge">चकमा (परीक्षण)</string>
     <string name="ingame_minimap_on">मिनी-मैप चालू</string>
     <string name="ingame_minimap_off">मिनी-मैप बंद</string>
     <string name="ingame_quick_grenades">ग्रेनेड</string>

@@ -877,6 +877,7 @@
     <string name="ingame_act_next_grenade">Granata successiva</string>
     <string name="ingame_act_prev_grenade">Granata precedente</string>
     <string name="ingame_act_recording_mode">Attiva/disattiva modalità registrazione</string>
+    <string name="ingame_act_dodge">Schivata (test)</string>
     <string name="ingame_minimap_on">Minimappa attiva</string>
     <string name="ingame_minimap_off">Minimappa disattivata</string>
     <string name="ingame_quick_grenades">Granate</string>

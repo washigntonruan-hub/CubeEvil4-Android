@@ -877,6 +877,7 @@
     <string name="ingame_act_next_grenade">Granada siguiente</string>
     <string name="ingame_act_prev_grenade">Granada anterior</string>
     <string name="ingame_act_recording_mode">Activar/desactivar modo grabación</string>
+    <string name="ingame_act_dodge">Esquivar (prueba)</string>
     <string name="ingame_minimap_on">Minimapa activado</string>
     <string name="ingame_minimap_off">Minimapa desactivado</string>
     <string name="ingame_quick_grenades">Granadas</string>

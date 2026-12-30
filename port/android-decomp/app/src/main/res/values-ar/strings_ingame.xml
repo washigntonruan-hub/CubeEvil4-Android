@@ -891,6 +891,7 @@
     <string name="ingame_act_next_grenade">القنبلة التالية</string>
     <string name="ingame_act_prev_grenade">القنبلة السابقة</string>
     <string name="ingame_act_recording_mode">تشغيل/إيقاف وضع التسجيل</string>
+    <string name="ingame_act_dodge">المراوغة (تجربة)</string>
     <string name="ingame_minimap_on">تم تشغيل الخريطة المصغرة</string>
     <string name="ingame_minimap_off">تم إيقاف الخريطة المصغرة</string>
     <string name="ingame_quick_grenades">القنابل</string>

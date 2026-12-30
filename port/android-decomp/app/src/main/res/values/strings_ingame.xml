@@ -892,6 +892,7 @@
     <string name="ingame_act_next_grenade">Next Grenade</string>
     <string name="ingame_act_prev_grenade">Previous Grenade</string>
     <string name="ingame_act_recording_mode">Recording Mode On/Off</string>
+    <string name="ingame_act_dodge">Dodge (test)</string>
     <string name="ingame_minimap_on">Minimap on</string>
     <string name="ingame_minimap_off">Minimap off</string>
     <string name="ingame_quick_grenades">Grenades</string>

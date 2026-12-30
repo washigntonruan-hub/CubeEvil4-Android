@@ -874,6 +874,7 @@
     <string name="ingame_act_next_grenade">Nächste Granate</string>
     <string name="ingame_act_prev_grenade">Vorige Granate</string>
     <string name="ingame_act_recording_mode">Aufnahmemodus an/aus</string>
+    <string name="ingame_act_dodge">Ausweichen (Test)</string>
     <string name="ingame_minimap_on">Minikarte an</string>
     <string name="ingame_minimap_off">Minikarte aus</string>
     <string name="ingame_quick_grenades">Granaten</string>

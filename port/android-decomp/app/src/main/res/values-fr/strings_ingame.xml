@@ -879,6 +879,7 @@
     <string name="ingame_act_next_grenade">Grenade suivante</string>
     <string name="ingame_act_prev_grenade">Grenade précédente</string>
     <string name="ingame_act_recording_mode">Activer/désactiver le mode enregistrement</string>
+    <string name="ingame_act_dodge">Esquive (test)</string>
     <string name="ingame_minimap_on">Mini-carte affichée</string>
     <string name="ingame_minimap_off">Mini-carte masquée</string>
     <string name="ingame_quick_grenades">Grenades</string>

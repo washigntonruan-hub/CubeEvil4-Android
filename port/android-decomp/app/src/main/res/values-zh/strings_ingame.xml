@@ -872,6 +872,7 @@
     <string name="ingame_act_next_grenade">下一个手雷</string>
     <string name="ingame_act_prev_grenade">上一个手雷</string>
     <string name="ingame_act_recording_mode">录制模式开/关</string>
+    <string name="ingame_act_dodge">闪避（测试）</string>
     <string name="ingame_minimap_on">小地图：开</string>
     <string name="ingame_minimap_off">小地图：关</string>
     <string name="ingame_quick_grenades">手雷</string>

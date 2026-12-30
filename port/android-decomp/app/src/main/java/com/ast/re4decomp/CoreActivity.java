@@ -4508,7 +4508,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       case CoreInput.APP_NEXT_GRENADE: how = 2; break;
       case CoreInput.APP_PREV_GRENADE: how = -2; break;
       case CoreInput.APP_MINIMAP:
-      case CoreInput.APP_RECORDING_MODE: how = 0; break;
+      case CoreInput.APP_RECORDING_MODE:
+      case CoreInput.APP_DODGE: how = 0; break;
       default: return false;
     }
     if (!press || menu != null || input.menu()) return true;
@@ -4516,6 +4517,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       minimapToggle();
     } else if (fn == CoreInput.APP_RECORDING_MODE) {
       setRecording(!recording, "its key");
+    } else if (fn == CoreInput.APP_DODGE) {
+      CoreBridge.cheatAction(0x189000);  // (fork mod, the dodge test) runtime/dodge.cpp: the stick picks it
     } else {
       CoreBridge.quickWeapon(how);
     }

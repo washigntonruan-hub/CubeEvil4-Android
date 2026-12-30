@@ -22842,3 +22842,12 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (30.12.2026, the owner's r11a leader dropping 1200 pesetas) A leader with an item of its own from the room (its
   `Item_id` not 0) was left out of the leader's drop: now its own pesetas (0x78, 0x79, 0x71) and no item (0xFFFF) give
   way to the leader's drop; any other own item (a key, a treasure) stays, logged ("keeps its own item").
+
+### Fork mod (30.12.2026, branch `mod/dodge-test`): the dodge test on a key
+
+- `runtime/dodge.cpp` of `mod/dodge` (17.12.2026; Leon's Verdugo-fight dodges from `em/em2c.das`, either disc) and its
+  `dvd.cpp` reading, on today's `mod/nightmare`. New: command 0x189000, the key's dodge at once, the left stick's way
+  picking it (back: the back flip, to a side: the jump aside, else the duck); the log tells each step (the stick, Leon
+  not free with his routine, the file's state and the motions' entries).
+- App: the controls' action "Dodge (test)" (unset; the fork owner sets L1), 11 languages. No timing window, no record
+  mark yet: a test of whether the motions play. Built in CI; not yet tested on the device.
