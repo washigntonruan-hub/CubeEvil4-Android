@@ -888,7 +888,12 @@ static void leaderDrops(unsigned)
             e->setItem(0x71, (u16) (8 + (h >> 4) % 5), 0, 0, 0);  // 8000 to 12000 (the bag counts thousands)
         } else if (re4_room_item_model(0x79)) {
             e->setItem(0x79, (u16) (80 + (h >> 4) % 41), 0, 0, 0);  // the same in hundreds
+        } else if (re4_room_item_model(0x05)) {
+            // (29.12.2026, the fork owner's r11a: three leaders, no money model in the room, nothing dropped) the spray
+            e->setItem(0x05, 1, 0, 0, 0);
         } else {
+            re4_log("enemies: group leader in r%03x: no spray or money model in the room, its own random roll",
+                    gLeaderRoom);
             continue;  // none fits: its own random roll
         }
         re4_log("enemies: group leader drops item 0x%02x x%u", e->Item_id, (unsigned) e->Item_num);

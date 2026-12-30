@@ -22833,3 +22833,5 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (29.12.2026, the owner's freeze in r101, the first leader bar drawn) The leader's gold frame is one more quad than
   `draw` counted for `re4_hud_quads_begin`: the GX stream lost its place ("unknown command 0x43") and the game stood.
   Counted now.
+- (29.12.2026, the owner's r11a: three leaders, no drop) A room without a money model now gives the leader the spray
+  (when the room has its model) instead of nothing; a room with neither logs it and keeps the game's own roll.
