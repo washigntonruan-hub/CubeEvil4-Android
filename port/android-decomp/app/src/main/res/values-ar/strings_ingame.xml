@@ -646,7 +646,7 @@
     <string name="ingame_reload_timer">مؤقت إعادة التعبئة</string>
     <string name="ingame_reload_timer_help">مؤقت إعادة التعبئة: RELOAD 1.83s، آخر إعادة تعبئة تقيسها اللعبة نفسها: صوّب واضغط إعادة التعبئة، ويتوقف عند انتهاء التعبئة وعودة الليزر (بدقة 1/30 من الثانية). إعادة التعبئة دون التصويب بعدها لا تُحسب. وتُكتب كل واحدة أيضًا في سجل الأخطاء.</string>
     <string name="ingame_minimap_enemies">الأعداء</string>
-    <string name="ingame_minimap_enemies_help">الأعداء على الخريطة المصغرة: الأعداء الأحياء نقاط حمراء، قائد المجموعة ذهبي، والـ Plaga برتقالية. فقط مع تشغيل الخريطة المصغرة.</string>
+    <string name="ingame_minimap_enemies_help">الأعداء على الخريطة المصغرة: الأعداء الأحياء نقاط حمراء، قائد المجموعة أكبر داخل حلقة ذهبية، والـ Plaga برتقالية. فقط مع تشغيل الخريطة المصغرة.</string>
     <string name="ingame_speedrun_style">نمط اللوحة</string>
     <string name="ingame_speedrun_style_simple">بسيط</string>
     <string name="ingame_speedrun_style_standard">قياسي</string>

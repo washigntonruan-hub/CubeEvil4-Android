@@ -625,7 +625,7 @@
     <string name="ingame_reload_timer">Pengukur waktu isi ulang</string>
     <string name="ingame_reload_timer_help">Pengukur waktu isi ulang: RELOAD 1.83s, isi ulang terakhir yang diukur oleh game sendiri: bidik, tekan isi ulang, dan berhenti saat isi ulang selesai dan laser kembali (hingga 1/30 detik). Isi ulang tanpa membidik setelahnya tidak dihitung. Setiap pengukuran juga ditulis ke log kesalahan.</string>
     <string name="ingame_minimap_enemies">Musuh</string>
-    <string name="ingame_minimap_enemies_help">Musuh di minimap: musuh yang hidup sebagai titik merah, pemimpin kelompok emas, Plaga oranye. Hanya saat minimap menyala.</string>
+    <string name="ingame_minimap_enemies_help">Musuh di minimap: musuh yang hidup sebagai titik merah, pemimpin kelompok lebih besar dengan cincin emas, Plaga oranye. Hanya saat minimap menyala.</string>
     <string name="ingame_speedrun_style">Gaya panel</string>
     <string name="ingame_speedrun_style_simple">Sederhana</string>
     <string name="ingame_speedrun_style_standard">Standar</string>

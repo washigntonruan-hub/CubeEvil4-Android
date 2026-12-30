@@ -629,7 +629,7 @@
     <string name="ingame_reload_timer">रीलोड टाइमर</string>
     <string name="ingame_reload_timer_help">रीलोड टाइमर: RELOAD 1.83s, गेम द्वारा खुद मापा गया पिछला रीलोड: निशाना लगाएँ, रीलोड दबाएँ, और यह तब रुकता है जब रीलोड खत्म होकर लेज़र वापस आता है (1/30 सेकंड तक सटीक)। बाद में निशाना न लगाने वाला रीलोड नहीं गिना जाता। हर एक त्रुटि लॉग में भी लिखा जाता है।</string>
     <string name="ingame_minimap_enemies">दुश्मन</string>
-    <string name="ingame_minimap_enemies_help">मिनीमैप पर दुश्मन: ज़िंदा दुश्मन लाल बिंदु, समूह का नेता सुनहरा, Plaga नारंगी। केवल मिनीमैप चालू होने पर।</string>
+    <string name="ingame_minimap_enemies_help">मिनीमैप पर दुश्मन: ज़िंदा दुश्मन लाल बिंदु, समूह का नेता बड़ा, सुनहरे घेरे में, Plaga नारंगी। केवल मिनीमैप चालू होने पर।</string>
     <string name="ingame_speedrun_style">पैनल शैली</string>
     <string name="ingame_speedrun_style_simple">सरल</string>
     <string name="ingame_speedrun_style_standard">मानक</string>

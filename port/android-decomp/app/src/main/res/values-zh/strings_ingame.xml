@@ -627,7 +627,7 @@
     <string name="ingame_reload_timer">换弹计时</string>
     <string name="ingame_reload_timer_help">换弹计时：RELOAD 1.83s，由游戏本身测量的上一次换弹：瞄准，按下换弹，换弹结束且激光重新出现时停止（精确到 1/30 秒）。换弹后没有瞄准的不计算。每次也会写入错误日志。</string>
     <string name="ingame_minimap_enemies">敌人</string>
-    <string name="ingame_minimap_enemies_help">小地图上的敌人：活着的敌人显示为红点，小队首领为金色，Plaga 为橙色。仅在小地图开启时显示。</string>
+    <string name="ingame_minimap_enemies_help">小地图上的敌人：活着的敌人显示为红点，小队首领更大并带金色圆环，Plaga 为橙色。仅在小地图开启时显示。</string>
     <string name="ingame_speedrun_style">面板样式</string>
     <string name="ingame_speedrun_style_simple">简单</string>
     <string name="ingame_speedrun_style_standard">标准</string>

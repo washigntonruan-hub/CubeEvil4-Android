@@ -634,7 +634,7 @@
     <string name="ingame_reload_timer">Chrono de rechargement</string>
     <string name="ingame_reload_timer_help">Chrono de rechargement : RELOAD 1.83s, le dernier rechargement mesuré par le jeu lui-même : vise, appuie sur recharger, il s\'arrête quand le rechargement est fini et que le laser revient (au 1/30 de seconde). Un rechargement sans viser ensuite ne compte pas. Chacun est aussi écrit dans le journal d\'erreurs.</string>
     <string name="ingame_minimap_enemies">Ennemis</string>
-    <string name="ingame_minimap_enemies_help">Ennemis sur la mini-carte : les ennemis vivants en points rouges, un chef de groupe en or, une Plaga en orange. Seulement avec la mini-carte activée.</string>
+    <string name="ingame_minimap_enemies_help">Ennemis sur la mini-carte : les ennemis vivants en points rouges, un chef de groupe plus grand dans un anneau doré, une Plaga en orange. Seulement avec la mini-carte activée.</string>
     <string name="ingame_speedrun_style">Style du panneau</string>
     <string name="ingame_speedrun_style_simple">Simple</string>
     <string name="ingame_speedrun_style_standard">Standard</string>

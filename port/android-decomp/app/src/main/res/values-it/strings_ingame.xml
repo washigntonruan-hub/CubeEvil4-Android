@@ -632,7 +632,7 @@
     <string name="ingame_reload_timer">Cronometro di ricarica</string>
     <string name="ingame_reload_timer_help">Cronometro di ricarica: RELOAD 1.83s, l\'ultima ricarica misurata dal gioco stesso: mira, premi ricarica, e si ferma quando la ricarica è finita e il laser torna (con precisione di 1/30 di secondo). Una ricarica senza mirare dopo non conta. Ognuna viene scritta anche nel registro errori.</string>
     <string name="ingame_minimap_enemies">Nemici</string>
-    <string name="ingame_minimap_enemies_help">Nemici sulla minimappa: i nemici vivi come punti rossi, un capogruppo dorato, una Plaga arancione. Solo con la minimappa attiva.</string>
+    <string name="ingame_minimap_enemies_help">Nemici sulla minimappa: i nemici vivi come punti rossi, un capogruppo più grande con un anello dorato, una Plaga arancione. Solo con la minimappa attiva.</string>
     <string name="ingame_speedrun_style">Stile del pannello</string>
     <string name="ingame_speedrun_style_simple">Semplice</string>
     <string name="ingame_speedrun_style_standard">Standard</string>

@@ -647,7 +647,7 @@
     <string name="ingame_reload_timer">Reload timer</string>
     <string name="ingame_reload_timer_help">Reload timer: RELOAD 1.83s, the last reload timed by the game itself: aim, press reload, and it stops when the reload is over and the laser is back (to 1/30 of a second). A reload without aiming afterwards isn\'t counted. Each one is also written to the error log.</string>
     <string name="ingame_minimap_enemies">Enemies</string>
-    <string name="ingame_minimap_enemies_help">Enemies on the minimap: the living enemies as red dots, a group leader gold, a Plaga orange. Only with the minimap on.</string>
+    <string name="ingame_minimap_enemies_help">Enemies on the minimap: the living enemies as red dots, a group leader bigger in a gold ring, a Plaga orange. Only with the minimap on.</string>
     <string name="ingame_speedrun_style">Panel style</string>
     <string name="ingame_speedrun_style_simple">Simple</string>
     <string name="ingame_speedrun_style_standard">Standard</string>

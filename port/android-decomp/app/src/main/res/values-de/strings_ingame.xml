@@ -629,7 +629,7 @@
     <string name="ingame_reload_timer">Nachlade-Stoppuhr</string>
     <string name="ingame_reload_timer_help">Nachlade-Stoppuhr: RELOAD 1.83s, das letzte Nachladen, vom Spiel selbst gemessen: zielen, Nachladen drücken, sie hält an, wenn das Nachladen vorbei und der Laser zurück ist (auf 1/30 Sekunde genau). Nachladen ohne danach zu zielen zählt nicht. Jedes steht auch im Fehlerprotokoll.</string>
     <string name="ingame_minimap_enemies">Gegner</string>
-    <string name="ingame_minimap_enemies_help">Gegner auf der Minikarte: lebende Gegner als rote Punkte, ein Gruppenanführer golden, eine Plaga orange. Nur mit eingeschalteter Minikarte.</string>
+    <string name="ingame_minimap_enemies_help">Gegner auf der Minikarte: lebende Gegner als rote Punkte, ein Gruppenanführer größer mit goldenem Ring, eine Plaga orange. Nur mit eingeschalteter Minikarte.</string>
     <string name="ingame_speedrun_style">Feldstil</string>
     <string name="ingame_speedrun_style_simple">Einfach</string>
     <string name="ingame_speedrun_style_standard">Standard</string>

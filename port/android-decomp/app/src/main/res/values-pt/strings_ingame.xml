@@ -633,7 +633,7 @@
     <string name="ingame_reload_timer">Cronômetro de recarga</string>
     <string name="ingame_reload_timer_help">Cronômetro de recarga: RELOAD 1.83s, a última recarga medida pelo próprio jogo: mire, aperte recarregar, e ele para quando a recarga acaba e o laser volta (com precisão de 1/30 de segundo). Uma recarga sem mirar depois não conta. Cada uma também vai pro registro de erros.</string>
     <string name="ingame_minimap_enemies">Inimigos</string>
-    <string name="ingame_minimap_enemies_help">Inimigos no minimapa: os inimigos vivos como pontos vermelhos, o líder do grupo dourado, uma Plaga laranja. Só com o minimapa ligado.</string>
+    <string name="ingame_minimap_enemies_help">Inimigos no minimapa: os inimigos vivos como pontos vermelhos, o líder do grupo maior com um anel dourado, uma Plaga laranja. Só com o minimapa ligado.</string>
     <string name="ingame_speedrun_style">Estilo do painel</string>
     <string name="ingame_speedrun_style_simple">Simples</string>
     <string name="ingame_speedrun_style_standard">Padrão</string>
