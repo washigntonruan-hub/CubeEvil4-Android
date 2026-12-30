@@ -328,6 +328,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String HIT_RATIO = "hitRatio", RESERVE_AMMO = "reserveAmmo", DROP_INDICATOR = "dropIndicator";
   /** (fork mod) the reload timer: the last reload, from the button to the laser back, "RELOAD 1.83s". */
   static final String RELOAD_TIMER = "reloadTimer";
+  /** (fork mod, 30.12.2026) the group leaders of the room on the counter's line, "LEADER x2". */
+  static final String LEADER_NOTICE = "leaderNotice";
   /** (fork mod) the death counter, the input display (with its size and place) and the practice shortcut
    *  (SELECT + L1 saves, SELECT + R1 goes to the practice point PRACTICE_SLOT) in GAME_PREFS. */
   static final String DEATH_COUNTER = "deathCounter", INPUT_DISPLAY = "inputDisplay",
@@ -1304,6 +1306,10 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     if (g.getBoolean(RESERVE_AMMO, false) && base) {
       final String ammo = InfoHud.reserveAmmo(CoreBridge.cheatAction(InfoHud.RESERVE_AMMO_COMMAND));
       if (!ammo.isEmpty()) now = now.isEmpty() ? ammo : now + InfoHud.GAP + ammo;
+    }
+    if (g.getBoolean(LEADER_NOTICE, false) && base) {
+      final String lead = InfoHud.leaders(CoreBridge.cheatAction(InfoHud.LEADERS_COMMAND));
+      if (!lead.isEmpty()) now = now.isEmpty() ? lead : now + InfoHud.GAP + lead;
     }
     if (g.getBoolean(RELOAD_TIMER, false) && base) {
       final String rel = InfoHud.reloadTimer(CoreBridge.cheatAction(InfoHud.RELOAD_TIMER_COMMAND));

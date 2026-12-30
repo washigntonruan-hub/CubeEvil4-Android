@@ -906,6 +906,29 @@ extern "C" int re4_enemy_leaders_here(void)
     return pG && gLeaderRoom == (pG->stage_no << 8 | pG->room_no) && gLeadersN > 0;
 }
 
+// (fork mod, 30.12.2026, the fork owner) the group leaders of this room still alive or about to come (the panel's
+// "LEADER x2")
+extern "C" int re4_enemy_leaders_alive(void)
+{
+    if (!pG || gLeaderRoom != (pG->stage_no << 8 | pG->room_no)) return 0;
+    int n = gPendN;
+    for (int k = 0; k < gLeadersN; k++) n += gLeaders[k] && gLeaders[k]->isAlive() && gLeaders[k]->hp > 0 ? 1 : 0;
+    return n;
+}
+
+// (fork mod, 30.12.2026, the fork owner) a special enemy for the minimap's purple dots: a big one outside the Ganados
+// (the giant, the bosses, the insects, the armours ...) or a Ganado of a special form on its list entry (the chainsaw,
+// the Garrador's claws, the gatling; see ordinary). A copy (entry 0xFF) is of an ordinary one.
+extern "C" int re4_enemy_special(const void* em)
+{
+    const cEm* e = (const cEm*) em;
+    if (!e || !pG) return 0;
+    if (!ganadoId(e->id)) return e->id >= 0x2B;  // the bars' list holds the rest (dogs 0x22, parasites 0x25: not big)
+    if (e->emset_no == 0xFF) return 0;
+    const EM_LIST& l = pG->Em_list[e->emset_no];
+    return l.id == e->id && ganadoSpot(l) && !ordinary(l);
+}
+
 extern "C" int re4_enemy_leader(const void* em)
 {
     if (!pG || gLeaderRoom != (pG->stage_no << 8 | pG->room_no)) return 0;

@@ -626,8 +626,10 @@
     <string name="ingame_drop_indicator_help">掉落指示：DROP 64/150，游戏的弹药点数（手枪子弹，从城堡起按一半算；霰弹枪子弹 x2；TMP 和 Chicago 子弹每 5 发算 1；+5）。达到 150 或以上不掉弹药（NONE）；HG：手枪子弹 59 发或更少时优先掉手枪弹药。步枪、马格南、Handcannon、地雷和手雷不计算。</string>
     <string name="ingame_reload_timer">换弹计时</string>
     <string name="ingame_reload_timer_help">换弹计时：RELOAD 1.83s，由游戏本身测量的上一次换弹：瞄准，按下换弹，换弹结束且激光重新出现时停止（精确到 1/30 秒）。换弹后没有瞄准的不计算。每次也会写入错误日志。</string>
+    <string name="ingame_leader_notice">首领提示</string>
+    <string name="ingame_leader_notice_help">首领提示：房间里还有活着的小队首领时显示 LEADER x2（随机敌人），让你知道值得去找。</string>
     <string name="ingame_minimap_enemies">敌人</string>
-    <string name="ingame_minimap_enemies_help">小地图上的敌人：活着的敌人显示为红点，小队首领更大并带金色圆环，Plaga 为橙色。仅在小地图开启时显示。</string>
+    <string name="ingame_minimap_enemies_help">小地图上的敌人：活着的敌人显示为红点，小队首领更大并带金色圆环，Plaga 为橙色，特殊敌人（电锯、Garrador、巨人、首领）为紫色。仅在小地图开启时显示。</string>
     <string name="ingame_speedrun_style">面板样式</string>
     <string name="ingame_speedrun_style_simple">简单</string>
     <string name="ingame_speedrun_style_standard">标准</string>

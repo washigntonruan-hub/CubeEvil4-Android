@@ -645,8 +645,10 @@
     <string name="ingame_drop_indicator_help">مؤشر السقوط: DROP 64/150، نقاط الذخيرة في اللعبة (طلقات المسدس، بالنصف من القلعة فصاعدًا؛ خراطيش البندقية x2؛ طلقات TMP وChicago واحدة لكل 5؛ +5). عند 150 أو أكثر لا تسقط ذخيرة (NONE)؛ HG: معك 59 طلقة مسدس أو أقل، فتأتي ذخيرة المسدس أولًا. البندقية والماغنوم وHandcannon والألغام والقنابل لا تُحسب.</string>
     <string name="ingame_reload_timer">مؤقت إعادة التعبئة</string>
     <string name="ingame_reload_timer_help">مؤقت إعادة التعبئة: RELOAD 1.83s، آخر إعادة تعبئة تقيسها اللعبة نفسها: صوّب واضغط إعادة التعبئة، ويتوقف عند انتهاء التعبئة وعودة الليزر (بدقة 1/30 من الثانية). إعادة التعبئة دون التصويب بعدها لا تُحسب. وتُكتب كل واحدة أيضًا في سجل الأخطاء.</string>
+    <string name="ingame_leader_notice">تنبيه القائد</string>
+    <string name="ingame_leader_notice_help">تنبيه القائد: LEADER x2 ما دام في الغرفة قادة مجموعات أحياء (الأعداء العشوائيون)، لتعرف أن مطاردتهم تستحق.</string>
     <string name="ingame_minimap_enemies">الأعداء</string>
-    <string name="ingame_minimap_enemies_help">الأعداء على الخريطة المصغرة: الأعداء الأحياء نقاط حمراء، قائد المجموعة أكبر داخل حلقة ذهبية، والـ Plaga برتقالية. فقط مع تشغيل الخريطة المصغرة.</string>
+    <string name="ingame_minimap_enemies_help">الأعداء على الخريطة المصغرة: الأعداء الأحياء نقاط حمراء، قائد المجموعة أكبر داخل حلقة ذهبية، والـ Plaga برتقالية، والعدو الخاص (المنشار، Garrador، العملاق، الزعماء) بنفسجي. فقط مع تشغيل الخريطة المصغرة.</string>
     <string name="ingame_speedrun_style">نمط اللوحة</string>
     <string name="ingame_speedrun_style_simple">بسيط</string>
     <string name="ingame_speedrun_style_standard">قياسي</string>

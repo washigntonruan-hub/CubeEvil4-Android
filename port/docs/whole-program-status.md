@@ -22835,3 +22835,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Counted now.
 - (29.12.2026, the owner's r11a: three leaders, no drop) A room without a money model now gives the leader the spray
   (when the room has its model) instead of nothing; a room with neither logs it and keeps the game's own roll.
+- (30.12.2026, the fork owner's choice of the easy ideas) The minimap's special enemies purple and bigger
+  (`re4_enemy_special`: the giant, bosses, insects, armours 0x2B and up, and the chainsaw, Garrador and gatling forms
+  on their list entries; kind 4 of `re4_core_room_enemies`), and the panel's "Leader notice" (`LEADER x2`, command 65,
+  `re4_enemy_leaders_alive`; Cheats & Mods, off at first). Built in CI; not yet tested on the device.

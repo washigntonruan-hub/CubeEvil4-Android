@@ -145,7 +145,12 @@ final class InfoHud {
 
   /** (fork mod, runtime/hud_extra.cpp) the drop indicator: "DROP 64/150" (+ " HG" while handgun ammo comes first). */
   static final int DROP_INDICATOR_COMMAND = 61, HIT_RATIO_COMMAND = 62, RESERVE_AMMO_COMMAND = 63;
-  static final int RELOAD_TIMER_COMMAND = 64;
+  static final int RELOAD_TIMER_COMMAND = 64, LEADERS_COMMAND = 65;
+
+  /** The group leaders of the room still alive: "LEADER x2"; nothing while there are none. */
+  static String leaders(int status) {
+    return status > 0 ? "LEADER x" + status : "";
+  }
 
   /** The reload timer: the last reload in seconds (game frames / 30), "RELOAD 1.83s", "RELOAD ..." while timing one. */
   static String reloadTimer(int status) {

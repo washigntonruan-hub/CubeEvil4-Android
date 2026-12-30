@@ -93,12 +93,13 @@ inline void EnemyDots(const float *foes, int n, const Pose &p, float radius, std
   const float rx = -p.fz, rz = p.fx;
   const float inv = 1.0f / radius;
   const int kSides = 10;
-  static const float red[3] = {0.92f, 0.16f, 0.12f}, gold[3] = {1.0f, 0.80f, 0.18f}, orange[3] = {1.0f, 0.50f, 0.08f};
+  static const float red[3] = {0.92f, 0.16f, 0.12f}, gold[3] = {1.0f, 0.80f, 0.18f}, orange[3] = {1.0f, 0.50f, 0.08f},
+                     purple[3] = {0.72f, 0.30f, 1.0f};  // (30.12.2026) the special ones: chainsaw, Garrador, giant, bosses
   for (int i = 0; i < n; i++) {
     const float *e = foes + i * 4;
     const int kind = static_cast<int>(e[3]);
     const float x = ((e[0] - p.x) * rx + (e[1] - p.z) * rz) * inv, y = ((e[0] - p.x) * p.fx + (e[1] - p.z) * p.fz) * inv;
-    const float r = kind == 2 ? 0.06f : 0.042f;
+    const float r = kind == 2 || kind == 4 ? 0.06f : 0.042f;
     if (x * x + y * y > (0.97f - r) * (0.97f - r))
       continue;
     const float dh = std::fabs(e[2] - p.y);
@@ -106,7 +107,7 @@ inline void EnemyDots(const float *foes, int n, const Pose &p, float radius, std
       continue;
     const float alpha = dh <= 600.0f ? 1.0f : std::fmax(0.3f, 1.0f - (dh - 600.0f) / 3200.0f);
     // (29.12.2026, the fork owner: the treasures' dots are this gold) a leader red as the others, in a gold ring
-    const float *c = kind == 3 ? orange : red;
+    const float *c = kind == 4 ? purple : kind == 3 ? orange : red;
     for (int k = 0; k < kSides; k++) {
       const float a0 = 6.2831853f * k / kSides, a1 = 6.2831853f * (k + 1) / kSides;
       const float rim = r * 1.4f;

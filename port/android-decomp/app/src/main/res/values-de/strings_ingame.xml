@@ -628,8 +628,10 @@
     <string name="ingame_drop_indicator_help">Drop-Anzeige: DROP 64/150, die Munitionspunkte des Spiels (Pistolenschuss, ab der Burg zur Hälfte; Schrotpatronen x2; TMP- und Chicago-Schuss 1 zu 5; +5). Ab 150 fällt keine Munition (NONE); HG: du hast 59 Pistolenschuss oder weniger, dann kommt zuerst Pistolenmunition. Gewehr, Magnum, Handcannon, Minen und Granaten zählen nicht.</string>
     <string name="ingame_reload_timer">Nachlade-Stoppuhr</string>
     <string name="ingame_reload_timer_help">Nachlade-Stoppuhr: RELOAD 1.83s, das letzte Nachladen, vom Spiel selbst gemessen: zielen, Nachladen drücken, sie hält an, wenn das Nachladen vorbei und der Laser zurück ist (auf 1/30 Sekunde genau). Nachladen ohne danach zu zielen zählt nicht. Jedes steht auch im Fehlerprotokoll.</string>
+    <string name="ingame_leader_notice">Anführer-Hinweis</string>
+    <string name="ingame_leader_notice_help">Anführer-Hinweis: LEADER x2, solange der Raum lebende Gruppenanführer hat (zufällige Gegner), damit du weißt, dass sich die Jagd lohnt.</string>
     <string name="ingame_minimap_enemies">Gegner</string>
-    <string name="ingame_minimap_enemies_help">Gegner auf der Minikarte: lebende Gegner als rote Punkte, ein Gruppenanführer größer mit goldenem Ring, eine Plaga orange. Nur mit eingeschalteter Minikarte.</string>
+    <string name="ingame_minimap_enemies_help">Gegner auf der Minikarte: lebende Gegner als rote Punkte, ein Gruppenanführer größer mit goldenem Ring, eine Plaga orange, ein besonderer (Kettensäge, Garrador, Riese, Bosse) lila. Nur mit eingeschalteter Minikarte.</string>
     <string name="ingame_speedrun_style">Feldstil</string>
     <string name="ingame_speedrun_style_simple">Einfach</string>
     <string name="ingame_speedrun_style_standard">Standard</string>

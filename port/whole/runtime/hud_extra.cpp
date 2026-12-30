@@ -9,6 +9,7 @@
 //  63: the reserve ammo of the weapon held (the remake's "22 / 837"): the magazine (12 bits) | the rounds of its ammo
 //      in the case << 12, 1 << 30 an endless weapon; -1 with none to show (no weapon, one without ammo, Ashley's
 //      part, an event).
+//  65: the group leaders of the room still alive (runtime/enemy_random.cpp), -1 outside a game;
 //  64: the reload timer (the fork owner's way of timing it, 29.12.2026: aim, press reload, stop when the reload is over
 //      and the laser is back): the frames of the last reload measured | the weapon's item id << 16 | its reload
 //      level (0..2) << 28; | 1 << 30 while one is being timed; -1 before the first. Each one is logged too.
@@ -28,6 +29,8 @@
 extern "C" void re4_add_frame_hook(void (*fn)(unsigned frame));
 extern "C" void re4_log(const char* fmt, ...);
 extern "C" int re4_enemy_leader(const void* em);  // runtime/enemy_random.cpp
+extern "C" int re4_enemy_special(const void* em);  // runtime/enemy_random.cpp
+extern "C" int re4_enemy_leaders_alive(void);     // runtime/enemy_random.cpp
 bool re4_hb_enemy(const cEm* e);                  // runtime/health_bars.cpp
 bool re4_hb_plaga(cEm* e);                        // runtime/health_bars.cpp
 
@@ -139,7 +142,7 @@ int reloadReading()
            (gReloadTiming ? 1 << 30 : 0);
 }
 
-// The enemies for the minimap: x, z, y, kind (1 an enemy, 2 a group leader, 3 a Plaga) each
+// The enemies for the minimap: x, z, y, kind (1 an enemy, 2 a group leader, 3 a Plaga, 4 a special one) each
 const int kMaxFoes = 64;
 pthread_mutex_t gLock = PTHREAD_MUTEX_INITIALIZER;
 float gFoes[kMaxFoes * 4];
@@ -162,7 +165,7 @@ void hook(unsigned frame)
             got[n * 4 + 0] = e->pos.x;
             got[n * 4 + 1] = e->pos.z;
             got[n * 4 + 2] = e->pos.y;
-            got[n * 4 + 3] = re4_enemy_leader(e) ? 2.0f : re4_hb_plaga(e) ? 3.0f : 1.0f;
+            got[n * 4 + 3] = re4_enemy_leader(e) ? 2.0f : re4_enemy_special(e) ? 4.0f : re4_hb_plaga(e) ? 3.0f : 1.0f;
             n++;
         }
     }
@@ -184,6 +187,7 @@ int re4_hud_extra_command(int what)
     case 62: return accuracyReading();
     case 63: return reserveReading();
     case 64: return reloadReading();
+    case 65: return inGame() ? re4_enemy_leaders_alive() : -1;  // (30.12.2026) the panel's "LEADER x2"
     }
     return 0;
 }
