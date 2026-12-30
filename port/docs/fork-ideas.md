@@ -86,3 +86,20 @@ fair).
 - **Chainsaw enemies and "Kick anytime".**
 - **Practice records** for runs with cheats.
 - **First person and Berserker in one app** (the Inferno in FPV).
+
+## Ideas from the remake (30.12.2026, the fork owner; for later)
+
+- **Merchant requests in the classic:** small optional missions besides the blue medallions, built on what the fork
+  already has: kill the group leader of an area (the leader notice and its gold ring), kill X Ganados in a room
+  without being hit (the counters), and so on; the reward money, a free tune-up or an item.
+- **Drops that stay:** the Ganados' drops do not blink and vanish after a while, as in the remake (an option; the
+  barrels' and crates' items already stay).
+- **The weapon on the back:** heavy weapons only (shotguns, rifles) on Leon's back as the rocket launcher already is
+  (`cObjLauncher::gripBack`: the model's parent set to Leon's part 2 and a pose), a pose of its own for each; a handgun
+  on the thigh at most. The second weapon's model loaded beside the one in hand is the hard part. Another CubeEvil4
+  mod shows a shotgun on the back.
+- **The dodge:** first the test (`mod/dodge-test`, the Verdugo-fight motions on a key); then a dodge with a timing
+  window only while an enemy's attack comes, a short lockout when pressed outside it (no mashing), the stick's way
+  picking the back flip, the jump aside, the dive; NO RECORDS.
+- **Stealth (open):** distracted Ganados, Leon's own footstep noise (the Garrador's hearing) and sight, a knife from
+  behind; the hardest of the list.
