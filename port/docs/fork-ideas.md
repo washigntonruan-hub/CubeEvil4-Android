@@ -101,5 +101,7 @@ fair).
 - **The dodge:** first the test (`mod/dodge-test`, the Verdugo-fight motions on a key); then a dodge with a timing
   window only while an enemy's attack comes, a short lockout when pressed outside it (no mashing), the stick's way
   picking the back flip, the jump aside, the dive; NO RECORDS.
+- **A storage at the merchant:** weapons (and sprays) not in use kept at the merchant instead of sold, as the
+  remake's storage; a new weapon found with a full case can go there.
 - **Stealth (open):** distracted Ganados, Leon's own footstep noise (the Garrador's hearing) and sight, a knife from
   behind; the hardest of the list.
