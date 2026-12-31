@@ -1,3 +1,4 @@
+#include <stdio.h>
 // (fork mod, 17.12.2026, proof of concept of a dodge, wish of the fork's owner) Leon's own dodges of the Verdugo fight
 // (em2c: the back flip away from the tail, ducking, the jump aside), played in any room. The motions are the player's
 // moves that em2c's archive carries (EM2C_MOT_085 the back flip, EM2C_MOT_PL_SIT ducking, EM2C_MOT_PL_ESCAPE with its
@@ -420,7 +421,38 @@ void watch(unsigned)
         re4_log("dodge watch: room %03x, Leon plays enemy %02x's 0x%02x (%u frames, %u joints), routine %d/%d/%d",
                 (unsigned) pG->room_id, by ? (unsigned) by->id : 0u, theirs, (unsigned) md->maxFrame,
                 (unsigned) md->nParts, (int) pl->r_no_0, (int) pl->r_no_1, (int) pl->r_no_2);
-    else
+    else if (pl->r_no_0 == 4 || pl->r_no_0 == 5) {
+        // (31.12.2026, the Krauser fight: the forward dive in none of the archives searched) the nearest archive
+        // below it among those the game points at, with each enemy's own and its second
+        const unsigned long at = (unsigned long) mot;
+        unsigned long best = 0;
+        char what[48] = "none";
+        auto near = [&](const void* base, const char* name, int id) {
+            const unsigned long b = (unsigned long) base;
+            if (!b || b > at || (best && b <= best)) return;
+            best = b;
+            if (id >= 0) snprintf(what, sizeof(what), "%s of enemy %02x", name, id);
+            else snprintf(what, sizeof(what), "%s", name);
+        };
+        near(pG->pPlayer, "Leon's archive", -1);
+        near(pG->pWep, "the weapon archive", -1);
+        near(pG->pRoom, "the room archive", -1);
+        for (u32 i = 0; i < EmMgr.getArrayNum(); i++) {
+            cEm* e = EmMgr.fastAt(i);
+            if (!e || (cEm*) e == (cEm*) pl) continue;
+            near(e->subArc, "the archive", (int) e->id);
+            near(e->subArc2, "the second archive", (int) e->id);
+        }
+        int k = -1;
+        for (u32 i = 0; best && k < 0 && i < EmMgr.getArrayNum(); i++) {
+            cEm* e = EmMgr.fastAt(i);
+            if (e && (unsigned long) e->subArc2 == best) k = entryOf(e->subArc2, mot);
+        }
+        re4_log("dodge watch: room %03x, Leon plays a motion at 0x%08lx (%u frames, %u joints), routine %d/%d/%d: "
+                "0x%lx past %s%s, entry %d", (unsigned) pG->room_id, at, (unsigned) md->maxFrame, (unsigned) md->nParts,
+                (int) pl->r_no_0, (int) pl->r_no_1, (int) pl->r_no_2, best ? at - best : 0ul, what,
+                best ? "" : " (none below)", k);
+    } else
         re4_log("dodge watch: room %03x, Leon plays a motion of another archive (%u frames, %u joints), routine %d/%d/%d",
                 (unsigned) pG->room_id, (unsigned) md->maxFrame, (unsigned) md->nParts, (int) pl->r_no_0,
                 (int) pl->r_no_1, (int) pl->r_no_2);
