@@ -38,6 +38,7 @@
 
 extern "C" void re4_log(const char* fmt, ...);
 extern "C" void re4_add_frame_hook(void (*hook)(unsigned));  // runtime/pad.cpp
+extern "C" void re4_dodge_watch_start();                    // runtime/dodge.cpp (fork mod)
 extern "C" void re4_health_bars_set(int on);                 // runtime/health_bars.cpp (1.1.0)
 extern "C" void re4_stack_items_set(int step);               // runtime/cheats.cpp (1.1.0, patch 0254)
 extern "C" void re4_bloody_set(int on);                      // runtime/bloody.cpp (1.1.3, patch 0258)
@@ -246,6 +247,7 @@ void re4_aim_set(int bits)
     }
     if (!gHooked.exchange(true)) {
         re4_add_frame_hook(hook);
+        re4_dodge_watch_start();  // (fork mod, the dodge test) runtime/dodge.cpp
     }
     gPending.store(true);
 }

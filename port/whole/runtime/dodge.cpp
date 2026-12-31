@@ -381,14 +381,38 @@ void watch(unsigned)
     cPlayer* pl = pPL;
     if (!pG || !pl) return;
     static const void* last;
+    static unsigned held, lastRno;
     const void* mot = pl->Motion.pMot;
+    held++;
     if (mot == last) return;
+    // (31.12.2026, the Krauser fight: the game ends its dodges before their last frame) how long the one before ran
+    if (last && lastRno == 4) re4_log("dodge watch: that dodge ran %u frames", held);
     last = mot;
+    held = 0;
+    lastRno = (unsigned) pl->r_no_0;
     if (!mot) return;
     const MotionData* md = (const MotionData*) mot;
     const int own = entryOf(pG->pPlayer, mot);
-    cEm* const by = pl->pEmCatch;
-    const int theirs = own < 0 && by ? entryOf(by->subArc, mot) : -1;
+    cEm* by = pl->pEmCatch;
+    int theirs = own < 0 && by ? entryOf(by->subArc, mot) : -1;
+    // (31.12.2026, the Krauser fight: his dodges came from an archive the catcher's was not) every enemy's archive
+    for (u32 i = 0; own < 0 && theirs < 0 && i < EmMgr.getArrayNum(); i++) {
+        cEm* e = EmMgr.fastAt(i);
+        if (!e || (cEm*) e == (cEm*) pl) continue;
+        const int k = entryOf(e->subArc, mot);
+        if (k >= 0) {
+            by = e;
+            theirs = k;
+        }
+    }
+    if (own < 0 && theirs < 0 && kArcAddr && gLoaded == 1) {
+        const int k = entryOf((const PlArc*) (unsigned long) kArcAddr, mot);
+        if (k >= 0) {
+            re4_log("dodge watch: room %03x, Leon plays the dodge test's Verdugo entry 0x%02x (%u frames)",
+                    (unsigned) pG->room_id, k, (unsigned) md->maxFrame);
+            return;
+        }
+    }
     if (own >= 0)
         re4_log("dodge watch: room %03x, Leon plays his own 0x%02x (%u frames), routine %d/%d/%d", (unsigned) pG->room_id,
                 own, (unsigned) md->maxFrame, (int) pl->r_no_0, (int) pl->r_no_1, (int) pl->r_no_2);
@@ -402,6 +426,18 @@ void watch(unsigned)
                 (int) pl->r_no_1, (int) pl->r_no_2);
 }
 std::atomic<bool> gWatching{false};
+}  // namespace
+
+// (31.12.2026, the fork owner forgot the key after the app came back) the watch from the game's start (aim_options.cpp)
+extern "C" void re4_dodge_watch_start()
+{
+    if (!gWatching.exchange(true)) {
+        re4_add_frame_hook(watch);
+        re4_log("dodge watch: on from the start");
+    }
+}
+
+namespace {
 
 bool canStart()
 {
