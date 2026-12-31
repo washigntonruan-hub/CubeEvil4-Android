@@ -22851,3 +22851,7 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   not free with his routine, the file's state and the motions' entries).
 - App: the controls' action "Dodge (test)" (unset; the fork owner sets L1), 11 languages. No timing window, no record
   mark yet: a test of whether the motions play. Built in CI; not yet tested on the device.
+- (31.12.2026, the owner's report: the EU em2c.drs has 146 entries, the debug disc's 150; the test's numbers held
+  the Verdugo's own 67-joint motions and a SEQ, Leon came out twisted) The test now loads the file's Leon-like
+  motions (58..61 joints, each with the SEQ after it when its frames fit) and the key plays them one after another
+  (the stick back: the one before), each logged ("try k of n: entry 0x.."), to find the dodges by sight.

@@ -43,8 +43,17 @@ static_assert(0x120000u + 0xD0000u <= 0x200000u, "the dodge's motions reach Krau
 // (30.12.2026, the fork owner's report: the discs hold "em2c.drs", no ".das") the file is looked for under both names
 const char kFileDas[] = "em/em2c.das", kFileDrs[] = "em/em2c.drs";
 const char* kFile = kFileDas;
-const u16 kIdx[] = {0x085, 0x073, 0x074, 0x075};  // back flip, duck, jump aside, its sequence
-enum { kEntries = 4 };
+// (31.12.2026) the EU's em2c.drs keeps its entries under other numbers than the debug disc's em2c.das (146 against
+// 150), and its 67-joint motions are the Verdugo's own (they twisted Leon): the test now loads the file's Leon-like
+// motions (58..61 joints, each with the sequence after it when its frames fit) and the key plays them one after
+// another (the stick back: the one before), each logged, to find his dodges by sight
+enum { kEntries = 48, kCands = 24 };
+u16 kIdx[kEntries];             // the entries loaded: the candidates' motions and sequences
+unsigned gN;
+u16 gCandMot[kCands], gCandSeq[kCands];
+unsigned gCandN;
+int gCand = -1;
+int gStep = 1;
 
 int gLoaded;                    // 0 not tried, 1 read, -1 not readable
 u32 gEntry[kEntries];
@@ -70,6 +79,11 @@ void putBe32At(u8* p, u32 v)
 // The archive's first part (the file header names it), its table, then each wanted entry's data (up to the next
 // entry's offset or the REL), sorted by offset, to kAddr as an archive of its own with the tag of the entry that owns
 // the data, then converted (re4_formats_part_loaded).
+u16 gFrames[0x100];
+u8 gJoints[0x100];
+u16 eFramesOf(unsigned i) { return i < 0x100 ? gFrames[i] : 0; }
+u8 eJointsOf(unsigned i) { return i < 0x100 ? gJoints[i] : 0; }
+
 void load()
 {
     if (gLoaded) return;
@@ -117,15 +131,23 @@ void load()
     // (31.12.2026) the debug disc's em2c has 150 entries, the EU's em2c.drs 146: the numbers moved. Each motion's
     // frames and joints (MotionData: u16 maxFrame, u8 joints) with its tag, and Leon's own joint count, to find his
     // dodges by their joints (the Verdugo's own motions twist him)
+    static u8 eTag[0x100], eJoints[0x100];
+    static u16 eFrames[0x100];
+    memset(eTag, 0, sizeof(eTag));
     if (ok) {
         re4_log("dodge: Leon's motion has %u joints", pPL ? (unsigned) pPL->Motion.Joint_num : 0u);
         static u8 eh[0x20];
-        for (u32 i = 0; i < count; i++) {
+        for (u32 i = 0; i < count && i < 0x100; i++) {
             const u32 o = be32At(table + 0x10 + i * 4);
             char tag[5] = {0, 0, 0, 0, 0};
             memcpy(tag, table + 0x10 + count * 4 + i * 4, 4);
             if (!o || o >= rel || DVDReadPrio(&fi, eh, 0x20, (s32) (partOfs + (o & ~0x1Fu)), 2) != 0x20) continue;
             const u8* e = eh + (o & 0x1F);
+            eTag[i] = !memcmp(tag, "FCV", 3) ? 1 : !memcmp(tag, "SEQ", 3) ? 2 : 0;
+            eFrames[i] = (u16) (e[0] << 8 | e[1]);
+            eJoints[i] = e[2];
+            gFrames[i] = eFrames[i];
+            gJoints[i] = e[2];
             re4_log("dodge: entry 0x%02x %s at 0x%06x: %u frames, %u joints, %02x%02x%02x%02x", (unsigned) i, tag,
                     (unsigned) o, (unsigned) (e[0] << 8 | e[1]), (unsigned) e[2], e[0], e[1], e[2], e[3]);
         }
@@ -137,9 +159,21 @@ void load()
         re4_log("dodge: entries 0x%02x: %06x %06x %06x %06x %06x %06x %06x %06x", (unsigned) b, v[0], v[1], v[2], v[3],
                 v[4], v[5], v[6], v[7]);
     }
+    gN = 0;
+    gCandN = 0;
+    for (u32 i = 0; ok && i < count && i < 0x100 && gCandN < kCands && gN + 2 <= kEntries; i++) {
+        if (eTag[i] != 1 || eJoints[i] < 58 || eJoints[i] > 61) continue;
+        const bool seq = i + 1 < count && i + 1 < 0x100 && eTag[i + 1] == 2 && eFrames[i + 1] == eFrames[i] + 1;
+        gCandMot[gCandN] = (u16) i;
+        gCandSeq[gCandN] = seq ? (u16) (i + 1) : 0xFFFF;
+        kIdx[gN++] = (u16) i;
+        if (seq) kIdx[gN++] = (u16) (i + 1);
+        gCandN++;
+    }
+    re4_log("dodge: %u Leon-like motions (58..61 joints) to try", gCandN);
     u32 pOfs[kEntries], pEnd[kEntries], pOwner[kEntries], pAt[kEntries];
     unsigned n = 0;
-    for (unsigned k = 0; ok && k < kEntries; k++) {
+    for (unsigned k = 0; ok && k < gN; k++) {
         const unsigned no = kIdx[k];
         const u32 o = be32At(table + 0x10 + no * 4);
         if (o >= rel) continue;
@@ -195,7 +229,7 @@ void load()
                 (unsigned) rel, (unsigned) total);
         return;
     }
-    for (unsigned k = 0; k < kEntries; k++) {
+    for (unsigned k = 0; k < gN; k++) {
         const u32 o = be32At(table + 0x10 + kIdx[k] * 4);
         for (unsigned j = 0; j < n; j++) {
             if (pOfs[j] == o) gEntry[k] = kAddr + pAt[j];
@@ -215,13 +249,12 @@ void load()
         u32* arc = (u32*) (unsigned long) kArcAddr;
         memset(arc, 0, 0x400);
         arc[0] = 0x100u;  // a count past the dodges' numbers (re4_arc_entry's table test)
-        for (unsigned k = 0; k < kEntries; k++)
+        for (unsigned k = 0; k < gN; k++)
             if (gEntry[k]) arc[kIdx[k]] = gEntry[k] - kArcAddr;
     }
     gLoaded = 1;
-    re4_log("dodge: %u pieces of %s (%u bytes) read to 0x%08x: flip %08x duck %08x aside %08x/%08x", n, kFile,
-            (unsigned) total, (unsigned) kAddr, (unsigned) gEntry[0], (unsigned) gEntry[1], (unsigned) gEntry[2],
-            (unsigned) gEntry[3]);
+    re4_log("dodge: %u pieces of %s (%u bytes) read to 0x%08x for %u entries", n, kFile, (unsigned) total,
+            (unsigned) kAddr, gN);
 }
 
 // The player routine, as em2c's plemBackjump: the motion once, 60 frames without damage, back to normal at its end.
@@ -233,9 +266,9 @@ void dodgeRoutine(cPlayer* pl)
     switch (pl->r_no_2) {
     case 0: {
         // through the archive, as em2c's EM_ARC(pl, no)
-        void* mot = PL_ARC_PTR(pl->subArc, gWhich == 1 ? kIdx[0] : gWhich == 2 ? kIdx[1] : kIdx[2]);
-        void* seq = gWhich == 3 ? PL_ARC_PTR(pl->subArc, kIdx[3]) : 0;
-        MotionSetCore(pl, &pl->Motion, mot, seq, 5, 1, gWhich == 1 ? 5 : 0);
+        void* mot = PL_ARC_PTR(pl->subArc, gCandMot[gCand]);
+        void* seq = gCandSeq[gCand] != 0xFFFF ? PL_ARC_PTR(pl->subArc, gCandSeq[gCand]) : 0;
+        MotionSetCore(pl, &pl->Motion, mot, seq, 5, 1, 0);
         pl->r_no_2++;
     }
         // fall through
@@ -275,15 +308,16 @@ void hook(unsigned)
     }
     gPending.store(0);
     load();
-    re4_log("dodge: %d: file %s (state %d), entries %08x %08x %08x %08x", want, kFile, gLoaded, gEntry[0], gEntry[1],
-            gEntry[2], gEntry[3]);
-    const u32 m = want == 1 ? gEntry[0] : want == 2 ? gEntry[1] : gEntry[2];
-    if (gLoaded != 1 || !m) {
-        re4_log("dodge: %d asked, no motion", want);
+    if (gLoaded != 1 || !gCandN) {
+        re4_log("dodge: asked, no motion (file %s, state %d, %u candidates)", kFile, gLoaded, gCandN);
         return;
     }
-    gWhich = want;
-    re4_log("dodge: %d starts", want);
+    gCand = gCand < 0 ? 0 : (int) ((gCand + gStep + (int) gCandN) % (int) gCandN);
+    gWhich = gCand + 1;
+    const unsigned mi = gCandMot[gCand];
+    re4_log("dodge: try %d of %u: entry 0x%02x (%u frames, %u joints), sequence %s0x%02x", gCand + 1, gCandN, mi,
+            (unsigned) eFramesOf(mi), (unsigned) eJointsOf(mi), gCandSeq[gCand] == 0xFFFF ? "none " : "",
+            gCandSeq[gCand] == 0xFFFF ? 0u : (unsigned) gCandSeq[gCand]);
     SetPlDamage(0, dodgeRoutine);
 }
 
@@ -298,10 +332,11 @@ extern "C" int re4_dodge_command(int what)
     if (what == 0x189000) {
         if (!gHooked.exchange(true)) re4_add_frame_hook(hook);
         const int sx = Joy[0].stickX, sy = Joy[0].stickY;
-        const int k = sy < -40 ? 1 : (sx > 40 || sx < -40) ? 3 : 2;
-        re4_log("dodge: the key, stick %d,%d: dodge %d (%s)", sx, sy, k, k == 1 ? "back flip" : k == 3 ? "jump aside" : "duck");
+        (void) sx;
+        gStep = sy < -40 ? -1 : 1;
+        re4_log("dodge: the key, stick %d,%d: the %s motion", sx, sy, gStep < 0 ? "previous" : "next");
         gWait = 0;
-        gPending.store(k);
+        gPending.store(1);
         return 1;
     }
     if (what >= 0x189001 && what <= 0x189003) {
