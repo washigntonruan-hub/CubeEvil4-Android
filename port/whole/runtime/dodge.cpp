@@ -40,7 +40,9 @@ const u32 kAddr = RE4_MEM1_CHEAT_ADDR + 0x120000u;
 const u32 kMax = 0xD0000u;
 static_assert(0x120000u + 0xD0000u <= 0x200000u, "the dodge's motions reach Krauser's weapon buffer");
 
-const char kFile[] = "em/em2c.das";
+// (30.12.2026, the fork owner's report: the discs hold "em2c.drs", no ".das") the file is looked for under both names
+const char kFileDas[] = "em/em2c.das", kFileDrs[] = "em/em2c.drs";
+const char* kFile = kFileDas;
 const u16 kIdx[] = {0x085, 0x073, 0x074, 0x075};  // back flip, duck, jump aside, its sequence
 enum { kEntries = 4 };
 
@@ -70,8 +72,12 @@ void load()
     gLoaded = -1;
     memset(gEntry, 0, sizeof(gEntry));
     DVDFileInfo fi;
-    if (!re4_dvd_open_any(kFile, &fi)) {  // em2c is on the second disc
-        re4_log("dodge: %s not readable", kFile);
+    if (re4_dvd_open_any(kFileDas, &fi)) {
+        kFile = kFileDas;
+    } else if (re4_dvd_open_any(kFileDrs, &fi)) {  // the name the discs use
+        kFile = kFileDrs;
+    } else {
+        re4_log("dodge: neither %s nor %s readable", kFileDas, kFileDrs);
         gLoaded = -2;
         return;
     }
@@ -79,6 +85,9 @@ void load()
     static u8 table[0x4000];
     u32 partOfs = 0, partSize = 0, count = 0, rel = 0;
     if (DVDReadPrio(&fi, head, 0x400, 0, 2) == 0x400) {
+        re4_log("dodge: %s opened, %u bytes, head %08x %08x %08x %08x | %08x %08x %08x %08x", kFile,
+                (unsigned) fi.length, be32At(head), be32At(head + 4), be32At(head + 8), be32At(head + 12),
+                be32At(head + 0x20), be32At(head + 0x24), be32At(head + 0x28), be32At(head + 0x2C));
         for (u32 at = 0x20; at + 0x20 <= 0x400; at += 0x20) {
             const u32 kind = be32At(head + at);
             if (kind == 0xFFFFFFFFu) break;
