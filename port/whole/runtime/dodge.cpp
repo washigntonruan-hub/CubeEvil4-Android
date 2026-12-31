@@ -91,10 +91,11 @@ void load()
         for (u32 at = 0x20; at + 0x20 <= 0x400; at += 0x20) {
             const u32 kind = be32At(head + at);
             if (kind == 0xFFFFFFFFu) break;
-            if (kind == TRANS_MRAM) {
+            re4_log("dodge: part at 0x%x: kind %u, size 0x%x, 0x%x, offset 0x%x", (unsigned) at, (unsigned) kind,
+                    (unsigned) be32At(head + at + 4), (unsigned) be32At(head + at + 8), (unsigned) be32At(head + at + 0xC));
+            if (kind == TRANS_MRAM && !partSize) {
                 partSize = be32At(head + at + 4);
                 partOfs = be32At(head + at + 0xC);
-                break;
             }
         }
     }
@@ -107,6 +108,15 @@ void load()
     const u32 tableSize = (0x10 + count * 8 + 0x1F) & ~0x1Fu;
     bool ok = count > 0x85 && tableSize <= sizeof(table) && rel &&
               DVDReadPrio(&fi, table, (s32) tableSize, (s32) partOfs, 2) == (s32) tableSize;
+    re4_log("dodge: MRAM part 0x%x bytes at 0x%x: %u entries, REL at 0x%x", (unsigned) partSize, (unsigned) partOfs,
+            (unsigned) count, (unsigned) rel);
+    // (31.12.2026) the entries around the dodges', to find them where the EU's em2c.drs keeps them
+    for (u32 b = 0x60; ok && b < 0xA0 && b + 8 <= count; b += 8) {
+        u32 v[8];
+        for (int i = 0; i < 8; i++) v[i] = be32At(table + 0x10 + (b + i) * 4);
+        re4_log("dodge: entries 0x%02x: %06x %06x %06x %06x %06x %06x %06x %06x", (unsigned) b, v[0], v[1], v[2], v[3],
+                v[4], v[5], v[6], v[7]);
+    }
     u32 pOfs[kEntries], pEnd[kEntries], pOwner[kEntries], pAt[kEntries];
     unsigned n = 0;
     for (unsigned k = 0; ok && k < kEntries; k++) {
@@ -171,6 +181,10 @@ void load()
             if (pOfs[j] == o) gEntry[k] = kAddr + pAt[j];
         }
     }
+    for (unsigned j = 0; j < n; j++)
+        re4_log("dodge: piece %u (entry 0x%x): 0x%x..0x%x, head %08x %08x %08x %08x", j, (unsigned) pOwner[j],
+                (unsigned) pOfs[j], (unsigned) pEnd[j], be32At(base + pAt[j]), be32At(base + pAt[j] + 4),
+                be32At(base + pAt[j] + 8), be32At(base + pAt[j] + 12));
     DvdHeader h;
     memset(&h, 0, sizeof(h));
     h.type = TRANS_MRAM;
