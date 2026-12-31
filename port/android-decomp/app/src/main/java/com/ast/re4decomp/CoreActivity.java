@@ -2693,6 +2693,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       if (down) capture();
     }
 
+    // (fork mod, 31.12.2026) the touch dodge button: as L1, on the way down
+    @Override public void dodge(boolean down) {
+      if (down && menu == null && !input.menu()) dodgeNow();
+    }
+
     // the touch zoom buttons (0.99.15, GitHub #247): a notch of the wheel at once and every ZOOM_REPEAT_MS while held
     @Override public void zoom(int direction, boolean down) {
       main.removeCallbacks(touchZoom);
@@ -4518,16 +4523,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     } else if (fn == CoreInput.APP_RECORDING_MODE) {
       setRecording(!recording, "its key");
     } else if (fn == CoreInput.APP_DODGE) {
-      CoreBridge.cheatAction(0x189000);  // (fork mod, the dodge test) runtime/dodge.cpp: the stick picks it
-      // (31.12.2026) the pick's number on screen a moment later, once the core has chosen it (0x189010)
-      main.postDelayed(() -> {
-        final int v = CoreBridge.cheatAction(0x189010);
-        if (v <= 0) return;
-        final int e = (v >> 8) & 0xFF;
-        final String t = "Dodge: " + (e == 0x81 ? "back flip" : e == 0x70 ? "jump aside" : e == 0x6F ? "duck"
-            : String.format("0x%02X", e));
-        Toast.makeText(this, t, Toast.LENGTH_SHORT).show();
-      }, 250);
+      dodgeNow();
     } else {
       CoreBridge.quickWeapon(how);
     }
@@ -4593,6 +4589,20 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       return;
     }
     if (screenNote != null) screenNote.show(text);
+  }
+
+  /** (fork mod) The dodge, from L1 or the touch button: runtime/dodge.cpp, the stick picks it. */
+  private void dodgeNow() {
+    CoreBridge.cheatAction(0x189000);
+    // (31.12.2026) the dodge's name on screen a moment later, once the core has chosen it (0x189010)
+    main.postDelayed(() -> {
+      final int v = CoreBridge.cheatAction(0x189010);
+      if (v <= 0) return;
+      final int e = (v >> 8) & 0xFF;
+      final String t = "Dodge: " + (e == 0x81 ? "back flip" : e == 0x70 ? "jump aside" : e == 0x6F ? "duck"
+          : String.format("0x%02X", e));
+      Toast.makeText(this, t, Toast.LENGTH_SHORT).show();
+    }, 250);
   }
 
   /** A short message over the game (a Toast); none in the recording mode while the app's menu is closed. */

@@ -209,6 +209,7 @@ final class TouchStyle {
         .setLook(CoreTouch.START, capsule(look().withLabel("START").withColors(GC_GREY)))
         .setLook(CoreTouch.MENU, capsule(look().withIcon(RetroTouchIcon.MENU).withColors(GC_GREY)))
         .setLook(CoreTouch.R3, label("R3", GC_GREY))
+        .setLook(CoreTouch.DODGE, capsule(look().withLabel("DODGE").withColors(GC_GREY)))  // fork mod
         .setLook(CoreTouch.ZOOM_IN, icon(PLUS, GC_GREY))
         .setLook(CoreTouch.ZOOM_OUT, icon(MINUS, GC_GREY))
         .setLook(CoreTouch.C_STICK, look().withLabel("C").withColors(GC_YELLOW))
@@ -236,6 +237,7 @@ final class TouchStyle {
         .setLook(CoreTouch.START, capsule(look().withLabel("START").withColors(PS2_BLACK)))
         .setLook(CoreTouch.MENU, capsule(look().withLabel("SELECT").withColors(PS2_BLACK)))
         .setLook(CoreTouch.R3, label("R3", PS2_BLACK))
+        .setLook(CoreTouch.DODGE, capsule(look().withLabel("DODGE").withColors(PS2_BLACK)))  // fork mod
         .setLook(CoreTouch.ZOOM_IN, icon(PLUS, PS2_BLACK))
         .setLook(CoreTouch.ZOOM_OUT, icon(MINUS, PS2_BLACK))
         .setLook(CoreTouch.C_STICK, look().withLabel("R3").withColors(PS2_BLACK))
@@ -262,6 +264,7 @@ final class TouchStyle {
         .setLook(CoreTouch.START, capsule(look().withLabel("START").withColors(XBOX_DARK)))
         .setLook(CoreTouch.MENU, capsule(look().withIcon(XBOX_VIEW).withColors(XBOX_DARK)))
         .setLook(CoreTouch.R3, label("R3", XBOX_DARK))
+        .setLook(CoreTouch.DODGE, capsule(look().withLabel("DODGE").withColors(XBOX_DARK)))  // fork mod
         .setLook(CoreTouch.ZOOM_IN, icon(PLUS, XBOX_DARK))
         .setLook(CoreTouch.ZOOM_OUT, icon(MINUS, XBOX_DARK))
         .setLook(CoreTouch.C_STICK, look().withLabel("RS").withColors(XBOX_DARK))
