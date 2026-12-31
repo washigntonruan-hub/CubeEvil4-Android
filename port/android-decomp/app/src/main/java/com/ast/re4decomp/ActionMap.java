@@ -313,7 +313,7 @@ public final class ActionMap {
 
   static final String[] NAMES = {"forward", "back", "left", "right", "action", "run", "aim", "fire", "reload",
       "knife", "slash", "Ashley", "inventory", "map", "options", "app menu", "C up", "C down", "C left", "C right",
-      "next weapon", "previous weapon", "minimap", "next grenade", "previous grenade", "recording mode"};
+      "next weapon", "previous weapon", "minimap", "next grenade", "previous grenade", "recording mode", "dodge (test)"};
 
   /** For the log: "action = A, run = B, …, fire = R2+A" with the keys' names. */
   public String describe(java.util.function.IntFunction<String> keyName) {
