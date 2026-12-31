@@ -22822,6 +22822,18 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (29.12.2026) The frame hooks of `pad.cpp` from 32 to 64: with all the fork mods on, the minimap's enemies and the reload
   timer stayed empty on the device ("pad: no room for another frame hook", a guess from the count of 66 calls; the
   owner's report to confirm).
+- Dodge (fork mod, branch `mod/dodge-test`, 31.12.2026): `runtime/dodge.cpp` (in CMakeLists). L1 or the touch
+  button DODGE (CoreTouch.DODGE, added in the touch editor) plays one of four of the game's own dodges on Leon, the move
+  stick picks it: back the back flip (em2c file entry 0x81 = the game's 0x85, the Verdugo fight's QTE), a side the
+  jump aside (em2c 0x70 + sequence 0x71 = the game's 0x74), forward the dive (Krauser's em39, the entry at 0x309460 of
+  its MRAM part), still the duck (em2c 0x6F = the game's 0x73). The game counts an archive's entries from its head,
+  4 words before the file's table: the earlier tests took the neighbour (a 67-joint Verdugo motion) and twisted Leon.
+  Each dodge ends where the Krauser fight ends it (54 / 51 / 37 frames; the duck whole). Only its first frames
+  shield Leon (10 / 8 / 6 by difficulty, the knife parry's window), then 75 frames to wait after it; a dodge sets no
+  records (speedrun.cpp gModified). The app menu's cheats: "Dodge (L1)", off by default (0x189020 + on); the panel
+  shows DODGE. A watch logs every motion the game sets on Leon, by archive and length (found the dodges in the
+  Verdugo and Krauser fights); started with the game (aim_options.cpp). Tested on the device: the four dodges, the
+  Krauser cuts and the touch button; the window, the wait and the menu switch not yet.
 - (29.12.2026, the fork owner: "eu não vejo esses caras") Group leaders: every ordinary Ganado of a random room takes
   part in the draw (1 in 25), not only the moved ones and the copies (`re4_enemy_random_entry` returns an unmoved
   entry as it is with the leader's life when drawn; nothing else of it changes); in r101 stage 2 only 1 of 11 had a

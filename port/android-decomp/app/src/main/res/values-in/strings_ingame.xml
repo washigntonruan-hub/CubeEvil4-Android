@@ -582,6 +582,8 @@
     <string name="ingame_cheat_santa_hat_help">Topi Natal: karakter memakai topi Sinterklas, hanya untuk seru-seruan. Tersembunyi di adegan dengan figur milik game dan saat membidik dari balik bahu. Tidak memengaruhi rekor.</string>
     <string name="ingame_cheat_kick_anytime">Tendang kapan saja</string>
     <string name="ingame_cheat_kick_anytime_help">Tendang kapan saja: Leon bisa menendang atau membanting Ganado tanpa membuatnya pusing dulu. Dari depan, tombol aksi menendang; dari samping atau belakang, membanting (jika game mengizinkan) atau menendang dengan lutut. Bos, Ganado berzirah dan bergergaji mesin tetap seperti biasa. Ini cheat: panel menampilkan KICKS dan permainan ini tidak mencatat rekor.</string>
+    <string name="ingame_cheat_dodge">Menghindar (L1)</string>
+    <string name="ingame_cheat_dodge_help">Menghindar: L1 atau tombol sentuh DODGE (tambahkan lewat roda gigi). Stik ke belakang: salto belakang, ke samping: lompat ke samping, ke depan: menukik, diam: merunduk. Hanya frame awal yang melindungi Leon (10 / 8 / 6 menurut tingkat kesulitan), jadi menghindarlah tepat sebelum serangan; lalu tunggu 2,5 detik. Cheat: permainan tidak dihitung untuk rekor.</string>
     <string name="ingame_cheat_bloody">Mode berdarah</string>
     <string name="ingame_cheat_bloody_help">Mode berdarah: genangan darah dari tembakan dan musuh yang tumbang tetap di lantai sampai kamu meninggalkan ruangan, bukan memudar setelah beberapa detik. Hingga 160 genangan sekaligus (lebih sedikit dengan efek yang dikurangi dari mode kentang); yang tertua hilang lebih dulu, agar efek lain tidak pernah kekurangan tempat.</string>
     <string name="ingame_cheat_neck_break">Patah leher (HUNK)</string>

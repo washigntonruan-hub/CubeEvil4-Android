@@ -619,6 +619,7 @@ void watch(unsigned)
                 (int) pl->r_no_1, (int) pl->r_no_2);
 }
 std::atomic<bool> gWatching{false};
+std::atomic<bool> gOn{false};  // the app menu's switch
 }  // namespace
 
 // (31.12.2026) a dodge since the last ask (runtime/speedrun.cpp: the run sets no records)
@@ -711,6 +712,13 @@ extern "C" int re4_dodge_command(int what)
 {
     // (30.12.2026, the fork owner: the test on a key, L1 by his choice) 0x189000: the key's dodge, the left stick's way
     // picks it (back: the back flip, to a side: the jump aside, else: the duck), at once
+    // (31.12.2026) the app menu's switch (CoreActivity.DODGE_ON, off by default): off, the key does nothing
+    if (what == 0x189020 || what == 0x189021) {
+        const bool on = what == 0x189021;
+        if (gOn.exchange(on) != on) re4_log("dodge: %s (the app's menu)", on ? "on" : "off");
+        return 1;
+    }
+    if (what == 0x189000 && !gOn.load()) return 0;
     if (what == 0x189000) {
         if (!gHooked.exchange(true)) re4_add_frame_hook(hook);
         if (!gWatching.exchange(true)) re4_add_frame_hook(watch);

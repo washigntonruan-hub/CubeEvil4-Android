@@ -590,6 +590,8 @@
     <string name="ingame_cheat_santa_hat_help">Gorro de Natal: o personagem usa um gorro de Papai Noel, só por diversão. Some nas cenas em que o jogo desenha figuras próprias e ao mirar por cima do ombro. Não afeta os recordes.</string>
     <string name="ingame_cheat_kick_anytime">Chute a qualquer hora</string>
     <string name="ingame_cheat_kick_anytime_help">Chute a qualquer hora: o Leon pode chutar ou dar suplex num Ganado sem atordoá-lo antes. De frente, o botão de ação chuta; de lado ou por trás, dá o suplex (onde o jogo permite) ou a joelhada. Chefes, Ganados com armadura e com motosserra ficam como estão. É um cheat: o painel mostra KICKS e a run não grava recordes.</string>
+    <string name="ingame_cheat_dodge">Esquiva (L1)</string>
+    <string name="ingame_cheat_dodge_help">Esquiva: L1 ou o botão DODGE da tela (adicione pela engrenagem). Analógico pra trás dá um mortal, pro lado um salto, pra frente um mergulho, parado abaixa. Só os primeiros quadros protegem o Leon (10 / 8 / 6 conforme a dificuldade), então esquive logo antes do golpe; depois são 2,5 s de espera. Cheat: a run não vale recorde.</string>
     <string name="ingame_cheat_bloody">Modo sangrento</string>
     <string name="ingame_cheat_bloody_help">Modo sangrento: as poças de sangue dos tiros e dos inimigos caídos ficam no chão até você sair da sala, em vez de sumirem após alguns segundos. Até 160 poças ao mesmo tempo (menos com os efeitos reduzidos do modo Potato); as mais antigas somem primeiro, para que os outros efeitos nunca fiquem sem espaço.</string>
     <string name="ingame_cheat_neck_break">Quebrar pescoço (HUNK)</string>

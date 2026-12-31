@@ -604,6 +604,8 @@
     <string name="ingame_cheat_santa_hat_help">Santa hat: the player wears a Santa hat, just for fun. Hidden in scenes where the game draws its own figures and while aiming over the shoulder. Records are not affected.</string>
     <string name="ingame_cheat_kick_anytime">Kick anytime</string>
     <string name="ingame_cheat_kick_anytime_help">Kick anytime: Leon can kick or suplex a Ganado without stunning it first. Facing it, the action button kicks; from the side or behind, it suplexes (where the game allows) or knee-kicks. Bosses, armoured and chainsaw Ganados stay as they are. A cheat: the panel shows KICKS and the run sets no records.</string>
+    <string name="ingame_cheat_dodge">Dodge (L1)</string>
+    <string name="ingame_cheat_dodge_help">Dodge: L1 or the touch DODGE button (add it with the gear). Hold the stick back for a back flip, to a side for a jump aside, forward for a dive, still to duck. Only its first frames protect Leon (10 / 8 / 6 by difficulty), so dodge just before the blow; then 2.5 s to wait. A cheat: the run sets no records.</string>
     <string name="ingame_cheat_bloody">Bloody mode</string>
     <string name="ingame_cheat_bloody_help">Bloody mode: the blood pools of hits and fallen enemies stay on the floor until you leave the room, instead of fading after a few seconds. Up to 160 pools at once (fewer with Potato mode\'s reduced effects); the oldest go first, so other effects never run short.</string>
     <string name="ingame_cheat_neck_break">Neck break (HUNK)</string>

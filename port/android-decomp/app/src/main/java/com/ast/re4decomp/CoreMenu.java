@@ -211,6 +211,8 @@ final class CoreMenu extends Dialog {
     default void healthNumbersChanged(boolean on) {}
     /** (fork mod, patch 0287) the cheat "Kick anytime" (CoreActivity.KICK_ANYTIME). */
     default void kickAnytimeChanged(boolean on) {}
+    /** (fork mod, 31.12.2026) the dodge (CoreActivity.DODGE_ON). */
+    default void dodgeChanged(boolean on) {}
     /** (fork mod, 24.12.2026) the cheat "Santa hat" (CoreActivity.SANTA_HAT). */
     default void santaHatChanged(boolean on) {}
     /** (fork mod) Berserker's level for the next new game (CoreActivity.BERSERKER_LEVEL). */
@@ -3299,6 +3301,9 @@ final class CoreMenu extends Dialog {
     // (fork mod, patch 0287) "Kick anytime" beside them: Leon's kick and suplex without the stagger
     toggle(blood, R.string.ingame_cheat_kick_anytime, game.getBoolean(CoreActivity.KICK_ANYTIME, false),
         on -> host.kickAnytimeChanged(on));
+    // (fork mod, 31.12.2026) the dodge beside it: L1 or the touch DODGE button, the stick picks it
+    toggle(blood, R.string.ingame_cheat_dodge, game.getBoolean(CoreActivity.DODGE_ON, false),
+        on -> host.dodgeChanged(on));
     // (fork mod, 24.12.2026) the Santa hat beside it, for looks
     toggle(blood, R.string.ingame_cheat_santa_hat, game.getBoolean(CoreActivity.SANTA_HAT, false),
         on -> host.santaHatChanged(on));
@@ -3408,6 +3413,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_bloody_help);
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_cheat_kick_anytime_help);
+    help(R.string.ingame_cheat_dodge_help);
     help(R.string.ingame_cheat_santa_hat_help);
     help(R.string.ingame_da_counter_help);
     // (fork mod) the rank graph's page

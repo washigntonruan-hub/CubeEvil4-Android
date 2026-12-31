@@ -318,6 +318,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String NECK_BREAK = "neckBreak";
   /** (fork mod, patch 0287) the cheat "Kick anytime": Leon's melee without the stagger. */
   static final String KICK_ANYTIME = "kickAnytime";
+  /** (fork mod, 31.12.2026) the dodge on L1 and the touch DODGE button (runtime/dodge.cpp), off by default. */
+  static final String DODGE_ON = "dodgeOn";
   /** (fork mod, 24.12.2026) the cheat "Santa hat" (runtime/santa_hat.cpp). */
   static final String SANTA_HAT = "santaHat";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
@@ -525,6 +527,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   }
 
   /** (fork mod, patch 0287) "Kick anytime" (GAME_PREFS KICK_ANYTIME) to the core: cheat command 0x18A000 + on. */
+  /** (fork mod) the dodge (GAME_PREFS DODGE_ON) to the core: command 0x189020 + on. */
+  private void sendDodge() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DODGE_ON, false);
+    CoreBridge.cheatAction(0x189020 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "cheats: dodge on");
+  }
+
   private void sendKickAnytime() {
     final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(KICK_ANYTIME, false);
     CoreBridge.cheatAction(0x18A000 + (on ? 1 : 0));
@@ -998,6 +1007,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendRandomWeapon();  // (fork mod) the random start weapon's switch
       sendHealthNumbers();  // (fork mod) the numbers above the health bars
       sendKickAnytime();  // (fork mod) "Kick anytime"
+      sendDodge();        // (fork mod) the dodge
       sendSantaHat();  // (fork mod) the Santa hat
       sendDamageNumbers();  // (fork mod) the damage numbers
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
@@ -1535,6 +1545,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         mark.append(mark.length() > 0 ? " · " : "").append("RANDOM ENEMIES");
       // (fork mod, patch 0287) "Kick anytime": its own mark, no records either
       if (CoreBridge.cheatAction(58) == 1) mark.append(mark.length() > 0 ? " · " : "").append("KICKS");
+      if (getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DODGE_ON, false))
+        mark.append(mark.length() > 0 ? " · " : "").append("DODGE");  // (fork mod) the dodge
       // (fork mod) Berserker II and III: their own mark, no records either
       final int bsk = CoreBridge.cheatAction(52);
       if (bsk >= 2) mark.append(mark.length() > 0 ? " · " : "").append(bsk == 2 ? "BSK II" : bsk == 3 ? "BSK III" : bsk == 4 ? "NIGHTMARE" : infernoMark());
@@ -2500,6 +2512,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void santaHatChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(SANTA_HAT, on).apply();
       sendSantaHat();
+    }
+
+    @Override public void dodgeChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DODGE_ON, on).apply();
+      sendDodge();
     }
 
     @Override public void kickAnytimeChanged(boolean on) {
