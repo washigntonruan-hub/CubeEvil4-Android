@@ -466,9 +466,17 @@ void loadDive()
 }
 
 // The player routine, as em2c's plemBackjump: the motion once, 60 frames without damage, back to normal at its end.
+// (31.12.2026, the fork owner's finish: as the knife parry, runtime/parry.cpp) the dodge shields Leon only in its
+// first frames: 10 on Amateur and Easy, 8 on Normal, 6 on Professional (the parry's window), so a blow misses only
+// when the dodge began just before it came; after them a blow hits him as ever
+int window() { return !pG ? 8 : pG->game_mode >= 6 ? 6 : pG->game_mode >= 5 ? 8 : 10; }
+// (31.12.2026) after a dodge none for its length and 75 frames (2.5 s) more, the key does nothing then
+const int kCool = 75;
+int gCool;                 // frames left (hook)
+std::atomic<bool> gUsed{false};  // a dodge this run (speedrun.cpp: no records)
+
 void dodgeRoutine(cPlayer* pl)
 {
-    pl->dmg.m_Timer = 0x3C;
     PlArc* const own = pl->subArc;
     const Pick& pk = kPicks[gPick];
     PlArc* const arc = pk.from == 2 ? (PlArc*) (unsigned long) kDiveArc
@@ -503,6 +511,15 @@ void dodgeRoutine(cPlayer* pl)
         break;
     }
     pl->subArc = own;  // as em2c: Leon's own archive back after the call
+    // the shield of the first frames, then none (a blow of the game's own may have set a longer one: only ours ends)
+    static bool shielded;
+    if (pl->r_no_2 <= 1 && (int) played < window()) {
+        if (pl->dmg.m_Timer < 2) pl->dmg.m_Timer = 2;
+        shielded = true;
+    } else if (shielded) {
+        if (pl->dmg.m_Timer <= 2) pl->dmg.m_Timer = 0;
+        shielded = false;
+    }
 }
 
 // (31.12.2026, the fork owner plays the Verdugo fight from his save) each motion the game itself sets on Leon, by
@@ -604,6 +621,9 @@ void watch(unsigned)
 std::atomic<bool> gWatching{false};
 }  // namespace
 
+// (31.12.2026) a dodge since the last ask (runtime/speedrun.cpp: the run sets no records)
+extern "C" int re4_dodge_used(void) { return gUsed.exchange(false) ? 1 : 0; }
+
 // (31.12.2026, the fork owner forgot the key after the app came back) the watch from the game's start (aim_options.cpp)
 extern "C" void re4_dodge_watch_start()
 {
@@ -626,6 +646,7 @@ bool canStart()
 
 void hook(unsigned)
 {
+    if (gCool > 0) gCool--;
     const int want = gPending.load();
     if (!want) return;
     if (gWait > 0) {
@@ -677,6 +698,8 @@ void hook(unsigned)
             pk.from ? "the Verdugo file's" : "Leon's own", (unsigned) pk.no, md ? (unsigned) md->maxFrame : 0u,
             md ? (unsigned) md->nParts : 0u, pk.what);
     gShown = (gPick + 1) | (pk.no & 0xFF) << 8 | (pk.from ? 1 : 0) << 16 | kPickN << 24;
+    gCool = (pk.cut ? pk.cut : (md ? (int) md->maxFrame : 60)) + kCool;
+    gUsed.store(true);
     SetPlDamage(0, dodgeRoutine);
 }
 
@@ -692,6 +715,11 @@ extern "C" int re4_dodge_command(int what)
         if (!gHooked.exchange(true)) re4_add_frame_hook(hook);
         if (!gWatching.exchange(true)) re4_add_frame_hook(watch);
         const int sx = Joy[0].stickX, sy = Joy[0].stickY;
+        if (gCool > 0) {
+            gShown = 0xFE << 8 | 1;  // the app: "wait"
+            re4_log("dodge: the key, %d frames still to wait", gCool);
+            return 1;
+        }
         // back: the back flip, to a side: the jump aside, still or forward: the duck
         gWant = sy < -40 ? 0 : (sx < -40 || sx > 40) ? 1 : sy > 40 ? 3 : 2;
         re4_log("dodge: the key, stick %d,%d: %s", sx, sy,
