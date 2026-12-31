@@ -64,11 +64,13 @@ int kOwnN = -1;
 // (31.12.2026, the fork owner's picks from the walk through all 51) the key now plays these alone, in turn:
 // Leon's own entries (from = 0) and the Verdugo file's 0x41, the jump back (from = 1)
 struct Pick { u8 from; u16 no; const char* what; };
+// (31.12.2026, the fight's log) the Verdugo's own dodges for Leon, by the file's numbers (the game's less 4)
 const Pick kPicks[] = {
-    {0, 0x1C, "the first he stopped at"},   {0, 0x28, "crouched, the gun up"},
-    {0, 0x51, "ducking, leaning"},           {0, 0x4C, "the fall, maybe the quick get-up"},
-    {0, 0x4E, "maybe the quick get-up"},     {0, 0x68, "short, 15 frames"},
-    {0, 0x69, "short, 15 frames"},           {1, 0x41, "the Verdugo file's jump back"},
+    {1, 0x81, "the back flip (the game's 0x85, the fight's QTE)"},
+    {1, 0x70, "the jump aside (the game's 0x74 with its sequence)"},
+    {1, 0x6F, "the duck (the game's 0x73)"},
+    {1, 0x41, "the jump back found on the key"},
+    {0, 0x68, "Leon's own short duck"},
 };
 enum { kPickN = sizeof(kPicks) / sizeof(kPicks[0]) };
 int gPick = -1;
@@ -226,7 +228,11 @@ void load()
     gN = 0;
     gCandN = 0;
     for (u32 i = 0; ok && i < count && i < 0x100 && gCandN < kCands && gN + 2 <= kEntries; i++) {
-        if (eTag[i] != 1 || eJoints[i] < 58 || eJoints[i] > 61) continue;
+        // (31.12.2026, the fight's log: the game plays its 0x85 as the file's 0x81) the game counts the entries
+        // from the archive's head, 4 words before the file's table: its 0x73 duck, 0x74 jump aside and 0x85 back
+        // flip (include/arc/em2c.h) are the file's 0x6F, 0x70 and 0x81, taken whatever their joints
+        const bool dodgeOne = i == 0x6F || i == 0x70 || i == 0x81;
+        if (eTag[i] != 1 || (!dodgeOne && (eJoints[i] < 58 || eJoints[i] > 61))) continue;
         const bool seq = i + 1 < count && i + 1 < 0x100 && eTag[i + 1] == 2 && eFrames[i + 1] == eFrames[i] + 1;
         gCandMot[gCandN] = (u16) i;
         gCandSeq[gCandN] = seq ? (u16) (i + 1) : 0xFFFF;
@@ -234,7 +240,7 @@ void load()
         if (seq) kIdx[gN++] = (u16) (i + 1);
         gCandN++;
     }
-    re4_log("dodge: %u Leon-like motions (58..61 joints) to try", gCandN);
+    re4_log("dodge: %u motions to try (58..61 joints and the three dodges)", gCandN);
     u32 pOfs[kEntries], pEnd[kEntries], pOwner[kEntries], pAt[kEntries];
     unsigned n = 0;
     for (unsigned k = 0; ok && k < gN; k++) {
