@@ -232,7 +232,8 @@ void load()
         // from the archive's head, 4 words before the file's table: its 0x73 duck, 0x74 jump aside and 0x85 back
         // flip (include/arc/em2c.h) are the file's 0x6F, 0x70 and 0x81, taken whatever their joints
         const bool dodgeOne = i == 0x6F || i == 0x70 || i == 0x81;
-        if (eTag[i] != 1 || (!dodgeOne && (eJoints[i] < 58 || eJoints[i] > 61))) continue;
+        // (31.12.2026, the test: the list filled with 24 Verdugo motions before 0x6F) the picks' entries alone
+        if (eTag[i] != 1 || !(dodgeOne || i == 0x41)) continue;
         const bool seq = i + 1 < count && i + 1 < 0x100 && eTag[i + 1] == 2 && eFrames[i + 1] == eFrames[i] + 1;
         gCandMot[gCandN] = (u16) i;
         gCandSeq[gCandN] = seq ? (u16) (i + 1) : 0xFFFF;
@@ -240,7 +241,7 @@ void load()
         if (seq) kIdx[gN++] = (u16) (i + 1);
         gCandN++;
     }
-    re4_log("dodge: %u motions to try (58..61 joints and the three dodges)", gCandN);
+    re4_log("dodge: %u motions loaded (the three dodges and 0x41)", gCandN);
     u32 pOfs[kEntries], pEnd[kEntries], pOwner[kEntries], pAt[kEntries];
     unsigned n = 0;
     for (unsigned k = 0; ok && k < gN; k++) {
