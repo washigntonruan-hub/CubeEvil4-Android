@@ -356,6 +356,47 @@ void dodgeRoutine(cPlayer* pl)
     pl->subArc = own;  // as em2c: Leon's own archive back after the call
 }
 
+// (31.12.2026, the fork owner plays the Verdugo fight from his save) each motion the game itself sets on Leon, by
+// its entry in his own archive or in the archive of what caught him (em2c's dodges), logged once per change
+int entryOf(const PlArc* arc, const void* mot)
+{
+    if (!arc || !mot) return -1;
+    const bool counted = arc->ofs[0] < 0x1000 && arc->ofs[2] == 0 && arc->ofs[3] == 0;
+    const unsigned first = counted ? 4 : 0;
+    const unsigned end = counted ? (arc->ofs[0] + 4 < 0x100 ? arc->ofs[0] + 4 : 0x100) : 0x100;
+    const unsigned long d = (unsigned long) mot - (unsigned long) arc;
+    for (unsigned i = first; i < end; i++)
+        if (arc->ofs[i] && arc->ofs[i] == d) return (int) i;
+    return -1;
+}
+
+void watch(unsigned)
+{
+    cPlayer* pl = pPL;
+    if (!pG || !pl) return;
+    static const void* last;
+    const void* mot = pl->Motion.pMot;
+    if (mot == last) return;
+    last = mot;
+    if (!mot) return;
+    const MotionData* md = (const MotionData*) mot;
+    const int own = entryOf(pG->pPlayer, mot);
+    cEm* const by = pl->pEmCatch;
+    const int theirs = own < 0 && by ? entryOf(by->subArc, mot) : -1;
+    if (own >= 0)
+        re4_log("dodge watch: room %03x, Leon plays his own 0x%02x (%u frames), routine %d/%d/%d", (unsigned) pG->room_id,
+                own, (unsigned) md->maxFrame, (int) pl->r_no_0, (int) pl->r_no_1, (int) pl->r_no_2);
+    else if (theirs >= 0)
+        re4_log("dodge watch: room %03x, Leon plays enemy %02x's 0x%02x (%u frames, %u joints), routine %d/%d/%d",
+                (unsigned) pG->room_id, by ? (unsigned) by->id : 0u, theirs, (unsigned) md->maxFrame,
+                (unsigned) md->nParts, (int) pl->r_no_0, (int) pl->r_no_1, (int) pl->r_no_2);
+    else
+        re4_log("dodge watch: room %03x, Leon plays a motion of another archive (%u frames, %u joints), routine %d/%d/%d",
+                (unsigned) pG->room_id, (unsigned) md->maxFrame, (unsigned) md->nParts, (int) pl->r_no_0,
+                (int) pl->r_no_1, (int) pl->r_no_2);
+}
+std::atomic<bool> gWatching{false};
+
 bool canStart()
 {
     cPlayer* pl = pPL;
@@ -423,6 +464,7 @@ extern "C" int re4_dodge_command(int what)
     // picks it (back: the back flip, to a side: the jump aside, else: the duck), at once
     if (what == 0x189000) {
         if (!gHooked.exchange(true)) re4_add_frame_hook(hook);
+        if (!gWatching.exchange(true)) re4_add_frame_hook(watch);
         const int sx = Joy[0].stickX, sy = Joy[0].stickY;
         (void) sx;
         gStep = sy < -40 ? -1 : 1;
