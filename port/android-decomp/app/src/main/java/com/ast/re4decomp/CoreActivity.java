@@ -4523,8 +4523,9 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       main.postDelayed(() -> {
         final int v = CoreBridge.cheatAction(0x189010);
         if (v <= 0) return;
-        final String t = "Dodge test " + (v & 0xFF) + "/" + ((v >> 24) & 0xFF) + ": "
-            + (((v >> 16) & 1) != 0 ? "Verdugo " : "Leon ") + String.format("0x%02X", (v >> 8) & 0xFF);
+        final int e = (v >> 8) & 0xFF;
+        final String t = "Dodge: " + (e == 0x81 ? "back flip" : e == 0x70 ? "jump aside" : e == 0x6F ? "duck"
+            : String.format("0x%02X", e));
         Toast.makeText(this, t, Toast.LENGTH_SHORT).show();
       }, 250);
     } else {

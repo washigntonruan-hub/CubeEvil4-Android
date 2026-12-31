@@ -69,8 +69,6 @@ const Pick kPicks[] = {
     {1, 0x81, "the back flip (the game's 0x85, the fight's QTE)"},
     {1, 0x70, "the jump aside (the game's 0x74 with its sequence)"},
     {1, 0x6F, "the duck (the game's 0x73)"},
-    {1, 0x41, "the jump back found on the key"},
-    {0, 0x68, "Leon's own short duck"},
 };
 enum { kPickN = sizeof(kPicks) / sizeof(kPicks[0]) };
 int gPick = -1;
@@ -120,6 +118,7 @@ void listOwn()
     re4_log("dodge: %d motions in Leon's archive", kOwnN);
 }
 int gStep = 1;
+int gWant;  // the dodge the stick picked: 0 the back flip, 1 the jump aside, 2 the duck
 
 int gLoaded;                    // 0 not tried, 1 read, -1 not readable
 u32 gEntry[kEntries];
@@ -438,7 +437,8 @@ void hook(unsigned)
         re4_log("dodge: no motion in Leon's archive");
         return;
     }
-    gPick = gPick < 0 ? 0 : (gPick + gStep + kPickN) % kPickN;
+    // (31.12.2026, the fork owner's step 1: the three by the stick, played whole as the game plays them)
+    gPick = gWant;
     const Pick& pk = kPicks[gPick];
     if (pk.from) {
         load();
@@ -473,9 +473,10 @@ extern "C" int re4_dodge_command(int what)
         if (!gHooked.exchange(true)) re4_add_frame_hook(hook);
         if (!gWatching.exchange(true)) re4_add_frame_hook(watch);
         const int sx = Joy[0].stickX, sy = Joy[0].stickY;
-        (void) sx;
-        gStep = sy < -40 ? -1 : 1;
-        re4_log("dodge: the key, stick %d,%d: the %s motion", sx, sy, gStep < 0 ? "previous" : "next");
+        // back: the back flip, to a side: the jump aside, still or forward: the duck
+        gWant = sy < -40 ? 0 : (sx < -40 || sx > 40) ? 1 : 2;
+        re4_log("dodge: the key, stick %d,%d: %s", sx, sy,
+                gWant == 0 ? "the back flip" : gWant == 1 ? "the jump aside" : "the duck");
         gWait = 0;
         gPending.store(1);
         return 1;
