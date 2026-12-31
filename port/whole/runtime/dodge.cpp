@@ -114,6 +114,22 @@ void load()
               DVDReadPrio(&fi, table, (s32) tableSize, (s32) partOfs, 2) == (s32) tableSize;
     re4_log("dodge: MRAM part 0x%x bytes at 0x%x: %u entries, REL at 0x%x", (unsigned) partSize, (unsigned) partOfs,
             (unsigned) count, (unsigned) rel);
+    // (31.12.2026) the debug disc's em2c has 150 entries, the EU's em2c.drs 146: the numbers moved. Each motion's
+    // frames and joints (MotionData: u16 maxFrame, u8 joints) with its tag, and Leon's own joint count, to find his
+    // dodges by their joints (the Verdugo's own motions twist him)
+    if (ok) {
+        re4_log("dodge: Leon's motion has %u joints", pPL ? (unsigned) pPL->Motion.Joint_num : 0u);
+        static u8 eh[0x20];
+        for (u32 i = 0; i < count; i++) {
+            const u32 o = be32At(table + 0x10 + i * 4);
+            char tag[5] = {0, 0, 0, 0, 0};
+            memcpy(tag, table + 0x10 + count * 4 + i * 4, 4);
+            if (!o || o >= rel || DVDReadPrio(&fi, eh, 0x20, (s32) (partOfs + (o & ~0x1Fu)), 2) != 0x20) continue;
+            const u8* e = eh + (o & 0x1F);
+            re4_log("dodge: entry 0x%02x %s at 0x%06x: %u frames, %u joints, %02x%02x%02x%02x", (unsigned) i, tag,
+                    (unsigned) o, (unsigned) (e[0] << 8 | e[1]), (unsigned) e[2], e[0], e[1], e[2], e[3]);
+        }
+    }
     // (31.12.2026) the entries around the dodges', to find them where the EU's em2c.drs keeps them
     for (u32 b = 0x60; ok && b < 0xA0 && b + 8 <= count; b += 8) {
         u32 v[8];
