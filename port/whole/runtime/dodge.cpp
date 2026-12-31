@@ -480,7 +480,9 @@ std::atomic<bool> gUsed{false};  // a dodge this run (speedrun.cpp: no records)
 void* pickPtr(int from, PlArc* arc, unsigned no)
 {
     if (!from) return PL_ARC_PTR(arc, no);
-    return arc->ofs[no] ? (void*) ((u8*) arc + arc->ofs[no]) : 0;
+    // (31.12.2026, the crash on the flip) em2c's set lies before its table: its offsets wrap round, so the sum is
+    // taken in 32 bits as re4_arc_entry takes it (all of it lies below 4 GB)
+    return arc->ofs[no] ? (void*) (unsigned long) (u32) ((u32) (unsigned long) arc + arc->ofs[no]) : 0;
 }
 
 void dodgeRoutine(cPlayer* pl)
