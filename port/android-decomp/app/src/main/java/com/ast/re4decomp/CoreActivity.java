@@ -4519,6 +4519,14 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       setRecording(!recording, "its key");
     } else if (fn == CoreInput.APP_DODGE) {
       CoreBridge.cheatAction(0x189000);  // (fork mod, the dodge test) runtime/dodge.cpp: the stick picks it
+      // (31.12.2026) the pick's number on screen a moment later, once the core has chosen it (0x189010)
+      main.postDelayed(() -> {
+        final int v = CoreBridge.cheatAction(0x189010);
+        if (v <= 0) return;
+        final String t = "Dodge test " + (v & 0xFF) + "/" + ((v >> 24) & 0xFF) + ": "
+            + (((v >> 16) & 1) != 0 ? "Verdugo " : "Leon ") + String.format("0x%02X", (v >> 8) & 0xFF);
+        Toast.makeText(this, t, Toast.LENGTH_SHORT).show();
+      }, 250);
     } else {
       CoreBridge.quickWeapon(how);
     }

@@ -61,6 +61,19 @@ enum { kOwnMax = 160 };
 u16 kOwnMot[kOwnMax], kOwnSeq[kOwnMax];
 int kOwnN = -1;
 
+// (31.12.2026, the fork owner's picks from the walk through all 51) the key now plays these alone, in turn:
+// Leon's own entries (from = 0) and the Verdugo file's 0x41, the jump back (from = 1)
+struct Pick { u8 from; u16 no; const char* what; };
+const Pick kPicks[] = {
+    {0, 0x1C, "the first he stopped at"},   {0, 0x28, "crouched, the gun up"},
+    {0, 0x51, "ducking, leaning"},           {0, 0x4C, "the fall, maybe the quick get-up"},
+    {0, 0x4E, "maybe the quick get-up"},     {0, 0x68, "short, 15 frames"},
+    {0, 0x69, "short, 15 frames"},           {1, 0x41, "the Verdugo file's jump back"},
+};
+enum { kPickN = sizeof(kPicks) / sizeof(kPicks[0]) };
+int gPick = -1;
+std::atomic<int> gShown{0};  // the pick on show for the app (0x189010): number | entry<<8 | Verdugo<<16 | count<<24
+
 bool motionLike(const u8* p, unsigned* frames, unsigned* joints)
 {
     if (!p) return false;
@@ -313,11 +326,22 @@ void dodgeRoutine(cPlayer* pl)
 {
     pl->dmg.m_Timer = 0x3C;
     PlArc* const own = pl->subArc;
+    const Pick& pk = kPicks[gPick];
+    PlArc* const arc = pk.from ? (PlArc*) (unsigned long) kArcAddr : pG->pPlayer;
+    if (pk.from) pl->subArc = arc;
     switch (pl->r_no_2) {
     case 0: {
         // through the archive, as em2c's EM_ARC(pl, no)
-        void* mot = PL_ARC_PTR(pG->pPlayer, kOwnMot[gCand]);
-        void* seq = kOwnSeq[gCand] != 0xFFFF ? PL_ARC_PTR(pG->pPlayer, kOwnSeq[gCand]) : 0;
+        u16 sq = 0xFFFF;
+        if (pk.from) {
+            for (unsigned c = 0; c < gCandN; c++)
+                if (gCandMot[c] == pk.no) sq = gCandSeq[c];
+        } else {
+            for (int c = 0; c < kOwnN; c++)
+                if (kOwnMot[c] == pk.no) sq = kOwnSeq[c];
+        }
+        void* mot = PL_ARC_PTR(arc, pk.no);
+        void* seq = sq != 0xFFFF ? PL_ARC_PTR(arc, sq) : 0;
         MotionSetCore(pl, &pl->Motion, mot, seq, 5, 1, 0);
         pl->r_no_2++;
     }
@@ -366,12 +390,26 @@ void hook(unsigned)
         re4_log("dodge: no motion in Leon's archive");
         return;
     }
-    gCand = gCand < 0 ? 0 : (int) ((gCand + gStep + kOwnN) % kOwnN);
-    gWhich = gCand + 1;
-    const MotionData* md = (const MotionData*) PL_ARC_PTR(pG->pPlayer, kOwnMot[gCand]);
-    re4_log("dodge: try %d of %d: Leon's own entry 0x%02x (%u frames, %u joints), sequence %s0x%02x", gCand + 1, kOwnN,
-            (unsigned) kOwnMot[gCand], md ? (unsigned) md->maxFrame : 0u, md ? (unsigned) md->nParts : 0u,
-            kOwnSeq[gCand] == 0xFFFF ? "none " : "", kOwnSeq[gCand] == 0xFFFF ? 0u : (unsigned) kOwnSeq[gCand]);
+    gPick = gPick < 0 ? 0 : (gPick + gStep + kPickN) % kPickN;
+    const Pick& pk = kPicks[gPick];
+    if (pk.from) {
+        load();
+        bool there = gLoaded == 1;
+        bool cand = false;
+        for (unsigned c = 0; there && c < gCandN; c++) cand = cand || gCandMot[c] == pk.no;
+        if (!there || !cand) {
+            re4_log("dodge: pick %d of %d: the Verdugo file's 0x%02x not loaded (file %d), skipped", gPick + 1, kPickN,
+                    (unsigned) pk.no, gLoaded);
+            return;
+        }
+    }
+    gWhich = gPick + 1;
+    PlArc* const arc = pk.from ? (PlArc*) (unsigned long) kArcAddr : pG->pPlayer;
+    const MotionData* md = (const MotionData*) PL_ARC_PTR(arc, pk.no);
+    re4_log("dodge: pick %d of %d: %s entry 0x%02x (%u frames, %u joints): %s", gPick + 1, kPickN,
+            pk.from ? "the Verdugo file's" : "Leon's own", (unsigned) pk.no, md ? (unsigned) md->maxFrame : 0u,
+            md ? (unsigned) md->nParts : 0u, pk.what);
+    gShown = (gPick + 1) | (pk.no & 0xFF) << 8 | (pk.from ? 1 : 0) << 16 | kPickN << 24;
     SetPlDamage(0, dodgeRoutine);
 }
 
@@ -393,6 +431,7 @@ extern "C" int re4_dodge_command(int what)
         gPending.store(1);
         return 1;
     }
+    if (what == 0x189010) return gShown.load();
     if (what >= 0x189001 && what <= 0x189003) {
         if (!gHooked.exchange(true)) re4_add_frame_hook(hook);  // as the parry does (runtime/parry.cpp)
         gWait = 30;
