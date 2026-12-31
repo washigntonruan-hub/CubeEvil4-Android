@@ -53,6 +53,11 @@ unsigned gN;
 u16 gCandMot[kCands], gCandSeq[kCands];
 unsigned gCandN;
 int gCand = -1;
+// (31.12.2026, the fork owner's choice) Leon's own archive (pG->pPlayer, pl_dmg.cpp): his knock-back and blast
+// motions, which the game plays on him every day without twisting; the key steps through them instead of em2c's
+const u16 kOwnMot[] = {0x52, 0x48, 0x49, 0x4A, 0x4B, 0x51};
+const u16 kOwnSeq[] = {0xFFFF, 0xFFFF, 0xFFFF, 0x64, 0x65, 0x67};
+enum { kOwnN = 6 };
 int gStep = 1;
 
 int gLoaded;                    // 0 not tried, 1 read, -1 not readable
@@ -262,12 +267,11 @@ void dodgeRoutine(cPlayer* pl)
 {
     pl->dmg.m_Timer = 0x3C;
     PlArc* const own = pl->subArc;
-    pl->subArc = (PlArc*) (unsigned long) kArcAddr;
     switch (pl->r_no_2) {
     case 0: {
         // through the archive, as em2c's EM_ARC(pl, no)
-        void* mot = PL_ARC_PTR(pl->subArc, gCandMot[gCand]);
-        void* seq = gCandSeq[gCand] != 0xFFFF ? PL_ARC_PTR(pl->subArc, gCandSeq[gCand]) : 0;
+        void* mot = PL_ARC_PTR(pG->pPlayer, kOwnMot[gCand]);
+        void* seq = kOwnSeq[gCand] != 0xFFFF ? PL_ARC_PTR(pG->pPlayer, kOwnSeq[gCand]) : 0;
         MotionSetCore(pl, &pl->Motion, mot, seq, 5, 1, 0);
         pl->r_no_2++;
     }
@@ -307,17 +311,16 @@ void hook(unsigned)
         return;
     }
     gPending.store(0);
-    load();
-    if (gLoaded != 1 || !gCandN) {
-        re4_log("dodge: asked, no motion (file %s, state %d, %u candidates)", kFile, gLoaded, gCandN);
+    if (!pG->pPlayer) {
+        re4_log("dodge: asked, Leon's archive not there");
         return;
     }
-    gCand = gCand < 0 ? 0 : (int) ((gCand + gStep + (int) gCandN) % (int) gCandN);
+    gCand = gCand < 0 ? 0 : (int) ((gCand + gStep + kOwnN) % kOwnN);
     gWhich = gCand + 1;
-    const unsigned mi = gCandMot[gCand];
-    re4_log("dodge: try %d of %u: entry 0x%02x (%u frames, %u joints), sequence %s0x%02x", gCand + 1, gCandN, mi,
-            (unsigned) eFramesOf(mi), (unsigned) eJointsOf(mi), gCandSeq[gCand] == 0xFFFF ? "none " : "",
-            gCandSeq[gCand] == 0xFFFF ? 0u : (unsigned) gCandSeq[gCand]);
+    const MotionData* md = (const MotionData*) PL_ARC_PTR(pG->pPlayer, kOwnMot[gCand]);
+    re4_log("dodge: try %d of %d: Leon's own entry 0x%02x (%u frames, %u joints), sequence %s0x%02x", gCand + 1, kOwnN,
+            (unsigned) kOwnMot[gCand], md ? (unsigned) md->maxFrame : 0u, md ? (unsigned) md->nParts : 0u,
+            kOwnSeq[gCand] == 0xFFFF ? "none " : "", kOwnSeq[gCand] == 0xFFFF ? 0u : (unsigned) kOwnSeq[gCand]);
     SetPlDamage(0, dodgeRoutine);
 }
 
