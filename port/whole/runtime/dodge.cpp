@@ -74,13 +74,26 @@ void listOwn()
 {
     kOwnN = 0;
     PlArc* const arc = pG->pPlayer;
-    for (unsigned i = 0; i < 0x100 && kOwnN < kOwnMax; i++) {
-        if (!arc->ofs[i]) continue;
+    // (31.12.2026, crash on the key) only the entries his archive really has: with a count at the head
+    // (re4_arc_entry: ofs[0] small, ofs[2] and ofs[3] zero) the entries 4 .. count+3 whose flag word is set;
+    // an index past that reads a word of other data, and its pointer led nowhere
+    const bool counted = arc->ofs[0] < 0x1000 && arc->ofs[2] == 0 && arc->ofs[3] == 0;
+    const unsigned first = counted ? 4 : 0;
+    const unsigned end = counted ? (arc->ofs[0] + 4 < 0x100 ? arc->ofs[0] + 4 : 0x100) : 0x100;
+    re4_log("dodge: Leon's archive: head %08x %08x %08x %08x, entries %u to %u",
+            arc->ofs[0], arc->ofs[1], arc->ofs[2], arc->ofs[3], first, end ? end - 1 : 0);
+    auto real = [&](unsigned i) -> bool {
+        if (i < first || i >= end || !arc->ofs[i] || arc->ofs[i] >= 0x01000000u) return false;
+        if (counted && (arc->ofs[0] + i >= 0x100 || arc->ofs[arc->ofs[0] + i] == 0 || i - 0x70u <= 0xCu)) return false;
+        return true;
+    };
+    for (unsigned i = first; i < end && kOwnN < kOwnMax; i++) {
+        if (!real(i)) continue;
         unsigned f, j;
-        if (!motionLike((const u8*) PL_ARC_PTR(arc, i), &f, &j)) continue;
+        if (!motionLike((const u8*) arc + arc->ofs[i], &f, &j)) continue;
         u16 seq = 0xFFFF;
-        if (i + 1 < 0x100 && arc->ofs[i + 1]) {
-            const u8* q = (const u8*) PL_ARC_PTR(arc, i + 1);
+        if (real(i + 1)) {
+            const u8* q = (const u8*) arc + arc->ofs[i + 1];
             if (q && q[2] == 0 && *(const u16*) q == f + 1) seq = (u16) (i + 1);
         }
         kOwnMot[kOwnN] = (u16) i;
