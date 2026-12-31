@@ -475,6 +475,14 @@ const int kCool = 75;
 int gCool;                 // frames left (hook)
 std::atomic<bool> gUsed{false};  // a dodge this run (speedrun.cpp: no records)
 
+// (31.12.2026, the dive played 0 frames) the sets of our own straight from their table: re4_arc_entry reads a
+// counted archive's second table (ofs[count + no]) past our 0x400 bytes, which for the dive's set was 0
+void* pickPtr(int from, PlArc* arc, unsigned no)
+{
+    if (!from) return PL_ARC_PTR(arc, no);
+    return arc->ofs[no] ? (void*) ((u8*) arc + arc->ofs[no]) : 0;
+}
+
 void dodgeRoutine(cPlayer* pl)
 {
     PlArc* const own = pl->subArc;
@@ -497,8 +505,8 @@ void dodgeRoutine(cPlayer* pl)
             for (int c = 0; c < kOwnN; c++)
                 if (kOwnMot[c] == pk.no) sq = kOwnSeq[c];
         }
-        void* mot = PL_ARC_PTR(arc, pk.from == 2 ? 4u : pk.no);
-        void* seq = sq != 0xFFFF ? PL_ARC_PTR(arc, sq) : 0;
+        void* mot = pickPtr(pk.from, arc, pk.from == 2 ? 4u : pk.no);
+        void* seq = sq != 0xFFFF ? pickPtr(pk.from, arc, sq) : 0;
         MotionSetCore(pl, &pl->Motion, mot, seq, 5, 1, 0);
         pl->r_no_2++;
     }
@@ -694,7 +702,7 @@ void hook(unsigned)
     gWhich = gPick + 1;
     PlArc* const arc = pk.from == 2 ? (PlArc*) (unsigned long) kDiveArc
                        : pk.from ? (PlArc*) (unsigned long) kArcAddr : pG->pPlayer;
-    const MotionData* md = (const MotionData*) PL_ARC_PTR(arc, pk.from == 2 ? 4u : pk.no);
+    const MotionData* md = (const MotionData*) pickPtr(pk.from, arc, pk.from == 2 ? 4u : pk.no);
     re4_log("dodge: pick %d of %d: %s entry 0x%02x (%u frames, %u joints): %s", gPick + 1, kPickN,
             pk.from ? "the Verdugo file's" : "Leon's own", (unsigned) pk.no, md ? (unsigned) md->maxFrame : 0u,
             md ? (unsigned) md->nParts : 0u, pk.what);
