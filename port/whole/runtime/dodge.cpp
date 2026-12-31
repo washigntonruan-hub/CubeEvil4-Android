@@ -55,9 +55,42 @@ unsigned gCandN;
 int gCand = -1;
 // (31.12.2026, the fork owner's choice) Leon's own archive (pG->pPlayer, pl_dmg.cpp): his knock-back and blast
 // motions, which the game plays on him every day without twisting; the key steps through them instead of em2c's
-const u16 kOwnMot[] = {0x52, 0x48, 0x49, 0x4A, 0x4B, 0x51};
-const u16 kOwnSeq[] = {0xFFFF, 0xFFFF, 0xFFFF, 0x64, 0x65, 0x67};
-enum { kOwnN = 6 };
+// (31.12.2026) all of them now: every entry of his archive that reads as a motion (frames 2..1500, 10..48 joints),
+// each with the sequence after it when one fits, listed in the log once
+enum { kOwnMax = 160 };
+u16 kOwnMot[kOwnMax], kOwnSeq[kOwnMax];
+int kOwnN = -1;
+
+bool motionLike(const u8* p, unsigned* frames, unsigned* joints)
+{
+    if (!p) return false;
+    const unsigned f = *(const u16*) p, j = p[2];
+    *frames = f;
+    *joints = j;
+    return f >= 2 && f <= 1500 && j >= 10 && j <= 48;
+}
+
+void listOwn()
+{
+    kOwnN = 0;
+    PlArc* const arc = pG->pPlayer;
+    for (unsigned i = 0; i < 0x100 && kOwnN < kOwnMax; i++) {
+        if (!arc->ofs[i]) continue;
+        unsigned f, j;
+        if (!motionLike((const u8*) PL_ARC_PTR(arc, i), &f, &j)) continue;
+        u16 seq = 0xFFFF;
+        if (i + 1 < 0x100 && arc->ofs[i + 1]) {
+            const u8* q = (const u8*) PL_ARC_PTR(arc, i + 1);
+            if (q && q[2] == 0 && *(const u16*) q == f + 1) seq = (u16) (i + 1);
+        }
+        kOwnMot[kOwnN] = (u16) i;
+        kOwnSeq[kOwnN] = seq;
+        kOwnN++;
+        re4_log("dodge: Leon's motion %d: entry 0x%02x, %u frames, %u joints%s", kOwnN, i, f, j,
+                seq != 0xFFFF ? ", with its sequence" : "");
+    }
+    re4_log("dodge: %d motions in Leon's archive", kOwnN);
+}
 int gStep = 1;
 
 int gLoaded;                    // 0 not tried, 1 read, -1 not readable
@@ -313,6 +346,11 @@ void hook(unsigned)
     gPending.store(0);
     if (!pG->pPlayer) {
         re4_log("dodge: asked, Leon's archive not there");
+        return;
+    }
+    if (kOwnN < 0) listOwn();
+    if (kOwnN <= 0) {
+        re4_log("dodge: no motion in Leon's archive");
         return;
     }
     gCand = gCand < 0 ? 0 : (int) ((gCand + gStep + kOwnN) % kOwnN);
