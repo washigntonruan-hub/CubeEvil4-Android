@@ -47,7 +47,11 @@ const u16 kIdx[] = {0x085, 0x073, 0x074, 0x075};  // back flip, duck, jump aside
 enum { kEntries = 4 };
 
 int gLoaded;                    // 0 not tried, 1 read, -1 not readable
-u32 gEntry[kEntries];           // each entry's address in the set (0 = missing)
+u32 gEntry[kEntries];
+// (31.12.2026) the archive the motions are played through: em2c plays Leon's dodges with pl->subArc set to the
+// Verdugo's own archive (plemDm*, plemBackjump), restored to subArc2 after each call; the test played them through
+// Leon's own and he came out twisted. A PlArc at the end of the place, its words the motions' offsets from it.
+const u32 kArcAddr = kAddr + kMax - 0x400u;           // each entry's address in the set (0 = missing)
 std::atomic<int> gPending{0};   // the dodge the menu asked for (1..3), 0 none
 int gWait;                      // frames left before it plays
 int gWhich;                     // the one playing
@@ -191,6 +195,13 @@ void load()
     h.size = total;
     h.dest = kAddr;
     re4_formats_part_loaded(kFile, 0, 0, &h, kAddr);
+    {
+        u32* arc = (u32*) (unsigned long) kArcAddr;
+        memset(arc, 0, 0x400);
+        arc[0] = 0x100u;  // a count past the dodges' numbers (re4_arc_entry's table test)
+        for (unsigned k = 0; k < kEntries; k++)
+            if (gEntry[k]) arc[kIdx[k]] = gEntry[k] - kArcAddr;
+    }
     gLoaded = 1;
     re4_log("dodge: %u pieces of %s (%u bytes) read to 0x%08x: flip %08x duck %08x aside %08x/%08x", n, kFile,
             (unsigned) total, (unsigned) kAddr, (unsigned) gEntry[0], (unsigned) gEntry[1], (unsigned) gEntry[2],
@@ -201,10 +212,13 @@ void load()
 void dodgeRoutine(cPlayer* pl)
 {
     pl->dmg.m_Timer = 0x3C;
+    PlArc* const own = pl->subArc;
+    pl->subArc = (PlArc*) (unsigned long) kArcAddr;
     switch (pl->r_no_2) {
     case 0: {
-        void* mot = (void*) (unsigned long) (gWhich == 1 ? gEntry[0] : gWhich == 2 ? gEntry[1] : gEntry[2]);
-        void* seq = gWhich == 3 ? (void*) (unsigned long) gEntry[3] : 0;
+        // through the archive, as em2c's EM_ARC(pl, no)
+        void* mot = PL_ARC_PTR(pl->subArc, gWhich == 1 ? kIdx[0] : gWhich == 2 ? kIdx[1] : kIdx[2]);
+        void* seq = gWhich == 3 ? PL_ARC_PTR(pl->subArc, kIdx[3]) : 0;
         MotionSetCore(pl, &pl->Motion, mot, seq, 5, 1, gWhich == 1 ? 5 : 0);
         pl->r_no_2++;
     }
@@ -216,6 +230,7 @@ void dodgeRoutine(cPlayer* pl)
         }
         break;
     }
+    pl->subArc = own;  // as em2c: Leon's own archive back after the call
 }
 
 bool canStart()
