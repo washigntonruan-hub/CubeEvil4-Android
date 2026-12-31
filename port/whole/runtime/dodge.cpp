@@ -64,12 +64,16 @@ int kOwnN = -1;
 
 // (31.12.2026, the fork owner's picks from the walk through all 51) the key now plays these alone, in turn:
 // Leon's own entries (from = 0) and the Verdugo file's 0x41, the jump back (from = 1)
-struct Pick { u8 from; u16 no; const char* what; };
+struct Pick { u8 from; u16 no; const char* what; u16 cut; };
 // (31.12.2026, the fight's log) the Verdugo's own dodges for Leon, by the file's numbers (the game's less 4)
+// (31.12.2026, the Krauser fight's log) each one ended where the game ends it there (cut: frames, 0 = its whole length):
+// the back flip 54 of its 73, the jump aside 51 of its 109 (the Verdugo's tail keeps him down the rest), the dive
+// forward 37 of its 48 (from = 2: Krauser's file, em39, loaded as em2c's is)
 const Pick kPicks[] = {
-    {1, 0x81, "the back flip (the game's 0x85, the fight's QTE)"},
-    {1, 0x70, "the jump aside (the game's 0x74 with its sequence)"},
-    {1, 0x6F, "the duck (the game's 0x73)"},
+    {1, 0x81, "the back flip (the game's 0x85, the fight's QTE)", 54},
+    {1, 0x70, "the jump aside (the game's 0x74 with its sequence)", 51},
+    {1, 0x6F, "the duck (the game's 0x73)", 0},
+    {2, 0, "the dive forward (Krauser's file)", 37},
 };
 enum { kPickN = sizeof(kPicks) / sizeof(kPicks[0]) };
 int gPick = -1;
@@ -127,6 +131,8 @@ u32 gEntry[kEntries];
 // Verdugo's own archive (plemDm*, plemBackjump), restored to subArc2 after each call; the test played them through
 // Leon's own and he came out twisted. A PlArc at the end of the place, its words the motions' offsets from it.
 const u32 kArcAddr = kAddr + kMax - 0x400u;           // each entry's address in the set (0 = missing)
+// (31.12.2026) the dive forward's place (loadDive), between em2c's pieces and their archive
+const u32 kDiveAddr = kAddr + 0xA0000u, kDiveArc = kDiveAddr - 0x400u, kDiveMax = kArcAddr - kDiveAddr;
 std::atomic<int> gPending{0};   // the dodge the menu asked for (1..3), 0 none
 int gWait;                      // frames left before it plays
 int gWhich;                     // the one playing
@@ -279,7 +285,7 @@ void load()
     for (unsigned j = 0; ok && j < n; j++) {
         pAt[j] = total;
         total += (pEnd[j] - pOfs[j] + 0x1F) & ~0x1Fu;
-        ok = total <= kMax;
+        ok = total <= kDiveAddr - 0x400u - kAddr;
     }
     u8* const base = (u8*) (unsigned long) kAddr;
     if (ok && n) {
@@ -328,34 +334,170 @@ void load()
             (unsigned) kAddr, gN);
 }
 
+// (31.12.2026, the Krauser fight's log: the dive at 0x309460 past the start of the archive of enemy 39) the dive
+// forward from Krauser's own file, as load() does em2c's: the entry whose offset is the dive's, and the sequence
+// after it when its frames fit, read to kDiveAddr as an archive of their own and converted; a PlArc before them
+// holds them at 4 and 5 (re4_arc_entry: a count, then entries from 4)
+const u32 kDiveOfs = 0x309460u;
+int gDive;       // 0 not tried, 1 read, < 0 not
+bool gDiveSeq;
+
+void loadDive()
+{
+    if (gDive) return;
+    gDive = -1;
+    static const char* const names[] = {"em/em39.drs", "em/em39.das"};
+    DVDFileInfo fi;
+    const char* file = 0;
+    for (const char* n : names)
+        if (!file && re4_dvd_open_any(n, &fi)) file = n;
+    if (!file) {
+        re4_log("dodge: Krauser's file (em/em39.drs, .das) not readable");
+        gDive = -2;
+        return;
+    }
+    static u8 head[0x400];
+    u32 partOfs = 0, partSize = 0;
+    if (DVDReadPrio(&fi, head, 0x400, 0, 2) == 0x400) {
+        for (u32 at = 0x20; at + 0x20 <= 0x400; at += 0x20) {
+            const u32 kind = be32At(head + at);
+            if (kind == 0xFFFFFFFFu) break;
+            if (kind == TRANS_MRAM && !partSize) {
+                partSize = be32At(head + at + 4);
+                partOfs = be32At(head + at + 0xC);
+            }
+        }
+    }
+    u32 count = 0, rel = 0;
+    if (partSize >= 0x10 && DVDReadPrio(&fi, head, 0x20, (s32) partOfs, 2) == 0x20) {
+        count = be32At(head);
+        rel = be32At(head + 4);
+    }
+    if (rel == 0 || rel > partSize) rel = partSize;
+    // the offsets and the tags, in pieces of 0x400 bytes
+    auto word = [&](u32 at, u32* v) -> bool {
+        static u8 buf[0x400];
+        static u32 bufAt = 0xFFFFFFFFu;
+        const u32 page = at & ~0x3FFu;
+        if (page != bufAt) {
+            if (DVDReadPrio(&fi, buf, 0x400, (s32) (partOfs + page), 2) != 0x400) return false;
+            bufAt = page;
+        }
+        *v = be32At(buf + (at & 0x3FFu));
+        return true;
+    };
+    int idx = -1;
+    u32 v = 0;
+    for (u32 i = 0; i < count && i < 0x2000 && word(0x10 + i * 4, &v); i++)
+        if (v == kDiveOfs) idx = (int) i;
+    bool ok = idx >= 0;
+    u32 seqOfs = 0, end = rel;
+    u8 eh[0x20];
+    u16 frames = 0;
+    if (ok) {
+        ok = DVDReadPrio(&fi, eh, 0x20, (s32) (partOfs + kDiveOfs), 2) == 0x20;
+        frames = (u16) (eh[0] << 8 | eh[1]);
+        // the entry after: its sequence when its frames are the motion's + 1
+        u32 next = 0;
+        if (ok && (u32) idx + 1 < count && word(0x10 + (idx + 1) * 4, &next) && next > kDiveOfs && next < rel) {
+            u8 sh[0x20];
+            if (DVDReadPrio(&fi, sh, 0x20, (s32) (partOfs + next), 2) == 0x20 && sh[2] == 0 &&
+                (u16) (sh[0] << 8 | sh[1]) == frames + 1)
+                seqOfs = next;
+        }
+        // each piece up to the next greater offset of the table
+        for (u32 i = 0; i < count && i < 0x2000 && word(0x10 + i * 4, &v); i++)
+            if (v > (seqOfs ? seqOfs : kDiveOfs) && v < end) end = v;
+        if (seqOfs) {
+            u32 mid = seqOfs;
+            for (u32 i = 0; i < count && i < 0x2000 && word(0x10 + i * 4, &v); i++)
+                if (v > kDiveOfs && v < mid) mid = v;
+            seqOfs = mid == seqOfs ? seqOfs : 0;  // something between them: no sequence of its own
+        }
+    }
+    u32 tagMot = 0, tagSeq = 0;
+    if (ok) {
+        ok = word(0x10 + count * 4 + idx * 4, &tagMot);
+        if (ok && seqOfs) ok = word(0x10 + count * 4 + (idx + 1) * 4, &tagSeq);
+    }
+    const unsigned n = seqOfs ? 2 : 1;
+    const u32 setHead = (0x10 + n * 8 + 0x1F) & ~0x1Fu;
+    const u32 motLen = ((seqOfs ? seqOfs : end) - kDiveOfs + 0x1F) & ~0x1Fu;
+    const u32 seqLen = seqOfs ? ((end - seqOfs + 0x1F) & ~0x1Fu) : 0;
+    const u32 total = setHead + motLen + seqLen;
+    ok = ok && total <= kDiveMax;
+    u8* const base = (u8*) (unsigned long) kDiveAddr;
+    if (ok) {
+        ok = DVDReadPrio(&fi, base + setHead, (s32) motLen, (s32) (partOfs + kDiveOfs), 2) == (s32) motLen;
+        if (ok && seqOfs)
+            ok = DVDReadPrio(&fi, base + setHead + motLen, (s32) seqLen, (s32) (partOfs + seqOfs), 2) == (s32) seqLen;
+    }
+    DVDClose(&fi);
+    if (!ok) {
+        re4_log("dodge: %s: the dive not found (%u entries, entry %d, %u bytes)", file, (unsigned) count, idx,
+                (unsigned) total);
+        return;
+    }
+    memset(base, 0, setHead);
+    putBe32At(base, n);
+    putBe32At(base + 0x10, setHead);
+    putBe32At(base + 0x10 + n * 4, tagMot);
+    if (seqOfs) {
+        putBe32At(base + 0x14, setHead + motLen);
+        putBe32At(base + 0x10 + n * 4 + 4, tagSeq);
+    }
+    DvdHeader h;
+    memset(&h, 0, sizeof(h));
+    h.type = TRANS_MRAM;
+    h.size = total;
+    h.dest = kDiveAddr;
+    re4_formats_part_loaded(file, 0, 0, &h, kDiveAddr);
+    u32* arc = (u32*) (unsigned long) kDiveArc;
+    memset(arc, 0, 0x400);
+    arc[0] = 0x100u;  // a count past 4 and 5 (re4_arc_entry's table test)
+    arc[4] = kDiveAddr + setHead - kDiveArc;
+    if (seqOfs) arc[5] = kDiveAddr + setHead + motLen - kDiveArc;
+    gDiveSeq = seqOfs != 0;
+    gDive = 1;
+    const MotionData* md = (const MotionData*) (unsigned long) (kDiveAddr + setHead);
+    re4_log("dodge: %s entry 0x%x (the game's 0x%x): the dive, %u frames, %u joints%s, %u bytes", file, (unsigned) idx,
+            (unsigned) idx + 4, (unsigned) md->maxFrame, (unsigned) md->nParts, seqOfs ? ", with its sequence" : "",
+            (unsigned) total);
+}
+
 // The player routine, as em2c's plemBackjump: the motion once, 60 frames without damage, back to normal at its end.
 void dodgeRoutine(cPlayer* pl)
 {
     pl->dmg.m_Timer = 0x3C;
     PlArc* const own = pl->subArc;
     const Pick& pk = kPicks[gPick];
-    PlArc* const arc = pk.from ? (PlArc*) (unsigned long) kArcAddr : pG->pPlayer;
+    PlArc* const arc = pk.from == 2 ? (PlArc*) (unsigned long) kDiveArc
+                       : pk.from ? (PlArc*) (unsigned long) kArcAddr : pG->pPlayer;
     if (pk.from) pl->subArc = arc;
+    static unsigned played;
     switch (pl->r_no_2) {
     case 0: {
+        played = 0;
         // through the archive, as em2c's EM_ARC(pl, no)
         u16 sq = 0xFFFF;
-        if (pk.from) {
+        if (pk.from == 2) {
+            sq = gDiveSeq ? 5 : 0xFFFF;
+        } else if (pk.from) {
             for (unsigned c = 0; c < gCandN; c++)
                 if (gCandMot[c] == pk.no) sq = gCandSeq[c];
         } else {
             for (int c = 0; c < kOwnN; c++)
                 if (kOwnMot[c] == pk.no) sq = kOwnSeq[c];
         }
-        void* mot = PL_ARC_PTR(arc, pk.no);
+        void* mot = PL_ARC_PTR(arc, pk.from == 2 ? 4u : pk.no);
         void* seq = sq != 0xFFFF ? PL_ARC_PTR(arc, sq) : 0;
         MotionSetCore(pl, &pl->Motion, mot, seq, 5, 1, 0);
         pl->r_no_2++;
     }
         // fall through
     case 1:
-        if (MotionMove(pl, 0)) {
-            re4_log("dodge: %d done", gWhich);
+        if (MotionMove(pl, 0) || (pk.cut && ++played >= pk.cut)) {
+            re4_log("dodge: %d done after %u frames", gWhich, played);
             EndPlDamage();
         }
         break;
@@ -370,10 +512,12 @@ int entryOf(const PlArc* arc, const void* mot)
     if (!arc || !mot) return -1;
     const bool counted = arc->ofs[0] < 0x1000 && arc->ofs[2] == 0 && arc->ofs[3] == 0;
     const unsigned first = counted ? 4 : 0;
-    const unsigned end = counted ? (arc->ofs[0] + 4 < 0x100 ? arc->ofs[0] + 4 : 0x100) : 0x100;
+    // (31.12.2026) a counted archive may hold more than 0x100 (Krauser's): its whole table
+    const unsigned end = counted ? arc->ofs[0] + 4 : 0x100;
     const unsigned long d = (unsigned long) mot - (unsigned long) arc;
+    const u32* const t = arc->ofs;
     for (unsigned i = first; i < end; i++)
-        if (arc->ofs[i] && arc->ofs[i] == d) return (int) i;
+        if (t[i] && t[i] == d) return (int) i;
     return -1;
 }
 
@@ -508,7 +652,13 @@ void hook(unsigned)
     // (31.12.2026, the fork owner's step 1: the three by the stick, played whole as the game plays them)
     gPick = gWant;
     const Pick& pk = kPicks[gPick];
-    if (pk.from) {
+    if (pk.from == 2) {
+        loadDive();
+        if (gDive != 1) {
+            re4_log("dodge: the dive forward not loaded (%d), skipped", gDive);
+            return;
+        }
+    } else if (pk.from) {
         load();
         bool there = gLoaded == 1;
         bool cand = false;
@@ -520,8 +670,9 @@ void hook(unsigned)
         }
     }
     gWhich = gPick + 1;
-    PlArc* const arc = pk.from ? (PlArc*) (unsigned long) kArcAddr : pG->pPlayer;
-    const MotionData* md = (const MotionData*) PL_ARC_PTR(arc, pk.no);
+    PlArc* const arc = pk.from == 2 ? (PlArc*) (unsigned long) kDiveArc
+                       : pk.from ? (PlArc*) (unsigned long) kArcAddr : pG->pPlayer;
+    const MotionData* md = (const MotionData*) PL_ARC_PTR(arc, pk.from == 2 ? 4u : pk.no);
     re4_log("dodge: pick %d of %d: %s entry 0x%02x (%u frames, %u joints): %s", gPick + 1, kPickN,
             pk.from ? "the Verdugo file's" : "Leon's own", (unsigned) pk.no, md ? (unsigned) md->maxFrame : 0u,
             md ? (unsigned) md->nParts : 0u, pk.what);
@@ -542,9 +693,9 @@ extern "C" int re4_dodge_command(int what)
         if (!gWatching.exchange(true)) re4_add_frame_hook(watch);
         const int sx = Joy[0].stickX, sy = Joy[0].stickY;
         // back: the back flip, to a side: the jump aside, still or forward: the duck
-        gWant = sy < -40 ? 0 : (sx < -40 || sx > 40) ? 1 : 2;
+        gWant = sy < -40 ? 0 : (sx < -40 || sx > 40) ? 1 : sy > 40 ? 3 : 2;
         re4_log("dodge: the key, stick %d,%d: %s", sx, sy,
-                gWant == 0 ? "the back flip" : gWant == 1 ? "the jump aside" : "the duck");
+                gWant == 0 ? "the back flip" : gWant == 1 ? "the jump aside" : gWant == 3 ? "the dive forward" : "the duck");
         gWait = 0;
         gPending.store(1);
         return 1;
