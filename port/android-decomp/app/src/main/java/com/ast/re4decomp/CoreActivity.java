@@ -318,6 +318,12 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String NECK_BREAK = "neckBreak";
   /** (fork mod, patch 0287) the cheat "Kick anytime": Leon's melee without the stagger. */
   static final String KICK_ANYTIME = "kickAnytime";
+  /** (fork mod, 31.12.2026) the dodge on L1 and the touch DODGE button (runtime/dodge.cpp), off by default. */
+  static final String DODGE_ON = "dodgeOn";
+  /** (fork mod, 01.01.2027, patch 0292) dropped items do not vanish (runtime/drops_stay.cpp), off by default. */
+  static final String DROPS_STAY = "dropsStay";
+  /** (fork mod, 01.01.2027, patch 0293) the case's spare board keeps its items (runtime/case_reserve.cpp), off. */
+  static final String CASE_RESERVE = "caseReserve";
   /** (fork mod, 24.12.2026) the cheat "Santa hat" (runtime/santa_hat.cpp). */
   static final String SANTA_HAT = "santaHat";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
@@ -525,6 +531,27 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   }
 
   /** (fork mod, patch 0287) "Kick anytime" (GAME_PREFS KICK_ANYTIME) to the core: cheat command 0x18A000 + on. */
+  /** (fork mod) the dodge (GAME_PREFS DODGE_ON) to the core: command 0x189020 + on. */
+  /** (fork mod) "Drops stay" (GAME_PREFS DROPS_STAY) to the core: command 0x18C000 + on. */
+  private void sendDropsStay() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DROPS_STAY, false);
+    CoreBridge.cheatAction(0x18C000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "options: drops stay on");
+  }
+
+  /** (fork mod) "Reserve" (GAME_PREFS CASE_RESERVE) to the core: command 0x18D000 + on. */
+  private void sendCaseReserve() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(CASE_RESERVE, false);
+    CoreBridge.cheatAction(0x18D000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "options: case reserve on");
+  }
+
+  private void sendDodge() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DODGE_ON, false);
+    CoreBridge.cheatAction(0x189020 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "cheats: dodge on");
+  }
+
   private void sendKickAnytime() {
     final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(KICK_ANYTIME, false);
     CoreBridge.cheatAction(0x18A000 + (on ? 1 : 0));
@@ -998,6 +1025,9 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendRandomWeapon();  // (fork mod) the random start weapon's switch
       sendHealthNumbers();  // (fork mod) the numbers above the health bars
       sendKickAnytime();  // (fork mod) "Kick anytime"
+      sendDodge();        // (fork mod) the dodge
+      sendDropsStay();    // (fork mod) drops that stay
+      sendCaseReserve();  // (fork mod) the case's reserve
       sendSantaHat();  // (fork mod) the Santa hat
       sendDamageNumbers();  // (fork mod) the damage numbers
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
@@ -1535,6 +1565,10 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         mark.append(mark.length() > 0 ? " · " : "").append("RANDOM ENEMIES");
       // (fork mod, patch 0287) "Kick anytime": its own mark, no records either
       if (CoreBridge.cheatAction(58) == 1) mark.append(mark.length() > 0 ? " · " : "").append("KICKS");
+      if (getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DODGE_ON, false))
+        mark.append(mark.length() > 0 ? " · " : "").append("DODGE");  // (fork mod) the dodge
+      if (getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(CASE_RESERVE, false))
+        mark.append(mark.length() > 0 ? " · " : "").append("RESERVE");  // (fork mod) the case's reserve
       // (fork mod) Berserker II and III: their own mark, no records either
       final int bsk = CoreBridge.cheatAction(52);
       if (bsk >= 2) mark.append(mark.length() > 0 ? " · " : "").append(bsk == 2 ? "BSK II" : bsk == 3 ? "BSK III" : bsk == 4 ? "NIGHTMARE" : infernoMark());
@@ -2502,6 +2536,21 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendSantaHat();
     }
 
+    @Override public void caseReserveChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(CASE_RESERVE, on).apply();
+      sendCaseReserve();
+    }
+
+    @Override public void dropsStayChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DROPS_STAY, on).apply();
+      sendDropsStay();
+    }
+
+    @Override public void dodgeChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DODGE_ON, on).apply();
+      sendDodge();
+    }
+
     @Override public void kickAnytimeChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(KICK_ANYTIME, on).apply();
       sendKickAnytime();
@@ -2691,6 +2740,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void r3(boolean down) {
       Log.i(TAG, "touch R3 -> app " + (tools ? "graphics capture" : "nothing (tools off)"));
       if (down) capture();
+    }
+
+    // (fork mod, 31.12.2026) the touch dodge button: as L1, on the way down
+    @Override public void dodge(boolean down) {
+      if (down && menu == null && !input.menu()) dodgeNow();
     }
 
     // the touch zoom buttons (0.99.15, GitHub #247): a notch of the wheel at once and every ZOOM_REPEAT_MS while held
@@ -4508,7 +4562,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       case CoreInput.APP_NEXT_GRENADE: how = 2; break;
       case CoreInput.APP_PREV_GRENADE: how = -2; break;
       case CoreInput.APP_MINIMAP:
-      case CoreInput.APP_RECORDING_MODE: how = 0; break;
+      case CoreInput.APP_RECORDING_MODE:
+      case CoreInput.APP_DODGE: how = 0; break;
       default: return false;
     }
     if (!press || menu != null || input.menu()) return true;
@@ -4516,6 +4571,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       minimapToggle();
     } else if (fn == CoreInput.APP_RECORDING_MODE) {
       setRecording(!recording, "its key");
+    } else if (fn == CoreInput.APP_DODGE) {
+      dodgeNow();
     } else {
       CoreBridge.quickWeapon(how);
     }
@@ -4581,6 +4638,20 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       return;
     }
     if (screenNote != null) screenNote.show(text);
+  }
+
+  /** (fork mod) The dodge, from L1 or the touch button: runtime/dodge.cpp, the stick picks it. */
+  private void dodgeNow() {
+    CoreBridge.cheatAction(0x189000);
+    // (31.12.2026) the dodge's name on screen a moment later, once the core has chosen it (0x189010)
+    main.postDelayed(() -> {
+      final int v = CoreBridge.cheatAction(0x189010);
+      if (v <= 0) return;
+      final int e = (v >> 8) & 0xFF;
+      final String t = e == 0xFE ? "Dodge: wait" : "Dodge: " + (e == 0x81 ? "back flip" : e == 0x70 ? "jump aside" : e == 0x6F ? "duck" : e == 0 ? "dive forward"
+          : String.format("0x%02X", e));
+      Toast.makeText(this, t, Toast.LENGTH_SHORT).show();
+    }, 250);
   }
 
   /** A short message over the game (a Toast); none in the recording mode while the app's menu is closed. */

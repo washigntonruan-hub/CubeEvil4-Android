@@ -37,20 +37,23 @@ public final class ActionMap {
       MINIMAP = 22, NEXT_GRENADE = 23, PREV_GRENADE = 24,
       // (1.2.9, the project owner, 07.12.2026) the recording mode on or off (the menu's "Recording mode", off at every
       // start): the app's, unset
-      RECORDING_MODE = 25, ACTIONS = 26;
+      RECORDING_MODE = 25,
+      // (fork mod, 30.12.2026, test on mod/dodge-test) the dodge test: the left stick's way picks Leon's dodge (unset;
+      // the fork owner sets L1)
+      DODGE = 26, ACTIONS = 27;
   /** The actions in the order of the page: the C stick after the moves. */
   public static final int[] PAGE = {MOVE_FORWARD, MOVE_BACK, MOVE_LEFT, MOVE_RIGHT, C_UP, C_DOWN, C_LEFT, C_RIGHT,
       ACTION, RUN, AIM, FIRE, RELOAD, KNIFE, SLASH, ASHLEY, INVENTORY, MAP, MINIMAP, RECORDING_MODE, OPTIONS, APP_MENU,
-      NEXT_WEAPON, PREV_WEAPON, NEXT_GRENADE, PREV_GRENADE};
+      NEXT_WEAPON, PREV_WEAPON, NEXT_GRENADE, PREV_GRENADE, DODGE};
   public static final int KIND_CONTROLLER = 0, KIND_KEYBOARD = 1;
 
   /** The GameCube button of each action (the moves: the stick; the app's menu: none). */
   static final int[] OUT = {0, 0, 0, 0, CoreInput.GC_A, CoreInput.GC_B, CoreInput.GC_R, CoreInput.GC_A,
       CoreInput.GC_B, CoreInput.GC_L, CoreInput.GC_A, CoreInput.GC_X, CoreInput.GC_Y, CoreInput.GC_Z,
-      CoreInput.GC_START, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+      CoreInput.GC_START, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
   /** The action a combination holds with its first key; -1: a single key. */
   static final int[] HOLD = {-1, -1, -1, -1, -1, -1, -1, AIM, AIM, -1, KNIFE, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1,
-      -1, -1, -1, -1, -1};
+      -1, -1, -1, -1, -1, -1};
 
   // android.view.KeyEvent key codes
   static final int KEY_I = 37, KEY_J = 38, KEY_K = 39, KEY_L = 40;
@@ -310,7 +313,7 @@ public final class ActionMap {
 
   static final String[] NAMES = {"forward", "back", "left", "right", "action", "run", "aim", "fire", "reload",
       "knife", "slash", "Ashley", "inventory", "map", "options", "app menu", "C up", "C down", "C left", "C right",
-      "next weapon", "previous weapon", "minimap", "next grenade", "previous grenade", "recording mode"};
+      "next weapon", "previous weapon", "minimap", "next grenade", "previous grenade", "recording mode", "dodge (test)"};
 
   /** For the log: "action = A, run = B, …, fire = R2+A" with the keys' names. */
   public String describe(java.util.function.IntFunction<String> keyName) {

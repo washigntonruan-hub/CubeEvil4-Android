@@ -589,6 +589,12 @@
     <string name="ingame_cheat_santa_hat_help">Gorro navideño: el personaje lleva un gorro de Papá Noel, solo por diversión. Se oculta en las escenas con figuras propias del juego y al apuntar por encima del hombro. No afecta a los récords.</string>
     <string name="ingame_cheat_kick_anytime">Patada cuando quieras</string>
     <string name="ingame_cheat_kick_anytime_help">Patada cuando quieras: Leon puede dar una patada o un suplex a un Ganado sin aturdirlo antes. De frente, el botón de acción da la patada; de lado o por detrás, el suplex (donde el juego lo permite) o el rodillazo. Los jefes, los Ganados con armadura y con motosierra no cambian. Es un truco: el panel muestra KICKS y la partida no guarda récords.</string>
+    <string name="ingame_cheat_dodge">Esquivar (L1)</string>
+    <string name="ingame_cheat_dodge_help">Esquivar: L1 o el botón táctil DODGE (añádelo con el engranaje). Stick atrás: voltereta hacia atrás; a un lado: salto lateral; adelante: plancha; quieto: agacharse. Solo los primeros fotogramas protegen a Leon (10 / 8 / 6 según la dificultad), así que esquiva justo antes del golpe; después, 2,5 s de espera. Un truco: la partida no cuenta para récords.</string>
+    <string name="ingame_drops_stay">Los objetos no desaparecen</string>
+    <string name="ingame_drops_stay_help">Los objetos no desaparecen: lo que suelta un enemigo o una caja ya no se esfuma a los 30 segundos; queda en el suelo hasta que lo recojas o salgas de la sala. No es un truco: los récords siguen contando.</string>
+    <string name="ingame_case_reserve">Reserva</string>
+    <string name="ingame_case_reserve_help">Reserva: el espacio junto al maletín guarda lo que dejes en él. Cierra el maletín sin devolver los objetos y se quedan ahí, guardados con la partida; para tirar uno, elige Desechar. Su munición y sus armas siguen contando para Leon. Un truco: la partida no cuenta para récords.</string>
     <string name="ingame_cheat_bloody">Modo sangriento</string>
     <string name="ingame_cheat_bloody_help">Modo sangriento: los charcos de sangre de los impactos y de los enemigos caídos se quedan en el suelo hasta que sales de la sala, en lugar de desvanecerse a los pocos segundos. Hasta 160 charcos a la vez (menos con los efectos reducidos del modo Potato); los más antiguos desaparecen primero, para que a los demás efectos nunca les falte sitio.</string>
     <string name="ingame_cheat_neck_break">Romper cuello (HUNK)</string>
@@ -877,6 +883,7 @@
     <string name="ingame_act_next_grenade">Granada siguiente</string>
     <string name="ingame_act_prev_grenade">Granada anterior</string>
     <string name="ingame_act_recording_mode">Activar/desactivar modo grabación</string>
+    <string name="ingame_act_dodge">Esquivar (prueba)</string>
     <string name="ingame_minimap_on">Minimapa activado</string>
     <string name="ingame_minimap_off">Minimapa desactivado</string>
     <string name="ingame_quick_grenades">Granadas</string>

@@ -22822,6 +22822,27 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (29.12.2026) The frame hooks of `pad.cpp` from 32 to 64: with all the fork mods on, the minimap's enemies and the reload
   timer stayed empty on the device ("pad: no room for another frame hook", a guess from the count of 66 calls; the
   owner's report to confirm).
+- Patch 0293 `case-reserve` (fork mod, 01.01.2027, "Reserva", as a PS2 mod did): with "Reserve" on
+  (`runtime/case_reserve.cpp`, in CMakeLists; the app's random options, off by default, 0x18D000 + on) the attache
+  case's spare board (6 x 12) keeps what is left on it: isTerminable and back2PieceSelect let the case close and go
+  back with items there (no discard question, offboardDump not reached), the tab and map checks likewise, a case
+  opened with items there shows the board. cItem::board is saved already. A cheat: no records (speedrun.cpp). Not yet tested on the device.
+- Patch 0292 `drops-stay` (fork mod, 01.01.2027, an idea from the remake): with "Drops stay" on
+  (`runtime/drops_stay.cpp`, in CMakeLists; the app's random options, off by default, 0x18C000 + on) an item an enemy
+  or a crate drops keeps its timer but not the flag 0x20 that counts it down (SceAtCreateItemAt, sceAtLink_check): it
+  lies until taken or the room is left. Not a cheat. Not yet tested on the device.
+- Dodge (fork mod, branch `mod/dodge-test`, 31.12.2026): `runtime/dodge.cpp` (in CMakeLists). L1 or the touch
+  button DODGE (CoreTouch.DODGE, added in the touch editor) plays one of four of the game's own dodges on Leon, the move
+  stick picks it: back the back flip (em2c file entry 0x81 = the game's 0x85, the Verdugo fight's QTE), a side the
+  jump aside (em2c 0x70 + sequence 0x71 = the game's 0x74), forward the dive (Krauser's em39, the entry at 0x309460 of
+  its MRAM part), still the duck (em2c 0x6F = the game's 0x73). The game counts an archive's entries from its head,
+  4 words before the file's table: the earlier tests took the neighbour (a 67-joint Verdugo motion) and twisted Leon.
+  Each dodge ends where the Krauser fight ends it (54 / 51 / 37 frames; the duck whole). Only its first frames
+  shield Leon (10 / 8 / 6 by difficulty, the knife parry's window), then 75 frames to wait after it; a dodge sets no
+  records (speedrun.cpp gModified). The app menu's cheats: "Dodge (L1)", off by default (0x189020 + on); the panel
+  shows DODGE. A watch logs every motion the game sets on Leon, by archive and length (found the dodges in the
+  Verdugo and Krauser fights); started with the game (aim_options.cpp). Tested on the device: the four dodges, the
+  Krauser cuts and the touch button; the window, the wait and the menu switch not yet.
 - (29.12.2026, the fork owner: "eu não vejo esses caras") Group leaders: every ordinary Ganado of a random room takes
   part in the draw (1 in 25), not only the moved ones and the copies (`re4_enemy_random_entry` returns an unmoved
   entry as it is with the leader's life when drawn; nothing else of it changes); in r101 stage 2 only 1 of 11 had a
@@ -22842,3 +22863,16 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (30.12.2026, the owner's r11a leader dropping 1200 pesetas) A leader with an item of its own from the room (its
   `Item_id` not 0) was left out of the leader's drop: now its own pesetas (0x78, 0x79, 0x71) and no item (0xFFFF) give
   way to the leader's drop; any other own item (a key, a treasure) stays, logged ("keeps its own item").
+
+### Fork mod (30.12.2026, branch `mod/dodge-test`): the dodge test on a key
+
+- `runtime/dodge.cpp` of `mod/dodge` (17.12.2026; Leon's Verdugo-fight dodges from `em/em2c.das`, either disc) and its
+  `dvd.cpp` reading, on today's `mod/nightmare`. New: command 0x189000, the key's dodge at once, the left stick's way
+  picking it (back: the back flip, to a side: the jump aside, else the duck); the log tells each step (the stick, Leon
+  not free with his routine, the file's state and the motions' entries).
+- App: the controls' action "Dodge (test)" (unset; the fork owner sets L1), 11 languages. No timing window, no record
+  mark yet: a test of whether the motions play. Built in CI; not yet tested on the device.
+- (31.12.2026, the owner's report: the EU em2c.drs has 146 entries, the debug disc's 150; the test's numbers held
+  the Verdugo's own 67-joint motions and a SEQ, Leon came out twisted) The test now loads the file's Leon-like
+  motions (58..61 joints, each with the SEQ after it when its frames fit) and the key plays them one after another
+  (the stick back: the one before), each logged ("try k of n: entry 0x.."), to find the dodges by sight.

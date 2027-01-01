@@ -211,6 +211,12 @@ final class CoreMenu extends Dialog {
     default void healthNumbersChanged(boolean on) {}
     /** (fork mod, patch 0287) the cheat "Kick anytime" (CoreActivity.KICK_ANYTIME). */
     default void kickAnytimeChanged(boolean on) {}
+    /** (fork mod, 31.12.2026) the dodge (CoreActivity.DODGE_ON). */
+    default void dodgeChanged(boolean on) {}
+    /** (fork mod, 01.01.2027) dropped items do not vanish (CoreActivity.DROPS_STAY). */
+    default void dropsStayChanged(boolean on) {}
+    /** (fork mod, 01.01.2027) the case's spare board keeps its items (CoreActivity.CASE_RESERVE). */
+    default void caseReserveChanged(boolean on) {}
     /** (fork mod, 24.12.2026) the cheat "Santa hat" (CoreActivity.SANTA_HAT). */
     default void santaHatChanged(boolean on) {}
     /** (fork mod) Berserker's level for the next new game (CoreActivity.BERSERKER_LEVEL). */
@@ -2382,7 +2388,7 @@ final class CoreMenu extends Dialog {
       R.string.ingame_act_options, R.string.ingame_act_menu, R.string.ingame_act_c_up, R.string.ingame_act_c_down,
       R.string.ingame_act_c_left, R.string.ingame_act_c_right, R.string.ingame_act_next_weapon,
       R.string.ingame_act_prev_weapon, R.string.ingame_act_minimap, R.string.ingame_act_next_grenade,
-      R.string.ingame_act_prev_grenade, R.string.ingame_act_recording_mode};
+      R.string.ingame_act_prev_grenade, R.string.ingame_act_recording_mode, R.string.ingame_act_dodge};
 
   /** An action's name; the app menu's says "held: debug menu" only with the debug build's discs (the retail discs
    *  have none, 06.11.2026). */
@@ -3264,6 +3270,12 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons weaponRow = cheatRow(randomOptions);
     toggle(weaponRow, R.string.ingame_random_weapon, game.getBoolean(CoreActivity.RANDOM_WEAPON, false),
         on -> host.randomWeaponChanged(on));
+    // (fork mod, 01.01.2027, patch 0292) drops that stay, beside it: an item no longer vanishes before it is taken
+    toggle(weaponRow, R.string.ingame_drops_stay, game.getBoolean(CoreActivity.DROPS_STAY, false),
+        on -> host.dropsStayChanged(on));
+    // (fork mod, 01.01.2027, patch 0293) the reserve beside it: the spare board of the case keeps what is left on it
+    toggle(weaponRow, R.string.ingame_case_reserve, game.getBoolean(CoreActivity.CASE_RESERVE, false),
+        on -> host.caseReserveChanged(on));
     // (fork mod) Berserker's level for the next new Berserker game
     MenuLayout.Buttons bskRow = cheatRow(randomOptions);
     selector(bskRow, R.string.ingame_berserker_level, new String[] {"Berserker", "Berserker II", "Berserker III", s(R.string.ingame_pb_berserker4),
@@ -3299,6 +3311,9 @@ final class CoreMenu extends Dialog {
     // (fork mod, patch 0287) "Kick anytime" beside them: Leon's kick and suplex without the stagger
     toggle(blood, R.string.ingame_cheat_kick_anytime, game.getBoolean(CoreActivity.KICK_ANYTIME, false),
         on -> host.kickAnytimeChanged(on));
+    // (fork mod, 31.12.2026) the dodge beside it: L1 or the touch DODGE button, the stick picks it
+    toggle(blood, R.string.ingame_cheat_dodge, game.getBoolean(CoreActivity.DODGE_ON, false),
+        on -> host.dodgeChanged(on));
     // (fork mod, 24.12.2026) the Santa hat beside it, for looks
     toggle(blood, R.string.ingame_cheat_santa_hat, game.getBoolean(CoreActivity.SANTA_HAT, false),
         on -> host.santaHatChanged(on));
@@ -3399,6 +3414,8 @@ final class CoreMenu extends Dialog {
         on -> game.edit().putBoolean(CoreActivity.GOLD_NOTICE, on).apply());
     help(R.string.ingame_cheat_random_items_help);
     help(R.string.ingame_cheat_random_enemies_help);
+    help(R.string.ingame_drops_stay_help);
+    help(R.string.ingame_case_reserve_help);
     help(R.string.ingame_random_weapon_help);
     help(R.string.ingame_berserker_level_help);
     help(R.string.ingame_health_bars_help);
@@ -3408,6 +3425,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_bloody_help);
     help(R.string.ingame_cheat_neck_break_help);
     help(R.string.ingame_cheat_kick_anytime_help);
+    help(R.string.ingame_cheat_dodge_help);
     help(R.string.ingame_cheat_santa_hat_help);
     help(R.string.ingame_da_counter_help);
     // (fork mod) the rank graph's page

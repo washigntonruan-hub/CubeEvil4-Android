@@ -83,6 +83,8 @@ int re4_instant_clock_paused(void);  // runtime/instant_game.cpp: the app's menu
 }
 
 extern "C" int re4_kick_anytime(void);  // runtime/kick_anytime.cpp (fork mod)
+extern "C" int re4_dodge_used(void);    // runtime/dodge.cpp (fork mod): a dodge since the last ask
+extern "C" int re4_case_reserve(void);  // runtime/case_reserve.cpp (fork mod): the case's reserve on
 
 namespace {
 
@@ -839,6 +841,8 @@ void re4_speedrun_tick(void)
     gWasLoading = loading;
     if (gSpeedPercent.load(std::memory_order_relaxed) != 100) gModified = true;
     if (re4_kick_anytime()) gModified = true;  // (fork mod) the cheat "Kick anytime": no records either
+    if (re4_dodge_used()) gModified = true;    // (fork mod) the dodge: no records either
+    if (re4_case_reserve()) gModified = true;  // (fork mod, the fork owner's call) the reserve: no records either
 }
 
 // runtime/random_weapon.cpp: the new game now being set up got a random start weapon (its event 11 comes next)

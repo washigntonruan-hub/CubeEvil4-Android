@@ -589,6 +589,12 @@
     <string name="ingame_cheat_santa_hat_help">Cappello di Natale: il personaggio indossa un cappello da Babbo Natale, solo per divertimento. Nascosto nelle scene con figure proprie del gioco e mirando sopra la spalla. I record non cambiano.</string>
     <string name="ingame_cheat_kick_anytime">Calcio quando vuoi</string>
     <string name="ingame_cheat_kick_anytime_help">Calcio quando vuoi: Leon può dare un calcio o una suplex a un Ganado senza stordirlo prima. Di fronte, il tasto azione dà il calcio; di lato o da dietro, la suplex (dove il gioco la permette) o la ginocchiata. I boss, i Ganados corazzati e con la motosega restano come sono. È un trucco: il pannello mostra KICKS e la partita non salva record.</string>
+    <string name="ingame_cheat_dodge">Schivata (L1)</string>
+    <string name="ingame_cheat_dodge_help">Schivata: L1 o il pulsante touch DODGE (aggiungilo con l\'ingranaggio). Levetta indietro: salto all\'indietro; di lato: balzo laterale; avanti: tuffo; ferma: abbassarsi. Solo i primi fotogrammi proteggono Leon (10 / 8 / 6 secondo la difficoltà), quindi schiva appena prima del colpo; poi 2,5 s di attesa. Un trucco: la partita non vale per i record.</string>
+    <string name="ingame_drops_stay">Gli oggetti restano</string>
+    <string name="ingame_drops_stay_help">Gli oggetti restano: un oggetto lasciato da un nemico o da una cassa non sparisce più dopo circa 30 secondi; resta a terra finché non lo prendi o lasci la stanza. Non è un trucco: i record restano validi.</string>
+    <string name="ingame_case_reserve">Riserva</string>
+    <string name="ingame_case_reserve_help">Riserva: lo spazio accanto alla valigetta tiene ciò che ci lasci. Chiudi la valigetta senza rimettere gli oggetti e restano lì, salvati con la partita; per buttarne uno, scegli Scarta. Le sue munizioni e le sue armi valgono ancora per Leon. Un trucco: la partita non vale per i record.</string>
     <string name="ingame_cheat_bloody">Modalità sanguinosa</string>
     <string name="ingame_cheat_bloody_help">Modalità sanguinosa: le pozze di sangue dei colpi e dei nemici caduti restano a terra finché non lasci la stanza, invece di svanire dopo pochi secondi. Fino a 160 pozze insieme (meno con gli effetti ridotti della modalità Potato); le più vecchie spariscono per prime, così agli altri effetti non manca mai spazio.</string>
     <string name="ingame_cheat_neck_break">Spezzacollo (HUNK)</string>
@@ -877,6 +883,7 @@
     <string name="ingame_act_next_grenade">Granata successiva</string>
     <string name="ingame_act_prev_grenade">Granata precedente</string>
     <string name="ingame_act_recording_mode">Attiva/disattiva modalità registrazione</string>
+    <string name="ingame_act_dodge">Schivata (test)</string>
     <string name="ingame_minimap_on">Minimappa attiva</string>
     <string name="ingame_minimap_off">Minimappa disattivata</string>
     <string name="ingame_quick_grenades">Granate</string>

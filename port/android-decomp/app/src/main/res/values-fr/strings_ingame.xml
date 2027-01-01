@@ -591,6 +591,12 @@
     <string name="ingame_cheat_santa_hat_help">Bonnet de Noël : le personnage porte un bonnet de Père Noël, juste pour s\'amuser. Masqué dans les scènes où le jeu affiche ses propres figures et en visant par-dessus l\'épaule. Les records ne changent pas.</string>
     <string name="ingame_cheat_kick_anytime">Coup de pied à volonté</string>
     <string name="ingame_cheat_kick_anytime_help">Coup de pied à volonté : Leon peut frapper ou faire un suplex à un Ganado sans l\'étourdir avant. De face, le bouton d\'action donne un coup de pied ; de côté ou de dos, un suplex (là où le jeu le permet) ou un coup de genou. Les boss, les Ganados en armure et ceux à la tronçonneuse ne changent pas. C\'est une triche : le panneau affiche KICKS et la partie n\'enregistre aucun record.</string>
+    <string name="ingame_cheat_dodge">Esquive (L1)</string>
+    <string name="ingame_cheat_dodge_help">Esquive : L1 ou le bouton tactile DODGE (ajoutez-le avec l\'engrenage). Stick en arrière : salto arrière ; sur le côté : saut latéral ; en avant : plongeon ; immobile : se baisser. Seules les premières images protègent Leon (10 / 8 / 6 selon la difficulté) : esquivez juste avant le coup ; ensuite 2,5 s d\'attente. Une triche : la partie ne compte pas pour les records.</string>
+    <string name="ingame_drops_stay">Les objets restent</string>
+    <string name="ingame_drops_stay_help">Les objets restent : un objet lâché par un ennemi ou une caisse ne disparaît plus après environ 30 secondes ; il reste au sol jusqu\'à ce que vous le preniez ou quittiez la salle. Pas une triche : les records comptent toujours.</string>
+    <string name="ingame_case_reserve">Réserve</string>
+    <string name="ingame_case_reserve_help">Réserve : l\'espace à côté de la mallette garde ce que vous y laissez. Fermez la mallette sans remettre les objets et ils y restent, sauvegardés avec la partie ; pour en jeter un, choisissez Jeter. Ses munitions et ses armes comptent toujours pour Leon. Une triche : la partie ne compte pas pour les records.</string>
     <string name="ingame_cheat_bloody">Mode sanglant</string>
     <string name="ingame_cheat_bloody_help">Mode sanglant\u00A0: les flaques de sang des impacts et des ennemis tombés restent au sol jusqu’à ce que vous quittiez la salle, au lieu de s’effacer après quelques secondes. Jusqu’à 160 flaques à la fois (moins avec les effets réduits du mode Potato)\u00A0; les plus anciennes partent en premier, pour que les autres effets ne manquent jamais de place.</string>
     <string name="ingame_cheat_neck_break">Brise-nuque (HUNK)</string>
@@ -879,6 +885,7 @@
     <string name="ingame_act_next_grenade">Grenade suivante</string>
     <string name="ingame_act_prev_grenade">Grenade précédente</string>
     <string name="ingame_act_recording_mode">Activer/désactiver le mode enregistrement</string>
+    <string name="ingame_act_dodge">Esquive (test)</string>
     <string name="ingame_minimap_on">Mini-carte affichée</string>
     <string name="ingame_minimap_off">Mini-carte masquée</string>
     <string name="ingame_quick_grenades">Grenades</string>

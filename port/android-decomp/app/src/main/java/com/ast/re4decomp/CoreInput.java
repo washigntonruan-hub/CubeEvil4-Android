@@ -59,7 +59,9 @@ public final class CoreInput {
       // (1.2.8) the mapping's "Minimap on/off" and "Next grenade" / "Previous grenade"
       APP_MINIMAP = 5, APP_NEXT_GRENADE = 6, APP_PREV_GRENADE = 7,
       // (1.2.9) the mapping's "Recording mode"
-      APP_RECORDING_MODE = 8;
+      APP_RECORDING_MODE = 8,
+      // (fork mod, the dodge test) the mapping's "Dodge (test)"
+      APP_DODGE = 9;
   // android.view.KeyEvent key codes
   static final int KEYCODE_DPAD_UP = 19, KEYCODE_DPAD_DOWN = 20, KEYCODE_DPAD_LEFT = 21,
       KEYCODE_DPAD_RIGHT = 22, KEYCODE_BUTTON_A = 96, KEYCODE_BUTTON_B = 97,
@@ -582,6 +584,7 @@ public final class CoreInput {
     if (single == ActionMap.NEXT_GRENADE) return APP_NEXT_GRENADE;
     if (single == ActionMap.PREV_GRENADE) return APP_PREV_GRENADE;
     if (single == ActionMap.RECORDING_MODE) return APP_RECORDING_MODE;
+    if (single == ActionMap.DODGE) return APP_DODGE;
     return !keyboard && keyCode == KEYCODE_BUTTON_THUMBR && !m.uses(keyCode) ? APP_GX_DUMP : APP_NONE;
   }
 

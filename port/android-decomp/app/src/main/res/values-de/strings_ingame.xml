@@ -586,6 +586,12 @@
     <string name="ingame_cheat_santa_hat_help">Weihnachtsmütze: Die Spielfigur trägt eine Weihnachtsmütze, nur zum Spaß. Ausgeblendet in Szenen mit eigenen Figuren des Spiels und beim Zielen über die Schulter. Rekorde bleiben unberührt.</string>
     <string name="ingame_cheat_kick_anytime">Tritt jederzeit</string>
     <string name="ingame_cheat_kick_anytime_help">Tritt jederzeit: Leon kann einen Ganado treten oder mit einem Suplex werfen, ohne ihn vorher zu betäuben. Von vorn tritt die Aktionstaste; von der Seite oder von hinten folgt der Suplex (wo das Spiel ihn erlaubt) oder der Kniestoß. Bosse, gepanzerte Ganados und solche mit Kettensäge bleiben, wie sie sind. Ein Cheat: Die Anzeige zeigt KICKS, der Lauf setzt keine Rekorde.</string>
+    <string name="ingame_cheat_dodge">Ausweichen (L1)</string>
+    <string name="ingame_cheat_dodge_help">Ausweichen: L1 oder die Touch-Taste DODGE (über das Zahnrad hinzufügen). Stick nach hinten: Rückwärtssalto, zur Seite: Seitensprung, nach vorn: Hechtsprung, ruhig: Ducken. Nur die ersten Bilder schützen Leon (10 / 8 / 6 je nach Schwierigkeit), also kurz vor dem Schlag ausweichen; danach 2,5 s Wartezeit. Ein Cheat: der Lauf zählt nicht für Rekorde.</string>
+    <string name="ingame_drops_stay">Drops bleiben</string>
+    <string name="ingame_drops_stay_help">Drops bleiben: ein Gegenstand, den ein Gegner oder eine Kiste fallen lässt, verschwindet nicht mehr nach etwa 30 Sekunden; er bleibt liegen, bis du ihn nimmst oder den Raum verlässt. Kein Cheat: Rekorde zählen weiter.</string>
+    <string name="ingame_case_reserve">Reserve</string>
+    <string name="ingame_case_reserve_help">Reserve: die Ablage neben dem Koffer behält, was du darauf lässt. Schließe den Koffer, ohne die Gegenstände zurückzulegen, und sie bleiben dort, mit dem Spiel gespeichert; zum Wegwerfen wähle Ablegen. Ihre Munition und Waffen zählen weiter für Leon. Ein Cheat: der Lauf zählt nicht für Rekorde.</string>
     <string name="ingame_cheat_bloody">Blutiger-Modus</string>
     <string name="ingame_cheat_bloody_help">Blutiger-Modus: Die Blutlachen von Treffern und gefallenen Gegnern bleiben auf dem Boden liegen, bis du den Raum verlässt, statt nach ein paar Sekunden zu verblassen. Bis zu 160 Lachen gleichzeitig (weniger mit den reduzierten Effekten des Potato-Modus); die ältesten verschwinden zuerst, damit andere Effekte nie zu kurz kommen.</string>
     <string name="ingame_cheat_neck_break">Genickbruch (HUNK)</string>
@@ -874,6 +880,7 @@
     <string name="ingame_act_next_grenade">Nächste Granate</string>
     <string name="ingame_act_prev_grenade">Vorige Granate</string>
     <string name="ingame_act_recording_mode">Aufnahmemodus an/aus</string>
+    <string name="ingame_act_dodge">Ausweichen (Test)</string>
     <string name="ingame_minimap_on">Minikarte an</string>
     <string name="ingame_minimap_off">Minikarte aus</string>
     <string name="ingame_quick_grenades">Granaten</string>

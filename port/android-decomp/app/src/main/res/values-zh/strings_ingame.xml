@@ -584,6 +584,12 @@
     <string name="ingame_cheat_santa_hat_help">圣诞帽：角色戴上圣诞帽，纯属娱乐。在游戏使用自身人物的场景和越肩瞄准时隐藏。不影响纪录。</string>
     <string name="ingame_cheat_kick_anytime">随时踢击</string>
     <string name="ingame_cheat_kick_anytime_help">随时踢击：里昂无需先击晕敌人，就能对 Ganado 使用踢击或背摔。正面时动作键为踢击；侧面或背后时为背摔（游戏允许时）或膝击。首领、装甲和持电锯的 Ganado 不受影响。这是作弊：面板显示 KICKS，本次游戏不记录纪录。</string>
+    <string name="ingame_cheat_dodge">闪避（L1）</string>
+    <string name="ingame_cheat_dodge_help">闪避：L1 或触屏 DODGE 按钮（用齿轮添加）。摇杆向后：后空翻；向侧：侧跳；向前：前扑；不动：下蹲。只有开头几帧能保护里昂（按难度 10 / 8 / 6 帧），所以要在攻击到来前一刻闪避；之后需等待 2.5 秒。属于作弊：本局不计入记录。</string>
+    <string name="ingame_drops_stay">掉落物不消失</string>
+    <string name="ingame_drops_stay_help">掉落物不消失：敌人或箱子掉落的物品不再在约 30 秒后消失，会一直留在地上，直到你拾取或离开房间。不属于作弊：记录照常有效。</string>
+    <string name="ingame_case_reserve">备用区</string>
+    <string name="ingame_case_reserve_help">备用区：手提箱旁边的区域会保留你放在上面的东西。关上手提箱时不必放回，物品会留在那里并随存档保存；要丢弃某件，请选择“丢弃”。其中的弹药和武器仍归里昂使用。属于作弊：本局不计入记录。</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>
@@ -872,6 +878,7 @@
     <string name="ingame_act_next_grenade">下一个手雷</string>
     <string name="ingame_act_prev_grenade">上一个手雷</string>
     <string name="ingame_act_recording_mode">录制模式开/关</string>
+    <string name="ingame_act_dodge">闪避（测试）</string>
     <string name="ingame_minimap_on">小地图：开</string>
     <string name="ingame_minimap_off">小地图：关</string>
     <string name="ingame_quick_grenades">手雷</string>

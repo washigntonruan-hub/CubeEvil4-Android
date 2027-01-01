@@ -736,10 +736,13 @@ extern "C" int re4_stack_kind_set(int kind, int value);  // runtime/cheats.cpp (
 extern "C" int re4_random_weapon_command(int what);  // runtime/random_weapon.cpp (fork mod, patch 0282)
 extern "C" int re4_instant_game_ready(void);  // runtime/instant_game.cpp
 extern "C" int re4_health_numbers_command(int what);  // runtime/health_bars.cpp (fork mod)
+extern "C" int re4_dodge_command(int what);  // runtime/dodge.cpp (fork mod, test of the dodge, mod/dodge-test)
 extern "C" int re4_hud_extra_command(int what);  // runtime/hud_extra.cpp (fork mod): 61 drops, 62 hits, 63 reserve
 extern "C" int re4_berserker_level_command(int what);  // runtime/berserker.cpp (fork mod)
 extern "C" int re4_damage_numbers_command(int what);  // runtime/health_bars.cpp (fork mod)
 extern "C" int re4_kick_anytime_command(int what);  // runtime/kick_anytime.cpp (fork mod, patch 0287)
+extern "C" int re4_drops_stay_command(int what);    // runtime/drops_stay.cpp (fork mod, patch 0292)
+extern "C" int re4_case_reserve_command(int what);  // runtime/case_reserve.cpp (fork mod, patch 0293)
 extern "C" int re4_santa_hat_command(int what);  // runtime/santa_hat.cpp (fork mod)
 
 int re4_core_cheat_action(int what)
@@ -764,11 +767,16 @@ int re4_core_cheat_action(int what)
         return re4_berserker_level_command(what);
     // 47, 0x184000 + on: the life left as a number above the health bars (fork mod, runtime/health_bars.cpp), any thread
     if (what == 47 || what == 0x184000 || what == 0x184001) return re4_health_numbers_command(what);
-    if (what >= 61 && what <= 65) return re4_hud_extra_command(what);  // read-only, any thread (fork mod)
+    if (what >= 61 && what <= 65) return re4_hud_extra_command(what);
+    if (what == 57 || (what >= 0x189000 && what <= 0x189003) || what == 0x189010 || what == 0x189020 || what == 0x189021) return re4_dodge_command(what);  // the dodge test, any thread  // read-only, any thread (fork mod)
     // 53, 0x186000 + on: the damage numbers (fork mod, runtime/health_bars.cpp), any thread
     if (what == 53 || what == 0x186000 || what == 0x186001) return re4_damage_numbers_command(what);
     // 58, 0x18A000 + on: "Kick anytime", Leon's melee without the stagger (fork mod, patch 0287), any thread
     if (what == 58 || what == 0x18A000 || what == 0x18A001) return re4_kick_anytime_command(what);
+    // 0x18C000 + on: "Drops stay", dropped items do not vanish (fork mod, patch 0292), any thread
+    if (what == 0x18C000 || what == 0x18C001) return re4_drops_stay_command(what);
+    // 0x18D000 + on: "Reserve", the case's spare board keeps its items (fork mod, patch 0293), any thread
+    if (what == 0x18D000 || what == 0x18D001) return re4_case_reserve_command(what);
     // 60, 0x18B000 + on: the Santa hat (fork mod, runtime/santa_hat.cpp), any thread
     if (what == 60 || what == 0x18B000 || what == 0x18B001) return re4_santa_hat_command(what);
     // 46: 1 while an instant slot could be saved now (fork mod: the chapter's restart point waits for it; a hint read
