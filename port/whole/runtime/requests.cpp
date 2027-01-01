@@ -9,6 +9,7 @@
 #include "em_sub.h"
 #include "player.h"
 #include "em10.h"
+#include "block.h"
 
 #include <atomic>
 #include <string.h>
@@ -116,8 +117,20 @@ void hook(unsigned)
 {
     cPlayer* pl = pPL;
     if (!pG || !pl || !gOn.load()) return;
-    // (02.01.2027) not while a room is being built (the enemy list then is not the room's yet; speedrun.cpp's test)
-    if (pG->Rno0 <= 2) return;
+    // (02.01.2027) not while a room is being built (the enemy list then is not the room's yet; speedrun.cpp's test),
+    // and not in a new room's first second (the crash entering the village with the requests on, Berserker 5:
+    // the list still read an entry the room had not set up)
+    static int settle;
+    if (pG->Rno0 <= 2 || Block.stopFlagSet != 0) {
+        settle = 30;
+        return;
+    }
+    if ((int) pG->room_id != gRoom && settle == 0) settle = 30;
+    if (settle > 0) {
+        if (--settle > 0) return;
+        memset(gWasAlive, 0, sizeof(gWasAlive));  // the first look at the room counts no kill
+        memset(gSawAlive, 0, sizeof(gSawAlive));
+    }
     // (01.01.2027) the deadline: the crows' request is lost once chapter 1-3 is over (chapters ended past 2)
     if (state()[kCrows] == 0 && pG->chapter > 2) {
         state()[kCrows] = 3;
