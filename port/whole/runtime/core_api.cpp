@@ -771,7 +771,7 @@ int re4_core_cheat_action(int what)
     if (what >= 61 && what <= 65) return re4_hud_extra_command(what);
     // 66, 67, 0x18E000 + on: the merchant's requests (a notice read once, the crows' state, the switch) (fork mod, runtime/requests.cpp), any thread
     if (what == 66 || what == 67 || what == 0x18E000 || what == 0x18E001 || (what >= 0x18E100 && what <= 0x18E10F) ||
-        what == 0x18E201)
+        what == 0x18E201 || what == 0x18E205)
         return re4_requests_command(what);
     if (what == 57 || (what >= 0x189000 && what <= 0x189003) || what == 0x189010 || what == 0x189020 || what == 0x189021) return re4_dodge_command(what);  // the dodge test, any thread  // read-only, any thread (fork mod)
     // 53, 0x186000 + on: the damage numbers (fork mod, runtime/health_bars.cpp), any thread

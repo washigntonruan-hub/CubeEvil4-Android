@@ -612,6 +612,10 @@
     <string name="ingame_request_notice_new_crows">Nuova richiesta del mercante: i corvi!</string>
     <string name="ingame_request_notice_new_salvador">Nuova richiesta del mercante: Dr. Salvador!</string>
     <string name="ingame_request_notice_discount_used">Sconto del mercante usato: 5.000 PTAS in meno sulla valigetta.</string>
+    <string name="ingame_request_dogs">Cani (capitolo 2): \"Quei cani rognosi per poco non si pranzavano la mia gamba, straniero! Abbattine cinque e ne varrà la pena.\" Ricompensa: 7.000 PTAS.</string>
+    <string name="ingame_request_notice_dogs_done">Richiesta fatta: i cani! Vai dal mercante.</string>
+    <string name="ingame_request_notice_dogs_paid">Il mercante ha pagato 7.000 PTAS per i cani!</string>
+    <string name="ingame_request_notice_new_dogs">Nuova richiesta del mercante: i cani!</string>
     <string name="ingame_cheat_bloody">Modalità sanguinosa</string>
     <string name="ingame_cheat_bloody_help">Modalità sanguinosa: le pozze di sangue dei colpi e dei nemici caduti restano a terra finché non lasci la stanza, invece di svanire dopo pochi secondi. Fino a 160 pozze insieme (meno con gli effetti ridotti della modalità Potato); le più vecchie spariscono per prime, così agli altri effetti non manca mai spazio.</string>
     <string name="ingame_cheat_neck_break">Spezzacollo (HUNK)</string>

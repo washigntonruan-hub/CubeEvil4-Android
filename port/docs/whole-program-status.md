@@ -22832,6 +22832,10 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   'R' 'Q' 1 then a byte a request (0 open, 1 owed, 2 paid, 3 expired); it goes with saves, the practice point and a
   new game (tested on the device, 01.01.2027). The crows expire past chapter 1-3 (chapters ended > 2). The app's
   random options: "Merchant's requests" (off by default, 0x18E000 + on), each request with its state below (67).
+- Merchant requests, the third (01.01.2027): the dogs, 5 of the 7 enemy dogs (em22) of chapter 2 (chapters ended
+  3..5), 7,000 pesetas; pad_835C 5 its state, 6 its count; lost past chapter 2. Notices 8 done, 9 paid, 10 new.
+  A new room settles 30 frames before the requests read its enemies (the crash entering the village, Berserker 5).
+  Not yet tested on the device.
 - Merchant requests, the second (01.01.2027): Dr. Salvador, 2 chainsaw Ganados (em10 0x10..0x17 / 0x20 with
   Wep_type 4, as patch 0287) from chapter 1-1 to the end of 1-3, counted in the save (pad_835C: 1 its state, 2 its
   count, 3 the case discount owed, 4 the requests told). Reward: 5,000 off the next attache case (0x7D..0x7F, 0xFE).

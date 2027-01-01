@@ -1353,7 +1353,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final int[] notices = {0, R.string.ingame_request_notice_done, R.string.ingame_request_notice_paid,
         R.string.ingame_request_notice_salvador_done, R.string.ingame_request_notice_salvador_paid,
         R.string.ingame_request_notice_new_crows, R.string.ingame_request_notice_new_salvador,
-        R.string.ingame_request_notice_discount_used};
+        R.string.ingame_request_notice_discount_used, R.string.ingame_request_notice_dogs_done,
+        R.string.ingame_request_notice_dogs_paid, R.string.ingame_request_notice_new_dogs};
     if (request >= 1 && request < notices.length) {
       final String t = getString(notices[request]);
       runOnUiThread(() -> Toast.makeText(CoreActivity.this, t, Toast.LENGTH_LONG).show());

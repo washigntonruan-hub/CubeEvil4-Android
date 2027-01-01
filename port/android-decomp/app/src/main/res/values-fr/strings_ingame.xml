@@ -614,6 +614,10 @@
     <string name="ingame_request_notice_new_crows">Nouvelle commande du marchand : les corbeaux !</string>
     <string name="ingame_request_notice_new_salvador">Nouvelle commande du marchand : Dr Salvador !</string>
     <string name="ingame_request_notice_discount_used">Réduction du marchand utilisée : 5 000 PTAS de moins sur la mallette.</string>
+    <string name="ingame_request_dogs">Chiens (chapitre 2) : « Ces chiens galeux ont failli faire de ma jambe leur déjeuner, étranger ! Abats-en cinq et tu ne le regretteras pas. » Récompense : 7 000 PTAS.</string>
+    <string name="ingame_request_notice_dogs_done">Commande faite : les chiens ! Voyez le marchand.</string>
+    <string name="ingame_request_notice_dogs_paid">Le marchand a payé 7 000 PTAS pour les chiens !</string>
+    <string name="ingame_request_notice_new_dogs">Nouvelle commande du marchand : les chiens !</string>
     <string name="ingame_cheat_bloody">Mode sanglant</string>
     <string name="ingame_cheat_bloody_help">Mode sanglant\u00A0: les flaques de sang des impacts et des ennemis tombés restent au sol jusqu’à ce que vous quittiez la salle, au lieu de s’effacer après quelques secondes. Jusqu’à 160 flaques à la fois (moins avec les effets réduits du mode Potato)\u00A0; les plus anciennes partent en premier, pour que les autres effets ne manquent jamais de place.</string>
     <string name="ingame_cheat_neck_break">Brise-nuque (HUNK)</string>

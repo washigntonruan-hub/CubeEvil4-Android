@@ -607,6 +607,10 @@
     <string name="ingame_request_notice_new_crows">商人的新委托：乌鸦！</string>
     <string name="ingame_request_notice_new_salvador">商人的新委托：萨尔瓦多医生！</string>
     <string name="ingame_request_notice_discount_used">商人的折扣已使用：手提箱便宜 5,000 PTAS。</string>
+    <string name="ingame_request_dogs">恶犬（第 2 章）：“那些癞皮狗差点把我的腿当午饭，陌生人！干掉五只，我不会亏待你。”奖励：7,000 PTAS。</string>
+    <string name="ingame_request_notice_dogs_done">商人的委托完成：恶犬！去找商人。</string>
+    <string name="ingame_request_notice_dogs_paid">商人为恶犬支付了 7,000 PTAS！</string>
+    <string name="ingame_request_notice_new_dogs">商人的新委托：恶犬！</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>

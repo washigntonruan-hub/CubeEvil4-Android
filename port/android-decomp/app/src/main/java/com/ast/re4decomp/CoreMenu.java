@@ -1285,15 +1285,18 @@ final class CoreMenu extends Dialog {
     toggle(row, R.string.ingame_requests, game.getBoolean(CoreActivity.REQUESTS_ON, false),
         on -> { if (host != null) host.requestsChanged(on); });
     help(R.string.ingame_requests_help);
-    final int[] texts = {R.string.ingame_request_salvador, R.string.ingame_request_crows};
-    final int[] nos = {1, 0};
+    // in the game's order; a counted one with its count's command and its need
+    final int[] texts = {R.string.ingame_request_salvador, R.string.ingame_request_crows, R.string.ingame_request_dogs};
+    final int[] nos = {1, 0, 5};
+    final int[] counts = {0x18E201, 0, 0x18E205};
+    final int[] needs = {2, 0, 5};
     for (int i = 0; i < texts.length; i++) {
       final int st = CoreBridge.cheatAction(0x18E100 + nos[i]);
       String state = s(st == 1 ? R.string.ingame_request_state_owed : st == 2 ? R.string.ingame_request_state_paid
           : st == 3 ? R.string.ingame_request_state_expired : R.string.ingame_request_state_open);
-      if (nos[i] == 1 && (st == 0 || st < 0)) {
-        final int n = Math.max(0, CoreBridge.cheatAction(0x18E200 + nos[i]));
-        state = state + " " + getContext().getString(R.string.ingame_request_progress, n, 2);
+      if (counts[i] != 0 && (st == 0 || st < 0)) {
+        final int n = Math.max(0, CoreBridge.cheatAction(counts[i]));
+        state = state + " " + getContext().getString(R.string.ingame_request_progress, n, needs[i]);
       }
       body.addView(paddedText(s(texts[i]) + "\n" + state));
     }

@@ -29,7 +29,7 @@ std::atomic<bool> gStarted{false};
 std::atomic<bool> gOn{false};
 // the notices for the app, a bit each, read one at a time (66 returns the lowest as 1..7): 1 the crows done,
 // 2 the crows paid, 3 Dr. Salvador done, 4 Dr. Salvador paid (the discount given), 5 the crows' request new,
-// 6 Dr. Salvador's request new, 7 the discount used
+// 6 Dr. Salvador's request new, 7 the discount used, 8 the dogs done, 9 the dogs paid, 10 the dogs' request new
 std::atomic<int> gNotice{0};
 void notice(int code) { gNotice.fetch_or(1 << (code - 1)); }
 // (01.01.2027, step 2: the fork owner's 5,000 for the crows) a reward waits for the merchant
@@ -40,7 +40,10 @@ const u32 kCrowsReward = 5000;
 // then one byte a request: 0 open, 1 done and owed, 2 paid. An older save's zeros: no request done.
 // (01.01.2027, the second request) 1 Dr. Salvador (2 chainsaw Ganados from chapter 1-1 to the end of 1-3), 2 its
 // count, 3 the case discount owed (1: 5,000 off the next attache case), 4 the requests announced (a bit each)
-enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4 };
+// (01.01.2027, the third) 5 the dogs (5 of the 7 enemy dogs, em22, of chapter 2), 6 their count
+enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6 };
+const int kDogsNeed = 5;
+const u32 kDogsReward = 7000;
 const int kSalvadorNeed = 2;
 const int kCaseDiscount = 5000;
 u8* state()
@@ -84,6 +87,29 @@ int crowsAlive(int* killed)
 // (01.01.2027, the second request) the chainsaw Ganados (Dr. Salvador: an em10 Ganado, 0x10..0x17 or 0x20, with the
 // weapon kind 4, as patch 0287 tells them), a kill when its hp falls to 0
 bool gSawAlive[kSlots];
+bool gDogAlive[kSlots];
+// (01.01.2027) the enemy dogs (em22) of chapter 2 (chapters ended 3..5: 2-1 to 2-3), a kill when the hp falls to 0
+void dogs()
+{
+    const bool counting = state()[kDogs] == 0 && pG->chapter >= 3 && pG->chapter <= 5;
+    const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
+    for (u32 i = 0; i < num; i++) {
+        cEm* e = EmMgr.fastAt(i);
+        const bool dog = e && e->isAlive() && e->id == 0x22;
+        if (counting && gDogAlive[i] && dog && e->hp <= 0) {
+            u8& n = state()[kDogKills];
+            if (n < 255) n++;
+            re4_log("requests: a dog down (%d of %d), room %03x", (int) n, kDogsNeed, (unsigned) pG->room_id);
+            if (n >= kDogsNeed) {
+                state()[kDogs] = 1;
+                notice(8);
+                re4_log("requests: the dogs DONE");
+            }
+        }
+        gDogAlive[i] = dog && e->hp > 0;
+    }
+}
+
 void salvadors()
 {
     const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
@@ -130,6 +156,7 @@ void hook(unsigned)
         if (--settle > 0) return;
         memset(gWasAlive, 0, sizeof(gWasAlive));  // the first look at the room counts no kill
         memset(gSawAlive, 0, sizeof(gSawAlive));
+        memset(gDogAlive, 0, sizeof(gDogAlive));
     }
     // (01.01.2027) the deadline: the crows' request is lost once chapter 1-3 is over (chapters ended past 2)
     if (state()[kCrows] == 0 && pG->chapter > 2) {
@@ -153,6 +180,16 @@ void hook(unsigned)
         notice(5);
     }
     salvadors();
+    dogs();
+    // the dogs: from chapter 2-1, lost once chapter 2 is over (the church behind, chapters ended past 5)
+    if (state()[kDogs] == 0 && pG->chapter > 5) {
+        state()[kDogs] = 3;
+        re4_log("requests: the dogs expired (%d of %d)", (int) state()[kDogKills], kDogsNeed);
+    }
+    if (state()[kDogs] == 0 && pG->chapter >= 3 && pG->chapter <= 5 && !(told & 4)) {
+        told |= 4;
+        notice(10);
+    }
     const int room = (int) pG->room_id;
     int killed = 0;
     const int alive = crowsAlive(&killed);
@@ -214,6 +251,13 @@ extern "C" void re4_requests_shop_open(void)
                 (unsigned) pG->peseta);
         notice(2);
     }
+    if (state()[kDogs] == 1) {
+        pG->peseta += kDogsReward;
+        state()[kDogs] = 2;
+        re4_log("requests: the merchant pays %u pesetas for the dogs (now %u)", (unsigned) kDogsReward,
+                (unsigned) pG->peseta);
+        notice(9);
+    }
     if (state()[kSalvador] == 1) {
         state()[kSalvador] = 2;
         state()[kCaseOff] = 1;
@@ -259,6 +303,7 @@ extern "C" int re4_requests_command(int what)
     // 0x18E100 + n: request n's state; 0x18E200 + n: its count (Dr. Salvador's kills)
     if (what >= 0x18E100 && what <= 0x18E10F) return pG && pPL ? (int) state()[what - 0x18E100] : -1;
     if (what == 0x18E201) return pG && pPL ? (int) state()[kSalvadorKills] : -1;
+    if (what == 0x18E205) return pG && pPL ? (int) state()[kDogKills] : -1;
     if (what == 0x18E000 || what == 0x18E001) {
         const bool on = what == 0x18E001;
         if (gOn.exchange(on) != on) re4_log("requests: %s (the app's menu)", on ? "on" : "off");

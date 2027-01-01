@@ -609,6 +609,10 @@
     <string name="ingame_request_notice_new_crows">Neuer Auftrag des Händlers: die Krähen!</string>
     <string name="ingame_request_notice_new_salvador">Neuer Auftrag des Händlers: Dr. Salvador!</string>
     <string name="ingame_request_notice_discount_used">Rabatt des Händlers verwendet: 5.000 PTAS weniger für den Koffer.</string>
+    <string name="ingame_request_dogs">Hunde (Kapitel 2): \"Diese räudigen Köter hätten fast mein Bein zum Mittagessen gehabt, Fremder! Erledige fünf von ihnen, und es soll dein Schaden nicht sein.\" Belohnung: 7.000 PTAS.</string>
+    <string name="ingame_request_notice_dogs_done">Auftrag erledigt: die Hunde! Geh zum Händler.</string>
+    <string name="ingame_request_notice_dogs_paid">Der Händler hat 7.000 PTAS für die Hunde bezahlt!</string>
+    <string name="ingame_request_notice_new_dogs">Neuer Auftrag des Händlers: die Hunde!</string>
     <string name="ingame_cheat_bloody">Blutiger-Modus</string>
     <string name="ingame_cheat_bloody_help">Blutiger-Modus: Die Blutlachen von Treffern und gefallenen Gegnern bleiben auf dem Boden liegen, bis du den Raum verlässt, statt nach ein paar Sekunden zu verblassen. Bis zu 160 Lachen gleichzeitig (weniger mit den reduzierten Effekten des Potato-Modus); die ältesten verschwinden zuerst, damit andere Effekte nie zu kurz kommen.</string>
     <string name="ingame_cheat_neck_break">Genickbruch (HUNK)</string>

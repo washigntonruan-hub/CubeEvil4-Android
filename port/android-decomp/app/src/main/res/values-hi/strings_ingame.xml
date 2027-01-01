@@ -609,6 +609,10 @@
     <string name="ingame_request_notice_new_crows">व्यापारी का नया अनुरोध: कौए!</string>
     <string name="ingame_request_notice_new_salvador">व्यापारी का नया अनुरोध: डॉ. सल्वाडोर!</string>
     <string name="ingame_request_notice_discount_used">व्यापारी की छूट इस्तेमाल हुई: ब्रीफ़केस 5,000 PTAS सस्ता।</string>
+    <string name="ingame_request_dogs">कुत्ते (अध्याय 2): \"उन खुजली वाले कुत्तों ने मेरी टाँग का लगभग लंच बना लिया था, अजनबी! पाँच को गिराओ, पछताओगे नहीं।\" इनाम: 7,000 PTAS।</string>
+    <string name="ingame_request_notice_dogs_done">व्यापारी का अनुरोध पूरा: कुत्ते! व्यापारी के पास जाएँ।</string>
+    <string name="ingame_request_notice_dogs_paid">व्यापारी ने कुत्तों के लिए 7,000 PTAS दिए!</string>
+    <string name="ingame_request_notice_new_dogs">व्यापारी का नया अनुरोध: कुत्ते!</string>
     <string name="ingame_cheat_bloody">खूनी मोड</string>
     <string name="ingame_cheat_bloody_help">खूनी मोड: वार और गिरे हुए दुश्मनों के खून के धब्बे कुछ सेकंड बाद मिटने के बजाय कमरा छोड़ने तक फ़र्श पर बने रहते हैं। एक साथ 160 धब्बे तक (पोटैटो मोड के कम इफ़ेक्ट के साथ कम); सबसे पुराने पहले हटते हैं, ताकि दूसरे इफ़ेक्ट कभी कम न पड़ें।</string>
     <string name="ingame_cheat_neck_break">गर्दन तोड़ (HUNK)</string>

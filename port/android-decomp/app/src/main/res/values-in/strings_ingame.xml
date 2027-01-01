@@ -605,6 +605,10 @@
     <string name="ingame_request_notice_new_crows">Permintaan baru pedagang: gagak!</string>
     <string name="ingame_request_notice_new_salvador">Permintaan baru pedagang: Dr. Salvador!</string>
     <string name="ingame_request_notice_discount_used">Potongan pedagang terpakai: koper 5.000 PTAS lebih murah.</string>
+    <string name="ingame_request_dogs">Anjing (bab 2): \"Anjing-anjing kudisan itu hampir menjadikan kakiku makan siang, orang asing! Jatuhkan lima ekor dan kau tak akan rugi.\" Hadiah: 7.000 PTAS.</string>
+    <string name="ingame_request_notice_dogs_done">Permintaan pedagang selesai: anjing! Temui pedagang.</string>
+    <string name="ingame_request_notice_dogs_paid">Pedagang membayar 7.000 PTAS untuk anjing!</string>
+    <string name="ingame_request_notice_new_dogs">Permintaan baru pedagang: anjing!</string>
     <string name="ingame_cheat_bloody">Mode berdarah</string>
     <string name="ingame_cheat_bloody_help">Mode berdarah: genangan darah dari tembakan dan musuh yang tumbang tetap di lantai sampai kamu meninggalkan ruangan, bukan memudar setelah beberapa detik. Hingga 160 genangan sekaligus (lebih sedikit dengan efek yang dikurangi dari mode kentang); yang tertua hilang lebih dulu, agar efek lain tidak pernah kekurangan tempat.</string>
     <string name="ingame_cheat_neck_break">Patah leher (HUNK)</string>

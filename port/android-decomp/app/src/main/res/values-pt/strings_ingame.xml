@@ -613,6 +613,10 @@
     <string name="ingame_request_notice_new_crows">Novo pedido do mercador: os corvos!</string>
     <string name="ingame_request_notice_new_salvador">Novo pedido do mercador: Dr. Salvador!</string>
     <string name="ingame_request_notice_discount_used">Desconto do mercador usado: 5.000 PTAS a menos na maleta.</string>
+    <string name="ingame_request_dogs">Cães (capítulo 2): \"Esses cães sarnentos quase fizeram da minha perna o almoço, estranho! Derrube cinco deles e eu te recompenso.\" Recompensa: 7.000 PTAS.</string>
+    <string name="ingame_request_notice_dogs_done">Pedido do mercador cumprido: os cães! Fale com o mercador.</string>
+    <string name="ingame_request_notice_dogs_paid">O mercador pagou 7.000 PTAS pelos cães!</string>
+    <string name="ingame_request_notice_new_dogs">Novo pedido do mercador: os cães!</string>
     <string name="ingame_cheat_bloody">Modo sangrento</string>
     <string name="ingame_cheat_bloody_help">Modo sangrento: as poças de sangue dos tiros e dos inimigos caídos ficam no chão até você sair da sala, em vez de sumirem após alguns segundos. Até 160 poças ao mesmo tempo (menos com os efeitos reduzidos do modo Potato); as mais antigas somem primeiro, para que os outros efeitos nunca fiquem sem espaço.</string>
     <string name="ingame_cheat_neck_break">Quebrar pescoço (HUNK)</string>

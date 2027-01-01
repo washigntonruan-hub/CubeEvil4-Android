@@ -615,6 +615,10 @@
     <string name="ingame_request_notice_new_crows">Новый заказ торговца: вороны!</string>
     <string name="ingame_request_notice_new_salvador">Новый заказ торговца: доктор Сальвадор!</string>
     <string name="ingame_request_notice_discount_used">Скидка торговца использована: кейс на 5 000 PTAS дешевле.</string>
+    <string name="ingame_request_dogs">Собаки (глава 2): «Эти паршивые псы чуть не пообедали моей ногой, незнакомец! Уложи пятерых, и не пожалеешь.» Награда: 7 000 PTAS.</string>
+    <string name="ingame_request_notice_dogs_done">Заказ выполнен: собаки! Загляните к торговцу.</string>
+    <string name="ingame_request_notice_dogs_paid">Торговец заплатил 7 000 PTAS за собак!</string>
+    <string name="ingame_request_notice_new_dogs">Новый заказ торговца: собаки!</string>
     <string name="ingame_cheat_bloody">Кровавый режим</string>
     <string name="ingame_cheat_bloody_help">Кровавый режим: лужи крови от попаданий и павших врагов остаются на полу, пока вы не покинете комнату, а не исчезают через несколько секунд. До 160 луж одновременно (меньше с уменьшенными эффектами режима Potato); самые старые исчезают первыми, чтобы другим эффектам всегда хватало места.</string>
     <string name="ingame_cheat_neck_break">Перелом шеи (HUNK)</string>
