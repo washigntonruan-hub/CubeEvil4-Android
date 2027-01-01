@@ -619,6 +619,14 @@
     <string name="ingame_request_state_expired">Expired.</string>
     <string name="ingame_request_notice_done">Merchant\'s request done: the crows! See the merchant.</string>
     <string name="ingame_request_notice_paid">The merchant paid 5,000 PTAS for the crows!</string>
+    <string name="ingame_requests_summary">Tasks the merchant asks for, with rewards</string>
+    <string name="ingame_request_salvador">Dr. Salvador (chapters 1-1 to 1-3): \"That fellow with the chainsaw scares off all my customers, stranger! Deal with two of them and your next attache case comes cheaper.\" Reward: 5,000 PTAS off the next attache case.</string>
+    <string name="ingame_request_progress">%1$d of %2$d.</string>
+    <string name="ingame_request_notice_salvador_done">Merchant\'s request done: Dr. Salvador! See the merchant.</string>
+    <string name="ingame_request_notice_salvador_paid">The merchant gives you 5,000 PTAS off your next attache case!</string>
+    <string name="ingame_request_notice_new_crows">New merchant\'s request: the crows!</string>
+    <string name="ingame_request_notice_new_salvador">New merchant\'s request: Dr. Salvador!</string>
+    <string name="ingame_request_notice_discount_used">The merchant\'s discount is used: 5,000 PTAS off the case.</string>
     <string name="ingame_cheat_bloody">Bloody mode</string>
     <string name="ingame_cheat_bloody_help">Bloody mode: the blood pools of hits and fallen enemies stay on the floor until you leave the room, instead of fading after a few seconds. Up to 160 pools at once (fewer with Potato mode\'s reduced effects); the oldest go first, so other effects never run short.</string>
     <string name="ingame_cheat_neck_break">Neck break (HUNK)</string>

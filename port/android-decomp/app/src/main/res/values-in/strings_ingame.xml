@@ -597,6 +597,14 @@
     <string name="ingame_request_state_expired">Kedaluwarsa.</string>
     <string name="ingame_request_notice_done">Permintaan pedagang selesai: gagak! Temui pedagang.</string>
     <string name="ingame_request_notice_paid">Pedagang membayar 5.000 PTAS untuk gagak!</string>
+    <string name="ingame_requests_summary">Tugas dari pedagang, dengan hadiah</string>
+    <string name="ingame_request_salvador">Dr. Salvador (bab 1-1 sampai 1-3): \"Orang bergergaji mesin itu mengusir semua pelangganku, orang asing! Bereskan dua dari mereka, dan koper berikutnya kuberi harga miring.\" Hadiah: potongan 5.000 PTAS untuk koper berikutnya.</string>
+    <string name="ingame_request_progress">%1$d dari %2$d.</string>
+    <string name="ingame_request_notice_salvador_done">Permintaan pedagang selesai: Dr. Salvador! Temui pedagang.</string>
+    <string name="ingame_request_notice_salvador_paid">Pedagang memberi potongan 5.000 PTAS untuk koper berikutnya!</string>
+    <string name="ingame_request_notice_new_crows">Permintaan baru pedagang: gagak!</string>
+    <string name="ingame_request_notice_new_salvador">Permintaan baru pedagang: Dr. Salvador!</string>
+    <string name="ingame_request_notice_discount_used">Potongan pedagang terpakai: koper 5.000 PTAS lebih murah.</string>
     <string name="ingame_cheat_bloody">Mode berdarah</string>
     <string name="ingame_cheat_bloody_help">Mode berdarah: genangan darah dari tembakan dan musuh yang tumbang tetap di lantai sampai kamu meninggalkan ruangan, bukan memudar setelah beberapa detik. Hingga 160 genangan sekaligus (lebih sedikit dengan efek yang dikurangi dari mode kentang); yang tertua hilang lebih dulu, agar efek lain tidak pernah kekurangan tempat.</string>
     <string name="ingame_cheat_neck_break">Patah leher (HUNK)</string>

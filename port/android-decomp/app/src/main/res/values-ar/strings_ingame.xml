@@ -618,6 +618,14 @@
     <string name="ingame_request_state_expired">منتهٍ.</string>
     <string name="ingame_request_notice_done">أُنجز طلب التاجر: الغربان! اذهب إلى التاجر.</string>
     <string name="ingame_request_notice_paid">دفع التاجر 5,000 PTAS مقابل الغربان!</string>
+    <string name="ingame_requests_summary">مهام يطلبها التاجر، مع مكافأة</string>
+    <string name="ingame_request_salvador">د. سلفادور (الفصول 1-1 إلى 1-3): «ذاك الرجل صاحب المنشار الكهربائي يُخيف كل زبائني أيها الغريب! تخلّص من اثنين منهم، وستكون حقيبتك القادمة أرخص.» المكافأة: خصم 5,000 PTAS على الحقيبة القادمة.</string>
+    <string name="ingame_request_progress">%1$d من %2$d.</string>
+    <string name="ingame_request_notice_salvador_done">أُنجز طلب التاجر: د. سلفادور! اذهب إلى التاجر.</string>
+    <string name="ingame_request_notice_salvador_paid">يمنحك التاجر خصم 5,000 PTAS على حقيبتك القادمة!</string>
+    <string name="ingame_request_notice_new_crows">طلب جديد من التاجر: الغربان!</string>
+    <string name="ingame_request_notice_new_salvador">طلب جديد من التاجر: د. سلفادور!</string>
+    <string name="ingame_request_notice_discount_used">استُخدم خصم التاجر: الحقيبة أرخص بـ 5,000 PTAS.</string>
     <string name="ingame_cheat_bloody">الوضع الدموي</string>
     <string name="ingame_cheat_bloody_help">الوضع الدموي: تبقى برك الدم من الإصابات والأعداء الساقطين على الأرض حتى تغادر الغرفة، بدل أن تتلاشى بعد ثوانٍ قليلة. حتى 160 بركة في وقت واحد (أقل مع التأثيرات المخفّضة لوضع Potato)؛ تختفي الأقدم أولًا، كي لا تنقص التأثيرات الأخرى أبدًا.</string>
     <string name="ingame_cheat_neck_break">كسر الرقبة (HUNK)</string>

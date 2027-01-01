@@ -599,6 +599,14 @@
     <string name="ingame_request_state_expired">已过期。</string>
     <string name="ingame_request_notice_done">商人的委托完成：乌鸦！去找商人。</string>
     <string name="ingame_request_notice_paid">商人为乌鸦支付了 5,000 PTAS！</string>
+    <string name="ingame_requests_summary">商人提出的任务，附带奖励</string>
+    <string name="ingame_request_salvador">萨尔瓦多医生（第 1-1 至 1-3 章）：“那个拿电锯的家伙把我的客人都吓跑了，陌生人！解决掉两个，你的下一个手提箱就给你便宜点。”奖励：下一个手提箱减 5,000 PTAS。</string>
+    <string name="ingame_request_progress">%1$d / %2$d。</string>
+    <string name="ingame_request_notice_salvador_done">商人的委托完成：萨尔瓦多医生！去找商人。</string>
+    <string name="ingame_request_notice_salvador_paid">商人给你下一个手提箱减 5,000 PTAS！</string>
+    <string name="ingame_request_notice_new_crows">商人的新委托：乌鸦！</string>
+    <string name="ingame_request_notice_new_salvador">商人的新委托：萨尔瓦多医生！</string>
+    <string name="ingame_request_notice_discount_used">商人的折扣已使用：手提箱便宜 5,000 PTAS。</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>

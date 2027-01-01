@@ -22832,6 +22832,13 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   'R' 'Q' 1 then a byte a request (0 open, 1 owed, 2 paid, 3 expired); it goes with saves, the practice point and a
   new game (tested on the device, 01.01.2027). The crows expire past chapter 1-3 (chapters ended > 2). The app's
   random options: "Merchant's requests" (off by default, 0x18E000 + on), each request with its state below (67).
+- Merchant requests, the second (01.01.2027): Dr. Salvador, 2 chainsaw Ganados (em10 0x10..0x17 / 0x20 with
+  Wep_type 4, as patch 0287) from chapter 1-1 to the end of 1-3, counted in the save (pad_835C: 1 its state, 2 its
+  count, 3 the case discount owed, 4 the requests told). Reward: 5,000 off the next attache case (0x7D..0x7F, 0xFE).
+  Patch 0295 `requests-discount`: Merchant::sellPrice hands its price to re4_requests_price, Merchant::sell tells
+  re4_requests_bought (the discount used). The app: notices 1..7 (66, one at a time), a menu page of their own
+  (REQUESTS, out of the random options), each request with its state (0x18E100 + n) and Dr. Salvador's count
+  (0x18E201). Not yet tested on the device.
 - Patch 0293 `case-reserve` (fork mod, 01.01.2027, "Reserva", as a PS2 mod did): with "Reserve" on
   (`runtime/case_reserve.cpp`, in CMakeLists; the app's random options, off by default, 0x18D000 + on) the attache
   case's spare board (6 x 12) keeps what is left on it: isTerminable and back2PieceSelect let the case close and go

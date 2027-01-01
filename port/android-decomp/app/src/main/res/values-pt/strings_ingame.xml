@@ -605,6 +605,14 @@
     <string name="ingame_request_state_expired">Expirado.</string>
     <string name="ingame_request_notice_done">Pedido do mercador cumprido: os corvos! Fale com o mercador.</string>
     <string name="ingame_request_notice_paid">O mercador pagou 5.000 PTAS pelos corvos!</string>
+    <string name="ingame_requests_summary">Tarefas que o mercador pede, com recompensa</string>
+    <string name="ingame_request_salvador">Dr. Salvador (capítulos 1-1 a 1-3): \"Aquele sujeito da motosserra espanta toda a minha clientela, estranho! Cuide de dois deles, e na próxima maleta eu faço um preço camarada.\" Recompensa: 5.000 PTAS de desconto na próxima maleta.</string>
+    <string name="ingame_request_progress">%1$d de %2$d.</string>
+    <string name="ingame_request_notice_salvador_done">Pedido do mercador cumprido: Dr. Salvador! Fale com o mercador.</string>
+    <string name="ingame_request_notice_salvador_paid">O mercador te dá 5.000 PTAS de desconto na próxima maleta!</string>
+    <string name="ingame_request_notice_new_crows">Novo pedido do mercador: os corvos!</string>
+    <string name="ingame_request_notice_new_salvador">Novo pedido do mercador: Dr. Salvador!</string>
+    <string name="ingame_request_notice_discount_used">Desconto do mercador usado: 5.000 PTAS a menos na maleta.</string>
     <string name="ingame_cheat_bloody">Modo sangrento</string>
     <string name="ingame_cheat_bloody_help">Modo sangrento: as poças de sangue dos tiros e dos inimigos caídos ficam no chão até você sair da sala, em vez de sumirem após alguns segundos. Até 160 poças ao mesmo tempo (menos com os efeitos reduzidos do modo Potato); as mais antigas somem primeiro, para que os outros efeitos nunca fiquem sem espaço.</string>
     <string name="ingame_cheat_neck_break">Quebrar pescoço (HUNK)</string>

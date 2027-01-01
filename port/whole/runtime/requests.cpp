@@ -8,6 +8,7 @@
 #include "em.h"
 #include "em_sub.h"
 #include "player.h"
+#include "em10.h"
 
 #include <atomic>
 #include <string.h>
@@ -25,14 +26,22 @@ std::atomic<bool> gStarted{false};
 // (01.01.2027) the app menu's switch "Merchant's requests" (CoreActivity.REQUESTS_ON, off by default): off, nothing is
 // counted and nothing paid; the state in the save stays as it is
 std::atomic<bool> gOn{false};
-std::atomic<int> gNotice{0};       // 1: the pilot done, 2: paid at the merchant (the app reads and clears it)
+// the notices for the app, a bit each, read one at a time (66 returns the lowest as 1..7): 1 the crows done,
+// 2 the crows paid, 3 Dr. Salvador done, 4 Dr. Salvador paid (the discount given), 5 the crows' request new,
+// 6 Dr. Salvador's request new, 7 the discount used
+std::atomic<int> gNotice{0};
+void notice(int code) { gNotice.fetch_or(1 << (code - 1)); }
 // (01.01.2027, step 2: the fork owner's 5,000 for the crows) a reward waits for the merchant
 const u32 kCrowsReward = 5000;
 // (01.01.2027, the fork owner's ok) the requests' state in the save itself: GLOBAL_WK pad_835C lies in the block the
 // save keeps (0x4F80..0x8678, cGameSave::load) and no code of the game uses it (save_layout.inc: bytes, no swap);
 // so it goes with each save, the practice point's copy and a new game's clear. Bytes only: 'R' 'Q', version 1,
 // then one byte a request: 0 open, 1 done and owed, 2 paid. An older save's zeros: no request done.
-enum { kCrows = 0 };
+// (01.01.2027, the second request) 1 Dr. Salvador (2 chainsaw Ganados from chapter 1-1 to the end of 1-3), 2 its
+// count, 3 the case discount owed (1: 5,000 off the next attache case), 4 the requests announced (a bit each)
+enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4 };
+const int kSalvadorNeed = 2;
+const int kCaseDiscount = 5000;
 u8* state()
 {
     u8* b = pG->pad_835C;
@@ -71,6 +80,30 @@ int crowsAlive(int* killed)
     return n;
 }
 
+// (01.01.2027, the second request) the chainsaw Ganados (Dr. Salvador: an em10 Ganado, 0x10..0x17 or 0x20, with the
+// weapon kind 4, as patch 0287 tells them), a kill when its hp falls to 0
+bool gSawAlive[kSlots];
+void salvadors()
+{
+    const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
+    for (u32 i = 0; i < num; i++) {
+        cEm* e = EmMgr.fastAt(i);
+        const bool saw = e && e->isAlive() && ((e->id >= 0x10 && e->id <= 0x17) || e->id == 0x20) &&
+                         EM10_WK(e)->Wep_type == 4;
+        if (gSawAlive[i] && saw && e->hp <= 0 && state()[kSalvador] == 0) {
+            u8& n = state()[kSalvadorKills];
+            if (n < 255) n++;
+            re4_log("requests: Dr. Salvador down (%d of %d), room %03x", (int) n, kSalvadorNeed, (unsigned) pG->room_id);
+            if (n >= kSalvadorNeed) {
+                state()[kSalvador] = 1;
+                notice(3);
+                re4_log("requests: Dr. Salvador DONE");
+            }
+        }
+        gSawAlive[i] = saw && e->hp > 0;
+    }
+}
+
 // (01.01.2027, the first test: the fire state counted 9 throws in a room) the grenades in the case, a throw
 // being one less; one more (taken, or the flash a crow gives back) is none
 int grenades()
@@ -88,6 +121,23 @@ void hook(unsigned)
         state()[kCrows] = 3;
         re4_log("requests: the crows expired (chapters ended %d)", (int) pG->chapter);
     }
+    // (01.01.2027) Dr. Salvador: from chapter 1-1 to the end of 1-3, lost past it
+    if (state()[kSalvador] == 0 && pG->chapter > 2) {
+        state()[kSalvador] = 3;
+        re4_log("requests: Dr. Salvador expired (chapters ended %d, %d of %d)", (int) pG->chapter,
+                (int) state()[kSalvadorKills], kSalvadorNeed);
+    }
+    // a request new: told once, as its chapters begin
+    u8& told = state()[kAnnounced];
+    if (state()[kSalvador] == 0 && pG->chapter <= 2 && !(told & 2)) {
+        told |= 2;
+        notice(6);
+    }
+    if (state()[kCrows] == 0 && pG->chapter == 2 && !(told & 1)) {
+        told |= 1;
+        notice(5);
+    }
+    salvadors();
     const int room = (int) pG->room_id;
     int killed = 0;
     const int alive = crowsAlive(&killed);
@@ -124,7 +174,7 @@ void hook(unsigned)
     }
     if (state()[kCrows] == 0 && !gFailed && gMost >= kMinCrows && alive == 0 && gKills >= gMost && gThrows == 1) {
         state()[kCrows] = 1;
-        gNotice.store(1);
+        notice(1);
         re4_log("requests: the crows DONE: %d crows with one grenade, room %03x, chapters ended %d", gMost, room,
                 (int) pG->chapter);
     }
@@ -141,20 +191,59 @@ extern "C" void re4_requests_start()
 // Sscrn/ss_shop.cpp (patch 0294): the shop opens, the game's thread: the merchant pays what he owes
 extern "C" void re4_requests_shop_open(void)
 {
-    if (!pG || !gOn.load() || state()[kCrows] != 1) return;
-    pG->peseta += kCrowsReward;
-    state()[kCrows] = 2;
-    re4_log("requests: the merchant pays %u pesetas for the crows (now %u)", (unsigned) kCrowsReward,
-            (unsigned) pG->peseta);
-    gNotice.store(2);
+    if (!pG || !gOn.load()) return;
+    if (state()[kCrows] == 1) {
+        pG->peseta += kCrowsReward;
+        state()[kCrows] = 2;
+        re4_log("requests: the merchant pays %u pesetas for the crows (now %u)", (unsigned) kCrowsReward,
+                (unsigned) pG->peseta);
+        notice(2);
+    }
+    if (state()[kSalvador] == 1) {
+        state()[kSalvador] = 2;
+        state()[kCaseOff] = 1;
+        re4_log("requests: Dr. Salvador paid: 5,000 off the next attache case");
+        notice(4);
+    }
+}
+
+// merchant.cpp (patch 0295): a price the shop shows and charges; 5,000 off the next attache case while owed
+static bool isCase(int id) { return id == 0x7D || id == 0x7E || id == 0x7F || id == 0xFE; }
+extern "C" int re4_requests_price(int id, int price)
+{
+    if (!pG || !gOn.load() || !isCase(id) || state()[kCaseOff] != 1) return price;
+    return price > kCaseDiscount ? price - kCaseDiscount : 0;
+}
+
+// merchant.cpp (patch 0295): something bought; a case uses the discount
+extern "C" void re4_requests_bought(int id)
+{
+    if (!pG || !gOn.load() || !isCase(id) || state()[kCaseOff] != 1) return;
+    state()[kCaseOff] = 0;
+    re4_log("requests: the case discount used (item 0x%02x)", (unsigned) id);
+    notice(7);
 }
 
 // core_api.cpp: 66 the notice (1 the crows done, 2 paid), read once; 67 the crows' state (0 open, 1 owed, 2 paid,
 // 3 expired; -1 without a game); 0x18E000 + on the app menu's switch
 extern "C" int re4_requests_command(int what)
 {
-    if (what == 66) return gNotice.exchange(0);
+    if (what == 66) {
+        int bits = gNotice.load();
+        while (bits) {
+            const int low = bits & -bits;
+            if (gNotice.compare_exchange_weak(bits, bits & ~low)) {
+                int code = 1;
+                while (!(low & (1 << (code - 1)))) code++;
+                return code;
+            }
+        }
+        return 0;
+    }
     if (what == 67) return pG && pPL ? (int) state()[kCrows] : -1;
+    // 0x18E100 + n: request n's state; 0x18E200 + n: its count (Dr. Salvador's kills)
+    if (what >= 0x18E100 && what <= 0x18E10F) return pG && pPL ? (int) state()[what - 0x18E100] : -1;
+    if (what == 0x18E201) return pG && pPL ? (int) state()[kSalvadorKills] : -1;
     if (what == 0x18E000 || what == 0x18E001) {
         const bool on = what == 0x18E001;
         if (gOn.exchange(on) != on) re4_log("requests: %s (the app's menu)", on ? "on" : "off");

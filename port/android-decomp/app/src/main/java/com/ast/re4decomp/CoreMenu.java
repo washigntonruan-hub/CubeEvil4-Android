@@ -281,7 +281,7 @@ final class CoreMenu extends Dialog {
   // the pages, the main menu's buttons in this order (wish of the project owner, 30.10.2026)
   private static final int HOME = 0, DISPLAY = 1, AUDIO = 2, CONTROLS = 3, PERFORMANCE = 4, CHEATS = 5,
       MANAGEMENT = 6, CONTROLLER = 7, ACHIEVEMENTS = 8, PERSONAL_BESTS = 9, RANK_GRAPH = 10, PRACTICE = 11,
-      CAMPAIGN_REPORT = 12;
+      CAMPAIGN_REPORT = 12, REQUESTS = 13;
   private static final long CHEAT_FLASH_MS = 1500;
   /** The story's player character in the cheat switches: its player type << 5 (runtime/cheats.cpp). */
   static final int CHARACTER_SHIFT = 5, CHARACTER_BITS = 7 << CHARACTER_SHIFT;
@@ -321,7 +321,7 @@ final class CoreMenu extends Dialog {
   private static final int BENCH_GREEN = 0xff223a27, BENCH_GREEN_EDGE = 0xff3b6343, BENCH_TEXT = 0xffc3d6c5;
   private final Handler main = new Handler(Looper.getMainLooper());
   private final int[] scrollY = new int[13];
-  private final Button[] navigation = new Button[13];
+  private final Button[] navigation = new Button[14];
   // the button mapping: the button of each action, the device shown, the action whose keys are being
   // pressed (-1: none) with a combination's first key (0 before it), what the last change did
   private Button[] bindingButtons;
@@ -1059,6 +1059,7 @@ final class CoreMenu extends Dialog {
     else if (page == RANK_GRAPH) rankGraph();
     else if (page == PRACTICE) practice();
     else if (page == CAMPAIGN_REPORT) campaignReport();
+    else if (page == REQUESTS) requests();
     else management();
     separator(body);
     TextView footer = text(s(R.string.ingame_navigation), 14, false);
@@ -1143,6 +1144,9 @@ final class CoreMenu extends Dialog {
     navigation[PERFORMANCE] = nav(second, R.string.ingame_performance, R.string.ingame_performance_summary, PERFORMANCE);
     navigation[CHEATS] = nav(third, R.string.ingame_cheats, R.string.ingame_cheats_summary, CHEATS);
     navigation[MANAGEMENT] = nav(third, R.string.ingame_management, R.string.ingame_management_summary, MANAGEMENT);
+    // (fork mod, 01.01.2027, the fork owner: the requests out of the cheats) a page of their own
+    MenuLayout.Buttons fourth = buttonsRow(body);
+    navigation[REQUESTS] = nav(fourth, R.string.ingame_requests, R.string.ingame_requests_summary, REQUESTS);
     if (host != null && host.gameLanguages()) gameLanguage();
     // "Source and updates" at the bottom of the main page too (1.1.0, the project owner, 20.11.2026: "Baue bitte den
     // Abschnitt QUELLE UND UPDATES auch auf der Hauptseite des Ingame Menüs unten ein")
@@ -1271,6 +1275,30 @@ final class CoreMenu extends Dialog {
    * kind, in their own files: instant_store.cpp slots 1..3), each with its place and "Save" / "Go to". Going to one
    * makes a practice run: the panel shows PRACTICE and the time since the point, and no records are set.
    */
+  // --- MERCHANT'S REQUESTS (fork mod, 01.01.2027, runtime/requests.cpp): the switch, then each request with its
+  // merchant's line and its state (command 67: a byte a request, 0 open, 1 owed, 2 paid, 3 expired; 68 the count
+  // of a counted one)
+  private void requests() {
+    final SharedPreferences game = getContext().getSharedPreferences(CoreActivity.GAME_PREFS, Context.MODE_PRIVATE);
+    MenuLayout.Buttons row = new MenuLayout.Buttons(getContext(), 1);
+    body.addView(row, new LinearLayout.LayoutParams(-1, -2));
+    toggle(row, R.string.ingame_requests, game.getBoolean(CoreActivity.REQUESTS_ON, false),
+        on -> { if (host != null) host.requestsChanged(on); });
+    help(R.string.ingame_requests_help);
+    final int[] texts = {R.string.ingame_request_salvador, R.string.ingame_request_crows};
+    final int[] nos = {1, 0};
+    for (int i = 0; i < texts.length; i++) {
+      final int st = CoreBridge.cheatAction(0x18E100 + nos[i]);
+      String state = s(st == 1 ? R.string.ingame_request_state_owed : st == 2 ? R.string.ingame_request_state_paid
+          : st == 3 ? R.string.ingame_request_state_expired : R.string.ingame_request_state_open);
+      if (nos[i] == 1 && (st == 0 || st < 0)) {
+        final int n = Math.max(0, CoreBridge.cheatAction(0x18E200 + nos[i]));
+        state = state + " " + getContext().getString(R.string.ingame_request_progress, n, 2);
+      }
+      body.addView(paddedText(s(texts[i]) + "\n" + state));
+    }
+  }
+
   private void practice() {
     help(R.string.ingame_practice_help);
     // (fork mod) the controller's shortcut: SELECT + L1 saves, SELECT + R1 goes to the point used last here
@@ -3278,15 +3306,7 @@ final class CoreMenu extends Dialog {
     // (fork mod, 01.01.2027, patch 0293) the reserve beside it: the spare board of the case keeps what is left on it
     toggle(weaponRow, R.string.ingame_case_reserve, game.getBoolean(CoreActivity.CASE_RESERVE, false),
         on -> host.caseReserveChanged(on));
-    // (fork mod, 01.01.2027) the merchant's requests beside them, and below the row each request with its state
-    toggle(weaponRow, R.string.ingame_requests, game.getBoolean(CoreActivity.REQUESTS_ON, false),
-        on -> host.requestsChanged(on));
-    {
-      final int st = CoreBridge.cheatAction(67);
-      final int stId = st == 1 ? R.string.ingame_request_state_owed : st == 2 ? R.string.ingame_request_state_paid
-          : st == 3 ? R.string.ingame_request_state_expired : R.string.ingame_request_state_open;
-      groupText(randomOptions, s(R.string.ingame_request_crows) + "\n" + s(stId));
-    }
+
     // (fork mod) Berserker's level for the next new Berserker game
     MenuLayout.Buttons bskRow = cheatRow(randomOptions);
     selector(bskRow, R.string.ingame_berserker_level, new String[] {"Berserker", "Berserker II", "Berserker III", s(R.string.ingame_pb_berserker4),
@@ -3427,7 +3447,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_random_enemies_help);
     help(R.string.ingame_drops_stay_help);
     help(R.string.ingame_case_reserve_help);
-    help(R.string.ingame_requests_help);
+
     help(R.string.ingame_random_weapon_help);
     help(R.string.ingame_berserker_level_help);
     help(R.string.ingame_health_bars_help);

@@ -601,6 +601,14 @@
     <string name="ingame_request_state_expired">Abgelaufen.</string>
     <string name="ingame_request_notice_done">Auftrag erledigt: die Krähen! Geh zum Händler.</string>
     <string name="ingame_request_notice_paid">Der Händler hat 5.000 PTAS für die Krähen bezahlt!</string>
+    <string name="ingame_requests_summary">Aufgaben, die der Händler stellt, mit Belohnung</string>
+    <string name="ingame_request_salvador">Dr. Salvador (Kapitel 1-1 bis 1-3): \"Der Kerl mit der Kettensäge vertreibt meine ganze Kundschaft, Fremder! Kümmere dich um zwei von ihnen, und der nächste Koffer wird billiger.\" Belohnung: 5.000 PTAS Rabatt auf den nächsten Koffer.</string>
+    <string name="ingame_request_progress">%1$d von %2$d.</string>
+    <string name="ingame_request_notice_salvador_done">Auftrag erledigt: Dr. Salvador! Geh zum Händler.</string>
+    <string name="ingame_request_notice_salvador_paid">Der Händler gibt dir 5.000 PTAS Rabatt auf den nächsten Koffer!</string>
+    <string name="ingame_request_notice_new_crows">Neuer Auftrag des Händlers: die Krähen!</string>
+    <string name="ingame_request_notice_new_salvador">Neuer Auftrag des Händlers: Dr. Salvador!</string>
+    <string name="ingame_request_notice_discount_used">Rabatt des Händlers verwendet: 5.000 PTAS weniger für den Koffer.</string>
     <string name="ingame_cheat_bloody">Blutiger-Modus</string>
     <string name="ingame_cheat_bloody_help">Blutiger-Modus: Die Blutlachen von Treffern und gefallenen Gegnern bleiben auf dem Boden liegen, bis du den Raum verlässt, statt nach ein paar Sekunden zu verblassen. Bis zu 160 Lachen gleichzeitig (weniger mit den reduzierten Effekten des Potato-Modus); die ältesten verschwinden zuerst, damit andere Effekte nie zu kurz kommen.</string>
     <string name="ingame_cheat_neck_break">Genickbruch (HUNK)</string>

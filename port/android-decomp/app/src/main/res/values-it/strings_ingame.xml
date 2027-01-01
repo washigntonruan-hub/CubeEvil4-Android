@@ -604,6 +604,14 @@
     <string name="ingame_request_state_expired">Scaduta.</string>
     <string name="ingame_request_notice_done">Richiesta fatta: i corvi! Vai dal mercante.</string>
     <string name="ingame_request_notice_paid">Il mercante ha pagato 5.000 PTAS per i corvi!</string>
+    <string name="ingame_requests_summary">Compiti chiesti dal mercante, con ricompensa</string>
+    <string name="ingame_request_salvador">Dr. Salvador (capitoli da 1-1 a 1-3): \"Quel tipo con la motosega mi fa scappare tutti i clienti, straniero! Occupati di due di loro e la prossima valigetta ti costerà meno.\" Ricompensa: 5.000 PTAS di sconto sulla prossima valigetta.</string>
+    <string name="ingame_request_progress">%1$d di %2$d.</string>
+    <string name="ingame_request_notice_salvador_done">Richiesta fatta: Dr. Salvador! Vai dal mercante.</string>
+    <string name="ingame_request_notice_salvador_paid">Il mercante ti dà 5.000 PTAS di sconto sulla prossima valigetta!</string>
+    <string name="ingame_request_notice_new_crows">Nuova richiesta del mercante: i corvi!</string>
+    <string name="ingame_request_notice_new_salvador">Nuova richiesta del mercante: Dr. Salvador!</string>
+    <string name="ingame_request_notice_discount_used">Sconto del mercante usato: 5.000 PTAS in meno sulla valigetta.</string>
     <string name="ingame_cheat_bloody">Modalità sanguinosa</string>
     <string name="ingame_cheat_bloody_help">Modalità sanguinosa: le pozze di sangue dei colpi e dei nemici caduti restano a terra finché non lasci la stanza, invece di svanire dopo pochi secondi. Fino a 160 pozze insieme (meno con gli effetti ridotti della modalità Potato); le più vecchie spariscono per prime, così agli altri effetti non manca mai spazio.</string>
     <string name="ingame_cheat_neck_break">Spezzacollo (HUNK)</string>

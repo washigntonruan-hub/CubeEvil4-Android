@@ -1348,10 +1348,14 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       if (!ammo.isEmpty()) now = now.isEmpty() ? ammo : now + InfoHud.GAP + ammo;
     }
     // (fork mod, 01.01.2027) the merchant's requests, step 1: the pilot's notice once done (runtime/requests.cpp, 66)
+    // 1 the crows done, 2 paid, 3 Dr. Salvador done, 4 paid (the discount), 5 / 6 a request new, 7 the discount used
     final int request = CoreBridge.cheatAction(66);
-    if (request == 1 || request == 2) {
-      final String t = getString(request == 1 ? R.string.ingame_request_notice_done
-          : R.string.ingame_request_notice_paid);
+    final int[] notices = {0, R.string.ingame_request_notice_done, R.string.ingame_request_notice_paid,
+        R.string.ingame_request_notice_salvador_done, R.string.ingame_request_notice_salvador_paid,
+        R.string.ingame_request_notice_new_crows, R.string.ingame_request_notice_new_salvador,
+        R.string.ingame_request_notice_discount_used};
+    if (request >= 1 && request < notices.length) {
+      final String t = getString(notices[request]);
       runOnUiThread(() -> Toast.makeText(CoreActivity.this, t, Toast.LENGTH_LONG).show());
     }
     if (g.getBoolean(LEADER_NOTICE, false) && base) {
