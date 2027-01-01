@@ -132,3 +132,11 @@ Draft, chapter by chapter (values to tune; the chapter each weapon comes to the 
 - Chapter 5: kill a Regenerador, a free upgrade; 20 headshots, much money; offer: the mine thrower's homing sight.
 
 Still to decide: the reward at once or from the merchant; requests fixed or drawn each run; the money values.
+
+Decided since (01.01.2027): the reward from the merchant (the app tells "See the merchant"); the pilot, the crows of
+chapter 1-3 (room 109, 15 crows, all with one grenade), 5,000 pesetas; the state in the save's unused bytes
+(runtime/requests.cpp). Offers, after the remake's Broken Butterfly (30% off and the magnum ammo recipe free):
+- an offer may be the free attachment (Red9 / stock), a discount on the weapon (one without an attachment, as the
+  Broken Butterfly), or both at once for a rarer, special offer;
+- the classic has no offer label in its shop: the app tells it when the shop opens, as "Chapter offer: Broken
+  Butterfly 30% off!".
