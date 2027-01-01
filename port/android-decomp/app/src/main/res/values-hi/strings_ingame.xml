@@ -592,6 +592,15 @@
     <string name="ingame_drops_stay_help">ड्रॉप नहीं गायब होंगे: दुश्मन या बक्से से गिरी चीज़ अब लगभग 30 सेकंड बाद गायब नहीं होती; वह तब तक पड़ी रहती है जब तक आप उसे उठा न लें या कमरा न छोड़ दें। चीट नहीं: रिकॉर्ड गिने जाते रहेंगे।</string>
     <string name="ingame_case_reserve">रिज़र्व</string>
     <string name="ingame_case_reserve_help">रिज़र्व: ब्रीफ़केस के बगल वाली जगह वह रखती है जो आप उस पर छोड़ते हैं। चीज़ें वापस रखे बिना ब्रीफ़केस बंद करें, वे वहीं रहेंगी और गेम के साथ सेव होंगी; किसी को फेंकने के लिए Discard चुनें। उसका गोला-बारूद और हथियार लियोन के ही रहते हैं। चीट: यह रन रिकॉर्ड में नहीं गिना जाता।</string>
+    <string name="ingame_requests">व्यापारी के अनुरोध</string>
+    <string name="ingame_requests_help">व्यापारी के अनुरोध: व्यापारी के छोटे काम, हर एक का इनाम, जो अगली बार उसकी दुकान खोलने पर मिलता है। अपने अध्याय में छूटा काम खो जाता है। चीट नहीं।</string>
+    <string name="ingame_request_crows">कौए (अध्याय 1-3): \"ये कौए मेरे सामान पर चोंच मारते रहते हैं, अजनबी! सबको एक ही ग्रेनेड से गिराओ। ग्रेनेड पेड़ पर नहीं उगते।\" इनाम: 5,000 PTAS।</string>
+    <string name="ingame_request_state_open">खुला।</string>
+    <string name="ingame_request_state_owed">पूरा: व्यापारी के पास जाएँ।</string>
+    <string name="ingame_request_state_paid">भुगतान हुआ।</string>
+    <string name="ingame_request_state_expired">समाप्त।</string>
+    <string name="ingame_request_notice_done">व्यापारी का अनुरोध पूरा: कौए! व्यापारी के पास जाएँ।</string>
+    <string name="ingame_request_notice_paid">व्यापारी ने कौओं के लिए 5,000 PTAS दिए!</string>
     <string name="ingame_cheat_bloody">खूनी मोड</string>
     <string name="ingame_cheat_bloody_help">खूनी मोड: वार और गिरे हुए दुश्मनों के खून के धब्बे कुछ सेकंड बाद मिटने के बजाय कमरा छोड़ने तक फ़र्श पर बने रहते हैं। एक साथ 160 धब्बे तक (पोटैटो मोड के कम इफ़ेक्ट के साथ कम); सबसे पुराने पहले हटते हैं, ताकि दूसरे इफ़ेक्ट कभी कम न पड़ें।</string>
     <string name="ingame_cheat_neck_break">गर्दन तोड़ (HUNK)</string>

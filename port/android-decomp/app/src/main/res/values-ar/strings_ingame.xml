@@ -609,6 +609,15 @@
     <string name="ingame_drops_stay_help">الغنائم تبقى: الغرض الذي يُسقطه عدو أو صندوق لم يعد يختفي بعد نحو 30 ثانية؛ يبقى على الأرض حتى تلتقطه أو تغادر الغرفة. ليس غشًا: الأرقام القياسية تبقى محتسبة.</string>
     <string name="ingame_case_reserve">الاحتياط</string>
     <string name="ingame_case_reserve_help">الاحتياط: المساحة بجانب الحقيبة تحتفظ بما تتركه عليها. أغلق الحقيبة دون إرجاع الأغراض فتبقى هناك، محفوظة مع اللعبة؛ لرمي غرض اختر «تخلَّص». ذخيرتها وأسلحتها تبقى متاحة لليون. غش: لا تُحتسب الجولة في الأرقام القياسية.</string>
+    <string name="ingame_requests">طلبات التاجر</string>
+    <string name="ingame_requests_help">طلبات التاجر: مهام صغيرة يطلبها التاجر، لكل منها مكافأة تُدفع عندما تفتح متجره في المرة القادمة. المهمة التي لا تُنجز في فصلها تضيع. ليس غشًا.</string>
+    <string name="ingame_request_crows">الغربان (الفصل 1-3): «هذه الغربان لا تكف عن نقر بضاعتي أيها الغريب! أسقطها كلها بقنبلة واحدة. القنابل لا تنمو على الأشجار.» المكافأة: 5,000 PTAS.</string>
+    <string name="ingame_request_state_open">مفتوح.</string>
+    <string name="ingame_request_state_owed">أُنجز: اذهب إلى التاجر.</string>
+    <string name="ingame_request_state_paid">مدفوع.</string>
+    <string name="ingame_request_state_expired">منتهٍ.</string>
+    <string name="ingame_request_notice_done">أُنجز طلب التاجر: الغربان! اذهب إلى التاجر.</string>
+    <string name="ingame_request_notice_paid">دفع التاجر 5,000 PTAS مقابل الغربان!</string>
     <string name="ingame_cheat_bloody">الوضع الدموي</string>
     <string name="ingame_cheat_bloody_help">الوضع الدموي: تبقى برك الدم من الإصابات والأعداء الساقطين على الأرض حتى تغادر الغرفة، بدل أن تتلاشى بعد ثوانٍ قليلة. حتى 160 بركة في وقت واحد (أقل مع التأثيرات المخفّضة لوضع Potato)؛ تختفي الأقدم أولًا، كي لا تنقص التأثيرات الأخرى أبدًا.</string>
     <string name="ingame_cheat_neck_break">كسر الرقبة (HUNK)</string>

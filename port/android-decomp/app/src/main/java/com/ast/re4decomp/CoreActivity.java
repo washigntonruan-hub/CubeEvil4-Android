@@ -324,6 +324,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String DROPS_STAY = "dropsStay";
   /** (fork mod, 01.01.2027, patch 0293) the case's spare board keeps its items (runtime/case_reserve.cpp), off. */
   static final String CASE_RESERVE = "caseReserve";
+  /** (fork mod, 01.01.2027) the merchant's requests (runtime/requests.cpp), off by default. */
+  static final String REQUESTS_ON = "requestsOn";
   /** (fork mod, 24.12.2026) the cheat "Santa hat" (runtime/santa_hat.cpp). */
   static final String SANTA_HAT = "santaHat";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
@@ -544,6 +546,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(CASE_RESERVE, false);
     CoreBridge.cheatAction(0x18D000 + (on ? 1 : 0));
     if (on) Log.i(TAG, "options: case reserve on");
+  }
+
+  /** (fork mod) "Merchant's requests" (GAME_PREFS REQUESTS_ON) to the core: command 0x18E000 + on. */
+  private void sendRequests() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(REQUESTS_ON, false);
+    CoreBridge.cheatAction(0x18E000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "options: merchant's requests on");
   }
 
   private void sendDodge() {
@@ -1028,6 +1037,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendDodge();        // (fork mod) the dodge
       sendDropsStay();    // (fork mod) drops that stay
       sendCaseReserve();  // (fork mod) the case's reserve
+      sendRequests();     // (fork mod) the merchant's requests
       sendSantaHat();  // (fork mod) the Santa hat
       sendDamageNumbers();  // (fork mod) the damage numbers
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
@@ -1340,8 +1350,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     // (fork mod, 01.01.2027) the merchant's requests, step 1: the pilot's notice once done (runtime/requests.cpp, 66)
     final int request = CoreBridge.cheatAction(66);
     if (request == 1 || request == 2) {
-      final String t = request == 1 ? "Merchant's request done: the crows! See the merchant. (test)"
-          : "The merchant paid 5,000 PTAS for the crows! (test)";
+      final String t = getString(request == 1 ? R.string.ingame_request_notice_done
+          : R.string.ingame_request_notice_paid);
       runOnUiThread(() -> Toast.makeText(CoreActivity.this, t, Toast.LENGTH_LONG).show());
     }
     if (g.getBoolean(LEADER_NOTICE, false) && base) {
@@ -2541,6 +2551,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void santaHatChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(SANTA_HAT, on).apply();
       sendSantaHat();
+    }
+
+    @Override public void requestsChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(REQUESTS_ON, on).apply();
+      sendRequests();
     }
 
     @Override public void caseReserveChanged(boolean on) {

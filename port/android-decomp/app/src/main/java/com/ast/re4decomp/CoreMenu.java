@@ -217,6 +217,8 @@ final class CoreMenu extends Dialog {
     default void dropsStayChanged(boolean on) {}
     /** (fork mod, 01.01.2027) the case's spare board keeps its items (CoreActivity.CASE_RESERVE). */
     default void caseReserveChanged(boolean on) {}
+    /** (fork mod, 01.01.2027) the merchant's requests (CoreActivity.REQUESTS_ON). */
+    default void requestsChanged(boolean on) {}
     /** (fork mod, 24.12.2026) the cheat "Santa hat" (CoreActivity.SANTA_HAT). */
     default void santaHatChanged(boolean on) {}
     /** (fork mod) Berserker's level for the next new game (CoreActivity.BERSERKER_LEVEL). */
@@ -3276,6 +3278,15 @@ final class CoreMenu extends Dialog {
     // (fork mod, 01.01.2027, patch 0293) the reserve beside it: the spare board of the case keeps what is left on it
     toggle(weaponRow, R.string.ingame_case_reserve, game.getBoolean(CoreActivity.CASE_RESERVE, false),
         on -> host.caseReserveChanged(on));
+    // (fork mod, 01.01.2027) the merchant's requests beside them, and below the row each request with its state
+    toggle(weaponRow, R.string.ingame_requests, game.getBoolean(CoreActivity.REQUESTS_ON, false),
+        on -> host.requestsChanged(on));
+    {
+      final int st = CoreBridge.cheatAction(67);
+      final int stId = st == 1 ? R.string.ingame_request_state_owed : st == 2 ? R.string.ingame_request_state_paid
+          : st == 3 ? R.string.ingame_request_state_expired : R.string.ingame_request_state_open;
+      groupText(randomOptions, s(R.string.ingame_request_crows) + "\n" + s(stId));
+    }
     // (fork mod) Berserker's level for the next new Berserker game
     MenuLayout.Buttons bskRow = cheatRow(randomOptions);
     selector(bskRow, R.string.ingame_berserker_level, new String[] {"Berserker", "Berserker II", "Berserker III", s(R.string.ingame_pb_berserker4),
@@ -3416,6 +3427,7 @@ final class CoreMenu extends Dialog {
     help(R.string.ingame_cheat_random_enemies_help);
     help(R.string.ingame_drops_stay_help);
     help(R.string.ingame_case_reserve_help);
+    help(R.string.ingame_requests_help);
     help(R.string.ingame_random_weapon_help);
     help(R.string.ingame_berserker_level_help);
     help(R.string.ingame_health_bars_help);

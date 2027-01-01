@@ -596,6 +596,15 @@
     <string name="ingame_drops_stay_help">Itens não somem: o item que um inimigo ou uma caixa deixa cair não some mais depois de uns 30 segundos; fica no chão até você pegar ou sair da sala. Não é cheat: a run continua valendo recorde.</string>
     <string name="ingame_case_reserve">Reserva</string>
     <string name="ingame_case_reserve_help">Reserva: a área ao lado da maleta guarda o que você deixar nela. Feche a maleta sem devolver os itens e eles ficam lá, salvos junto com o jogo; para jogar um fora, escolha Descartar. A munição e as armas dela continuam valendo para o Leon. Cheat: a run não vale recorde.</string>
+    <string name="ingame_requests">Pedidos do mercador</string>
+    <string name="ingame_requests_help">Pedidos do mercador: pequenas tarefas que o mercador pede, cada uma com recompensa, paga na próxima vez que você abrir a loja. Tarefa não feita no capítulo dela se perde. Não é cheat.</string>
+    <string name="ingame_request_crows">Corvos (capítulo 1-3): \"Esses corvos vivem bicando a minha mercadoria, estranho! Derrube todos com uma granada só. Granada não dá em árvore.\" Recompensa: 5.000 PTAS.</string>
+    <string name="ingame_request_state_open">Aberto.</string>
+    <string name="ingame_request_state_owed">Cumprido: fale com o mercador.</string>
+    <string name="ingame_request_state_paid">Pago.</string>
+    <string name="ingame_request_state_expired">Expirado.</string>
+    <string name="ingame_request_notice_done">Pedido do mercador cumprido: os corvos! Fale com o mercador.</string>
+    <string name="ingame_request_notice_paid">O mercador pagou 5.000 PTAS pelos corvos!</string>
     <string name="ingame_cheat_bloody">Modo sangrento</string>
     <string name="ingame_cheat_bloody_help">Modo sangrento: as poças de sangue dos tiros e dos inimigos caídos ficam no chão até você sair da sala, em vez de sumirem após alguns segundos. Até 160 poças ao mesmo tempo (menos com os efeitos reduzidos do modo Potato); as mais antigas somem primeiro, para que os outros efeitos nunca fiquem sem espaço.</string>
     <string name="ingame_cheat_neck_break">Quebrar pescoço (HUNK)</string>

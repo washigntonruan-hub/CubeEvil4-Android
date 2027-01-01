@@ -22,6 +22,9 @@ const u16 kCrow = 0x23;            // em23, the crow
 const int kMinCrows = 10;
 
 std::atomic<bool> gStarted{false};
+// (01.01.2027) the app menu's switch "Merchant's requests" (CoreActivity.REQUESTS_ON, off by default): off, nothing is
+// counted and nothing paid; the state in the save stays as it is
+std::atomic<bool> gOn{false};
 std::atomic<int> gNotice{0};       // 1: the pilot done, 2: paid at the merchant (the app reads and clears it)
 // (01.01.2027, step 2: the fork owner's 5,000 for the crows) a reward waits for the merchant
 const u32 kCrowsReward = 5000;
@@ -79,7 +82,12 @@ int grenades()
 void hook(unsigned)
 {
     cPlayer* pl = pPL;
-    if (!pG || !pl) return;
+    if (!pG || !pl || !gOn.load()) return;
+    // (01.01.2027) the deadline: the crows' request is lost once chapter 1-3 is over (chapters ended past 2)
+    if (state()[kCrows] == 0 && pG->chapter > 2) {
+        state()[kCrows] = 3;
+        re4_log("requests: the crows expired (chapters ended %d)", (int) pG->chapter);
+    }
     const int room = (int) pG->room_id;
     int killed = 0;
     const int alive = crowsAlive(&killed);
@@ -133,7 +141,7 @@ extern "C" void re4_requests_start()
 // Sscrn/ss_shop.cpp (patch 0294): the shop opens, the game's thread: the merchant pays what he owes
 extern "C" void re4_requests_shop_open(void)
 {
-    if (!pG || state()[kCrows] != 1) return;
+    if (!pG || !gOn.load() || state()[kCrows] != 1) return;
     pG->peseta += kCrowsReward;
     state()[kCrows] = 2;
     re4_log("requests: the merchant pays %u pesetas for the crows (now %u)", (unsigned) kCrowsReward,
@@ -141,9 +149,16 @@ extern "C" void re4_requests_shop_open(void)
     gNotice.store(2);
 }
 
-// core_api.cpp: 66 the notice (1 the crows done, 2 paid), read once
+// core_api.cpp: 66 the notice (1 the crows done, 2 paid), read once; 67 the crows' state (0 open, 1 owed, 2 paid,
+// 3 expired; -1 without a game); 0x18E000 + on the app menu's switch
 extern "C" int re4_requests_command(int what)
 {
     if (what == 66) return gNotice.exchange(0);
+    if (what == 67) return pG && pPL ? (int) state()[kCrows] : -1;
+    if (what == 0x18E000 || what == 0x18E001) {
+        const bool on = what == 0x18E001;
+        if (gOn.exchange(on) != on) re4_log("requests: %s (the app's menu)", on ? "on" : "off");
+        return 1;
+    }
     return -1;
 }

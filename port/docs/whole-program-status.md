@@ -22829,7 +22829,9 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Patch 0294 `requests-shop-pay`: SsShopMain::init calls re4_requests_shop_open, which pays the 5,000 pesetas owed
   (pG->peseta); the app shows the notices (command 66: 1 done, 2 paid). The state in the save itself (the owner's
   ok, 01.01.2027): GLOBAL_WK pad_835C, in the block the save keeps and unused by the game (save_layout.inc: bytes),
-  'R' 'Q' 1 then a byte a request (0 open, 1 owed, 2 paid); it goes with saves, the practice point and a new game.
+  'R' 'Q' 1 then a byte a request (0 open, 1 owed, 2 paid, 3 expired); it goes with saves, the practice point and a
+  new game (tested on the device, 01.01.2027). The crows expire past chapter 1-3 (chapters ended > 2). The app's
+  random options: "Merchant's requests" (off by default, 0x18E000 + on), each request with its state below (67).
 - Patch 0293 `case-reserve` (fork mod, 01.01.2027, "Reserva", as a PS2 mod did): with "Reserve" on
   (`runtime/case_reserve.cpp`, in CMakeLists; the app's random options, off by default, 0x18D000 + on) the attache
   case's spare board (6 x 12) keeps what is left on it: isTerminable and back2PieceSelect let the case close and go

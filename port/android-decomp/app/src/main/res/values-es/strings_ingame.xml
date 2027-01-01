@@ -595,6 +595,15 @@
     <string name="ingame_drops_stay_help">Los objetos no desaparecen: lo que suelta un enemigo o una caja ya no se esfuma a los 30 segundos; queda en el suelo hasta que lo recojas o salgas de la sala. No es un truco: los récords siguen contando.</string>
     <string name="ingame_case_reserve">Reserva</string>
     <string name="ingame_case_reserve_help">Reserva: el espacio junto al maletín guarda lo que dejes en él. Cierra el maletín sin devolver los objetos y se quedan ahí, guardados con la partida; para tirar uno, elige Desechar. Su munición y sus armas siguen contando para Leon. Un truco: la partida no cuenta para récords.</string>
+    <string name="ingame_requests">Encargos del buhonero</string>
+    <string name="ingame_requests_help">Encargos del buhonero: pequeñas tareas que pide el buhonero, cada una con su recompensa, pagada la próxima vez que abras su tienda. Una tarea no hecha en su capítulo se pierde. No es un truco.</string>
+    <string name="ingame_request_crows">Cuervos (capítulo 1-3): \"¡Esos cuervos no paran de picotear mi mercancía, forastero! Derríbalos a todos con una sola granada. Las granadas no crecen en los árboles.\" Recompensa: 5.000 PTAS.</string>
+    <string name="ingame_request_state_open">Abierto.</string>
+    <string name="ingame_request_state_owed">Cumplido: habla con el buhonero.</string>
+    <string name="ingame_request_state_paid">Pagado.</string>
+    <string name="ingame_request_state_expired">Caducado.</string>
+    <string name="ingame_request_notice_done">Encargo cumplido: ¡los cuervos! Habla con el buhonero.</string>
+    <string name="ingame_request_notice_paid">¡El buhonero pagó 5.000 PTAS por los cuervos!</string>
     <string name="ingame_cheat_bloody">Modo sangriento</string>
     <string name="ingame_cheat_bloody_help">Modo sangriento: los charcos de sangre de los impactos y de los enemigos caídos se quedan en el suelo hasta que sales de la sala, en lugar de desvanecerse a los pocos segundos. Hasta 160 charcos a la vez (menos con los efectos reducidos del modo Potato); los más antiguos desaparecen primero, para que a los demás efectos nunca les falte sitio.</string>
     <string name="ingame_cheat_neck_break">Romper cuello (HUNK)</string>

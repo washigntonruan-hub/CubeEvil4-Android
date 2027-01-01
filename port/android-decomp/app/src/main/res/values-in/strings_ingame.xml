@@ -588,6 +588,15 @@
     <string name="ingame_drops_stay_help">Item tidak hilang: item yang dijatuhkan musuh atau peti tidak lagi lenyap setelah sekitar 30 detik; item tetap di lantai sampai kamu ambil atau kamu keluar ruangan. Bukan cheat: rekor tetap dihitung.</string>
     <string name="ingame_case_reserve">Cadangan</string>
     <string name="ingame_case_reserve_help">Cadangan: papan di samping koper menyimpan apa yang kamu tinggalkan di sana. Tutup koper tanpa mengembalikan item dan item tetap di sana, tersimpan bersama permainan; untuk membuang satu, pilih Buang. Amunisi dan senjatanya tetap milik Leon. Cheat: permainan tidak dihitung untuk rekor.</string>
+    <string name="ingame_requests">Permintaan pedagang</string>
+    <string name="ingame_requests_help">Permintaan pedagang: tugas kecil dari pedagang, masing-masing dengan hadiah, dibayar saat kamu membuka tokonya lagi. Tugas yang terlewat di babnya hilang. Bukan cheat.</string>
+    <string name="ingame_request_crows">Gagak (bab 1-3): \"Gagak-gagak itu terus mematuki barang daganganku, orang asing! Jatuhkan semuanya dengan satu granat saja. Granat tidak tumbuh di pohon.\" Hadiah: 5.000 PTAS.</string>
+    <string name="ingame_request_state_open">Terbuka.</string>
+    <string name="ingame_request_state_owed">Selesai: temui pedagang.</string>
+    <string name="ingame_request_state_paid">Dibayar.</string>
+    <string name="ingame_request_state_expired">Kedaluwarsa.</string>
+    <string name="ingame_request_notice_done">Permintaan pedagang selesai: gagak! Temui pedagang.</string>
+    <string name="ingame_request_notice_paid">Pedagang membayar 5.000 PTAS untuk gagak!</string>
     <string name="ingame_cheat_bloody">Mode berdarah</string>
     <string name="ingame_cheat_bloody_help">Mode berdarah: genangan darah dari tembakan dan musuh yang tumbang tetap di lantai sampai kamu meninggalkan ruangan, bukan memudar setelah beberapa detik. Hingga 160 genangan sekaligus (lebih sedikit dengan efek yang dikurangi dari mode kentang); yang tertua hilang lebih dulu, agar efek lain tidak pernah kekurangan tempat.</string>
     <string name="ingame_cheat_neck_break">Patah leher (HUNK)</string>

@@ -610,6 +610,15 @@
     <string name="ingame_drops_stay_help">Drops stay: an item an enemy or a crate drops no longer blinks out after about 30 seconds; it lies there until you take it or leave the room. Not a cheat: records stay on.</string>
     <string name="ingame_case_reserve">Reserve</string>
     <string name="ingame_case_reserve_help">Reserve: the spare board beside the attache case keeps what you leave on it. Close the case without putting items back and they wait there, saved with the game; to throw one away, choose Discard. Its ammo and weapons still count as Leon\'s. A cheat: the run sets no records.</string>
+    <string name="ingame_requests">Merchant\'s requests</string>
+    <string name="ingame_requests_help">Merchant\'s requests: small tasks the merchant asks for, each with its reward, paid when you next open his shop. A task missed in its chapter is lost. Not a cheat.</string>
+    <string name="ingame_request_crows">Crows (chapter 1-3): \"Those crows keep pecking at my goods, stranger! Drop every one of them with a single grenade. Grenades don\'t grow on trees.\" Reward: 5,000 PTAS.</string>
+    <string name="ingame_request_state_open">Open.</string>
+    <string name="ingame_request_state_owed">Done: see the merchant.</string>
+    <string name="ingame_request_state_paid">Paid.</string>
+    <string name="ingame_request_state_expired">Expired.</string>
+    <string name="ingame_request_notice_done">Merchant\'s request done: the crows! See the merchant.</string>
+    <string name="ingame_request_notice_paid">The merchant paid 5,000 PTAS for the crows!</string>
     <string name="ingame_cheat_bloody">Bloody mode</string>
     <string name="ingame_cheat_bloody_help">Bloody mode: the blood pools of hits and fallen enemies stay on the floor until you leave the room, instead of fading after a few seconds. Up to 160 pools at once (fewer with Potato mode\'s reduced effects); the oldest go first, so other effects never run short.</string>
     <string name="ingame_cheat_neck_break">Neck break (HUNK)</string>
