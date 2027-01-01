@@ -22822,6 +22822,11 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (29.12.2026) The frame hooks of `pad.cpp` from 32 to 64: with all the fork mods on, the minimap's enemies and the reload
   timer stayed empty on the device ("pad: no room for another frame hook", a guess from the count of 66 calls; the
   owner's report to confirm).
+- Patch 0293 `case-reserve` (fork mod, 01.01.2027, "Reserva", as a PS2 mod did): with "Reserve" on
+  (`runtime/case_reserve.cpp`, in CMakeLists; the app's random options, off by default, 0x18D000 + on) the attache
+  case's spare board (6 x 12) keeps what is left on it: isTerminable and back2PieceSelect let the case close and go
+  back with items there (no discard question, offboardDump not reached), the tab and map checks likewise, a case
+  opened with items there shows the board. cItem::board is saved already. Not a cheat. Not yet tested on the device.
 - Patch 0292 `drops-stay` (fork mod, 01.01.2027, an idea from the remake): with "Drops stay" on
   (`runtime/drops_stay.cpp`, in CMakeLists; the app's random options, off by default, 0x18C000 + on) an item an enemy
   or a crate drops keeps its timer but not the flag 0x20 that counts it down (SceAtCreateItemAt, sceAtLink_check): it

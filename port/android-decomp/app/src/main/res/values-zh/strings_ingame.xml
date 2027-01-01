@@ -588,6 +588,8 @@
     <string name="ingame_cheat_dodge_help">闪避：L1 或触屏 DODGE 按钮（用齿轮添加）。摇杆向后：后空翻；向侧：侧跳；向前：前扑；不动：下蹲。只有开头几帧能保护里昂（按难度 10 / 8 / 6 帧），所以要在攻击到来前一刻闪避；之后需等待 2.5 秒。属于作弊：本局不计入记录。</string>
     <string name="ingame_drops_stay">掉落物不消失</string>
     <string name="ingame_drops_stay_help">掉落物不消失：敌人或箱子掉落的物品不再在约 30 秒后消失，会一直留在地上，直到你拾取或离开房间。不属于作弊：记录照常有效。</string>
+    <string name="ingame_case_reserve">备用区</string>
+    <string name="ingame_case_reserve_help">备用区：手提箱旁边的区域会保留你放在上面的东西。关上手提箱时不必放回，物品会留在那里并随存档保存；要丢弃某件，请选择“丢弃”。其中的弹药和武器仍归里昂使用。不属于作弊。</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>

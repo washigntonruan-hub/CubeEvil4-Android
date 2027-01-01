@@ -322,6 +322,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String DODGE_ON = "dodgeOn";
   /** (fork mod, 01.01.2027, patch 0292) dropped items do not vanish (runtime/drops_stay.cpp), off by default. */
   static final String DROPS_STAY = "dropsStay";
+  /** (fork mod, 01.01.2027, patch 0293) the case's spare board keeps its items (runtime/case_reserve.cpp), off. */
+  static final String CASE_RESERVE = "caseReserve";
   /** (fork mod, 24.12.2026) the cheat "Santa hat" (runtime/santa_hat.cpp). */
   static final String SANTA_HAT = "santaHat";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
@@ -535,6 +537,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DROPS_STAY, false);
     CoreBridge.cheatAction(0x18C000 + (on ? 1 : 0));
     if (on) Log.i(TAG, "options: drops stay on");
+  }
+
+  /** (fork mod) "Reserve" (GAME_PREFS CASE_RESERVE) to the core: command 0x18D000 + on. */
+  private void sendCaseReserve() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(CASE_RESERVE, false);
+    CoreBridge.cheatAction(0x18D000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "options: case reserve on");
   }
 
   private void sendDodge() {
@@ -1018,6 +1027,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendKickAnytime();  // (fork mod) "Kick anytime"
       sendDodge();        // (fork mod) the dodge
       sendDropsStay();    // (fork mod) drops that stay
+      sendCaseReserve();  // (fork mod) the case's reserve
       sendSantaHat();  // (fork mod) the Santa hat
       sendDamageNumbers();  // (fork mod) the damage numbers
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
@@ -2522,6 +2532,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void santaHatChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(SANTA_HAT, on).apply();
       sendSantaHat();
+    }
+
+    @Override public void caseReserveChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(CASE_RESERVE, on).apply();
+      sendCaseReserve();
     }
 
     @Override public void dropsStayChanged(boolean on) {

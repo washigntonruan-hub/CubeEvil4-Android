@@ -742,6 +742,7 @@ extern "C" int re4_berserker_level_command(int what);  // runtime/berserker.cpp 
 extern "C" int re4_damage_numbers_command(int what);  // runtime/health_bars.cpp (fork mod)
 extern "C" int re4_kick_anytime_command(int what);  // runtime/kick_anytime.cpp (fork mod, patch 0287)
 extern "C" int re4_drops_stay_command(int what);    // runtime/drops_stay.cpp (fork mod, patch 0292)
+extern "C" int re4_case_reserve_command(int what);  // runtime/case_reserve.cpp (fork mod, patch 0293)
 extern "C" int re4_santa_hat_command(int what);  // runtime/santa_hat.cpp (fork mod)
 
 int re4_core_cheat_action(int what)
@@ -774,6 +775,8 @@ int re4_core_cheat_action(int what)
     if (what == 58 || what == 0x18A000 || what == 0x18A001) return re4_kick_anytime_command(what);
     // 0x18C000 + on: "Drops stay", dropped items do not vanish (fork mod, patch 0292), any thread
     if (what == 0x18C000 || what == 0x18C001) return re4_drops_stay_command(what);
+    // 0x18D000 + on: "Reserve", the case's spare board keeps its items (fork mod, patch 0293), any thread
+    if (what == 0x18D000 || what == 0x18D001) return re4_case_reserve_command(what);
     // 60, 0x18B000 + on: the Santa hat (fork mod, runtime/santa_hat.cpp), any thread
     if (what == 60 || what == 0x18B000 || what == 0x18B001) return re4_santa_hat_command(what);
     // 46: 1 while an instant slot could be saved now (fork mod: the chapter's restart point waits for it; a hint read

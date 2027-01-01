@@ -1,0 +1,69 @@
+# Port patch, fork mod (01.01.2027, wish of the fork's owner, "Reserva", as a PS2 mod did): with the option "Reserve"
+# on (runtime/case_reserve.cpp, re4_case_reserve) the attache case's spare board (6 x 12 cells) keeps what is left on
+# it. The case may close with items on it (isTerminable), without the question to discard them (so offboardDump is
+# not reached); back to the piece select, the menu tabs and the map open as with an empty spare board; a case opened
+# with items on the spare board shows it, as the game does when an item is taken (attr_flag 4). Each item's board
+# (cItem::board) is in the save already (ItemSaveWork::board). To throw one away: its command "Discard". Its ammo
+# and weapons stay Leon's, as anything in the case. Not a cheat (the fork owner's rule). No line moves.
+--- a/src/Sscrn/ss_pzzl.cpp
++++ b/src/Sscrn/ss_pzzl.cpp
+@@ -193,12 +193,12 @@
+ }
+ 
+ // Leaving PzzlThinking / PieceCommand: when the temporary space board is empty, restores the life
+-// meter, the case header unit and the main menu fade and hides the space; returns 1 then, else 0.
++extern "C" int re4_case_reserve(void); // (port, patch 0293) meter, the case header unit and the main menu fade and hides the space; returns 1 then, else 0.
+ int back2PieceSelect(SUB_SCREEN* wk)
+ {
+     int ret;
+ 
+-    if (wk->puzzlePlayer->spacePtr()->getPieceNum() != 0) {
++    if (wk->puzzlePlayer->spacePtr()->getPieceNum() != 0 && !re4_case_reserve()) { /* port (patch 0293): the reserve */
+         ret = 0;
+     } else {
+         Cckpt.lifeMeterFrameIn();
+@@ -1446,7 +1446,7 @@
+         cur = thinking;
+         cur->init(wk);
+     } else {
+-        if ((wk->attr_flag & 4) && wk->puzzlePlayer->spacePtr()->getPieceNum() != 0) {
++        if (((wk->attr_flag & 4) || re4_case_reserve()) && wk->puzzlePlayer->spacePtr()->getPieceNum() != 0) { /* port (patch 0293) */
+             wk->puzzlePlayer->m_p_active_board = wk->puzzlePlayer->spacePtr();
+             thinking->init(wk);
+         }
+@@ -1533,7 +1533,7 @@
+                     transit(4, wk);
+                     break;
+                 default:
+-                    if (wk->open_flag != 4 && next == cur && wk->puzzlePlayer->spacePtr()->getPieceNum() == 0 &&
++                    if (wk->open_flag != 4 && next == cur && (wk->puzzlePlayer->spacePtr()->getPieceNum() == 0 || re4_case_reserve()) &&
+                         (Key.trg & 0x00400000)) {
+                         wk->close_flag = 0;
+                         wk->menu_old = 1;
+@@ -1812,7 +1812,7 @@
+     int n = pl->spacePtr()->getPieceNum();
+     int ret;
+ 
+-    if (n != 0) {
++    if (n != 0 && !re4_case_reserve()) { /* port (patch 0293): the reserve may keep items */
+         if (n == 1 && pl->spacePtr()->search(pl->pieceExtra())) {
+             ret = 1;
+         } else {
+@@ -1949,7 +1949,7 @@
+             }
+             switch (r) {
+             case 1:
+-                if (link[3] == 0 && (n = space->getPieceNum()) == 0 && wk->open_flag != 4) {
++                if (link[3] == 0 && ((n = space->getPieceNum()) == 0 || re4_case_reserve()) && wk->open_flag != 4) {
+                     mode = 2;
+                     wk->menu_next = 0;
+                     wk->menu_no = 0;
+@@ -1962,7 +1962,7 @@
+                 }
+                 break;
+             case 2:
+-                if (link[3] == 0 && space->getPieceNum() == 0 && wk->open_flag != 4) {
++                if (link[3] == 0 && (space->getPieceNum() == 0 || re4_case_reserve()) && wk->open_flag != 4) {
+                     mode = r;
+                     wk->menu_next = st;
+                     wk->menu_no = st;
