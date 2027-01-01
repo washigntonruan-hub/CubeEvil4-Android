@@ -596,7 +596,7 @@
     <string name="ingame_drops_stay">Les objets restent</string>
     <string name="ingame_drops_stay_help">Les objets restent : un objet lâché par un ennemi ou une caisse ne disparaît plus après environ 30 secondes ; il reste au sol jusqu\'à ce que vous le preniez ou quittiez la salle. Pas une triche : les records comptent toujours.</string>
     <string name="ingame_case_reserve">Réserve</string>
-    <string name="ingame_case_reserve_help">Réserve : l\'espace à côté de la mallette garde ce que vous y laissez. Fermez la mallette sans remettre les objets et ils y restent, sauvegardés avec la partie ; pour en jeter un, choisissez Jeter. Ses munitions et ses armes comptent toujours pour Leon. Pas une triche.</string>
+    <string name="ingame_case_reserve_help">Réserve : l\'espace à côté de la mallette garde ce que vous y laissez. Fermez la mallette sans remettre les objets et ils y restent, sauvegardés avec la partie ; pour en jeter un, choisissez Jeter. Ses munitions et ses armes comptent toujours pour Leon. Une triche : la partie ne compte pas pour les records.</string>
     <string name="ingame_cheat_bloody">Mode sanglant</string>
     <string name="ingame_cheat_bloody_help">Mode sanglant\u00A0: les flaques de sang des impacts et des ennemis tombés restent au sol jusqu’à ce que vous quittiez la salle, au lieu de s’effacer après quelques secondes. Jusqu’à 160 flaques à la fois (moins avec les effets réduits du mode Potato)\u00A0; les plus anciennes partent en premier, pour que les autres effets ne manquent jamais de place.</string>
     <string name="ingame_cheat_neck_break">Brise-nuque (HUNK)</string>

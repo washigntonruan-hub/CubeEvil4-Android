@@ -4,7 +4,7 @@
 # not reached); back to the piece select, the menu tabs and the map open as with an empty spare board; a case opened
 # with items on the spare board shows it, as the game does when an item is taken (attr_flag 4). Each item's board
 # (cItem::board) is in the save already (ItemSaveWork::board). To throw one away: its command "Discard". Its ammo
-# and weapons stay Leon's, as anything in the case. Not a cheat (the fork owner's rule). No line moves.
+# and weapons stay Leon's, as anything in the case. A cheat, no records (the fork owner's call). No line moves.
 --- a/src/Sscrn/ss_pzzl.cpp
 +++ b/src/Sscrn/ss_pzzl.cpp
 @@ -193,12 +193,12 @@

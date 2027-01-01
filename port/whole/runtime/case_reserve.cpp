@@ -1,7 +1,7 @@
 // Fork mod (01.01.2027, wish of the fork's owner, "Reserva", as a PS2 mod did): "Reserve". With it on, the attache
 // case's spare board (6 x 12 cells) keeps what is left on it when the case closes (patch 0293, Sscrn/ss_pzzl.cpp):
 // no question, nothing discarded; the board of each item is saved already. Off by default; the app sends
-// 0x18D000 + on (CoreActivity.CASE_RESERVE). Not a cheat (the fork owner's rule: inventory is no difficulty).
+// 0x18D000 + on (CoreActivity.CASE_RESERVE). A cheat, no records (the fork owner's call, 01.01.2027).
 #include <atomic>
 
 extern "C" void re4_log(const char* fmt, ...);

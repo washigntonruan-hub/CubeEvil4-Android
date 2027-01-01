@@ -1567,6 +1567,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       if (CoreBridge.cheatAction(58) == 1) mark.append(mark.length() > 0 ? " · " : "").append("KICKS");
       if (getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DODGE_ON, false))
         mark.append(mark.length() > 0 ? " · " : "").append("DODGE");  // (fork mod) the dodge
+      if (getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(CASE_RESERVE, false))
+        mark.append(mark.length() > 0 ? " · " : "").append("RESERVE");  // (fork mod) the case's reserve
       // (fork mod) Berserker II and III: their own mark, no records either
       final int bsk = CoreBridge.cheatAction(52);
       if (bsk >= 2) mark.append(mark.length() > 0 ? " · " : "").append(bsk == 2 ? "BSK II" : bsk == 3 ? "BSK III" : bsk == 4 ? "NIGHTMARE" : infernoMark());
