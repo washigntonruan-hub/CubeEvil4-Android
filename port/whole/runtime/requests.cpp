@@ -17,28 +17,45 @@ extern "C" void re4_add_frame_hook(void (*hook)(unsigned));  // runtime/pad.cpp
 namespace {
 
 const u16 kCrow = 0x23;            // em23, the crow
-const int kMinCrows = 5;           // a room of the pilot: at least this many crows at once
-bool isGrenade(u16 id) { return id == 0x01 || id == 0x02 || id == 0x0E; }  // hand, incendiary, flash
+// (01.01.2027, the first test: room 109 of chapter 1-3 held 15 crows, the others 3) a room of the pilot: 10 or more
+const int kMinCrows = 10;
 
 std::atomic<bool> gStarted{false};
 std::atomic<int> gNotice{0};       // 1: the pilot done (the app reads and clears it)
 int gRoom = -1;
 int gMost;                         // the most crows alive seen in the room
 int gThrows;                       // grenades thrown in the room
-int gDeadBefore;                   // crows dead before the first throw
-int gAlivePrev;
 bool gDone;                        // done once in this game run
 bool gFailed;                      // this visit can no longer do it
-int gR2Prev;
+int gGrenades = -1;                // grenades in the case the frame before (a drop in the count is a throw)
+enum { kSlots = 256 };
+bool gWasAlive[kSlots];            // each enemy slot: a crow alive the frame before
+int gKills;                        // crows killed in the room (hp down to 0, not the ones that leave)
 
-int crowsAlive()
+// the crows alive now; a crow alive the frame before whose hp is down to 0 is a kill (one that only leaves the
+// list, as the crows that fly off or wait out of sight, is none: the first test saw 3 turn to 0 and then 15)
+int crowsAlive(int* killed)
 {
     int n = 0;
-    for (u32 i = 0; i < EmMgr.getArrayNum(); i++) {
+    *killed = 0;
+    const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
+    for (u32 i = 0; i < num; i++) {
         cEm* e = EmMgr.fastAt(i);
-        if (e && e->isAlive() && e->id == kCrow && e->hp > 0) n++;
+        const bool crow = e && e->isAlive() && e->id == kCrow;
+        const bool alive = crow && e->hp > 0;
+        if (gWasAlive[i] && crow && e->hp <= 0) (*killed)++;
+        gWasAlive[i] = alive;
+        if (alive) n++;
     }
     return n;
+}
+
+// (01.01.2027, the first test: the fire state counted 9 throws in a room) the grenades in the case, a throw
+// being one less; one more (taken, or the flash a crow gives back) is none
+int grenades()
+{
+    return (int) ItemMgr.bulletNum((ITEM_ID) 0x01) + (int) ItemMgr.bulletNum((ITEM_ID) 0x02) +
+           (int) ItemMgr.bulletNum((ITEM_ID) 0x0E);
 }
 
 void hook(unsigned)
@@ -46,41 +63,40 @@ void hook(unsigned)
     cPlayer* pl = pPL;
     if (!pG || !pl) return;
     const int room = (int) pG->room_id;
-    const int alive = crowsAlive();
+    int killed = 0;
+    const int alive = crowsAlive(&killed);
+    const int g = grenades();
     if (room != gRoom) {
         gRoom = room;
         gMost = alive;
         gThrows = 0;
-        gDeadBefore = 0;
+        gKills = 0;
         gFailed = false;
-        gAlivePrev = alive;
-        gR2Prev = pl->r_no_2;
+        gGrenades = g;
         if (alive) re4_log("requests: room %03x, chapters ended %d, %d crows", room, (int) pG->chapter, alive);
         return;
     }
-    if (alive > gMost && gThrows == 0) gMost = alive;  // crows coming in before the throw
-    // a throw: the grenade routine's fire state (r_no_2 2) begun with a grenade in hand
-    const u16 wep = ItemMgr.weaponId();
-    if (pl->r_no_0 == 0 && pl->r_no_2 == 2 && gR2Prev != 2 && isGrenade(wep)) {
-        gThrows++;
-        re4_log("requests: room %03x, grenade 0x%02x thrown (%d), %d of %d crows alive", room, (unsigned) wep,
-                gThrows, alive, gMost);
+    if (alive + gKills > gMost) gMost = alive + gKills;  // crows coming in
+    if (g < gGrenades) {
+        gThrows += gGrenades - g;
+        re4_log("requests: room %03x, a grenade thrown (%d in the room, 0x%02x in hand), %d crows alive of %d", room,
+                gThrows, (unsigned) ItemMgr.weaponId(), alive, gMost);
         if (gThrows > 1 && alive > 0 && gMost >= kMinCrows && !gFailed) {
             gFailed = true;
             re4_log("requests: the crows: a second grenade, not this time");
         }
     }
-    gR2Prev = pl->r_no_2;
-    if (alive < gAlivePrev) {
-        if (gThrows == 0) gDeadBefore += gAlivePrev - alive;
-        re4_log("requests: room %03x, a crow down: %d of %d alive (grenades %d)", room, alive, gMost, gThrows);
+    gGrenades = g;
+    if (killed) {
+        gKills += killed;
+        re4_log("requests: room %03x, %d crow(s) killed: %d of %d, %d alive (grenades %d)", room, killed, gKills,
+                gMost, alive, gThrows);
         if (gThrows == 0 && gMost >= kMinCrows && !gFailed) {
             gFailed = true;
             re4_log("requests: the crows: one fell before the grenade, not this time");
         }
     }
-    gAlivePrev = alive;
-    if (!gDone && !gFailed && gMost >= kMinCrows && alive == 0 && gThrows == 1) {
+    if (!gDone && !gFailed && gMost >= kMinCrows && alive == 0 && gKills >= gMost && gThrows == 1) {
         gDone = true;
         gNotice.store(1);
         re4_log("requests: the crows DONE: %d crows with one grenade, room %03x, chapters ended %d", gMost, room,
