@@ -248,7 +248,8 @@ void re4_aim_set(int bits)
     }
     if (!gHooked.exchange(true)) {
         re4_add_frame_hook(hook);
-        re4_dodge_watch_start();  // (fork mod, the dodge test) runtime/dodge.cpp
+        // (02.01.2027) the dodge's watch no longer from the start: the dodges are found, and its search through every
+        // enemy's archive read a stale enemy while a room was built (the crash entering the village, 01.01.2027)
         re4_requests_start();     // (fork mod) the merchant's requests, runtime/requests.cpp
     }
     gPending.store(true);

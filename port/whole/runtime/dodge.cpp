@@ -570,7 +570,7 @@ void watch(unsigned)
     // (31.12.2026, the Krauser fight: his dodges came from an archive the catcher's was not) every enemy's archive
     for (u32 i = 0; own < 0 && theirs < 0 && i < EmMgr.getArrayNum(); i++) {
         cEm* e = EmMgr.fastAt(i);
-        if (!e || (cEm*) e == (cEm*) pl) continue;
+        if (!e || (cEm*) e == (cEm*) pl || !e->isAlive() || (unsigned long) e->subArc >> 32) continue;
         const int k = entryOf(e->subArc, mot);
         if (k >= 0) {
             by = e;
@@ -610,7 +610,7 @@ void watch(unsigned)
         near(pG->pRoom, "the room archive", -1);
         for (u32 i = 0; i < EmMgr.getArrayNum(); i++) {
             cEm* e = EmMgr.fastAt(i);
-            if (!e || (cEm*) e == (cEm*) pl) continue;
+            if (!e || (cEm*) e == (cEm*) pl || !e->isAlive()) continue;
             near(e->subArc, "the archive", (int) e->id);
             near(e->subArc2, "the second archive", (int) e->id);
         }

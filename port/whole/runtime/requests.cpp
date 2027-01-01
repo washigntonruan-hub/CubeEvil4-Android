@@ -116,6 +116,8 @@ void hook(unsigned)
 {
     cPlayer* pl = pPL;
     if (!pG || !pl || !gOn.load()) return;
+    // (02.01.2027) not while a room is being built (the enemy list then is not the room's yet; speedrun.cpp's test)
+    if (pG->Rno0 <= 2) return;
     // (01.01.2027) the deadline: the crows' request is lost once chapter 1-3 is over (chapters ended past 2)
     if (state()[kCrows] == 0 && pG->chapter > 2) {
         state()[kCrows] = 3;
