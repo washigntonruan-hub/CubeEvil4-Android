@@ -86,3 +86,30 @@ fair).
 - **Chainsaw enemies and "Kick anytime".**
 - **Practice records** for runs with cheats.
 - **First person and Berserker in one app** (the Inferno in FPV).
+
+## Merchant requests and chapter offers (01.01.2027, the fork owner's plan, nothing built yet)
+
+An idea from the remake, made only of what the classic has. Two parts:
+
+- **Requests**: small missions with a reward. The classic has one already, the blue medallions of stage 1
+  (`game/stage.cpp`: a request note item switches it on, each target's broken flag is saved, `Sscrn/ss_map.cpp`
+  marks the targets on the map, the reward at the end). New requests would use the same base: the map marks, the
+  saved progress, the reward. Targets spread in rooms fit it best; counts (headshots) need a counter of their own.
+- **Chapter offers**: the attachment free with its weapon when the weapon is bought in that chapter only (the
+  remake's free scope with the rifle in one chapter): rifle / scope, semi-auto rifle / its scope, Red9, TMP and
+  Matilda / stock, mine thrower / homing sight. Inside the merchant's screen, likely the easier part.
+
+Rewards (the owner's choice): money (the shooting range's prizes as a measure), a treasure, a discount at the
+merchant, a free upgrade the player picks (weapon and stat). No ammo.
+
+Draft, chapter by chapter (values to tune; the chapter each weapon comes to the merchant to check in the code):
+
+- Chapter 1: the blue medallions (the game's own, a money bonus added); kill a group leader (random enemies),
+  a treasure; offer: the rifle's scope.
+- Chapter 2: 10 headshots, money; a fenced house without damage, a discount; offer: the Red9's stock.
+- Chapter 3: kill a Garrador, a free upgrade; 5 kills with the knife only, money; offer: the TMP's stock.
+- Chapter 4: kill a special enemy (purple on the minimap), a treasure; reach a point within X minutes, a
+  discount; offer: the semi-auto rifle's scope.
+- Chapter 5: kill a Regenerador, a free upgrade; 20 headshots, much money; offer: the mine thrower's homing sight.
+
+Still to decide: the reward at once or from the merchant; requests fixed or drawn each run; the money values.
