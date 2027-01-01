@@ -1,0 +1,20 @@
+# Port patch, fork mod (01.01.2027, the fork owner's plan, docs/fork-ideas.md "Merchant requests"): when the shop
+# opens (SsShopMain::init) runtime/requests.cpp pays the rewards of the requests done since the last visit
+# (re4_requests_shop_open: the money to pG->peseta, a notice for the app). Not a bug of the prototype: a port
+# feature. No line moves.
+--- a/src/Sscrn/ss_shop.cpp
++++ b/src/Sscrn/ss_shop.cpp
+@@ -430,11 +430,11 @@
+ 
+ // Builds the shop: the Merchant session over merchantChar and the widget graph of the top menu with
+ // its Sell, Buy and LvUp chains. A bought item is handed to PzzlThinking and PieceSelect to be
+-// placed in the case. The shop starts in the top menu.
++extern "C" void re4_requests_shop_open(void); // (port, patch 0294) placed in the case. The shop starts in the top menu.
+ void SsShopMain::init(SUB_SCREEN* wk)
+ {
+     ID_UNIT* u;
+-
++    re4_requests_shop_open(); /* port (patch 0294, fork mod): the merchant pays a request done */
+     thinking = new PzzlThinking;
+     select = new PieceSelect;
+     caseChange = new CaseChange;

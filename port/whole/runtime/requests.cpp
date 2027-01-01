@@ -1,6 +1,6 @@
 // Fork mod (01.01.2027, the fork owner's plan, docs/fork-ideas.md "Merchant requests"): the merchant's requests.
-// Step 1, the pilot's detection only: "all the crows of a room with a single grenade" (chapter 1-3, the crows by
-// the church's key). No reward and no save yet: the log tells each step, the app shows a notice when it is done
+// The pilot: "all the crows of a room with a single grenade" (chapter 1-3, room 109, 15 crows by the church's key),
+// 5,000 pesetas the merchant pays when the shop next opens (patch 0294). No save yet: the log tells each step, the app shows a notice when it is done
 // (command 66). Started with the game (aim_options.cpp, as the dodge's watch).
 #include "types.h"
 #include "global.h"
@@ -21,7 +21,10 @@ const u16 kCrow = 0x23;            // em23, the crow
 const int kMinCrows = 10;
 
 std::atomic<bool> gStarted{false};
-std::atomic<int> gNotice{0};       // 1: the pilot done (the app reads and clears it)
+std::atomic<int> gNotice{0};       // 1: the pilot done, 2: paid at the merchant (the app reads and clears it)
+// (01.01.2027, step 2: the fork owner's 5,000 for the crows) a reward waits for the merchant
+const u32 kCrowsReward = 5000;
+u32 gPending;                      // pesetas the merchant owes
 int gRoom = -1;
 int gMost;                         // the most crows alive seen in the room
 int gThrows;                       // grenades thrown in the room
@@ -98,6 +101,7 @@ void hook(unsigned)
     }
     if (!gDone && !gFailed && gMost >= kMinCrows && alive == 0 && gKills >= gMost && gThrows == 1) {
         gDone = true;
+        gPending += kCrowsReward;
         gNotice.store(1);
         re4_log("requests: the crows DONE: %d crows with one grenade, room %03x, chapters ended %d", gMost, room,
                 (int) pG->chapter);
@@ -112,7 +116,17 @@ extern "C" void re4_requests_start()
     if (!gStarted.exchange(true)) re4_add_frame_hook(hook);
 }
 
-// core_api.cpp: 66 the notice (1 the crows done), read once
+// Sscrn/ss_shop.cpp (patch 0294): the shop opens, the game's thread: the merchant pays what he owes
+extern "C" void re4_requests_shop_open(void)
+{
+    if (!pG || !gPending) return;
+    pG->peseta += gPending;
+    re4_log("requests: the merchant pays %u pesetas (now %u)", (unsigned) gPending, (unsigned) pG->peseta);
+    gPending = 0;
+    gNotice.store(2);
+}
+
+// core_api.cpp: 66 the notice (1 the crows done, 2 paid), read once
 extern "C" int re4_requests_command(int what)
 {
     if (what == 66) return gNotice.exchange(0);
