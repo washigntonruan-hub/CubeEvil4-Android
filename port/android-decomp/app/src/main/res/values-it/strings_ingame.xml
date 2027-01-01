@@ -591,6 +591,8 @@
     <string name="ingame_cheat_kick_anytime_help">Calcio quando vuoi: Leon può dare un calcio o una suplex a un Ganado senza stordirlo prima. Di fronte, il tasto azione dà il calcio; di lato o da dietro, la suplex (dove il gioco la permette) o la ginocchiata. I boss, i Ganados corazzati e con la motosega restano come sono. È un trucco: il pannello mostra KICKS e la partita non salva record.</string>
     <string name="ingame_cheat_dodge">Schivata (L1)</string>
     <string name="ingame_cheat_dodge_help">Schivata: L1 o il pulsante touch DODGE (aggiungilo con l\'ingranaggio). Levetta indietro: salto all\'indietro; di lato: balzo laterale; avanti: tuffo; ferma: abbassarsi. Solo i primi fotogrammi proteggono Leon (10 / 8 / 6 secondo la difficoltà), quindi schiva appena prima del colpo; poi 2,5 s di attesa. Un trucco: la partita non vale per i record.</string>
+    <string name="ingame_drops_stay">Gli oggetti restano</string>
+    <string name="ingame_drops_stay_help">Gli oggetti restano: un oggetto lasciato da un nemico o da una cassa non sparisce più dopo circa 30 secondi; resta a terra finché non lo prendi o lasci la stanza. Non è un trucco: i record restano validi.</string>
     <string name="ingame_cheat_bloody">Modalità sanguinosa</string>
     <string name="ingame_cheat_bloody_help">Modalità sanguinosa: le pozze di sangue dei colpi e dei nemici caduti restano a terra finché non lasci la stanza, invece di svanire dopo pochi secondi. Fino a 160 pozze insieme (meno con gli effetti ridotti della modalità Potato); le più vecchie spariscono per prime, così agli altri effetti non manca mai spazio.</string>
     <string name="ingame_cheat_neck_break">Spezzacollo (HUNK)</string>

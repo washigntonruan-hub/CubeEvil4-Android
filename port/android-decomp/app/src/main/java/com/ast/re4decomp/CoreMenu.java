@@ -213,6 +213,8 @@ final class CoreMenu extends Dialog {
     default void kickAnytimeChanged(boolean on) {}
     /** (fork mod, 31.12.2026) the dodge (CoreActivity.DODGE_ON). */
     default void dodgeChanged(boolean on) {}
+    /** (fork mod, 01.01.2027) dropped items do not vanish (CoreActivity.DROPS_STAY). */
+    default void dropsStayChanged(boolean on) {}
     /** (fork mod, 24.12.2026) the cheat "Santa hat" (CoreActivity.SANTA_HAT). */
     default void santaHatChanged(boolean on) {}
     /** (fork mod) Berserker's level for the next new game (CoreActivity.BERSERKER_LEVEL). */
@@ -3266,6 +3268,9 @@ final class CoreMenu extends Dialog {
     MenuLayout.Buttons weaponRow = cheatRow(randomOptions);
     toggle(weaponRow, R.string.ingame_random_weapon, game.getBoolean(CoreActivity.RANDOM_WEAPON, false),
         on -> host.randomWeaponChanged(on));
+    // (fork mod, 01.01.2027, patch 0292) drops that stay, beside it: an item no longer vanishes before it is taken
+    toggle(weaponRow, R.string.ingame_drops_stay, game.getBoolean(CoreActivity.DROPS_STAY, false),
+        on -> host.dropsStayChanged(on));
     // (fork mod) Berserker's level for the next new Berserker game
     MenuLayout.Buttons bskRow = cheatRow(randomOptions);
     selector(bskRow, R.string.ingame_berserker_level, new String[] {"Berserker", "Berserker II", "Berserker III", s(R.string.ingame_pb_berserker4),
@@ -3404,6 +3409,7 @@ final class CoreMenu extends Dialog {
         on -> game.edit().putBoolean(CoreActivity.GOLD_NOTICE, on).apply());
     help(R.string.ingame_cheat_random_items_help);
     help(R.string.ingame_cheat_random_enemies_help);
+    help(R.string.ingame_drops_stay_help);
     help(R.string.ingame_random_weapon_help);
     help(R.string.ingame_berserker_level_help);
     help(R.string.ingame_health_bars_help);

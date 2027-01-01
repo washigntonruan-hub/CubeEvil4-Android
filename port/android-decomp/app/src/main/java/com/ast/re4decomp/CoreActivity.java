@@ -320,6 +320,8 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
   static final String KICK_ANYTIME = "kickAnytime";
   /** (fork mod, 31.12.2026) the dodge on L1 and the touch DODGE button (runtime/dodge.cpp), off by default. */
   static final String DODGE_ON = "dodgeOn";
+  /** (fork mod, 01.01.2027, patch 0292) dropped items do not vanish (runtime/drops_stay.cpp), off by default. */
+  static final String DROPS_STAY = "dropsStay";
   /** (fork mod, 24.12.2026) the cheat "Santa hat" (runtime/santa_hat.cpp). */
   static final String SANTA_HAT = "santaHat";
   /** The difficulty counter (fork mod, GAME_PREFS; updateDaCounter): off by default. */
@@ -528,6 +530,13 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
 
   /** (fork mod, patch 0287) "Kick anytime" (GAME_PREFS KICK_ANYTIME) to the core: cheat command 0x18A000 + on. */
   /** (fork mod) the dodge (GAME_PREFS DODGE_ON) to the core: command 0x189020 + on. */
+  /** (fork mod) "Drops stay" (GAME_PREFS DROPS_STAY) to the core: command 0x18C000 + on. */
+  private void sendDropsStay() {
+    final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DROPS_STAY, false);
+    CoreBridge.cheatAction(0x18C000 + (on ? 1 : 0));
+    if (on) Log.i(TAG, "options: drops stay on");
+  }
+
   private void sendDodge() {
     final boolean on = getSharedPreferences(GAME_PREFS, MODE_PRIVATE).getBoolean(DODGE_ON, false);
     CoreBridge.cheatAction(0x189020 + (on ? 1 : 0));
@@ -1008,6 +1017,7 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
       sendHealthNumbers();  // (fork mod) the numbers above the health bars
       sendKickAnytime();  // (fork mod) "Kick anytime"
       sendDodge();        // (fork mod) the dodge
+      sendDropsStay();    // (fork mod) drops that stay
       sendSantaHat();  // (fork mod) the Santa hat
       sendDamageNumbers();  // (fork mod) the damage numbers
       sendBerserkerLevel();  // (fork mod) Berserker's level for the next new game
@@ -2512,6 +2522,11 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
     @Override public void santaHatChanged(boolean on) {
       getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(SANTA_HAT, on).apply();
       sendSantaHat();
+    }
+
+    @Override public void dropsStayChanged(boolean on) {
+      getSharedPreferences(GAME_PREFS, MODE_PRIVATE).edit().putBoolean(DROPS_STAY, on).apply();
+      sendDropsStay();
     }
 
     @Override public void dodgeChanged(boolean on) {

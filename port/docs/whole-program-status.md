@@ -22822,6 +22822,10 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
 - (29.12.2026) The frame hooks of `pad.cpp` from 32 to 64: with all the fork mods on, the minimap's enemies and the reload
   timer stayed empty on the device ("pad: no room for another frame hook", a guess from the count of 66 calls; the
   owner's report to confirm).
+- Patch 0292 `drops-stay` (fork mod, 01.01.2027, an idea from the remake): with "Drops stay" on
+  (`runtime/drops_stay.cpp`, in CMakeLists; the app's random options, off by default, 0x18C000 + on) an item an enemy
+  or a crate drops keeps its timer but not the flag 0x20 that counts it down (SceAtCreateItemAt, sceAtLink_check): it
+  lies until taken or the room is left. Not a cheat. Not yet tested on the device.
 - Dodge (fork mod, branch `mod/dodge-test`, 31.12.2026): `runtime/dodge.cpp` (in CMakeLists). L1 or the touch
   button DODGE (CoreTouch.DODGE, added in the touch editor) plays one of four of the game's own dodges on Leon, the move
   stick picks it: back the back flip (em2c file entry 0x81 = the game's 0x85, the Verdugo fight's QTE), a side the
