@@ -320,7 +320,7 @@ final class CoreMenu extends Dialog {
   // the Benchmark button: the green of "Up to date", quieter (wish of the project owner, 06.11.2026)
   private static final int BENCH_GREEN = 0xff223a27, BENCH_GREEN_EDGE = 0xff3b6343, BENCH_TEXT = 0xffc3d6c5;
   private final Handler main = new Handler(Looper.getMainLooper());
-  private final int[] scrollY = new int[13];
+  private final int[] scrollY = new int[14];
   private final Button[] navigation = new Button[14];
   // the button mapping: the button of each action, the device shown, the action whose keys are being
   // pressed (-1: none) with a combination's first key (0 before it), what the last change did
@@ -1036,7 +1036,7 @@ final class CoreMenu extends Dialog {
         R.string.ingame_controls_page, R.string.ingame_performance, R.string.ingame_cheats,
         R.string.ingame_management, R.string.ingame_controller_config, R.string.ingame_achievements,
         R.string.ingame_pb_title, R.string.ingame_rank_graph, R.string.ingame_practice,
-        R.string.ingame_report_title};
+        R.string.ingame_report_title, R.string.ingame_requests};
     // only the page's name; the installed version is left of the update button since 0.99.18 (versionLabel); the main
     // page with the app's icon before "CubeEvil4 Options" (1.1.0, the project owner, 21.11.2026: "App Icon und 'CubeEvil4
     // Optionen' nur auf der Hauptseite, bei den Subseiten bleiben die bestehenden Titel")
