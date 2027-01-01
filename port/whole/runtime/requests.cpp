@@ -1,6 +1,6 @@
 // Fork mod (01.01.2027, the fork owner's plan, docs/fork-ideas.md "Merchant requests"): the merchant's requests.
 // The pilot: "all the crows of a room with a single grenade" (chapter 1-3, room 109, 15 crows by the church's key),
-// 5,000 pesetas the merchant pays when the shop next opens (patch 0294). No save yet: the log tells each step, the app shows a notice when it is done
+// 5,000 pesetas the merchant pays when the shop next opens (patch 0294). The state lies in the save (below). And: the log tells each step, the app shows a notice when it is done
 // (command 66). Started with the game (aim_options.cpp, as the dodge's watch).
 #include "types.h"
 #include "global.h"
@@ -10,6 +10,7 @@
 #include "player.h"
 
 #include <atomic>
+#include <string.h>
 
 extern "C" void re4_log(const char* fmt, ...);
 extern "C" void re4_add_frame_hook(void (*hook)(unsigned));  // runtime/pad.cpp
@@ -24,11 +25,25 @@ std::atomic<bool> gStarted{false};
 std::atomic<int> gNotice{0};       // 1: the pilot done, 2: paid at the merchant (the app reads and clears it)
 // (01.01.2027, step 2: the fork owner's 5,000 for the crows) a reward waits for the merchant
 const u32 kCrowsReward = 5000;
-u32 gPending;                      // pesetas the merchant owes
+// (01.01.2027, the fork owner's ok) the requests' state in the save itself: GLOBAL_WK pad_835C lies in the block the
+// save keeps (0x4F80..0x8678, cGameSave::load) and no code of the game uses it (save_layout.inc: bytes, no swap);
+// so it goes with each save, the practice point's copy and a new game's clear. Bytes only: 'R' 'Q', version 1,
+// then one byte a request: 0 open, 1 done and owed, 2 paid. An older save's zeros: no request done.
+enum { kCrows = 0 };
+u8* state()
+{
+    u8* b = pG->pad_835C;
+    if (b[0] != 'R' || b[1] != 'Q' || b[2] != 1) {
+        memset(b, 0, 16);
+        b[0] = 'R';
+        b[1] = 'Q';
+        b[2] = 1;
+    }
+    return b + 3;
+}
 int gRoom = -1;
 int gMost;                         // the most crows alive seen in the room
 int gThrows;                       // grenades thrown in the room
-bool gDone;                        // done once in this game run
 bool gFailed;                      // this visit can no longer do it
 int gGrenades = -1;                // grenades in the case the frame before (a drop in the count is a throw)
 enum { kSlots = 256 };
@@ -99,9 +114,8 @@ void hook(unsigned)
             re4_log("requests: the crows: one fell before the grenade, not this time");
         }
     }
-    if (!gDone && !gFailed && gMost >= kMinCrows && alive == 0 && gKills >= gMost && gThrows == 1) {
-        gDone = true;
-        gPending += kCrowsReward;
+    if (state()[kCrows] == 0 && !gFailed && gMost >= kMinCrows && alive == 0 && gKills >= gMost && gThrows == 1) {
+        state()[kCrows] = 1;
         gNotice.store(1);
         re4_log("requests: the crows DONE: %d crows with one grenade, room %03x, chapters ended %d", gMost, room,
                 (int) pG->chapter);
@@ -119,10 +133,11 @@ extern "C" void re4_requests_start()
 // Sscrn/ss_shop.cpp (patch 0294): the shop opens, the game's thread: the merchant pays what he owes
 extern "C" void re4_requests_shop_open(void)
 {
-    if (!pG || !gPending) return;
-    pG->peseta += gPending;
-    re4_log("requests: the merchant pays %u pesetas (now %u)", (unsigned) gPending, (unsigned) pG->peseta);
-    gPending = 0;
+    if (!pG || state()[kCrows] != 1) return;
+    pG->peseta += kCrowsReward;
+    state()[kCrows] = 2;
+    re4_log("requests: the merchant pays %u pesetas for the crows (now %u)", (unsigned) kCrowsReward,
+            (unsigned) pG->peseta);
     gNotice.store(2);
 }
 
