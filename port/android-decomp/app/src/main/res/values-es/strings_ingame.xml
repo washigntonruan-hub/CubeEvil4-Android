@@ -634,6 +634,10 @@
     <string name="ingame_request_notice_new_survivor">¡Nuevo encargo del mercader: el superviviente!</string>
     <string name="ingame_request_notice_survivor_done">Un subcapítulo sin curarte: el mercader te debe 5.000 pesetas.</string>
     <string name="ingame_request_notice_survivor_paid">El mercader paga al superviviente: 5.000 pesetas.</string>
+    <string name="ingame_request_boom">Qué explosión (todo el juego): \"Nada despeja una multitud como una buena explosión, forastero. Acaba con diez de esos miserables con una explosión y te compensaré.\" El golpe final, una granada, un barril o una mina. Recompensa: 5.000 pesetas.</string>
+    <string name="ingame_request_notice_new_boom">¡Nuevo encargo del mercader: qué explosión!</string>
+    <string name="ingame_request_notice_boom_done">Diez enemigos acabados con una explosión: el mercader te debe 5.000 pesetas.</string>
+    <string name="ingame_request_notice_boom_paid">El mercader paga las explosiones: 5.000 pesetas.</string>
     <string name="ingame_cheat_bloody">Modo sangriento</string>
     <string name="ingame_cheat_bloody_help">Modo sangriento: los charcos de sangre de los impactos y de los enemigos caídos se quedan en el suelo hasta que sales de la sala, en lugar de desvanecerse a los pocos segundos. Hasta 160 charcos a la vez (menos con los efectos reducidos del modo Potato); los más antiguos desaparecen primero, para que a los demás efectos nunca les falte sitio.</string>
     <string name="ingame_cheat_neck_break">Romper cuello (HUNK)</string>

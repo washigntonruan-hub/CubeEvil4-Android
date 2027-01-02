@@ -631,6 +631,10 @@
     <string name="ingame_request_notice_new_survivor">व्यापारी का नया अनुरोध: उत्तरजीवी!</string>
     <string name="ingame_request_notice_survivor_done">एक उप-अध्याय बिना इलाज के: व्यापारी पर तुम्हारे 5,000 पेसेटा बाकी हैं।</string>
     <string name="ingame_request_notice_survivor_paid">व्यापारी उत्तरजीवी को भुगतान करता है: 5,000 पेसेटा।</string>
+    <string name="ingame_request_boom">शानदार धमाका (पूरा खेल): \"भीड़ साफ़ करने के लिए अच्छे धमाके जैसा कुछ नहीं, अजनबी। उन बेचारों में से दस को धमाके से खत्म करो, और मैं इसका पूरा इनाम दूँगा।\" आख़िरी वार ग्रेनेड, बैरल या माइन का हो। इनाम: 5,000 पेसेटा।</string>
+    <string name="ingame_request_notice_new_boom">व्यापारी का नया अनुरोध: शानदार धमाका!</string>
+    <string name="ingame_request_notice_boom_done">दस दुश्मन धमाके से खत्म: व्यापारी पर तुम्हारे 5,000 पेसेटा बाकी हैं।</string>
+    <string name="ingame_request_notice_boom_paid">व्यापारी धमाकों का भुगतान करता है: 5,000 पेसेटा।</string>
     <string name="ingame_cheat_bloody">खूनी मोड</string>
     <string name="ingame_cheat_bloody_help">खूनी मोड: वार और गिरे हुए दुश्मनों के खून के धब्बे कुछ सेकंड बाद मिटने के बजाय कमरा छोड़ने तक फ़र्श पर बने रहते हैं। एक साथ 160 धब्बे तक (पोटैटो मोड के कम इफ़ेक्ट के साथ कम); सबसे पुराने पहले हटते हैं, ताकि दूसरे इफ़ेक्ट कभी कम न पड़ें।</string>
     <string name="ingame_cheat_neck_break">गर्दन तोड़ (HUNK)</string>

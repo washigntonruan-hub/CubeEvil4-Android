@@ -637,6 +637,10 @@
     <string name="ingame_request_notice_new_survivor">Новая просьба торговца: выживший!</string>
     <string name="ingame_request_notice_survivor_done">Подглава без лечения: торговец должен тебе 5 000 песет.</string>
     <string name="ingame_request_notice_survivor_paid">Торговец платит выжившему: 5 000 песет.</string>
+    <string name="ingame_request_boom">Отличный взрыв (вся игра): \"Ничто так не разгоняет толпу, как хороший взрыв, незнакомец. Добей десяток этих несчастных взрывом, и я не останусь в долгу.\" Последний удар: граната, бочка или мина. Награда: 5 000 песет.</string>
+    <string name="ingame_request_notice_new_boom">Новая просьба торговца: отличный взрыв!</string>
+    <string name="ingame_request_notice_boom_done">Десять врагов добиты взрывом: торговец должен тебе 5 000 песет.</string>
+    <string name="ingame_request_notice_boom_paid">Торговец платит за взрывы: 5 000 песет.</string>
     <string name="ingame_cheat_bloody">Кровавый режим</string>
     <string name="ingame_cheat_bloody_help">Кровавый режим: лужи крови от попаданий и павших врагов остаются на полу, пока вы не покинете комнату, а не исчезают через несколько секунд. До 160 луж одновременно (меньше с уменьшенными эффектами режима Potato); самые старые исчезают первыми, чтобы другим эффектам всегда хватало места.</string>
     <string name="ingame_cheat_neck_break">Перелом шеи (HUNK)</string>

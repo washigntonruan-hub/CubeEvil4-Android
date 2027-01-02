@@ -634,6 +634,10 @@
     <string name="ingame_request_notice_new_survivor">Nuova richiesta del mercante: il sopravvissuto!</string>
     <string name="ingame_request_notice_survivor_done">Un sottocapitolo senza cure: il mercante ti deve 5.000 pesetas.</string>
     <string name="ingame_request_notice_survivor_paid">Il mercante paga il sopravvissuto: 5.000 pesetas.</string>
+    <string name="ingame_request_boom">Una bella esplosione (tutto il gioco): \"Niente sgombera una folla come una bella esplosione, straniero. Finisci dieci di quei disgraziati con un\'esplosione e ne varrà la pena.\" L\'ultimo colpo una granata, un barile o una mina. Ricompensa: 5.000 pesetas.</string>
+    <string name="ingame_request_notice_new_boom">Nuova richiesta del mercante: una bella esplosione!</string>
+    <string name="ingame_request_notice_boom_done">Dieci nemici finiti da un\'esplosione: il mercante ti deve 5.000 pesetas.</string>
+    <string name="ingame_request_notice_boom_paid">Il mercante paga le esplosioni: 5.000 pesetas.</string>
     <string name="ingame_cheat_bloody">Modalità sanguinosa</string>
     <string name="ingame_cheat_bloody_help">Modalità sanguinosa: le pozze di sangue dei colpi e dei nemici caduti restano a terra finché non lasci la stanza, invece di svanire dopo pochi secondi. Fino a 160 pozze insieme (meno con gli effetti ridotti della modalità Potato); le più vecchie spariscono per prime, così agli altri effetti non manca mai spazio.</string>
     <string name="ingame_cheat_neck_break">Spezzacollo (HUNK)</string>

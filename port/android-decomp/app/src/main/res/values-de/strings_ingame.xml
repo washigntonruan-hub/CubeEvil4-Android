@@ -631,6 +631,10 @@
     <string name="ingame_request_notice_new_survivor">Neuer Auftrag des Händlers: der Überlebende!</string>
     <string name="ingame_request_notice_survivor_done">Ein Unterkapitel ohne Heilung: Der Händler schuldet dir 5.000 Peseten.</string>
     <string name="ingame_request_notice_survivor_paid">Der Händler zahlt den Überlebenden: 5.000 Peseten.</string>
+    <string name="ingame_request_boom">Eine schöne Explosion (das ganze Spiel): \"Nichts räumt eine Menge so gut wie ein kräftiger Knall, Fremder. Erledige zehn dieser Elenden mit einer Explosion, und es soll sich für dich lohnen.\" Der letzte Treffer eine Granate, ein Fass oder eine Mine. Belohnung: 5.000 Peseten.</string>
+    <string name="ingame_request_notice_new_boom">Neuer Auftrag des Händlers: eine schöne Explosion!</string>
+    <string name="ingame_request_notice_boom_done">Zehn Feinde durch eine Explosion erledigt: Der Händler schuldet dir 5.000 Peseten.</string>
+    <string name="ingame_request_notice_boom_paid">Der Händler zahlt die Explosionen: 5.000 Peseten.</string>
     <string name="ingame_cheat_bloody">Blutiger-Modus</string>
     <string name="ingame_cheat_bloody_help">Blutiger-Modus: Die Blutlachen von Treffern und gefallenen Gegnern bleiben auf dem Boden liegen, bis du den Raum verlässt, statt nach ein paar Sekunden zu verblassen. Bis zu 160 Lachen gleichzeitig (weniger mit den reduzierten Effekten des Potato-Modus); die ältesten verschwinden zuerst, damit andere Effekte nie zu kurz kommen.</string>
     <string name="ingame_cheat_neck_break">Genickbruch (HUNK)</string>

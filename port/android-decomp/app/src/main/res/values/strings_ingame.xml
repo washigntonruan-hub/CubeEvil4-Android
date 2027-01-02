@@ -649,6 +649,10 @@
     <string name="ingame_request_notice_new_survivor">New merchant request: the survivor!</string>
     <string name="ingame_request_notice_survivor_done">A sub-chapter without a heal: the merchant owes you 5,000 pesetas.</string>
     <string name="ingame_request_notice_survivor_paid">The merchant pays the survivor: 5,000 pesetas.</string>
+    <string name="ingame_request_boom">A fine explosion (the whole game): \"Nothing clears a crowd like a good blast, stranger. Finish ten of those wretches with an explosion and I\'ll make it worth your while.\" The last blow a grenade, a barrel or a mine. Reward: 5,000 pesetas.</string>
+    <string name="ingame_request_notice_new_boom">New merchant request: a fine explosion!</string>
+    <string name="ingame_request_notice_boom_done">Ten enemies ended by an explosion: the merchant owes you 5,000 pesetas.</string>
+    <string name="ingame_request_notice_boom_paid">The merchant pays the explosions: 5,000 pesetas.</string>
     <string name="ingame_cheat_bloody">Bloody mode</string>
     <string name="ingame_cheat_bloody_help">Bloody mode: the blood pools of hits and fallen enemies stay on the floor until you leave the room, instead of fading after a few seconds. Up to 160 pools at once (fewer with Potato mode\'s reduced effects); the oldest go first, so other effects never run short.</string>
     <string name="ingame_cheat_neck_break">Neck break (HUNK)</string>

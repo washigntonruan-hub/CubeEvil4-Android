@@ -42,7 +42,18 @@ const u32 kCrowsReward = 5000;
 // count, 3 the case discount owed (1: 5,000 off the next attache case), 4 the requests announced (a bit each)
 // (01.01.2027, the third) 5 the dogs (5 of the 7 enemy dogs, em22, of chapter 2), 6 their count
 enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6, kFish = 7, kCoupon = 8, kGarrador = 9, kTuneFree = 10, kBroken = 11, kExclusiveFree = 12, kSurvivor = 13,
-    kSurvChapter = 14, kSurvDirty = 15 };
+    kSurvChapter = 14, kSurvDirty = 15, kBoom = 16,
+    kBoomKills = 17 };
+// (02.01.2027) the eighth request, a fine explosion: ten enemies whose last blow was an explosion, the whole game
+// (the fork owner's wish: on Berserker 4/5 a grenade alone does not kill, so a shot first and the explosion to end
+// it counts too). An explosion is a kill within five seconds of a grenade thrown (the case's grenades going down,
+// as the crows count it) or a kill whose damage kind (cDmgInfo::m_Wep) is one of the radius explosions
+// (PlWepHitCheck3 0x14/0x18/0x24/0x25, the mines 0x0E/0x1C); each kill's kind is logged to check it on the device.
+// Crows, fish and Leon's dog are no enemies here. Paid at the next shop with 5,000 pesetas.
+const int kBoomNeed = 10;
+const u32 kBoomReward = 5000;
+bool gBoomAlive[256];
+int gBoomGren = -1, gBoomWindow = 0;
 // (02.01.2027) the seventh request, the survivor: the first sub-chapter played from its start to its end without a
 // heal (Leon's life rising, or Ashley's while hers stays the same most), any in the game (the fork owner's wish: as a
 // remake request stays open to the end). kSurvChapter holds the watched sub-chapter + 1 (0 none: the first seen is
@@ -166,6 +177,47 @@ void garradors()
             state()[kGarrador] = 1;
             re4_log("requests: a Garrador down with the pistols only (chapters ended %d)", (int) pG->chapter);
             notice(15);
+        }
+    }
+}
+
+int grenades();
+bool explosionKind(int k)
+{
+    return k == 0x14 || k == 0x18 || k == 0x24 || k == 0x25 || k == 0x0E || k == 0x1C;
+}
+void booms()
+{
+    u8* st = state();
+    if (st[kBoom] != 0) return;
+    const int g = grenades();
+    if (gBoomGren >= 0 && g < gBoomGren) gBoomWindow = 150;  // a grenade thrown: five seconds of explosion
+    else if (gBoomWindow > 0) gBoomWindow--;
+    gBoomGren = g;
+    const u32 num = EmMgr.getArrayNum() < 256u ? EmMgr.getArrayNum() : 256u;
+    for (u32 i = 0; i < num; i++) {
+        cEm* e = EmMgr.fastAt(i);
+        const bool foe = usable(e) && e->id != kCrow && e->id != 0x27 && e->id != 0x21;
+        if (!foe) {
+            gBoomAlive[i] = false;
+            continue;
+        }
+        if (e->hp > 0) {
+            gBoomAlive[i] = true;
+            continue;
+        }
+        if (!gBoomAlive[i]) continue;
+        gBoomAlive[i] = false;
+        const int kind = e->dmg.m_Wep;
+        const bool boom = gBoomWindow > 0 || explosionKind(kind);
+        re4_log("requests: a kill, enemy %02x, damage kind %02x%s", (unsigned) e->id, (unsigned) kind,
+                boom ? ", an explosion" : "");
+        if (!boom) continue;
+        if (++st[kBoomKills] >= kBoomNeed) {
+            st[kBoom] = 1;
+            re4_log("requests: ten kills by explosion");
+            notice(26);
+            return;
         }
     }
 }
@@ -296,6 +348,8 @@ void hook(unsigned)
         memset(gSawAlive, 0, sizeof(gSawAlive));
         memset(gDogAlive, 0, sizeof(gDogAlive));
         memset(gGarAlive, 0, sizeof(gGarAlive));
+        memset(gBoomAlive, 0, sizeof(gBoomAlive));
+        gBoomGren = -1;
         gLastLife = gLastAshley = gLastAshleyMax = -1;  // a room's load or a continue sets the life anew
     }
     // (01.01.2027) the deadline: the crows' request is lost once chapter 1-3 is over (chapters ended past 2)
@@ -323,9 +377,14 @@ void hook(unsigned)
     dogs();
     garradors();
     survivor();
+    booms();
     if (state()[kGarrador] == 0 && pG->chapter > 9) {
         state()[kGarrador] = 3;
         re4_log("requests: the Garrador expired");
+    }
+    if (state()[kBoom] == 0 && !(told & 128)) {
+        told |= 128;
+        notice(25);
     }
     if (state()[kSurvivor] == 0 && !(told & 64)) {
         told |= 64;
@@ -427,6 +486,12 @@ extern "C" void re4_requests_shop_open(void)
         re4_log("requests: the merchant pays %u pesetas for the dogs (now %u)", (unsigned) kDogsReward,
                 (unsigned) pG->peseta);
         notice(9);
+    }
+    if (state()[kBoom] == 1) {
+        state()[kBoom] = 2;
+        pG->peseta += kBoomReward;
+        re4_log("requests: the explosions paid %u", kBoomReward);
+        notice(27);
     }
     if (state()[kSurvivor] == 1) {
         state()[kSurvivor] = 2;
@@ -549,9 +614,10 @@ extern "C" int re4_requests_command(int what)
     }
     if (what == 67) return pG && pPL ? (int) state()[kCrows] : -1;
     // 0x18E100 + n: request n's state; 0x18E200 + n: its count (Dr. Salvador's kills)
-    if (what >= 0x18E100 && what <= 0x18E10F) return pG && pPL ? (int) state()[what - 0x18E100] : -1;
+    if (what >= 0x18E100 && what <= 0x18E11F) return pG && pPL ? (int) state()[what - 0x18E100] : -1;
     if (what == 0x18E201) return pG && pPL ? (int) state()[kSalvadorKills] : -1;
     if (what == 0x18E205) return pG && pPL ? (int) state()[kDogKills] : -1;
+    if (what == 0x18E211) return pG && pPL ? (int) state()[kBoomKills] : -1;  // (02.01.2027) the explosion kills
     if (what == 0x18E000 || what == 0x18E001) {
         const bool on = what == 0x18E001;
         if (gOn.exchange(on) != on) re4_log("requests: %s (the app's menu)", on ? "on" : "off");

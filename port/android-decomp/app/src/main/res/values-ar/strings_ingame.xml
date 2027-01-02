@@ -648,6 +648,10 @@
     <string name="ingame_request_notice_new_survivor">طلب جديد من التاجر: الناجي!</string>
     <string name="ingame_request_notice_survivor_done">فصل فرعي دون علاج: التاجر مدين لك بـ 5,000 بيزيتا.</string>
     <string name="ingame_request_notice_survivor_paid">التاجر يدفع للناجي: 5,000 بيزيتا.</string>
+    <string name="ingame_request_boom">انفجار رائع (اللعبة كلها): \"لا شيء يفرّق الحشود مثل انفجار جيد أيها الغريب. أجهز على عشرة من هؤلاء البؤساء بانفجار وسأجعل الأمر يستحق.\" الضربة الأخيرة قنبلة أو برميل أو لغم. المكافأة: 5,000 بيزيتا.</string>
+    <string name="ingame_request_notice_new_boom">طلب جديد من التاجر: انفجار رائع!</string>
+    <string name="ingame_request_notice_boom_done">عشرة أعداء أُجهز عليهم بانفجار: التاجر مدين لك بـ 5,000 بيزيتا.</string>
+    <string name="ingame_request_notice_boom_paid">التاجر يدفع ثمن الانفجارات: 5,000 بيزيتا.</string>
     <string name="ingame_cheat_bloody">الوضع الدموي</string>
     <string name="ingame_cheat_bloody_help">الوضع الدموي: تبقى برك الدم من الإصابات والأعداء الساقطين على الأرض حتى تغادر الغرفة، بدل أن تتلاشى بعد ثوانٍ قليلة. حتى 160 بركة في وقت واحد (أقل مع التأثيرات المخفّضة لوضع Potato)؛ تختفي الأقدم أولًا، كي لا تنقص التأثيرات الأخرى أبدًا.</string>
     <string name="ingame_cheat_neck_break">كسر الرقبة (HUNK)</string>

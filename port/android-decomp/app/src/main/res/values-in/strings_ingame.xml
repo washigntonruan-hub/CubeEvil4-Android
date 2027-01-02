@@ -627,6 +627,10 @@
     <string name="ingame_request_notice_new_survivor">Permintaan baru dari pedagang: penyintas!</string>
     <string name="ingame_request_notice_survivor_done">Satu sub-bab tanpa penyembuhan: pedagang berutang 5.000 peseta padamu.</string>
     <string name="ingame_request_notice_survivor_paid">Pedagang membayar si penyintas: 5.000 peseta.</string>
+    <string name="ingame_request_boom">Ledakan yang indah (sepanjang permainan): \"Tak ada yang membubarkan kerumunan seperti ledakan yang bagus, orang asing. Habisi sepuluh makhluk malang itu dengan ledakan dan akan kubuat sepadan.\" Serangan terakhir granat, tong, atau ranjau. Hadiah: 5.000 peseta.</string>
+    <string name="ingame_request_notice_new_boom">Permintaan baru dari pedagang: ledakan yang indah!</string>
+    <string name="ingame_request_notice_boom_done">Sepuluh musuh dihabisi ledakan: pedagang berutang 5.000 peseta padamu.</string>
+    <string name="ingame_request_notice_boom_paid">Pedagang membayar ledakannya: 5.000 peseta.</string>
     <string name="ingame_cheat_bloody">Mode berdarah</string>
     <string name="ingame_cheat_bloody_help">Mode berdarah: genangan darah dari tembakan dan musuh yang tumbang tetap di lantai sampai kamu meninggalkan ruangan, bukan memudar setelah beberapa detik. Hingga 160 genangan sekaligus (lebih sedikit dengan efek yang dikurangi dari mode kentang); yang tertua hilang lebih dulu, agar efek lain tidak pernah kekurangan tempat.</string>
     <string name="ingame_cheat_neck_break">Patah leher (HUNK)</string>

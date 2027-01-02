@@ -22874,6 +22874,12 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   not read in a room's settle (a load or a continue sets life anew). State bytes 13 (request), 14 (the watched
   sub-chapter + 1; the first seen, joined midway, does not count, a new game's 1-1 at full life does) and 15 (healed
   in it); the state's clear now 32 bytes. No patch. Not tested yet.
+- (02.01.2027, fork mod, the fork owner's wish) **Requests, eighth: a fine explosion.** The whole game: ten enemies
+  whose last blow was an explosion (notice 25 at the start, 26 done, 27 paid 5,000): a kill within 5 s of a grenade
+  thrown (the case's grenades going down) or of a radius explosion's damage kind (cDmgInfo::m_Wep 0x14/0x18/0x24/0x25,
+  the mines 0x0E/0x1C); crows, fish and Leon's dog not counted. Each kill's kind is logged ("requests: a kill") to
+  check the kinds of the barrels and mines on the device. State bytes 16/17, the count on 0x18E211 (the state query
+  now 0x18E100..0x18E11F). Not tested yet.
 - (02.01.2027) **The crash entering the village (r101, 1-1)** is not the requests': the fork's owner found it on
   Normal and Professional, not on Berserker, with the requests off too (two videos, same options). Requests still
   paused from the moment RoomNo_next names the next room until room_id follows, and the enemy list checked before it

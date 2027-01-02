@@ -629,6 +629,10 @@
     <string name="ingame_request_notice_new_survivor">商人的新请求：幸存者！</string>
     <string name="ingame_request_notice_survivor_done">一个小章节没有治疗：商人欠你 5,000 比塞塔。</string>
     <string name="ingame_request_notice_survivor_paid">商人付给幸存者：5,000 比塞塔。</string>
+    <string name="ingame_request_boom">漂亮的爆炸（整个游戏）：\"没什么比一声好爆炸更能清场了，陌生人。用爆炸解决十个那些可怜虫，我不会亏待你。\" 最后一击须是手雷、油桶或地雷。奖励：5,000 比塞塔。</string>
+    <string name="ingame_request_notice_new_boom">商人的新请求：漂亮的爆炸！</string>
+    <string name="ingame_request_notice_boom_done">十个敌人死于爆炸：商人欠你 5,000 比塞塔。</string>
+    <string name="ingame_request_notice_boom_paid">商人为爆炸付款：5,000 比塞塔。</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>
