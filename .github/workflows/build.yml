@@ -64,6 +64,18 @@ jobs:
           chmod +x port/tools/*.sh
           port/tools/whole_build_android.sh --abi all
 
+      - name: Function map of the core (to name a crash's pc)
+        run: |
+          # (02.01.2027) the crash reports give a pc inside libre4_main.so without a name; this list in the build's log
+          # (address, size, name) lets the cloud name it: gh run view --log, "core map". Only the fork's own code.
+          nm="$ANDROID_NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-nm"
+          for abi in arm64-v8a armeabi-v7a; do
+            f=port/android-decomp/app/src/core/jniLibs/$abi/libre4_main.so
+            [ -f "$f" ] || continue
+            "$nm" -nSC --defined-only "$f" | grep -i " t " | awk -v a=$abi '{print "core map " a " " $0}' \
+              | grep -E "re4_|anonymous|hook|requests|dodge|berserk|enemy_random|hud|cheat|PadRead" || true
+          done
+
       - name: Upload the core build logs (on failure)
         if: failure()
         uses: actions/upload-artifact@v4
