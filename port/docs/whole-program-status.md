@@ -22856,7 +22856,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   named it (report 23:25, build #132): hud_extra.cpp reloadHook, the reload timer, read pPL->Wep->m_pWep while the
   village's stage heaps were rebuilt (the stale pointer 0x0020008000600000, +0x38). Fixed: the timer waits while a
   room changes (RoomNo_next not yet room_id, Rno0 <= 2, Block.stopFlagSet) and takes a pointer above 4 GB for none;
-  speedrun.cpp's player speed reads the weapon the same way. Not tested on the device yet.
+  speedrun.cpp's player speed reads the weapon the same way. Tested by the fork's owner (build #133, 02.01.2027):
+  Professional, into the village without the crash. Closed.
 - Patch 0293 `case-reserve` (fork mod, 01.01.2027, "Reserva", as a PS2 mod did): with "Reserve" on
   (`runtime/case_reserve.cpp`, in CMakeLists; the app's random options, off by default, 0x18D000 + on) the attache
   case's spare board (6 x 12) keeps what is left on it: isTerminable and back2PieceSelect let the case close and go
