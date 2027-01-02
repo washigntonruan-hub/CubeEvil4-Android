@@ -22857,8 +22857,10 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   "ClawMan", 0x1B type 10, 0x1C types 10/13) killed having lost life only while a pistol (a weapon of the Handgun's
   ammunition) was in hand (notice 15); paid at the next shop (notice 16) with a free ordinary tune-up (state byte 10;
   notice 17 used). Patch 0297 `requests-free-tune`: the tune-up screen's next-level price, shown and charged, through
-  re4_requests_tune_price; a bought tune-up's type to re4_requests_tuned (the exclusive, type 4, untouched). Not
-  tested yet.
+  re4_requests_tune_price; a bought tune-up's type to re4_requests_tuned (the exclusive, type 4, untouched). Tested
+  by the fork's owner (build #134/#135, 02.01.2027, Berserker V, 3-1): the Garrador down with the pistols only, the
+  merchant's notice, the next levels shown at 0 PTAS, the Shotgun's firepower Lv 6 bought for 0 (98,000 kept), the
+  notice "used", the prices back (capacity 10,000).
 - (02.01.2027, fork mod, wish of the fork's owner) **Requests, sixth: the Broken Butterfly found.** Chapter 4-1
   (chapters ended 10, where the free one lies; announced there, notice 18; lost past it): the Broken Butterfly (0x29)
   taken from the ground, the case's arrange screen (patch 0298 `requests-broken-found`: ss_pzzl.cpp's pickup tells
