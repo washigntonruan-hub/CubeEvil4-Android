@@ -625,6 +625,11 @@
     <string name="ingame_request_notice_garrador_done">Garrador abbattuto solo con la pistola: il mercante ti deve un potenziamento.</string>
     <string name="ingame_request_notice_garrador_paid">Il mercante paga: il tuo prossimo potenziamento è gratis.</string>
     <string name="ingame_request_notice_tune_used">Potenziamento gratis del mercante usato.</string>
+    <string name="ingame_request_broken">Broken Butterfly (capitolo 4-1): \"Si dice che un bel revolver sia nascosto da qualche parte in questo castello, straniero. Trovalo, e il tuo primo potenziamento esclusivo lo offro io.\" Ricompensa: il primo esclusivo gratis, tenuto fino alla fine del gioco.</string>
+    <string name="ingame_request_notice_new_broken">Nuova richiesta del mercante: il revolver nascosto!</string>
+    <string name="ingame_request_notice_broken_done">Broken Butterfly trovata: il mercante ti deve un esclusivo.</string>
+    <string name="ingame_request_notice_broken_paid">Il mercante paga: il tuo primo potenziamento esclusivo è gratis.</string>
+    <string name="ingame_request_notice_exclusive_used">Esclusivo gratis del mercante usato.</string>
     <string name="ingame_cheat_bloody">Modalità sanguinosa</string>
     <string name="ingame_cheat_bloody_help">Modalità sanguinosa: le pozze di sangue dei colpi e dei nemici caduti restano a terra finché non lasci la stanza, invece di svanire dopo pochi secondi. Fino a 160 pozze insieme (meno con gli effetti ridotti della modalità Potato); le più vecchie spariscono per prime, così agli altri effetti non manca mai spazio.</string>
     <string name="ingame_cheat_neck_break">Spezzacollo (HUNK)</string>

@@ -620,6 +620,11 @@
     <string name="ingame_request_notice_garrador_done">只用手枪击倒了加拉多：商人欠你一次改造。</string>
     <string name="ingame_request_notice_garrador_paid">商人付款：你的下一次改造免费。</string>
     <string name="ingame_request_notice_tune_used">已使用商人的免费改造。</string>
+    <string name="ingame_request_broken">Broken Butterfly（第4-1章）：\"听说这座城堡的某个角落里放着一把好左轮，陌生人。找到它，你的第一次专属改造就算我的。\" 奖励：第一次专属改造免费，保留到游戏结束。</string>
+    <string name="ingame_request_notice_new_broken">商人的新请求：藏起来的左轮！</string>
+    <string name="ingame_request_notice_broken_done">找到了 Broken Butterfly：商人欠你一次专属改造。</string>
+    <string name="ingame_request_notice_broken_paid">商人付款：你的第一次专属改造免费。</string>
+    <string name="ingame_request_notice_exclusive_used">已使用商人的免费专属改造。</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>

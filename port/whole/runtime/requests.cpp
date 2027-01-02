@@ -41,9 +41,13 @@ const u32 kCrowsReward = 5000;
 // (01.01.2027, the second request) 1 Dr. Salvador (2 chainsaw Ganados from chapter 1-1 to the end of 1-3), 2 its
 // count, 3 the case discount owed (1: 5,000 off the next attache case), 4 the requests announced (a bit each)
 // (01.01.2027, the third) 5 the dogs (5 of the 7 enemy dogs, em22, of chapter 2), 6 their count
-enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6, kFish = 7, kCoupon = 8, kGarrador = 9, kTuneFree = 10 };
+enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6, kFish = 7, kCoupon = 8, kGarrador = 9, kTuneFree = 10, kBroken = 11, kExclusiveFree = 12 };
+// (02.01.2027) the sixth request, the Broken Butterfly found: taken from the ground (patch 0298, not bought) in
+// chapter 4-1 (chapters ended 10, where it lies; announced there, lost past it); paid at the next shop with the first
+// exclusive tune-up free, on any weapon, kept to the end of the game (kExclusiveFree 1 while unused).
+const int kBrokenButterfly = 0x29;
 // (02.01.2027) the fifth request, the Garrador with the pistols only: kill a Garrador (EM1C "ClawMan": 0x1B type 10,
-// 0x1C types 10 and 13) in chapter 3 (3-1 to 3-4, chapters ended 6..8) that took no damage but while a pistol was
+// 0x1C types 10 and 13) in chapter 3 (3-1 to 3-4, chapters ended 6..9) that took no damage but while a pistol was
 // in hand (the weapons of the Handgun's ammunition: Handgun, Punisher, Red9, Blacktail, Matilda); the merchant pays
 // with a free tune-up, the next ordinary one (kTuneFree 1 while unused; the exclusive is not ordinary).
 // (02.01.2027) the fourth request, the big fish: sell a Black Bass (L) (0x97, em27 type 1) in chapter 2 (2-1 to
@@ -124,7 +128,7 @@ bool pistolInHand()
 }
 void garradors()
 {
-    const bool counting = state()[kGarrador] == 0 && pG->chapter >= 6 && pG->chapter <= 8;
+    const bool counting = state()[kGarrador] == 0 && pG->chapter >= 6 && pG->chapter <= 9;
     const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
     for (u32 i = 0; i < num; i++) {
         cEm* e = EmMgr.fastAt(i);
@@ -276,11 +280,19 @@ void hook(unsigned)
     salvadors();
     dogs();
     garradors();
-    if (state()[kGarrador] == 0 && pG->chapter > 8) {
+    if (state()[kGarrador] == 0 && pG->chapter > 9) {
         state()[kGarrador] = 3;
         re4_log("requests: the Garrador expired");
     }
-    if (state()[kGarrador] == 0 && pG->chapter >= 6 && pG->chapter <= 8 && !(told & 16)) {
+    if (state()[kBroken] == 0 && pG->chapter > 10) {
+        state()[kBroken] = 3;
+        re4_log("requests: the Broken Butterfly expired (not found in 4-1)");
+    }
+    if (state()[kBroken] == 0 && pG->chapter == 10 && !(told & 32)) {
+        told |= 32;
+        notice(18);
+    }
+    if (state()[kGarrador] == 0 && pG->chapter >= 6 && pG->chapter <= 9 && !(told & 16)) {
         told |= 16;
         notice(14);
     }
@@ -369,6 +381,12 @@ extern "C" void re4_requests_shop_open(void)
                 (unsigned) pG->peseta);
         notice(9);
     }
+    if (state()[kBroken] == 1) {
+        state()[kBroken] = 2;
+        state()[kExclusiveFree] = 1;
+        re4_log("requests: the Broken Butterfly paid: the first exclusive tune-up free");
+        notice(20);
+    }
     if (state()[kGarrador] == 1) {
         state()[kGarrador] = 2;
         state()[kTuneFree] = 1;
@@ -417,10 +435,33 @@ extern "C" int re4_requests_tune_price(int price)
     return 0;
 }
 
+// Sscrn/ss_shop.cpp (patch 0297): the exclusive's price, shown and charged; 0 while the Broken's free exclusive is owed
+extern "C" int re4_requests_exclusive_price(int price)
+{
+    if (!pG || !gOn.load() || price <= 0 || state()[kExclusiveFree] != 1) return price;
+    return 0;
+}
+
+// Sscrn/ss_pzzl.cpp (patch 0298): an item from the ground placed in the case (C++ linkage: declared in the function)
+void re4_requests_got(int id)
+{
+    if (!pG || !gOn.load() || id != kBrokenButterfly || state()[kBroken] != 0 || pG->chapter != 10) return;
+    state()[kBroken] = 1;
+    re4_log("requests: the Broken Butterfly found");
+    notice(19);
+}
+
 // Sscrn/ss_shop.cpp (patch 0297): a tune-up bought (type 0..3 ordinary, 4 the exclusive)
 extern "C" void re4_requests_tuned(int type)
 {
-    if (!pG || !gOn.load() || type > 3 || state()[kTuneFree] != 1) return;
+    if (!pG || !gOn.load()) return;
+    if (type == 4 && state()[kExclusiveFree] == 1) {
+        state()[kExclusiveFree] = 0;
+        re4_log("requests: the free exclusive used");
+        notice(21);
+        return;
+    }
+    if (type > 3 || state()[kTuneFree] != 1) return;
     state()[kTuneFree] = 0;
     re4_log("requests: the free tune-up used (type %d)", type);
     notice(17);

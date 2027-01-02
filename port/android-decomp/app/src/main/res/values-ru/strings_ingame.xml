@@ -628,6 +628,11 @@
     <string name="ingame_request_notice_garrador_done">Гаррадор повержен только пистолетом: торговец должен тебе улучшение.</string>
     <string name="ingame_request_notice_garrador_paid">Торговец платит: следующее улучшение бесплатно.</string>
     <string name="ingame_request_notice_tune_used">Бесплатное улучшение торговца использовано.</string>
+    <string name="ingame_request_broken">Broken Butterfly (глава 4-1): \"Говорят, где-то в этом замке лежит отличный револьвер, незнакомец. Найди его, и первое эксклюзивное улучшение за мой счёт.\" Награда: первое эксклюзивное улучшение бесплатно, до конца игры.</string>
+    <string name="ingame_request_notice_new_broken">Новая просьба торговца: спрятанный револьвер!</string>
+    <string name="ingame_request_notice_broken_done">Broken Butterfly найден: торговец должен тебе эксклюзивное улучшение.</string>
+    <string name="ingame_request_notice_broken_paid">Торговец платит: первое эксклюзивное улучшение бесплатно.</string>
+    <string name="ingame_request_notice_exclusive_used">Бесплатное эксклюзивное улучшение торговца использовано.</string>
     <string name="ingame_cheat_bloody">Кровавый режим</string>
     <string name="ingame_cheat_bloody_help">Кровавый режим: лужи крови от попаданий и павших врагов остаются на полу, пока вы не покинете комнату, а не исчезают через несколько секунд. До 160 луж одновременно (меньше с уменьшенными эффектами режима Potato); самые старые исчезают первыми, чтобы другим эффектам всегда хватало места.</string>
     <string name="ingame_cheat_neck_break">Перелом шеи (HUNK)</string>

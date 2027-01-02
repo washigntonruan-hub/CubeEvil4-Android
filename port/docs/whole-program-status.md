@@ -22859,6 +22859,13 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   notice 17 used). Patch 0297 `requests-free-tune`: the tune-up screen's next-level price, shown and charged, through
   re4_requests_tune_price; a bought tune-up's type to re4_requests_tuned (the exclusive, type 4, untouched). Not
   tested yet.
+- (02.01.2027, fork mod, wish of the fork's owner) **Requests, sixth: the Broken Butterfly found.** Chapter 4-1
+  (chapters ended 10, where the free one lies; announced there, notice 18; lost past it): the Broken Butterfly (0x29)
+  taken from the ground, the case's arrange screen (patch 0298 `requests-broken-found`: ss_pzzl.cpp's pickup tells
+  re4_requests_got; the shop's purchases get their items elsewhere), notice 19; paid at the next shop (notice 20)
+  with the first exclusive tune-up free, on any weapon, kept to the end of the game (state byte 12; notice 21 used).
+  Patch 0297 now also runs the exclusive's price (shown `total`, charged m_lv_cost of type 4) through
+  re4_requests_exclusive_price. The Garrador's chapter 3 fixed to 3-1..3-4 (chapters ended 6..9). Not tested yet.
 - (02.01.2027) **The crash entering the village (r101, 1-1)** is not the requests': the fork's owner found it on
   Normal and Professional, not on Berserker, with the requests off too (two videos, same options). Requests still
   paused from the moment RoomNo_next names the next room until room_id follows, and the enemy list checked before it

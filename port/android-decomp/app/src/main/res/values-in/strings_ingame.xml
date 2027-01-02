@@ -618,6 +618,11 @@
     <string name="ingame_request_notice_garrador_done">Garrador jatuh hanya dengan pistol: pedagang berutang satu peningkatan padamu.</string>
     <string name="ingame_request_notice_garrador_paid">Pedagang membayar: peningkatanmu berikutnya gratis.</string>
     <string name="ingame_request_notice_tune_used">Peningkatan gratis dari pedagang dipakai.</string>
+    <string name="ingame_request_broken">Broken Butterfly (bab 4-1): \"Katanya ada revolver bagus tergeletak di suatu tempat di kastil ini, orang asing. Temukan, dan peningkatan eksklusif pertamamu aku yang tanggung.\" Hadiah: eksklusif pertama gratis, disimpan sampai akhir permainan.</string>
+    <string name="ingame_request_notice_new_broken">Permintaan baru dari pedagang: revolver tersembunyi!</string>
+    <string name="ingame_request_notice_broken_done">Broken Butterfly ditemukan: pedagang berutang satu eksklusif padamu.</string>
+    <string name="ingame_request_notice_broken_paid">Pedagang membayar: peningkatan eksklusif pertamamu gratis.</string>
+    <string name="ingame_request_notice_exclusive_used">Eksklusif gratis dari pedagang dipakai.</string>
     <string name="ingame_cheat_bloody">Mode berdarah</string>
     <string name="ingame_cheat_bloody_help">Mode berdarah: genangan darah dari tembakan dan musuh yang tumbang tetap di lantai sampai kamu meninggalkan ruangan, bukan memudar setelah beberapa detik. Hingga 160 genangan sekaligus (lebih sedikit dengan efek yang dikurangi dari mode kentang); yang tertua hilang lebih dulu, agar efek lain tidak pernah kekurangan tempat.</string>
     <string name="ingame_cheat_neck_break">Patah leher (HUNK)</string>

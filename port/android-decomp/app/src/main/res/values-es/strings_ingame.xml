@@ -625,6 +625,11 @@
     <string name="ingame_request_notice_garrador_done">Garrador abatido solo con pistola: el mercader te debe una mejora.</string>
     <string name="ingame_request_notice_garrador_paid">El mercader paga: tu próxima mejora es gratis.</string>
     <string name="ingame_request_notice_tune_used">Mejora gratis del mercader usada.</string>
+    <string name="ingame_request_broken">Broken Butterfly (capítulo 4-1): \"Dicen que hay un buen revólver tirado en algún rincón de este castillo, forastero. Encuéntralo y tu primera mejora exclusiva corre de mi cuenta.\" Recompensa: la primera exclusiva gratis, guardada hasta el final del juego.</string>
+    <string name="ingame_request_notice_new_broken">¡Nuevo encargo del mercader: el revólver escondido!</string>
+    <string name="ingame_request_notice_broken_done">Broken Butterfly encontrada: el mercader te debe una exclusiva.</string>
+    <string name="ingame_request_notice_broken_paid">El mercader paga: tu primera mejora exclusiva es gratis.</string>
+    <string name="ingame_request_notice_exclusive_used">Exclusiva gratis del mercader usada.</string>
     <string name="ingame_cheat_bloody">Modo sangriento</string>
     <string name="ingame_cheat_bloody_help">Modo sangriento: los charcos de sangre de los impactos y de los enemigos caídos se quedan en el suelo hasta que sales de la sala, en lugar de desvanecerse a los pocos segundos. Hasta 160 charcos a la vez (menos con los efectos reducidos del modo Potato); los más antiguos desaparecen primero, para que a los demás efectos nunca les falte sitio.</string>
     <string name="ingame_cheat_neck_break">Romper cuello (HUNK)</string>
