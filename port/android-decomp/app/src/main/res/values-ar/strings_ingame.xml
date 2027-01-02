@@ -634,6 +634,11 @@
     <string name="ingame_request_notice_fish_done">بيعت السمكة الكبيرة: قسيمة لمشترياتك القادمة، -20%.</string>
     <string name="ingame_request_notice_coupon_used">استُخدمت قسيمة التاجر: -20%.</string>
     <string name="ingame_request_notice_new_fish">طلب جديد من التاجر: السمكة الكبيرة!</string>
+    <string name="ingame_request_garrador">غارادور (الفصل 3): \"ذلك المتوحش الأعمى في الزنازين خدش أحد أفضل زبائني أيها الغريب. أسقطه بالمسدس فقط ولا شيء غيره، وسأطوّر أحد أسلحتك مجانًا.\" المكافأة: التطوير القادم مجانًا.</string>
+    <string name="ingame_request_notice_new_garrador">طلب جديد من التاجر: غارادور!</string>
+    <string name="ingame_request_notice_garrador_done">سقط غارادور بالمسدس فقط: التاجر مدين لك بتطوير.</string>
+    <string name="ingame_request_notice_garrador_paid">التاجر يدفع: تطويرك القادم مجاني.</string>
+    <string name="ingame_request_notice_tune_used">استُخدم تطوير التاجر المجاني.</string>
     <string name="ingame_cheat_bloody">الوضع الدموي</string>
     <string name="ingame_cheat_bloody_help">الوضع الدموي: تبقى برك الدم من الإصابات والأعداء الساقطين على الأرض حتى تغادر الغرفة، بدل أن تتلاشى بعد ثوانٍ قليلة. حتى 160 بركة في وقت واحد (أقل مع التأثيرات المخفّضة لوضع Potato)؛ تختفي الأقدم أولًا، كي لا تنقص التأثيرات الأخرى أبدًا.</string>
     <string name="ingame_cheat_neck_break">كسر الرقبة (HUNK)</string>

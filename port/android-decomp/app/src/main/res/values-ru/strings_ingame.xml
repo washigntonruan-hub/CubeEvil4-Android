@@ -623,6 +623,11 @@
     <string name="ingame_request_notice_fish_done">Большая рыба продана: купон на следующую покупку, -20%.</string>
     <string name="ingame_request_notice_coupon_used">Купон торговца использован: -20%.</string>
     <string name="ingame_request_notice_new_fish">Новая просьба торговца: большая рыба!</string>
+    <string name="ingame_request_garrador">Гаррадор (глава 3): \"Этот слепой громила из камер исцарапал одного из моих лучших клиентов, незнакомец. Уложи его только пистолетом, ничем больше, и я бесплатно улучшу одно из твоих орудий.\" Награда: следующее улучшение бесплатно.</string>
+    <string name="ingame_request_notice_new_garrador">Новая просьба торговца: Гаррадор!</string>
+    <string name="ingame_request_notice_garrador_done">Гаррадор повержен только пистолетом: торговец должен тебе улучшение.</string>
+    <string name="ingame_request_notice_garrador_paid">Торговец платит: следующее улучшение бесплатно.</string>
+    <string name="ingame_request_notice_tune_used">Бесплатное улучшение торговца использовано.</string>
     <string name="ingame_cheat_bloody">Кровавый режим</string>
     <string name="ingame_cheat_bloody_help">Кровавый режим: лужи крови от попаданий и павших врагов остаются на полу, пока вы не покинете комнату, а не исчезают через несколько секунд. До 160 луж одновременно (меньше с уменьшенными эффектами режима Potato); самые старые исчезают первыми, чтобы другим эффектам всегда хватало места.</string>
     <string name="ingame_cheat_neck_break">Перелом шеи (HUNK)</string>

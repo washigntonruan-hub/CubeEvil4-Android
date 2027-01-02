@@ -620,6 +620,11 @@
     <string name="ingame_request_notice_fish_done">Pez grande vendido: un cupón para tu próxima compra, -20%.</string>
     <string name="ingame_request_notice_coupon_used">Cupón del mercader usado: -20%.</string>
     <string name="ingame_request_notice_new_fish">¡Nuevo encargo del mercader: el pez grande!</string>
+    <string name="ingame_request_garrador">Garrador (capítulo 3): \"Ese bruto ciego de las celdas arañó a uno de mis mejores clientes, forastero. Acaba con él solo con pistola, nada más, y mejoraré una de tus armas gratis.\" Recompensa: la próxima mejora gratis.</string>
+    <string name="ingame_request_notice_new_garrador">¡Nuevo encargo del mercader: el Garrador!</string>
+    <string name="ingame_request_notice_garrador_done">Garrador abatido solo con pistola: el mercader te debe una mejora.</string>
+    <string name="ingame_request_notice_garrador_paid">El mercader paga: tu próxima mejora es gratis.</string>
+    <string name="ingame_request_notice_tune_used">Mejora gratis del mercader usada.</string>
     <string name="ingame_cheat_bloody">Modo sangriento</string>
     <string name="ingame_cheat_bloody_help">Modo sangriento: los charcos de sangre de los impactos y de los enemigos caídos se quedan en el suelo hasta que sales de la sala, en lugar de desvanecerse a los pocos segundos. Hasta 160 charcos a la vez (menos con los efectos reducidos del modo Potato); los más antiguos desaparecen primero, para que a los demás efectos nunca les falte sitio.</string>
     <string name="ingame_cheat_neck_break">Romper cuello (HUNK)</string>

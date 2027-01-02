@@ -1,0 +1,28 @@
+# Port patch, fork mod (02.01.2027, the fork owner's plan, docs/fork-ideas.md "Merchant requests"): the fifth
+# request's reward, a free ordinary tune-up. The tune-up screen's price of the next level (shown per type and charged
+# as m_lv_cost) goes through runtime/requests.cpp re4_requests_tune_price (0 while the Garrador's free tune-up is
+# owed), and a tune-up bought tells re4_requests_tuned its type (0..3 ordinary uses it; 4, the exclusive, does not,
+# and its price, a sum of levelupPrice elsewhere, is left alone). Not a bug of the prototype: a port feature. No line
+# moves.
+--- a/src/Sscrn/ss_shop.cpp
++++ b/src/Sscrn/ss_shop.cpp
+@@ -1985,3 +1985,3 @@
+ 
+-
++extern "C" int re4_requests_tune_price(int price); extern "C" void re4_requests_tuned(int type); /* port (patch 0297, fork mod): runtime/requests.cpp */
+ // Draws the tune-up type panel of the cursor weapon: per type (lvType 0 firepower, 1 capacity,
+@@ -2164,3 +2164,3 @@
+                 PSVECAdd(&u->pParent->pos, &u->pos0, &pos);
+-                dispPrice(type + 0x80, 0, m->levelupPrice(item, type, lv), &pos, price_disp_price);
++                dispPrice(type + 0x80, 0, re4_requests_tune_price(m->levelupPrice(item, type, lv)), &pos, price_disp_price); /* port (patch 0297) */
+             } else {
+@@ -2415,3 +2415,3 @@
+             mx = m->levelMax(item->id, sw->m_level_type);
+-            sw->m_lv_cost = m->levelupPrice(sw->m_p_item, sw->m_level_type, lv);
++            sw->m_lv_cost = re4_requests_tune_price(m->levelupPrice(sw->m_p_item, sw->m_level_type, lv)); /* port (patch 0297) */
+             if (lv <= WeaponId2MaxLevel(item->id, sw->m_level_type) && lv <= mx) {
+@@ -2563,3 +2563,3 @@
+             }
+-            pG->peseta -= sw->m_lv_cost;
++            pG->peseta -= sw->m_lv_cost; re4_requests_tuned(sw->m_level_type); /* port (patch 0297) */
+             shopStrPlay(wk, shop_msg[25].str);

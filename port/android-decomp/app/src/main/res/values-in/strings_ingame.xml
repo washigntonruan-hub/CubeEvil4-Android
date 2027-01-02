@@ -613,6 +613,11 @@
     <string name="ingame_request_notice_fish_done">Ikan besar terjual: kupon untuk pembelian berikutnya, -20%.</string>
     <string name="ingame_request_notice_coupon_used">Kupon pedagang dipakai: -20%.</string>
     <string name="ingame_request_notice_new_fish">Permintaan baru dari pedagang: ikan besar!</string>
+    <string name="ingame_request_garrador">Garrador (bab 3): \"Si buta yang brutal di sel itu mencakar salah satu pelanggan terbaikku, orang asing. Jatuhkan dia hanya dengan pistol, tidak yang lain, dan akan kutingkatkan salah satu senjatamu gratis.\" Hadiah: peningkatan berikutnya gratis.</string>
+    <string name="ingame_request_notice_new_garrador">Permintaan baru dari pedagang: Garrador!</string>
+    <string name="ingame_request_notice_garrador_done">Garrador jatuh hanya dengan pistol: pedagang berutang satu peningkatan padamu.</string>
+    <string name="ingame_request_notice_garrador_paid">Pedagang membayar: peningkatanmu berikutnya gratis.</string>
+    <string name="ingame_request_notice_tune_used">Peningkatan gratis dari pedagang dipakai.</string>
     <string name="ingame_cheat_bloody">Mode berdarah</string>
     <string name="ingame_cheat_bloody_help">Mode berdarah: genangan darah dari tembakan dan musuh yang tumbang tetap di lantai sampai kamu meninggalkan ruangan, bukan memudar setelah beberapa detik. Hingga 160 genangan sekaligus (lebih sedikit dengan efek yang dikurangi dari mode kentang); yang tertua hilang lebih dulu, agar efek lain tidak pernah kekurangan tempat.</string>
     <string name="ingame_cheat_neck_break">Patah leher (HUNK)</string>

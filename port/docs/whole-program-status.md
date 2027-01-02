@@ -22852,6 +22852,13 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   Berserker V, 2-1): the notice at 2-1, the Black Bass (L) sold (36,100 -> 38,400), the coupon's notice, the shop's
   prices 20 % off (Handgun 6,400, Rocket Launcher 24,000). The TMP bought for 8,000 instead of 10,000 (38,400 -> 30,400), the notice
   "coupon used", the prices back to the game's own after it. Done.
+- (02.01.2027, fork mod, wish of the fork's owner, with Curuchico's opinion) **Requests, fifth: the Garrador with
+  the pistols only.** Chapter 3 (3-1 to 3-4, chapters ended 6..8; announced once, notice 14): a Garrador (EM1C
+  "ClawMan", 0x1B type 10, 0x1C types 10/13) killed having lost life only while a pistol (a weapon of the Handgun's
+  ammunition) was in hand (notice 15); paid at the next shop (notice 16) with a free ordinary tune-up (state byte 10;
+  notice 17 used). Patch 0297 `requests-free-tune`: the tune-up screen's next-level price, shown and charged, through
+  re4_requests_tune_price; a bought tune-up's type to re4_requests_tuned (the exclusive, type 4, untouched). Not
+  tested yet.
 - (02.01.2027) **The crash entering the village (r101, 1-1)** is not the requests': the fork's owner found it on
   Normal and Professional, not on Berserker, with the requests off too (two videos, same options). Requests still
   paused from the moment RoomNo_next names the next room until room_id follows, and the enemy list checked before it

@@ -615,6 +615,11 @@
     <string name="ingame_request_notice_fish_done">大鱼已卖出：下次购物的优惠券，-20%。</string>
     <string name="ingame_request_notice_coupon_used">已使用商人的优惠券：-20%。</string>
     <string name="ingame_request_notice_new_fish">商人的新请求：大鱼！</string>
+    <string name="ingame_request_garrador">加拉多（第3章）：\"牢房里那个瞎眼的蛮子抓伤了我最好的一位顾客，陌生人。只用手枪把他放倒，别的都不用，我就免费帮你改造一把武器。\" 奖励：下一次改造免费。</string>
+    <string name="ingame_request_notice_new_garrador">商人的新请求：加拉多！</string>
+    <string name="ingame_request_notice_garrador_done">只用手枪击倒了加拉多：商人欠你一次改造。</string>
+    <string name="ingame_request_notice_garrador_paid">商人付款：你的下一次改造免费。</string>
+    <string name="ingame_request_notice_tune_used">已使用商人的免费改造。</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>

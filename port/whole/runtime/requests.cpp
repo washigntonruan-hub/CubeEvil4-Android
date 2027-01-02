@@ -41,7 +41,11 @@ const u32 kCrowsReward = 5000;
 // (01.01.2027, the second request) 1 Dr. Salvador (2 chainsaw Ganados from chapter 1-1 to the end of 1-3), 2 its
 // count, 3 the case discount owed (1: 5,000 off the next attache case), 4 the requests announced (a bit each)
 // (01.01.2027, the third) 5 the dogs (5 of the 7 enemy dogs, em22, of chapter 2), 6 their count
-enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6, kFish = 7, kCoupon = 8 };
+enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6, kFish = 7, kCoupon = 8, kGarrador = 9, kTuneFree = 10 };
+// (02.01.2027) the fifth request, the Garrador with the pistols only: kill a Garrador (EM1C "ClawMan": 0x1B type 10,
+// 0x1C types 10 and 13) in chapter 3 (3-1 to 3-4, chapters ended 6..8) that took no damage but while a pistol was
+// in hand (the weapons of the Handgun's ammunition: Handgun, Punisher, Red9, Blacktail, Matilda); the merchant pays
+// with a free tune-up, the next ordinary one (kTuneFree 1 while unused; the exclusive is not ordinary).
 // (02.01.2027) the fourth request, the big fish: sell a Black Bass (L) (0x97, em27 type 1) in chapter 2 (2-1 to
 // 2-3); the merchant pays it with a coupon, 20 % off the next purchase (kCoupon 1 while unused). Announced with bit 8.
 const int kBigFish = 0x97;
@@ -106,6 +110,55 @@ int crowsAlive(int* killed)
 bool gSawAlive[kSlots];
 bool gDogAlive[kSlots];
 // (01.01.2027) the enemy dogs (em22) of chapter 2 (chapters ended 3..5: 2-1 to 2-3), a kill when the hp falls to 0
+bool gGarAlive[kSlots];
+bool gGarDirty[kSlots];
+int gGarHp[kSlots];
+bool garrador(cEm* e)
+{
+    return (e->id == 0x1B && e->type == 10) || (e->id == 0x1C && (e->type == 10 || e->type == 13));
+}
+bool pistolInHand()
+{
+    const int w = (int) ItemMgr.weaponId();
+    return w && WeaponId2BulletId((ITEM_ID) w, 0) == WeaponId2BulletId((ITEM_ID) 0x23, 0);
+}
+void garradors()
+{
+    const bool counting = state()[kGarrador] == 0 && pG->chapter >= 6 && pG->chapter <= 8;
+    const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
+    for (u32 i = 0; i < num; i++) {
+        cEm* e = EmMgr.fastAt(i);
+        const bool gar = usable(e) && garrador(e);
+        if (!gar) {
+            gGarAlive[i] = false;
+            continue;
+        }
+        if (!gGarAlive[i]) {  // first seen: clean, at its life
+            gGarAlive[i] = e->hp > 0;
+            gGarDirty[i] = false;
+            gGarHp[i] = e->hp;
+            continue;
+        }
+        if (e->hp < gGarHp[i] && !pistolInHand()) {
+            if (!gGarDirty[i]) re4_log("requests: the Garrador hit with weapon 0x%02x, not a pistol",
+                                       (unsigned) ItemMgr.weaponId());
+            gGarDirty[i] = true;
+        }
+        gGarHp[i] = e->hp;
+        if (e->hp <= 0) {
+            gGarAlive[i] = false;
+            if (!counting) continue;
+            if (gGarDirty[i]) {
+                re4_log("requests: a Garrador down, but not with the pistols only");
+                continue;
+            }
+            state()[kGarrador] = 1;
+            re4_log("requests: a Garrador down with the pistols only (chapters ended %d)", (int) pG->chapter);
+            notice(15);
+        }
+    }
+}
+
 void dogs()
 {
     const bool counting = state()[kDogs] == 0 && pG->chapter >= 3 && pG->chapter <= 5;
@@ -197,6 +250,7 @@ void hook(unsigned)
         memset(gWasAlive, 0, sizeof(gWasAlive));  // the first look at the room counts no kill
         memset(gSawAlive, 0, sizeof(gSawAlive));
         memset(gDogAlive, 0, sizeof(gDogAlive));
+        memset(gGarAlive, 0, sizeof(gGarAlive));
     }
     // (01.01.2027) the deadline: the crows' request is lost once chapter 1-3 is over (chapters ended past 2)
     if (state()[kCrows] == 0 && pG->chapter > 2) {
@@ -221,6 +275,15 @@ void hook(unsigned)
     }
     salvadors();
     dogs();
+    garradors();
+    if (state()[kGarrador] == 0 && pG->chapter > 8) {
+        state()[kGarrador] = 3;
+        re4_log("requests: the Garrador expired");
+    }
+    if (state()[kGarrador] == 0 && pG->chapter >= 6 && pG->chapter <= 8 && !(told & 16)) {
+        told |= 16;
+        notice(14);
+    }
     // the dogs: from chapter 2-1, lost once chapter 2 is over (the church behind, chapters ended past 5)
     if (state()[kDogs] == 0 && pG->chapter > 5) {
         state()[kDogs] = 3;
@@ -306,6 +369,12 @@ extern "C" void re4_requests_shop_open(void)
                 (unsigned) pG->peseta);
         notice(9);
     }
+    if (state()[kGarrador] == 1) {
+        state()[kGarrador] = 2;
+        state()[kTuneFree] = 1;
+        re4_log("requests: the Garrador paid: the next ordinary tune-up free");
+        notice(16);
+    }
     if (state()[kSalvador] == 1) {
         state()[kSalvador] = 2;
         state()[kCaseOff] = 1;
@@ -338,6 +407,23 @@ extern "C" void re4_requests_bought(int id)
     state()[kCaseOff] = 0;
     re4_log("requests: the case discount used (item 0x%02x)", (unsigned) id);
     notice(7);
+}
+
+// Sscrn/ss_shop.cpp (patch 0297): an ordinary tune-up's price, shown and charged; 0 while the Garrador's free tune-up
+// is owed (the exclusive's price is left alone: it is summed elsewhere)
+extern "C" int re4_requests_tune_price(int price)
+{
+    if (!pG || !gOn.load() || price <= 0 || state()[kTuneFree] != 1) return price;
+    return 0;
+}
+
+// Sscrn/ss_shop.cpp (patch 0297): a tune-up bought (type 0..3 ordinary, 4 the exclusive)
+extern "C" void re4_requests_tuned(int type)
+{
+    if (!pG || !gOn.load() || type > 3 || state()[kTuneFree] != 1) return;
+    state()[kTuneFree] = 0;
+    re4_log("requests: the free tune-up used (type %d)", type);
+    notice(17);
 }
 
 // merchant.cpp (patch 0296): the player sells to the merchant; a Black Bass (L) in chapter 2 gives the coupon

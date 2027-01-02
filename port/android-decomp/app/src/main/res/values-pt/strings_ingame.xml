@@ -621,6 +621,11 @@
     <string name="ingame_request_notice_fish_done">Peixe grande vendido: cupom pra próxima compra, -20%.</string>
     <string name="ingame_request_notice_coupon_used">Cupom do mercador usado: -20%.</string>
     <string name="ingame_request_notice_new_fish">Novo pedido do mercador: o peixe grande!</string>
+    <string name="ingame_request_garrador">Garrador (capítulo 3): \"Aquele brutamontes cego das celas arranhou um dos meus melhores clientes, forasteiro. Derrube ele só com pistola, mais nada, e eu melhoro uma das suas armas de graça.\" Recompensa: a próxima melhoria grátis.</string>
+    <string name="ingame_request_notice_new_garrador">Novo pedido do mercador: o Garrador!</string>
+    <string name="ingame_request_notice_garrador_done">Garrador derrubado só na pistola: o mercador te deve uma melhoria.</string>
+    <string name="ingame_request_notice_garrador_paid">O mercador paga: sua próxima melhoria é grátis.</string>
+    <string name="ingame_request_notice_tune_used">Melhoria grátis do mercador usada.</string>
     <string name="ingame_cheat_bloody">Modo sangrento</string>
     <string name="ingame_cheat_bloody_help">Modo sangrento: as poças de sangue dos tiros e dos inimigos caídos ficam no chão até você sair da sala, em vez de sumirem após alguns segundos. Até 160 poças ao mesmo tempo (menos com os efeitos reduzidos do modo Potato); as mais antigas somem primeiro, para que os outros efeitos nunca fiquem sem espaço.</string>
     <string name="ingame_cheat_neck_break">Quebrar pescoço (HUNK)</string>
