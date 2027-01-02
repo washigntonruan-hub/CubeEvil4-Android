@@ -22868,7 +22868,11 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   re4_requests_got; the shop's purchases get their items elsewhere), notice 19; paid at the next shop (notice 20)
   with the first exclusive tune-up free, on any weapon, kept to the end of the game (state byte 12; notice 21 used).
   Patch 0297 now also runs the exclusive's price (shown `total`, charged m_lv_cost of type 4) through
-  re4_requests_exclusive_price. The Garrador's chapter 3 fixed to 3-1..3-4 (chapters ended 6..9). Not tested yet.
+  re4_requests_exclusive_price. The Garrador's chapter 3 fixed to 3-1..3-4 (chapters ended 6..9). Tested by the
+  fork's owner (02.01.2027, an old 4-1 save, Inferno): the Broken from its chest through the arrange screen (#135; the
+  straight-into-the-case way added in #139, its test open), "done", the merchant's notice, the TMP's exclusive shown
+  and bought for 0 (1,055,180 kept, firepower 1.2 -> 1.8), the notice "used", the next exclusive back at its price
+  (the rifle's 80,000).
 - (02.01.2027, fork mod, the fork owner's wish) **Requests, seventh: the survivor.** Open the whole game (as a remake
   request): the first sub-chapter played from its start to its end without a heal completes it (notice 22 once at the
   start, 23 done, 24 paid 5,000 at the next shop). A heal is Leon's life rising, or Ashley's while her most stays;
