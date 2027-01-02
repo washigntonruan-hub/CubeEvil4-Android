@@ -22,6 +22,7 @@
 #include "em_sub.h"
 #include "player.h"
 #include "pl_wep.h"
+#include "block.h"
 
 #include <pthread.h>
 #include <string.h>
@@ -89,7 +90,14 @@ int gReloadLevel;
 
 void reloadHook(unsigned frame)
 {
-    cObjWep* w = inGame() && pPL->Wep ? pPL->Wep->m_pWep : nullptr;
+    // (02.01.2027, the crash entering the village on Normal and Professional, fault 0x20008000600038: the build's
+    // map put the pc here) while a room change rebuilds the stage's heaps (RoomNo_next named, room_id not yet
+    // following, or the room being built) pPL->Wep is a stale pointer; every object the game keeps lies below 4 GB
+    // (ARM64 way A), so one above is none
+    const bool changing = !pG || pG->RoomNo_next != pG->room_id || pG->Rno0 <= 2 || Block.stopFlagSet != 0;
+    const unsigned long wp = inGame() && !changing ? (unsigned long) pPL->Wep : 0;
+    const unsigned long mp = wp && !(wp >> 32) ? (unsigned long) pPL->Wep->m_pWep : 0;
+    cObjWep* w = mp && !(mp >> 32) ? (cObjWep*) mp : nullptr;
     if (!w) {
         if (gReloadTiming) re4_log("reload timer: no weapon any more, not counted");
         gReloadTiming = false;

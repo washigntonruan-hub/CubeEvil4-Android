@@ -869,7 +869,11 @@ void re4_player_speed_frame(void)
     static cObjWep* wepWho;
     if (!pPL) return;
     const int percent = gSpeedPercent.load(std::memory_order_relaxed);
-    cObjWep* wep = pPL->Wep ? pPL->Wep->m_pWep : nullptr;
+    // (02.01.2027) a stale weapon pointer while a room change rebuilds the heaps lies above 4 GB: none then (the
+    // village crash, hud_extra.cpp reloadHook)
+    const unsigned long wpw = (unsigned long) pPL->Wep;
+    const unsigned long wpm = wpw && !(wpw >> 32) ? (unsigned long) pPL->Wep->m_pWep : 0;
+    cObjWep* wep = wpm && !(wpm >> 32) ? (cObjWep*) wpm : nullptr;
     if (pPL != who) {  // another character (a new game, Mercenaries): nothing of ours on it yet
         who = pPL;
         written = -1.0f;
