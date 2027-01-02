@@ -22876,7 +22876,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   in it); the state's clear now 32 bytes. No patch. Not tested yet.
 - (02.01.2027, fork mod, the fork owner's wish) **Requests, eighth: a fine explosion.** The whole game: ten enemies
   whose last blow was an explosion (notice 25 at the start, 26 done, 27 paid 5,000): a kill within 5 s of a grenade
-  thrown (the case's grenades going down) or of a radius explosion's damage kind (cDmgInfo::m_Wep 0x14/0x18/0x24/0x25,
+  thrown (the case's grenades going down) or whose damage kind (cDmgInfo::m_Wep) is an explosion: the player's bomb
+  kinds 0x12/0x13/0x14/0x16/0x17/0x29/0x2D (the first test: grenade kills all 0x13), the radius explosions 0x18/0x24/0x25,
   the mines 0x0E/0x1C); crows, fish and Leon's dog not counted. Each kill's kind is logged ("requests: a kill") to
   check the kinds of the barrels and mines on the device. State bytes 16/17, the count on 0x18E211 (the state query
   now 0x18E100..0x18E11F). Not tested yet.

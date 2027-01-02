@@ -184,7 +184,16 @@ void garradors()
 int grenades();
 bool explosionKind(int k)
 {
-    return k == 0x14 || k == 0x18 || k == 0x24 || k == 0x25 || k == 0x0E || k == 0x1C;
+    // (02.01.2027, the first test: eight village kills by grenades all of kind 0x13, none counted; with the endless
+    // ammunition cheat the case's grenades never go down) the player's explosions are the kinds pl_wep.cpp hits
+    // through GetWepTargetListBomb (0x12, 0x13, 0x14, 0x16, 0x17, 0x29, 0x2D); the others the radius explosions and
+    // the mines
+    switch (k) {
+    case 0x12: case 0x13: case 0x14: case 0x16: case 0x17: case 0x29: case 0x2D:
+    case 0x18: case 0x24: case 0x25: case 0x0E: case 0x1C:
+        return true;
+    }
+    return false;
 }
 void booms()
 {
