@@ -164,6 +164,25 @@ void hook(unsigned)
         settle = 30;
         return;
     }
+    // (02.01.2027, the crash entering the village still there with the list check: fault 0x20008000600038 again)
+    // a room change is on from the moment the game names the next room (RoomNo_next) until the room number follows;
+    // between them the stage's REL and heaps are rebuilt and the game's lists are not to be read. Should the two
+    // differ in play for ten seconds (a room that never sets RoomNo_next back), the requests go on and say so once.
+    static int apart;
+    static bool toldApart;
+    if (pG->RoomNo_next != pG->room_id) {
+        if (++apart < 600) {
+            settle = 30;
+            return;
+        }
+        if (!toldApart) {
+            toldApart = true;
+            re4_log("requests: the next room %03x and the room %03x differ in play, the requests go on",
+                    (unsigned) pG->RoomNo_next, (unsigned) pG->room_id);
+        }
+    } else {
+        apart = 0;
+    }
     if (!listReady()) {
         settle = 30;
         return;
