@@ -1,0 +1,15 @@
+# Port patch, fork mod (02.01.2027, the fork owner's plan, docs/fork-ideas.md "Merchant requests"): the fourth
+# request, the big fish. Merchant::buyup (the player sells a slot) tells runtime/requests.cpp what was sold
+# (re4_requests_sold: a Black Bass (L), 0x97, in chapter 2 gives a coupon, 20 % off the next purchase, charged through
+# patch 0295's re4_requests_price). Not a bug of the prototype: a port feature. No line moves.
+--- a/src/game/merchant.cpp
++++ b/src/game/merchant.cpp
+@@ -1636,6 +1636,6 @@
+ // Sells a slot to the merchant: adds the price to *money, returns the item (and a weapon's ammo)
+-// to the stock and raises favor by shift_Buyup.
++extern "C" void re4_requests_sold(int id); // (port, patch 0296) to the stock and raises favor by shift_Buyup.
+ int Merchant::buyup(cItem* p_item, int num, int* pocket)
+ {
+-    *pocket += buyupPrice(p_item, num);
++    *pocket += buyupPrice(p_item, num); re4_requests_sold(p_item->id); /* port (patch 0296, fork mod): a request's sale */
+     stockAdd(p_item->id, num);

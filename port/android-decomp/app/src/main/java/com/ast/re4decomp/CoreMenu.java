@@ -1286,10 +1286,11 @@ final class CoreMenu extends Dialog {
         on -> { if (host != null) host.requestsChanged(on); });
     help(R.string.ingame_requests_help);
     // in the game's order; a counted one with its count's command and its need
-    final int[] texts = {R.string.ingame_request_salvador, R.string.ingame_request_crows, R.string.ingame_request_dogs};
-    final int[] nos = {1, 0, 5};
-    final int[] counts = {0x18E201, 0, 0x18E205};
-    final int[] needs = {2, 0, 5};
+    final int[] texts = {R.string.ingame_request_salvador, R.string.ingame_request_crows, R.string.ingame_request_dogs,
+        R.string.ingame_request_fish};
+    final int[] nos = {1, 0, 5, 7};
+    final int[] counts = {0x18E201, 0, 0x18E205, 0};
+    final int[] needs = {2, 0, 5, 0};
     for (int i = 0; i < texts.length; i++) {
       final int st = CoreBridge.cheatAction(0x18E100 + nos[i]);
       String state = s(st == 1 ? R.string.ingame_request_state_owed : st == 2 ? R.string.ingame_request_state_paid

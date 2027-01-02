@@ -22843,6 +22843,16 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   re4_requests_bought (the discount used). The app: notices 1..7 (66, one at a time), a menu page of their own
   (REQUESTS, out of the random options), each request with its state (0x18E100 + n) and Dr. Salvador's count
   (0x18E201). Not yet tested on the device.
+- (02.01.2027, fork mod, wish of the fork's owner) **Requests, fourth: the big fish.** Chapter 2 (2-1 to 2-3,
+  chapters ended 3..5, announced once, notice 11): sell a Black Bass (L) (item 0x97, the em27 type 1 drop) to the
+  merchant; he pays with a coupon, 20 % off the next purchase (state byte 7, coupon byte 8; notices 12 sold, 13 used;
+  expired past chapter 2). Patch 0296 `requests-fish-sold`: Merchant::buyup tells re4_requests_sold what the player
+  sold (no line moves). re4_requests_price takes the coupon after the case discount. App: a fourth line on the
+  requests page, the three notices in 11 languages. Not tested yet.
+- (02.01.2027) **The crash entering the village (r101, 1-1)** is not the requests': the fork's owner found it on
+  Normal and Professional, not on Berserker, with the requests off too (two videos, same options). Requests still
+  paused from the moment RoomNo_next names the next room until room_id follows, and the enemy list checked before it
+  is read. The build's log now has a map of the core's port functions ("core map", to name a crash's pc). Open.
 - Patch 0293 `case-reserve` (fork mod, 01.01.2027, "Reserva", as a PS2 mod did): with "Reserve" on
   (`runtime/case_reserve.cpp`, in CMakeLists; the app's random options, off by default, 0x18D000 + on) the attache
   case's spare board (6 x 12) keeps what is left on it: isTerminable and back2PieceSelect let the case close and go

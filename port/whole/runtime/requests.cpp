@@ -41,7 +41,11 @@ const u32 kCrowsReward = 5000;
 // (01.01.2027, the second request) 1 Dr. Salvador (2 chainsaw Ganados from chapter 1-1 to the end of 1-3), 2 its
 // count, 3 the case discount owed (1: 5,000 off the next attache case), 4 the requests announced (a bit each)
 // (01.01.2027, the third) 5 the dogs (5 of the 7 enemy dogs, em22, of chapter 2), 6 their count
-enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6 };
+enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6, kFish = 7, kCoupon = 8 };
+// (02.01.2027) the fourth request, the big fish: sell a Black Bass (L) (0x97, em27 type 1) in chapter 2 (2-1 to
+// 2-3); the merchant pays it with a coupon, 20 % off the next purchase (kCoupon 1 while unused). Announced with bit 8.
+const int kBigFish = 0x97;
+const int kCouponPercent = 20;
 const int kDogsNeed = 5;
 const u32 kDogsReward = 7000;
 const int kSalvadorNeed = 2;
@@ -222,6 +226,14 @@ void hook(unsigned)
         state()[kDogs] = 3;
         re4_log("requests: the dogs expired (%d of %d)", (int) state()[kDogKills], kDogsNeed);
     }
+    if (state()[kFish] == 0 && pG->chapter > 5) {
+        state()[kFish] = 3;
+        re4_log("requests: the big fish expired");
+    }
+    if (state()[kFish] == 0 && pG->chapter >= 3 && pG->chapter <= 5 && !(told & 8)) {
+        told |= 8;
+        notice(11);
+    }
     if (state()[kDogs] == 0 && pG->chapter >= 3 && pG->chapter <= 5 && !(told & 4)) {
         told |= 4;
         notice(10);
@@ -306,17 +318,37 @@ extern "C" void re4_requests_shop_open(void)
 static bool isCase(int id) { return id == 0x7D || id == 0x7E || id == 0x7F || id == 0xFE; }
 extern "C" int re4_requests_price(int id, int price)
 {
-    if (!pG || !gOn.load() || !isCase(id) || state()[kCaseOff] != 1) return price;
-    return price > kCaseDiscount ? price - kCaseDiscount : 0;
+    if (!pG || !gOn.load() || price <= 0) return price;
+    if (isCase(id) && state()[kCaseOff] == 1) price = price > kCaseDiscount ? price - kCaseDiscount : 0;
+    // (02.01.2027) the big fish's coupon: 20 % off whatever is bought next
+    if (state()[kCoupon] == 1) price -= price * kCouponPercent / 100;
+    return price;
 }
 
 // merchant.cpp (patch 0295): something bought; a case uses the discount
 extern "C" void re4_requests_bought(int id)
 {
-    if (!pG || !gOn.load() || !isCase(id) || state()[kCaseOff] != 1) return;
+    if (!pG || !gOn.load()) return;
+    if (state()[kCoupon] == 1) {
+        state()[kCoupon] = 0;
+        re4_log("requests: the coupon used (item 0x%02x)", (unsigned) id);
+        notice(13);
+    }
+    if (!isCase(id) || state()[kCaseOff] != 1) return;
     state()[kCaseOff] = 0;
     re4_log("requests: the case discount used (item 0x%02x)", (unsigned) id);
     notice(7);
+}
+
+// merchant.cpp (patch 0296): the player sells to the merchant; a Black Bass (L) in chapter 2 gives the coupon
+extern "C" void re4_requests_sold(int id)
+{
+    if (!pG || !gOn.load() || id != kBigFish || state()[kFish] != 0) return;
+    if (pG->chapter < 3 || pG->chapter > 5) return;
+    state()[kFish] = 2;
+    state()[kCoupon] = 1;
+    re4_log("requests: the big fish sold: a coupon, %d %% off the next purchase", kCouponPercent);
+    notice(12);
 }
 
 // core_api.cpp: 66 the notice (1 the crows done, 2 paid), read once; 67 the crows' state (0 open, 1 owed, 2 paid,

@@ -611,6 +611,10 @@
     <string name="ingame_request_notice_dogs_done">商人的委托完成：恶犬！去找商人。</string>
     <string name="ingame_request_notice_dogs_paid">商人为恶犬支付了 7,000 PTAS！</string>
     <string name="ingame_request_notice_new_dogs">商人的新委托：恶犬！</string>
+    <string name="ingame_request_fish">大鱼（第2章）：\"这么大的鱼，陌生人……我好多年没见过了。卖给我一条 Black Bass (L)，你下次购物就打折。\" 奖励：下次购物的优惠券，-20%。</string>
+    <string name="ingame_request_notice_fish_done">大鱼已卖出：下次购物的优惠券，-20%。</string>
+    <string name="ingame_request_notice_coupon_used">已使用商人的优惠券：-20%。</string>
+    <string name="ingame_request_notice_new_fish">商人的新请求：大鱼！</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>

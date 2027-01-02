@@ -1354,7 +1354,9 @@ public final class CoreActivity extends Activity implements InputManager.InputDe
         R.string.ingame_request_notice_salvador_done, R.string.ingame_request_notice_salvador_paid,
         R.string.ingame_request_notice_new_crows, R.string.ingame_request_notice_new_salvador,
         R.string.ingame_request_notice_discount_used, R.string.ingame_request_notice_dogs_done,
-        R.string.ingame_request_notice_dogs_paid, R.string.ingame_request_notice_new_dogs};
+        R.string.ingame_request_notice_dogs_paid, R.string.ingame_request_notice_new_dogs,
+        R.string.ingame_request_notice_new_fish, R.string.ingame_request_notice_fish_done,
+        R.string.ingame_request_notice_coupon_used};
     if (request >= 1 && request < notices.length) {
       final String t = getString(notices[request]);
       runOnUiThread(() -> Toast.makeText(CoreActivity.this, t, Toast.LENGTH_LONG).show());

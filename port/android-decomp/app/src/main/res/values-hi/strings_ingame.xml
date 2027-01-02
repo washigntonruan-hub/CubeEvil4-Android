@@ -613,6 +613,10 @@
     <string name="ingame_request_notice_dogs_done">व्यापारी का अनुरोध पूरा: कुत्ते! व्यापारी के पास जाएँ।</string>
     <string name="ingame_request_notice_dogs_paid">व्यापारी ने कुत्तों के लिए 7,000 PTAS दिए!</string>
     <string name="ingame_request_notice_new_dogs">व्यापारी का नया अनुरोध: कुत्ते!</string>
+    <string name="ingame_request_fish">बड़ी मछली (अध्याय 2): \"इतनी बड़ी मछली, अजनबी… सालों से नहीं देखी। मुझे एक Black Bass (L) बेचो, और तुम्हारी अगली खरीद पर छूट मिलेगी।\" इनाम: अगली खरीद के लिए कूपन, -20%।</string>
+    <string name="ingame_request_notice_fish_done">बड़ी मछली बिक गई: अगली खरीद के लिए कूपन, -20%।</string>
+    <string name="ingame_request_notice_coupon_used">व्यापारी का कूपन इस्तेमाल हुआ: -20%।</string>
+    <string name="ingame_request_notice_new_fish">व्यापारी का नया अनुरोध: बड़ी मछली!</string>
     <string name="ingame_cheat_bloody">खूनी मोड</string>
     <string name="ingame_cheat_bloody_help">खूनी मोड: वार और गिरे हुए दुश्मनों के खून के धब्बे कुछ सेकंड बाद मिटने के बजाय कमरा छोड़ने तक फ़र्श पर बने रहते हैं। एक साथ 160 धब्बे तक (पोटैटो मोड के कम इफ़ेक्ट के साथ कम); सबसे पुराने पहले हटते हैं, ताकि दूसरे इफ़ेक्ट कभी कम न पड़ें।</string>
     <string name="ingame_cheat_neck_break">गर्दन तोड़ (HUNK)</string>

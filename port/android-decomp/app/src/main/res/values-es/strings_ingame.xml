@@ -616,6 +616,10 @@
     <string name="ingame_request_notice_dogs_done">Encargo cumplido: ¡los perros! Habla con el buhonero.</string>
     <string name="ingame_request_notice_dogs_paid">¡El buhonero pagó 7.000 PTAS por los perros!</string>
     <string name="ingame_request_notice_new_dogs">Nuevo encargo del buhonero: ¡los perros!</string>
+    <string name="ingame_request_fish">Pez grande (capítulo 2): \"Un pez tan grande, forastero… hace años que no veo uno. Véndeme un Black Bass (L) y tu próxima compra tendrá descuento.\" Recompensa: un cupón para la próxima compra, -20%.</string>
+    <string name="ingame_request_notice_fish_done">Pez grande vendido: un cupón para tu próxima compra, -20%.</string>
+    <string name="ingame_request_notice_coupon_used">Cupón del mercader usado: -20%.</string>
+    <string name="ingame_request_notice_new_fish">¡Nuevo encargo del mercader: el pez grande!</string>
     <string name="ingame_cheat_bloody">Modo sangriento</string>
     <string name="ingame_cheat_bloody_help">Modo sangriento: los charcos de sangre de los impactos y de los enemigos caídos se quedan en el suelo hasta que sales de la sala, en lugar de desvanecerse a los pocos segundos. Hasta 160 charcos a la vez (menos con los efectos reducidos del modo Potato); los más antiguos desaparecen primero, para que a los demás efectos nunca les falte sitio.</string>
     <string name="ingame_cheat_neck_break">Romper cuello (HUNK)</string>

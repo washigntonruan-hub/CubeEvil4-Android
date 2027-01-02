@@ -618,6 +618,10 @@
     <string name="ingame_request_notice_dogs_done">Commande faite : les chiens ! Voyez le marchand.</string>
     <string name="ingame_request_notice_dogs_paid">Le marchand a payé 7 000 PTAS pour les chiens !</string>
     <string name="ingame_request_notice_new_dogs">Nouvelle commande du marchand : les chiens !</string>
+    <string name="ingame_request_fish">Gros poisson (chapitre 2) : \"Un poisson aussi gros, étranger… je n\'en ai pas vu depuis des années. Vends-moi un Black Bass (L) et ton prochain achat sera moins cher.\" Récompense : un bon pour le prochain achat, -20 %.</string>
+    <string name="ingame_request_notice_fish_done">Gros poisson vendu : un bon pour ton prochain achat, -20 %.</string>
+    <string name="ingame_request_notice_coupon_used">Bon du marchand utilisé : -20 %.</string>
+    <string name="ingame_request_notice_new_fish">Nouvelle demande du marchand : le gros poisson !</string>
     <string name="ingame_cheat_bloody">Mode sanglant</string>
     <string name="ingame_cheat_bloody_help">Mode sanglant\u00A0: les flaques de sang des impacts et des ennemis tombés restent au sol jusqu’à ce que vous quittiez la salle, au lieu de s’effacer après quelques secondes. Jusqu’à 160 flaques à la fois (moins avec les effets réduits du mode Potato)\u00A0; les plus anciennes partent en premier, pour que les autres effets ne manquent jamais de place.</string>
     <string name="ingame_cheat_neck_break">Brise-nuque (HUNK)</string>
