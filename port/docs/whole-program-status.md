@@ -22850,7 +22850,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   sold (no line moves). re4_requests_price takes the coupon after the case discount. App: a fourth line on the
   requests page, the three notices in 11 languages. Tested by the fork's owner (build #133, 02.01.2027,
   Berserker V, 2-1): the notice at 2-1, the Black Bass (L) sold (36,100 -> 38,400), the coupon's notice, the shop's
-  prices 20 % off (Handgun 6,400, Rocket Launcher 24,000). The purchase using the coupon not seen yet.
+  prices 20 % off (Handgun 6,400, Rocket Launcher 24,000). The TMP bought for 8,000 instead of 10,000 (38,400 -> 30,400), the notice
+  "coupon used", the prices back to the game's own after it. Done.
 - (02.01.2027) **The crash entering the village (r101, 1-1)** is not the requests': the fork's owner found it on
   Normal and Professional, not on Berserker, with the requests off too (two videos, same options). Requests still
   paused from the moment RoomNo_next names the next room until room_id follows, and the enemy list checked before it
