@@ -22880,7 +22880,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   kinds 0x12/0x13/0x14/0x16/0x17/0x29/0x2D (the first test: grenade kills all 0x13), the radius explosions 0x18/0x24/0x25,
   the mines 0x0E/0x1C); crows, fish and Leon's dog not counted. Each kill's kind is logged ("requests: a kill") to
   check the kinds of the barrels and mines on the device. State bytes 16/17, the count on 0x18E211 (the state query
-  now 0x18E100..0x18E11F). Not tested yet.
+  now 0x18E100..0x18E11F). Tested by the fork's owner (02.01.2027, 1-1 village): ten grenade kills counted and
+  the notice "done" (#137, grenades going down), and again with the endless ammunition cheat (#138, kind 0x13).
 - (02.01.2027) **The crash entering the village (r101, 1-1)** is not the requests': the fork's owner found it on
   Normal and Professional, not on Berserker, with the requests off too (two videos, same options). Requests still
   paused from the moment RoomNo_next names the next room until room_id follows, and the enemy list checked before it
