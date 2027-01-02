@@ -22863,7 +22863,8 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   notice "used", the prices back (capacity 10,000).
 - (02.01.2027, fork mod, wish of the fork's owner) **Requests, sixth: the Broken Butterfly found.** Chapter 4-1
   (chapters ended 10, where the free one lies; announced there, notice 18; lost past it): the Broken Butterfly (0x29)
-  taken from the ground, the case's arrange screen (patch 0298 `requests-broken-found`: ss_pzzl.cpp's pickup tells
+  taken from the ground (patch 0298 `requests-broken-found`: the case's arrange screen, ss_pzzl.cpp, and, after the
+  first test (its chest put it straight into the case), sce_at.cpp's PutInCase tell
   re4_requests_got; the shop's purchases get their items elsewhere), notice 19; paid at the next shop (notice 20)
   with the first exclusive tune-up free, on any weapon, kept to the end of the game (state byte 12; notice 21 used).
   Patch 0297 now also runs the exclusive's price (shown `total`, charged m_lv_cost of type 4) through

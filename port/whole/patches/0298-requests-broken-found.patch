@@ -1,7 +1,8 @@
 # Port patch, fork mod (02.01.2027, the fork owner's plan, docs/fork-ideas.md "Merchant requests"): the sixth
 # request, the Broken Butterfly found. An item taken from the ground that needs a place in the case (a weapon, the
 # sce_at.cpp pickups that hand SubScreenWk.get_item_id to this screen) tells runtime/requests.cpp what it was
-# (re4_requests_got); the shop's purchases do not come this way (ss_shop.cpp gets its items itself). Not a bug of the
+# (re4_requests_got), and so does one that fits straight into the case (sce_at.cpp's PutInCase, the first test:
+# the Broken Butterfly from its chest went in this way, no arrange screen); the shop's purchases do not come this way (ss_shop.cpp gets its items itself). Not a bug of the
 # prototype: a port feature. No line moves.
 --- a/src/Sscrn/ss_pzzl.cpp
 +++ b/src/Sscrn/ss_pzzl.cpp
@@ -10,3 +11,15 @@
 -        ItemMgr.get(wk->get_item_id, wk->get_item_num);
 +        ItemMgr.get(wk->get_item_id, wk->get_item_num); { void re4_requests_got(int id); re4_requests_got(wk->get_item_id); } /* port (patch 0298, fork mod): runtime/requests.cpp */
          cItem* last = ItemMgr.newbie();  // local: `mr r4,r0` for the argument instead of a re-read after the store
+--- a/src/game/sce_at.cpp
++++ b/src/game/sce_at.cpp
+@@ -1185,3 +1185,3 @@
+             if (sel == 1) {
+-                put = PutInCase(it->item_id, it->item_num, (s8) SubScreenWk.board_size);
++                put = PutInCase(it->item_id, it->item_num, (s8) SubScreenWk.board_size); { void re4_requests_got(int id); if (put == 1) re4_requests_got(it->item_id); } /* port (patch 0298): straight into the case */
+                 if (put != 1) {
+@@ -1421,3 +1421,3 @@
+             if (sel == 1) {
+-                put = PutInCase(it->item_id, it->item_num, (s8) SubScreenWk.board_size);
++                put = PutInCase(it->item_id, it->item_num, (s8) SubScreenWk.board_size); { void re4_requests_got(int id); if (put == 1) re4_requests_got(it->item_id); } /* port (patch 0298): straight into the case */
+                 if (put != 1) {
