@@ -158,7 +158,11 @@ void hook(unsigned frame)
     unsigned room = 0xFFFF;
     if (inGame()) {
         room = pG->room_id;
-        for (u32 i = 0; i < EmMgr.getArrayNum() && n < kMaxFoes; i++) {
+        // (02.01.2027) a list between two stages' heaps points above 4 GB: not read then (runtime/requests.cpp)
+        const u32 nArr = EmMgr.getArrayNum();
+        const bool ready = nArr > 0 && nArr <= 1024 && !((unsigned long) EmMgr.fastAt(0) >> 32) &&
+                           !((unsigned long) EmMgr.fastAt(nArr - 1) >> 32);
+        for (u32 i = 0; ready && i < nArr && n < kMaxFoes; i++) {
             cEm* e = EmMgr.fastAt(i);
             if (!e || !e->isAlive() || e->hp <= 0 || !re4_hb_enemy(e)) continue;
             if ((cEm*) e == (cEm*) pPL || e == pSUB) continue;

@@ -63,6 +63,19 @@ int gThrows;                       // grenades thrown in the room
 bool gFailed;                      // this visit can no longer do it
 int gGrenades = -1;                // grenades in the case the frame before (a drop in the count is a throw)
 enum { kSlots = 256 };
+// (02.01.2027, the crash entering the village: its fault address 0x20008000600038, above 4 GB) a new stage's REL
+// recreates the heaps before the room number changes; the enemy list's array is not yet the new one, and an entry
+// read then points nowhere. Every enemy the game keeps lies below 4 GB (ARM64 way A): an entry above is none, and
+// a list of more entries than it can hold is not read at all.
+bool listReady()
+{
+    const u32 n = EmMgr.getArrayNum();
+    if (n == 0 || n > 1024) return false;
+    const unsigned long first = (unsigned long) EmMgr.fastAt(0), last = (unsigned long) EmMgr.fastAt(n - 1);
+    return first && !(first >> 32) && !(last >> 32);
+}
+bool usable(cEm* e) { return e && !((unsigned long) e >> 32) && e->isAlive(); }
+
 bool gWasAlive[kSlots];            // each enemy slot: a crow alive the frame before
 int gKills;                        // crows killed in the room (hp down to 0, not the ones that leave)
 
@@ -75,7 +88,7 @@ int crowsAlive(int* killed)
     const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
     for (u32 i = 0; i < num; i++) {
         cEm* e = EmMgr.fastAt(i);
-        const bool crow = e && e->isAlive() && e->id == kCrow;
+        const bool crow = usable(e) && e->id == kCrow;
         const bool alive = crow && e->hp > 0;
         if (gWasAlive[i] && crow && e->hp <= 0) (*killed)++;
         gWasAlive[i] = alive;
@@ -95,7 +108,7 @@ void dogs()
     const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
     for (u32 i = 0; i < num; i++) {
         cEm* e = EmMgr.fastAt(i);
-        const bool dog = e && e->isAlive() && e->id == 0x22;
+        const bool dog = usable(e) && e->id == 0x22;
         if (counting && gDogAlive[i] && dog && e->hp <= 0) {
             u8& n = state()[kDogKills];
             if (n < 255) n++;
@@ -115,7 +128,7 @@ void salvadors()
     const u32 num = EmMgr.getArrayNum() < (u32) kSlots ? EmMgr.getArrayNum() : (u32) kSlots;
     for (u32 i = 0; i < num; i++) {
         cEm* e = EmMgr.fastAt(i);
-        const bool saw = e && e->isAlive() && ((e->id >= 0x10 && e->id <= 0x17) || e->id == 0x20) &&
+        const bool saw = usable(e) && ((e->id >= 0x10 && e->id <= 0x17) || e->id == 0x20) &&
                          EM10_WK(e)->Wep_type == 4;
         if (gSawAlive[i] && saw && e->hp <= 0 && state()[kSalvador] == 0) {
             u8& n = state()[kSalvadorKills];
@@ -148,6 +161,10 @@ void hook(unsigned)
     // the list still read an entry the room had not set up)
     static int settle;
     if (pG->Rno0 <= 2 || Block.stopFlagSet != 0) {
+        settle = 30;
+        return;
+    }
+    if (!listReady()) {
         settle = 30;
         return;
     }
