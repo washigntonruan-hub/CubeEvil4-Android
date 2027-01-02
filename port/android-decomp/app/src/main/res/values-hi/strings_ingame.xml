@@ -627,6 +627,10 @@
     <string name="ingame_request_notice_broken_done">Broken Butterfly मिल गई: व्यापारी पर तुम्हारा एक एक्सक्लूसिव बाकी है।</string>
     <string name="ingame_request_notice_broken_paid">व्यापारी भुगतान करता है: तुम्हारा पहला एक्सक्लूसिव अपग्रेड मुफ़्त है।</string>
     <string name="ingame_request_notice_exclusive_used">व्यापारी का मुफ़्त एक्सक्लूसिव इस्तेमाल हुआ।</string>
+    <string name="ingame_request_survivor">उत्तरजीवी (कोई भी उप-अध्याय): \"जड़ी-बूटियाँ भी पेड़ पर नहीं उगतीं, अजनबी। दिखाओ कि तुम खुद की मरहम-पट्टी किए बिना इस जगह का पूरा हिस्सा पार कर सकते हो।\" एक उप-अध्याय शुरू से अंत तक बिना इलाज के खेलो, न लियोन का न ऐशली का। इनाम: 5,000 पेसेटा।</string>
+    <string name="ingame_request_notice_new_survivor">व्यापारी का नया अनुरोध: उत्तरजीवी!</string>
+    <string name="ingame_request_notice_survivor_done">एक उप-अध्याय बिना इलाज के: व्यापारी पर तुम्हारे 5,000 पेसेटा बाकी हैं।</string>
+    <string name="ingame_request_notice_survivor_paid">व्यापारी उत्तरजीवी को भुगतान करता है: 5,000 पेसेटा।</string>
     <string name="ingame_cheat_bloody">खूनी मोड</string>
     <string name="ingame_cheat_bloody_help">खूनी मोड: वार और गिरे हुए दुश्मनों के खून के धब्बे कुछ सेकंड बाद मिटने के बजाय कमरा छोड़ने तक फ़र्श पर बने रहते हैं। एक साथ 160 धब्बे तक (पोटैटो मोड के कम इफ़ेक्ट के साथ कम); सबसे पुराने पहले हटते हैं, ताकि दूसरे इफ़ेक्ट कभी कम न पड़ें।</string>
     <string name="ingame_cheat_neck_break">गर्दन तोड़ (HUNK)</string>

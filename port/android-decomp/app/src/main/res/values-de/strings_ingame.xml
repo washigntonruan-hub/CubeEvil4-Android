@@ -627,6 +627,10 @@
     <string name="ingame_request_notice_broken_done">Broken Butterfly gefunden: Der Händler schuldet dir eine Exklusiv-Verbesserung.</string>
     <string name="ingame_request_notice_broken_paid">Der Händler zahlt: Deine erste Exklusiv-Verbesserung ist umsonst.</string>
     <string name="ingame_request_notice_exclusive_used">Gratis-Exklusiv-Verbesserung des Händlers verwendet.</string>
+    <string name="ingame_request_survivor">Überlebender (beliebiges Unterkapitel): \"Kräuter wachsen auch nicht auf Bäumen, Fremder. Zeig mir, dass du ein ganzes Stück dieses Ortes schaffst, ohne dich zu flicken.\" Spiele ein Unterkapitel von Anfang bis Ende ohne Heilung, für Leon oder Ashley. Belohnung: 5.000 Peseten.</string>
+    <string name="ingame_request_notice_new_survivor">Neuer Auftrag des Händlers: der Überlebende!</string>
+    <string name="ingame_request_notice_survivor_done">Ein Unterkapitel ohne Heilung: Der Händler schuldet dir 5.000 Peseten.</string>
+    <string name="ingame_request_notice_survivor_paid">Der Händler zahlt den Überlebenden: 5.000 Peseten.</string>
     <string name="ingame_cheat_bloody">Blutiger-Modus</string>
     <string name="ingame_cheat_bloody_help">Blutiger-Modus: Die Blutlachen von Treffern und gefallenen Gegnern bleiben auf dem Boden liegen, bis du den Raum verlässt, statt nach ein paar Sekunden zu verblassen. Bis zu 160 Lachen gleichzeitig (weniger mit den reduzierten Effekten des Potato-Modus); die ältesten verschwinden zuerst, damit andere Effekte nie zu kurz kommen.</string>
     <string name="ingame_cheat_neck_break">Genickbruch (HUNK)</string>

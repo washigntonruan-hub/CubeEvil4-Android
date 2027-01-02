@@ -22868,6 +22868,12 @@ Der Platz sollte früh reserviert werden (beim Laden von `libre4_platform`).
   with the first exclusive tune-up free, on any weapon, kept to the end of the game (state byte 12; notice 21 used).
   Patch 0297 now also runs the exclusive's price (shown `total`, charged m_lv_cost of type 4) through
   re4_requests_exclusive_price. The Garrador's chapter 3 fixed to 3-1..3-4 (chapters ended 6..9). Not tested yet.
+- (02.01.2027, fork mod, the fork owner's wish) **Requests, seventh: the survivor.** Open the whole game (as a remake
+  request): the first sub-chapter played from its start to its end without a heal completes it (notice 22 once at the
+  start, 23 done, 24 paid 5,000 at the next shop). A heal is Leon's life rising, or Ashley's while her most stays;
+  not read in a room's settle (a load or a continue sets life anew). State bytes 13 (request), 14 (the watched
+  sub-chapter + 1; the first seen, joined midway, does not count, a new game's 1-1 at full life does) and 15 (healed
+  in it); the state's clear now 32 bytes. No patch. Not tested yet.
 - (02.01.2027) **The crash entering the village (r101, 1-1)** is not the requests': the fork's owner found it on
   Normal and Professional, not on Berserker, with the requests off too (two videos, same options). Requests still
   paused from the moment RoomNo_next names the next room until room_id follows, and the enemy list checked before it

@@ -632,6 +632,10 @@
     <string name="ingame_request_notice_broken_done">Broken Butterfly trouvé : le marchand te doit une exclusive.</string>
     <string name="ingame_request_notice_broken_paid">Le marchand paie : ta première amélioration exclusive est gratuite.</string>
     <string name="ingame_request_notice_exclusive_used">Exclusive gratuite du marchand utilisée.</string>
+    <string name="ingame_request_survivor">Survivant (n\'importe quel sous-chapitre) : \"Les herbes ne poussent pas sur les arbres non plus, étranger. Montre-moi que tu peux traverser tout un bout de cet endroit sans te soigner.\" Joue un sous-chapitre du début à la fin sans soin, ni pour Leon ni pour Ashley. Récompense : 5 000 pesetas.</string>
+    <string name="ingame_request_notice_new_survivor">Nouvelle demande du marchand : le survivant !</string>
+    <string name="ingame_request_notice_survivor_done">Un sous-chapitre sans soin : le marchand te doit 5 000 pesetas.</string>
+    <string name="ingame_request_notice_survivor_paid">Le marchand paie le survivant : 5 000 pesetas.</string>
     <string name="ingame_cheat_bloody">Mode sanglant</string>
     <string name="ingame_cheat_bloody_help">Mode sanglant\u00A0: les flaques de sang des impacts et des ennemis tombés restent au sol jusqu’à ce que vous quittiez la salle, au lieu de s’effacer après quelques secondes. Jusqu’à 160 flaques à la fois (moins avec les effets réduits du mode Potato)\u00A0; les plus anciennes partent en premier, pour que les autres effets ne manquent jamais de place.</string>
     <string name="ingame_cheat_neck_break">Brise-nuque (HUNK)</string>

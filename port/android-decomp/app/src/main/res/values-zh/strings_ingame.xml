@@ -625,6 +625,10 @@
     <string name="ingame_request_notice_broken_done">找到了 Broken Butterfly：商人欠你一次专属改造。</string>
     <string name="ingame_request_notice_broken_paid">商人付款：你的第一次专属改造免费。</string>
     <string name="ingame_request_notice_exclusive_used">已使用商人的免费专属改造。</string>
+    <string name="ingame_request_survivor">幸存者（任意小章节）：\"草药也不是树上长的，陌生人。让我看看你能不能不包扎自己就闯过这里的一整段路。\" 从头到尾玩完一个小章节，不给里昂或阿什莉治疗。奖励：5,000 比塞塔。</string>
+    <string name="ingame_request_notice_new_survivor">商人的新请求：幸存者！</string>
+    <string name="ingame_request_notice_survivor_done">一个小章节没有治疗：商人欠你 5,000 比塞塔。</string>
+    <string name="ingame_request_notice_survivor_paid">商人付给幸存者：5,000 比塞塔。</string>
     <string name="ingame_cheat_bloody">血腥模式</string>
     <string name="ingame_cheat_bloody_help">血腥模式：命中和倒下敌人留下的血泊会一直留在地上，直到你离开房间，而不是几秒后消失。最多同时保留 160 个血泊（开启 土豆模式的减少特效时更少）；最旧的先消失，其他特效永远不会不够用。</string>
     <string name="ingame_cheat_neck_break">扭断脖子 (HUNK)</string>

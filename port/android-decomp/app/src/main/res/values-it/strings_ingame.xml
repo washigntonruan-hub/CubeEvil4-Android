@@ -630,6 +630,10 @@
     <string name="ingame_request_notice_broken_done">Broken Butterfly trovata: il mercante ti deve un esclusivo.</string>
     <string name="ingame_request_notice_broken_paid">Il mercante paga: il tuo primo potenziamento esclusivo è gratis.</string>
     <string name="ingame_request_notice_exclusive_used">Esclusivo gratis del mercante usato.</string>
+    <string name="ingame_request_survivor">Sopravvissuto (qualsiasi sottocapitolo): \"Nemmeno le erbe crescono sugli alberi, straniero. Mostrami che sai attraversare un intero tratto di questo posto senza rattopparti.\" Gioca un sottocapitolo dall\'inizio alla fine senza curarti, né Leon né Ashley. Ricompensa: 5.000 pesetas.</string>
+    <string name="ingame_request_notice_new_survivor">Nuova richiesta del mercante: il sopravvissuto!</string>
+    <string name="ingame_request_notice_survivor_done">Un sottocapitolo senza cure: il mercante ti deve 5.000 pesetas.</string>
+    <string name="ingame_request_notice_survivor_paid">Il mercante paga il sopravvissuto: 5.000 pesetas.</string>
     <string name="ingame_cheat_bloody">Modalità sanguinosa</string>
     <string name="ingame_cheat_bloody_help">Modalità sanguinosa: le pozze di sangue dei colpi e dei nemici caduti restano a terra finché non lasci la stanza, invece di svanire dopo pochi secondi. Fino a 160 pozze insieme (meno con gli effetti ridotti della modalità Potato); le più vecchie spariscono per prime, così agli altri effetti non manca mai spazio.</string>
     <string name="ingame_cheat_neck_break">Spezzacollo (HUNK)</string>

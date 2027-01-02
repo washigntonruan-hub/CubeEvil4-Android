@@ -631,6 +631,10 @@
     <string name="ingame_request_notice_broken_done">Broken Butterfly encontrada: o mercador te deve um exclusivo.</string>
     <string name="ingame_request_notice_broken_paid">O mercador paga: seu primeiro exclusivo é grátis.</string>
     <string name="ingame_request_notice_exclusive_used">Exclusivo grátis do mercador usado.</string>
+    <string name="ingame_request_survivor">Sobrevivente (qualquer subcapítulo): \"Erva também não dá em árvore, forasteiro. Me mostre que você atravessa um trecho inteiro deste lugar sem se remendar.\" Jogue um subcapítulo do começo ao fim sem usar cura, no Leon ou na Ashley. Recompensa: 5.000 pesetas.</string>
+    <string name="ingame_request_notice_new_survivor">Novo pedido do mercador: o sobrevivente!</string>
+    <string name="ingame_request_notice_survivor_done">Um subcapítulo sem cura: o mercador te deve 5.000 pesetas.</string>
+    <string name="ingame_request_notice_survivor_paid">O mercador paga o sobrevivente: 5.000 pesetas.</string>
     <string name="ingame_cheat_bloody">Modo sangrento</string>
     <string name="ingame_cheat_bloody_help">Modo sangrento: as poças de sangue dos tiros e dos inimigos caídos ficam no chão até você sair da sala, em vez de sumirem após alguns segundos. Até 160 poças ao mesmo tempo (menos com os efeitos reduzidos do modo Potato); as mais antigas somem primeiro, para que os outros efeitos nunca fiquem sem espaço.</string>
     <string name="ingame_cheat_neck_break">Quebrar pescoço (HUNK)</string>

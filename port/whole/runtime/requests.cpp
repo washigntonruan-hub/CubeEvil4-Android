@@ -41,7 +41,14 @@ const u32 kCrowsReward = 5000;
 // (01.01.2027, the second request) 1 Dr. Salvador (2 chainsaw Ganados from chapter 1-1 to the end of 1-3), 2 its
 // count, 3 the case discount owed (1: 5,000 off the next attache case), 4 the requests announced (a bit each)
 // (01.01.2027, the third) 5 the dogs (5 of the 7 enemy dogs, em22, of chapter 2), 6 their count
-enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6, kFish = 7, kCoupon = 8, kGarrador = 9, kTuneFree = 10, kBroken = 11, kExclusiveFree = 12 };
+enum { kCrows = 0, kSalvador = 1, kSalvadorKills = 2, kCaseOff = 3, kAnnounced = 4, kDogs = 5, kDogKills = 6, kFish = 7, kCoupon = 8, kGarrador = 9, kTuneFree = 10, kBroken = 11, kExclusiveFree = 12, kSurvivor = 13,
+    kSurvChapter = 14, kSurvDirty = 15 };
+// (02.01.2027) the seventh request, the survivor: the first sub-chapter played from its start to its end without a
+// heal (Leon's life rising, or Ashley's while hers stays the same most), any in the game (the fork owner's wish: as a
+// remake request stays open to the end). kSurvChapter holds the watched sub-chapter + 1 (0 none: the first seen is
+// joined midway and does not count), kSurvDirty 1 once healed in it. Paid at the next shop with 5,000 pesetas.
+const u32 kSurvivorReward = 5000;
+int gLastLife = -1, gLastAshley = -1, gLastAshleyMax = -1;
 // (02.01.2027) the sixth request, the Broken Butterfly found: taken from the ground (patch 0298, not bought) in
 // chapter 4-1 (chapters ended 10, where it lies; announced there, lost past it); paid at the next shop with the first
 // exclusive tune-up free, on any weapon, kept to the end of the game (kExclusiveFree 1 while unused).
@@ -62,7 +69,7 @@ u8* state()
 {
     u8* b = pG->pad_835C;
     if (b[0] != 'R' || b[1] != 'Q' || b[2] != 1) {
-        memset(b, 0, 16);
+        memset(b, 0, 32);  // (02.01.2027) 29 state bytes; saves of before only ever wrote the first 13, the rest was 0
         b[0] = 'R';
         b[1] = 'Q';
         b[2] = 1;
@@ -163,6 +170,40 @@ void garradors()
     }
 }
 
+void survivor()
+{
+    u8* st = state();
+    if (st[kSurvivor] != 0) return;
+    const int ch = (int) pG->chapter;
+    if (st[kSurvChapter] != (u8)(ch + 1)) {
+        // a sub-chapter ended: the one watched was the one before and it was played clean from its start
+        if (st[kSurvChapter] != 0 && (int) st[kSurvChapter] - 1 == ch - 1 && st[kSurvDirty] == 0) {
+            st[kSurvivor] = 1;
+            re4_log("requests: sub-chapter %d played without a heal", ch - 1);
+            notice(23);
+            return;
+        }
+        // the first one seen (the request switched on, or an older save) is joined midway: it does not count
+        // (a new game's 1-1 counts from its start: no sub-chapter before it, Leon at full life)
+        const bool fromStart = (st[kSurvChapter] != 0 && (int) st[kSurvChapter] - 1 == ch - 1) ||
+                               (st[kSurvChapter] == 0 && ch == 0 && pG->pl_life == pG->pl_life_max);
+        st[kSurvChapter] = (u8)(ch + 1);
+        st[kSurvDirty] = fromStart ? 0 : 1;
+        gLastLife = gLastAshley = gLastAshleyMax = -1;
+    }
+    const int life = (int) pG->pl_life, ash = (int) pG->ashley_life, ashMax = (int) pG->ashley_life_max;
+    const bool healed = (gLastLife >= 0 && life > gLastLife && gLastLife > 0) ||
+                        (gLastAshley > 0 && ash > gLastAshley && ashMax == gLastAshleyMax);
+    if (healed && st[kSurvDirty] == 0) {
+        st[kSurvDirty] = 1;
+        re4_log("requests: a heal in sub-chapter %d (Leon %d -> %d, Ashley %d -> %d)", ch, gLastLife, life,
+                gLastAshley, ash);
+    }
+    gLastLife = life;
+    gLastAshley = ash;
+    gLastAshleyMax = ashMax;
+}
+
 void dogs()
 {
     const bool counting = state()[kDogs] == 0 && pG->chapter >= 3 && pG->chapter <= 5;
@@ -255,6 +296,7 @@ void hook(unsigned)
         memset(gSawAlive, 0, sizeof(gSawAlive));
         memset(gDogAlive, 0, sizeof(gDogAlive));
         memset(gGarAlive, 0, sizeof(gGarAlive));
+        gLastLife = gLastAshley = gLastAshleyMax = -1;  // a room's load or a continue sets the life anew
     }
     // (01.01.2027) the deadline: the crows' request is lost once chapter 1-3 is over (chapters ended past 2)
     if (state()[kCrows] == 0 && pG->chapter > 2) {
@@ -280,9 +322,14 @@ void hook(unsigned)
     salvadors();
     dogs();
     garradors();
+    survivor();
     if (state()[kGarrador] == 0 && pG->chapter > 9) {
         state()[kGarrador] = 3;
         re4_log("requests: the Garrador expired");
+    }
+    if (state()[kSurvivor] == 0 && !(told & 64)) {
+        told |= 64;
+        notice(22);
     }
     if (state()[kBroken] == 0 && pG->chapter > 10) {
         state()[kBroken] = 3;
@@ -380,6 +427,12 @@ extern "C" void re4_requests_shop_open(void)
         re4_log("requests: the merchant pays %u pesetas for the dogs (now %u)", (unsigned) kDogsReward,
                 (unsigned) pG->peseta);
         notice(9);
+    }
+    if (state()[kSurvivor] == 1) {
+        state()[kSurvivor] = 2;
+        pG->peseta += kSurvivorReward;
+        re4_log("requests: the survivor paid %u", kSurvivorReward);
+        notice(24);
     }
     if (state()[kBroken] == 1) {
         state()[kBroken] = 2;

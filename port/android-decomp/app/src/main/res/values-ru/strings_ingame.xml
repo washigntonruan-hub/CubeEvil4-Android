@@ -633,6 +633,10 @@
     <string name="ingame_request_notice_broken_done">Broken Butterfly найден: торговец должен тебе эксклюзивное улучшение.</string>
     <string name="ingame_request_notice_broken_paid">Торговец платит: первое эксклюзивное улучшение бесплатно.</string>
     <string name="ingame_request_notice_exclusive_used">Бесплатное эксклюзивное улучшение торговца использовано.</string>
+    <string name="ingame_request_survivor">Выживший (любая подглава): \"Травы тоже на деревьях не растут, незнакомец. Покажи, что пройдёшь целый кусок этого места, не подлатав себя.\" Пройди одну подглаву от начала до конца без лечения, ни Леона, ни Эшли. Награда: 5 000 песет.</string>
+    <string name="ingame_request_notice_new_survivor">Новая просьба торговца: выживший!</string>
+    <string name="ingame_request_notice_survivor_done">Подглава без лечения: торговец должен тебе 5 000 песет.</string>
+    <string name="ingame_request_notice_survivor_paid">Торговец платит выжившему: 5 000 песет.</string>
     <string name="ingame_cheat_bloody">Кровавый режим</string>
     <string name="ingame_cheat_bloody_help">Кровавый режим: лужи крови от попаданий и павших врагов остаются на полу, пока вы не покинете комнату, а не исчезают через несколько секунд. До 160 луж одновременно (меньше с уменьшенными эффектами режима Potato); самые старые исчезают первыми, чтобы другим эффектам всегда хватало места.</string>
     <string name="ingame_cheat_neck_break">Перелом шеи (HUNK)</string>
